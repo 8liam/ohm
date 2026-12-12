@@ -24,13 +24,6 @@ export const CLI_LAUNCHER = {
   windowsExe: `${APP_IDENTITY.cliName}.exe`,
 } as const;
 
-export const APP_ENV = {
-  home: "ENCLAVE_HOME",
-  port: "ENCLAVE_PORT",
-  portOffset: "ENCLAVE_PORT_OFFSET",
-  installBinDir: "ENCLAVE_INSTALL_BIN_DIR",
-} as const;
-
 export const APP_PORTS = {
   server: 3773 + PORT_SHIFT,
   devServer: 13773 + PORT_SHIFT,
