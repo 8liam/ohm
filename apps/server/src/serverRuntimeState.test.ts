@@ -85,13 +85,10 @@ const startBesideBootService = Effect.fn("test.startBesideBootService")(function
   const [unitPath, unit] =
     input.platform === "darwin"
       ? [
-          path.join(root, "Library", "LaunchAgents", "dev.enclave.app.service.plist"),
+          path.join(root, "Library", "LaunchAgents", "dev.ohm.app.service.plist"),
           renderBootServicePlist(plan, { homeDir: root, environmentPath: "" }),
         ]
-      : [
-          path.join(root, ".config", "systemd", "user", "enclave.service"),
-          renderBootServiceUnit(plan),
-        ];
+      : [path.join(root, ".config", "systemd", "user", "ohm.service"), renderBootServiceUnit(plan)];
   yield* fs.makeDirectory(path.dirname(unitPath), { recursive: true });
   yield* fs.writeFileString(unitPath, unit);
 
@@ -259,7 +256,7 @@ describe("server ownership", () => {
               "launchctl print": { code: 113 },
               "launchctl print-disabled": {
                 code: 0,
-                stdout: '"dev.enclave.app.service" => false',
+                stdout: '"dev.ohm.app.service" => false',
               },
             },
           },
@@ -345,7 +342,7 @@ describe("server ownership", () => {
               "launchctl print": { code: 113 },
               "launchctl print-disabled": {
                 code: 0,
-                stdout: '"dev.enclave.app.service" => disabled',
+                stdout: '"dev.ohm.app.service" => disabled',
               },
             },
           },

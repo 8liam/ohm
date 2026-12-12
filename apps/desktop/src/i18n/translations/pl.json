@@ -43,7 +43,7 @@
   "1f0546c43b56fda7": "Przy tym uruchomieniu T3 Code użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
   "c3833e8fb4e7d79b": "Przechodzimy na backend Windows, aby T3 Code mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
-  "0dc138b9eb2f936e": "Inny serwer T3 Code, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym T3 usługi. Następnie otwórz T3 Code ponownie. Możesz też ustawić oddzielne ENCLAVE_HOME i sparować się z uruchomionym serwerem.",
+  "0dc138b9eb2f936e": "Inny serwer T3 Code, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `t3 update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `t3 service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `t3 service install` z aktualnego interfejsu CLI. Użyj `npx t3@latest`, jeśli polecenie `t3` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym T3 usługi. Następnie otwórz T3 Code ponownie. Możesz też ustawić oddzielne OHM_HOME i sparować się z uruchomionym serwerem.",
   "925360a02ec0b84c": [
     "Usługa w tle T3 Code korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],
@@ -51,14 +51,14 @@
     ["port"],
     ", wersja ",
     ["version"],
-    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz T3 Code ponownie. Możesz też ustawić oddzielne ENCLAVE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz T3 Code ponownie. Możesz też ustawić oddzielne OHM_HOME i sparować się z uruchomionym serwerem."
   ],
   "44f954f4622ca5a6": [
     "Usługa w tle T3 Code korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz T3 Code ponownie. Możesz też ustawić oddzielne ENCLAVE_HOME i sparować się z uruchomionym serwerem."
+    "). Zatrzymaj ją poleceniem `t3 service uninstall`, przekazując `--base-dir` z tym katalogiem domowym T3, a następnie otwórz T3 Code ponownie. Możesz też ustawić oddzielne OHM_HOME i sparować się z uruchomionym serwerem."
   ],
   "237e54bf6521a5aa": [
     "Inny serwer T3 Code (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
@@ -67,14 +67,14 @@
     ["port"],
     ", wersja ",
     ["version"],
-    "). Jeśli aplikacja T3 Code na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz T3 Code ponownie. Możesz też ustawić oddzielne ENCLAVE_HOME i sparować się z uruchomionym serwerem."
+    "). Jeśli aplikacja T3 Code na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz T3 Code ponownie. Możesz też ustawić oddzielne OHM_HOME i sparować się z uruchomionym serwerem."
   ],
   "093bdc713601c384": [
     "Inny serwer T3 Code (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Jeśli aplikacja T3 Code na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz T3 Code ponownie. Możesz też ustawić oddzielne ENCLAVE_HOME i sparować się z uruchomionym serwerem."
+    "). Jeśli aplikacja T3 Code na innym komputerze uruchomiła go przez SSH, ta aplikacja zrestartuje go ponownie: usuń lub rozłącz tam to środowisko SSH albo zamknij tę aplikację. Następnie zatrzymaj serwer i otwórz T3 Code ponownie. Możesz też ustawić oddzielne OHM_HOME i sparować się z uruchomionym serwerem."
   ],
   "90ccaf218f2b1927": "Skonfiguruj nagrywanie ekranu",
   "bec9cd92b8557fb9": "Skonfiguruj dostępność",

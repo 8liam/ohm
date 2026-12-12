@@ -110,8 +110,8 @@ function tool(
   return { displayName, labels, icon, summaryAction };
 }
 
-// Codex registers "enclave-direct" for T3 tools kept out of Code Mode.
-const T3_MCP_SERVER_ALIASES = new Set(["enclave", "enclave-direct", "enclave_direct"]);
+// Codex registers "ohm-direct" for T3 tools kept out of Code Mode.
+const T3_MCP_SERVER_ALIASES = new Set(["ohm", "ohm-direct", "ohm_direct"]);
 
 // `server: null` removes the server, so that call reads as a removal.
 const MCP_SERVER_REMOVE = tool(
@@ -501,18 +501,16 @@ function parseT3McpToolName(value: string): string | null {
       : null;
   }
 
-  const namespaceMatch = /^(?<server>enclave[-_]direct|enclave)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
-    label,
-  );
+  const namespaceMatch = /^(?<server>ohm[-_]direct|ohm)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(label);
   if (namespaceMatch?.groups) {
     return namespaceMatch.groups.tool ?? null;
   }
 
-  const prefixed = /^(?:mcp[-_]{1,2})?enclave(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
+  const prefixed = /^(?:mcp[-_]{1,2})?ohm(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
   const candidate = prefixed?.groups?.tool ?? label;
   if (Object.hasOwn(T3_MCP_TOOLS, candidate)) return candidate;
   // OpenCode 2 thread prefixes can contain underscores; choose the longest known tool-name suffix.
-  if (!/^enclave-/i.test(label)) return null;
+  if (!/^ohm-/i.test(label)) return null;
   let longest: string | null = null;
   for (const tool of Object.keys(T3_MCP_TOOLS)) {
     if (label.endsWith(`_${tool}`) && tool.length > (longest?.length ?? 0)) longest = tool;

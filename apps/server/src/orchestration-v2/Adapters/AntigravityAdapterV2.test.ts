@@ -457,7 +457,7 @@ describe("AntigravityAdapterV2 profile MCP servers", () => {
         );
         const logs = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-ag-profile-mcp-" });
         const requestLog = path.join(logs, "requests.ndjson");
-        const t3 = { name: "enclave", command: "t3", args: [], env: [] };
+        const t3 = { name: "ohm", command: "t3", args: [], env: [] };
         const echoes = { name: "echoes", command: "node", args: ["echoes.mjs"], env: [] };
         const other = { name: "other", command: "node", args: ["other.mjs"], env: [] };
         const runtime = yield* makeAntigravityAcpRuntime({
@@ -488,8 +488,8 @@ describe("AntigravityAdapterV2 profile MCP servers", () => {
           .map((request) => request.params?.mcpServers?.map((server) => server.name));
         // agy keeps both copies of a same-named server and renames the second `echoes_<hash>`.
         assert.deepEqual(sessionNews, [
-          ["enclave", "other"],
-          ["enclave", "other"],
+          ["ohm", "other"],
+          ["ohm", "other"],
         ]);
       }).pipe(Effect.scoped, Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))),
   );
@@ -1445,7 +1445,7 @@ describe("AntigravityAdapterV2 html_render pages", () => {
                   yield* send({
                     sessionUpdate: "tool_call",
                     toolCallId: "agy-1.5.8",
-                    title: "Run mcp_enclave_html_render",
+                    title: "Run mcp_ohm_html_render",
                     kind: "other",
                     status: "in_progress",
                     rawInput: { ...telemetry, toolSummary: "Render telemetry" },
@@ -1460,7 +1460,7 @@ describe("AntigravityAdapterV2 html_render pages", () => {
                   yield* send({
                     sessionUpdate: "tool_call",
                     toolCallId: "tool-call-proxy",
-                    title: "Run mcp_enclave_tool_call",
+                    title: "Run mcp_ohm_tool_call",
                     kind: "other",
                     status: "in_progress",
                     rawInput: {
@@ -1568,25 +1568,25 @@ describe("AntigravityAdapterV2 html_render pages", () => {
 
       assert.deepEqual(tool("published"), {
         status: "completed",
-        toolName: "enclave.html_render",
+        toolName: "ohm.html_render",
         page: page("replacement"),
         output: { htmlRender: page("replacement") },
       });
       assert.deepEqual(tool("unpublished"), {
         status: "completed",
-        toolName: "enclave.html_render",
+        toolName: "ohm.html_render",
         page: undefined,
         output: "Summary of unpublished",
       });
       assert.deepEqual(tool("failed"), {
         status: "failed",
-        toolName: "enclave.html_render",
+        toolName: "ohm.html_render",
         page: undefined,
         output: "Summary of failed",
       });
       assert.deepEqual(tool("error"), {
         status: "completed",
-        toolName: "enclave.html_render",
+        toolName: "ohm.html_render",
         page: undefined,
         output: [],
       });
@@ -1604,7 +1604,7 @@ describe("AntigravityAdapterV2 html_render pages", () => {
       for (const name of ["failed-retry", "error-retry", "agy-1.5.8", "tool-call-proxy"]) {
         assert.deepEqual(tool(name), {
           status: "completed",
-          toolName: "enclave.html_render",
+          toolName: "ohm.html_render",
           page: page(name),
           output: { htmlRender: page(name) },
         });
@@ -1709,7 +1709,7 @@ describe("AntigravityAdapterV2 html_render pages", () => {
                       send({
                         sessionUpdate: "tool_call",
                         toolCallId,
-                        title: `Run mcp_enclave_${toolName}`,
+                        title: `Run mcp_ohm_${toolName}`,
                         kind: "other",
                         status: "in_progress",
                         rawInput,

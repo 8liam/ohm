@@ -29,7 +29,7 @@ const makeHarness = Effect.fn("CodexCliAuth.test.makeHarness")(function* (
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "enclavex-login-" });
+  const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "ohmx-login-" });
   const log = path.join(dir, "requests.jsonl");
   const binaryPath = path.join(dir, "codex");
   const peer = path.join(import.meta.dirname, "testFixtures", "codexLoginMockPeer.mjs");

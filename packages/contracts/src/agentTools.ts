@@ -12,7 +12,7 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 /**
  * MCP servers and skill switches that T3 applies to every provider session.
  *
- * A server here is injected into each session next to the built-in `enclave`
+ * A server here is injected into each session next to the built-in `ohm`
  * server; T3 never writes a provider's own config files. Servers a provider
  * already loads from its own config keep working untouched.
  */
@@ -25,12 +25,9 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 const MCP_SERVER_NAME_PATTERN = /^[a-z][a-z0-9_-]*$/;
 const MCP_SERVER_NAME_MAX_CHARS = 48;
 /** T3's own server, which every session already gets. */
-const T3_MCP_SERVER_NAME = "enclave";
-/** Reserved for T3's own servers: Codex also gets a direct-only `enclave-direct`. */
-const RESERVED_MCP_SERVER_NAMES: ReadonlySet<string> = new Set([
-  T3_MCP_SERVER_NAME,
-  "enclave-direct",
-]);
+const T3_MCP_SERVER_NAME = "ohm";
+/** Reserved for T3's own servers: Codex also gets a direct-only `ohm-direct`. */
+const RESERVED_MCP_SERVER_NAMES: ReadonlySet<string> = new Set([T3_MCP_SERVER_NAME, "ohm-direct"]);
 
 export const McpServerName = TrimmedNonEmptyString.check(
   Schema.isMaxLength(MCP_SERVER_NAME_MAX_CHARS),

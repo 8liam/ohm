@@ -65,8 +65,8 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 const LINUX_ICON_SIZES = [16, 22, 24, 32, 48, 64, 128, 256, 512] as const;
 const DESKTOP_APP_ID = APP_IDENTITY.appId;
-// Not `enclave`: deb links this into /usr/bin, where it would shadow the CLI.
-const LINUX_EXECUTABLE_NAME = "enclave-desktop";
+// Not `ohm`: deb links this into /usr/bin, where it would shadow the CLI.
+const LINUX_EXECUTABLE_NAME = "ohm-desktop";
 const APPLE_TEAM_ID_PATTERN = /^[A-Z0-9]{10}$/u;
 
 const BuildPlatform = Schema.Literals(["mac", "linux", "win"]);
@@ -2811,8 +2811,8 @@ export function resolvePackageManagerUserAgent(packageManager: string): string {
 
 export function resolveDesktopProductName(version: string): string {
   return resolveDesktopUpdateChannel(version) === "nightly"
-    ? "Enclave (Nightly)"
-    : (desktopPackageJson.productName ?? "Enclave");
+    ? "Ohm (Nightly)"
+    : (desktopPackageJson.productName ?? "Ohm");
 }
 
 export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
@@ -3008,7 +3008,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     buildConfig.deb = {
       // FPM runs outside the staged app directory, so source paths must be absolute.
       fpm: [
-        `${path.join(repoRoot, "apps/desktop/resources/linux/dev.enclave.app.metainfo.xml")}=/usr/share/metainfo/dev.enclave.app.metainfo.xml`,
+        `${path.join(repoRoot, "apps/desktop/resources/linux/dev.ohm.app.metainfo.xml")}=/usr/share/metainfo/dev.ohm.app.metainfo.xml`,
         `${path.join(repoRoot, "LICENSE")}=/usr/share/doc/${LINUX_EXECUTABLE_NAME}/copyright`,
       ],
       // Debian 13 and Ubuntu 24.04 use 64-bit-time names; retain old-name fallbacks.

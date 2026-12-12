@@ -12,7 +12,7 @@ it.effect.each(["t3code", "t3code-v2", "T3 Code (Alpha)"])(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "enclave-profile-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "ohm-profile-" });
       const source = path.join(directory, sourceName);
       yield* fs.makeDirectory(source, { recursive: true });
       yield* fs.writeFileString(path.join(source, "Local State"), "T3 Code keys");
@@ -20,7 +20,7 @@ it.effect.each(["t3code", "t3code-v2", "T3 Code (Alpha)"])(
         appDataDirectory: directory,
         isDevelopment: false,
       });
-      assert.equal(userDataPath, path.join(directory, "Enclave"));
+      assert.equal(userDataPath, path.join(directory, "Ohm"));
       assert.isFalse(yield* fs.exists(path.join(userDataPath, "Local State")));
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );

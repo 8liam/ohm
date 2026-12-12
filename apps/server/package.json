@@ -8,7 +8,7 @@
     "directory": "apps/server"
   },
   "bin": {
-    "enclave": "./dist/bin.mjs"
+    "ohm": "./dist/bin.mjs"
   },
   "files": [
     "dist"

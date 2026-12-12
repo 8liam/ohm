@@ -19,18 +19,18 @@ const listedPaths = (command: Command.Command.Any, prefix: string): ReadonlyArra
 describe("resolveFeedbackSubject", () => {
   it("keeps every listed t3 command as the subject", () => {
     const paths = listedPaths(makeCli({ cloudEnabled: true }), "");
-    expect(paths).toContain("enclave thread send");
+    expect(paths).toContain("ohm thread send");
     expect(paths.filter((path) => resolveFeedbackSubject(path, []) !== path)).toEqual([]);
   });
 
   it("resolves an unlisted T3 tool under single- or double-underscore prefixes", () => {
     const tools = ["t3_feedback", "tool_search", "tool_call"];
     for (const [name, subject] of [
-      ["mcp_enclave_tool_search", "tool_search"],
-      ["enclave_t3_feedback", "t3_feedback"],
-      ["enclave-direct.tool_call", "tool_call"],
-      ["mcp_enclave_not_a_tool", "general"],
-      ["enclave-thread_1_not_a_tool", "general"],
+      ["mcp_ohm_tool_search", "tool_search"],
+      ["ohm_t3_feedback", "t3_feedback"],
+      ["ohm-direct.tool_call", "tool_call"],
+      ["mcp_ohm_not_a_tool", "general"],
+      ["ohm-thread_1_not_a_tool", "general"],
     ] as const) {
       expect(resolveFeedbackSubject(name, tools), name).toBe(subject);
     }

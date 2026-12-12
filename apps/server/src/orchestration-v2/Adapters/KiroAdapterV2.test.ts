@@ -1015,16 +1015,16 @@ describe("KiroAdapterV2 early Stop", () => {
 });
 
 describe("KiroAdapterV2 MCP tools", () => {
-  // Probed live on Kiro 2.33.1 against a stdio MCP server named enclave, without
-  // the permission round trip. Kiro titles the call "@enclave/html_render", names
+  // Probed live on Kiro 2.33.1 against a stdio MCP server named ohm, without
+  // the permission round trip. Kiro titles the call "@ohm/html_render", names
   // it in `tool_id`, and keeps only the result's text.
   it.effect("shows T3's html_render as T3's tool with the page T3 published", () =>
     Effect.gen(function* () {
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       const toolCallId = "tooluse_4N3LnlI9PRlphUtzdBQGDD";
       const args = { html: "<p>hi</p>", title: "Probe", height: 120 };
-      const rawInput = { tool_id: "enclave::html_render", arguments: args };
-      const kiroMeta = { kiro: { serverName: "enclave", toolOrigin: "default" } };
+      const rawInput = { tool_id: "ohm::html_render", arguments: args };
+      const kiroMeta = { kiro: { serverName: "ohm", toolOrigin: "default" } };
       const page = { attachmentId: "kiro-mcp-html-render-page", title: "Probe", height: 120 };
       yield* runKiroScript({
         scenario: "mcp-html-render",
@@ -1037,7 +1037,7 @@ describe("KiroAdapterV2 MCP tools", () => {
           update({
             sessionUpdate: "tool_call",
             toolCallId,
-            title: "@enclave/html_render",
+            title: "@ohm/html_render",
             kind: "other",
             status: "pending",
             rawInput,
@@ -1054,7 +1054,7 @@ describe("KiroAdapterV2 MCP tools", () => {
             sessionUpdate: "tool_call_update",
             toolCallId,
             status: "completed",
-            title: "@enclave/html_render",
+            title: "@ohm/html_render",
             rawInput,
             rawOutput: { response: "Rendered.", imageBase64Urls: [], message: "Rendered." },
             content: [{ type: "content", content: { type: "text", text: "Rendered." } }],
@@ -1083,7 +1083,7 @@ describe("KiroAdapterV2 MCP tools", () => {
             const completed = items.at(-1);
             assert.deepEqual(
               items.map((item) => item.toolName),
-              items.map(() => "enclave.html_render"),
+              items.map(() => "ohm.html_render"),
             );
             assert.equal(completed?.status, "completed");
             assert.deepEqual(completed?.input, args);

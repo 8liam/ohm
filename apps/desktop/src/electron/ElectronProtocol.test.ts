@@ -74,7 +74,7 @@ describe("ElectronProtocol", () => {
         clerkFrontendApiHostname: undefined,
       });
       const request = (pathname: string, init?: RequestInit) =>
-        Effect.promise(() => handler!(new Request(`enclave://app${pathname}`, init)));
+        Effect.promise(() => handler!(new Request(`ohm://app${pathname}`, init)));
 
       const page = yield* request("/settings/connections");
       assert.equal(yield* Effect.promise(() => page.text()), "<html>app</html>");
@@ -133,7 +133,7 @@ describe("ElectronProtocol", () => {
         const document = () =>
           Effect.promise(() =>
             handler!(
-              new Request("enclave://app/", {
+              new Request("ohm://app/", {
                 headers: { accept: "text/html" },
               }),
             ).then((response) => response.text()),
@@ -143,9 +143,7 @@ describe("ElectronProtocol", () => {
         assert.equal(yield* document(), "custom");
         yield* fs.remove(`${custom}/index.html`);
         assert.include(yield* document(), "Use bundled frontend");
-        const missing = yield* Effect.promise(() =>
-          handler!(new Request("enclave://app/missing.js")),
-        );
+        const missing = yield* Effect.promise(() => handler!(new Request("ohm://app/missing.js")));
         assert.equal(missing.status, 404);
         yield* frontend.restore;
         assert.equal(yield* document(), "bundled");
@@ -174,7 +172,7 @@ describe("ElectronProtocol", () => {
           clerkFrontendApiHostname: undefined,
         });
         const request = (path: string) =>
-          Effect.promise(() => handler!(new Request(`enclave://app${path}`)));
+          Effect.promise(() => handler!(new Request(`ohm://app${path}`)));
         let changed = yield* Deferred.make<void>();
         yield* frontend.onChange(() => Deferred.doneUnsafe(changed, Effect.void));
         const select = (server: string) => frontend.choose({ server }, () => Effect.succeed(true));
@@ -279,11 +277,11 @@ describe("ElectronProtocol", () => {
 
           const response = yield* Effect.promise(() =>
             handler!(
-              new Request("enclave-dev://app/api/health?verbose=1", {
+              new Request("ohm-dev://app/api/health?verbose=1", {
                 headers: {
                   accept: "application/json",
-                  origin: "enclave-dev://app",
-                  referer: "enclave-dev://app/",
+                  origin: "ohm-dev://app",
+                  referer: "ohm-dev://app/",
                   "sec-fetch-site": "same-origin",
                 },
               }),

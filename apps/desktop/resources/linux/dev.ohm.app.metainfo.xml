@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>dev.enclave.app</id>
+  <id>dev.ohm.app</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <name>T3 Code</name>
@@ -18,10 +18,10 @@
       Connect from desktop, web, or mobile to continue working remotely.
     </p>
   </description>
-  <launchable type="desktop-id">enclave-desktop.desktop</launchable>
-  <icon type="stock">enclave-desktop</icon>
+  <launchable type="desktop-id">ohm-desktop.desktop</launchable>
+  <icon type="stock">ohm-desktop</icon>
   <provides>
-    <binary>enclave-desktop</binary>
+    <binary>ohm-desktop</binary>
   </provides>
   <categories>
     <category>Development</category>

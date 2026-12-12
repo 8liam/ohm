@@ -13,11 +13,11 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "Enclave (Dev)" : "Enclave";
+const APP_DISPLAY_NAME = isDevelopment ? "Ohm (Dev)" : "Ohm";
 const APP_BUNDLE_ID = isDevelopment
-  ? `dev.enclave.app.dev.${devBundleIdSuffix || "local"}`
-  : "dev.enclave.app";
-const APP_PROTOCOL_SCHEMES = isDevelopment ? ["enclave-dev"] : ["enclave"];
+  ? `dev.ohm.app.dev.${devBundleIdSuffix || "local"}`
+  : "dev.ohm.app";
+const APP_PROTOCOL_SCHEMES = isDevelopment ? ["ohm-dev"] : ["ohm"];
 const LAUNCHER_VERSION = 20;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
@@ -109,8 +109,8 @@ function shellSingleQuote(value) {
 function makeDevelopmentEnvironmentScript(environment) {
   const envEntries = [
     ["VITE_DEV_SERVER_URL", environment.VITE_DEV_SERVER_URL],
-    ["ENCLAVE_PORT", environment.ENCLAVE_PORT],
-    ["ENCLAVE_HOME", environment.ENCLAVE_HOME],
+    ["OHM_PORT", environment.OHM_PORT],
+    ["OHM_HOME", environment.OHM_HOME],
     ["T3CODE_COMMIT_HASH", environment.T3CODE_COMMIT_HASH],
     ["T3CODE_OTLP_TRACES_URL", environment.T3CODE_OTLP_TRACES_URL],
     ["T3CODE_OTLP_EXPORT_INTERVAL_MS", environment.T3CODE_OTLP_EXPORT_INTERVAL_MS],

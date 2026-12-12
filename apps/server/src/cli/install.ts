@@ -75,7 +75,7 @@ export const installCli = Effect.fn("cli.install.install")(function* () {
   }
   // Absolute, so the PATH hint never adds a folder that changes with the working directory.
   const binDir = path.resolve(
-    environment.ENCLAVE_INSTALL_BIN_DIR?.trim() || path.join(home, ".local", "bin"),
+    environment.OHM_INSTALL_BIN_DIR?.trim() || path.join(home, ".local", "bin"),
   );
   const name = windows ? CLI_LAUNCHER.windowsShim : CLI_LAUNCHER.posix;
   const link = path.join(binDir, name);

@@ -32,7 +32,7 @@ Create a Clerk JWT template named `t3-relay` with `{ "aud": "t3-code-relay" }`. 
 
 ### Desktop OAuth redirects
 
-Enable Clerk's Native API, add `enclave-dev://app/` and `enclave://app/` to the SSO redirect allowlist, and add `enclave-dev://app` and `enclave://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
+Enable Clerk's Native API, add `ohm-dev://app/` and `ohm://app/` to the SSO redirect allowlist, and add `ohm-dev://app` and `ohm://app` to `allowed_origins` via `PATCH https://api.clerk.com/v1/instance` (preserving existing entries).
 
 ### Android native sign-in redirects
 
@@ -74,6 +74,6 @@ For a signed macOS build (`com.t3tools.t3code`):
 Unsigned `dev:desktop` cannot exercise passkeys. For renderer HMR with passkeys, launch an installed signed build against `vp run dev:web`:
 
 ```sh
-VITE_DEV_SERVER_URL=http://127.0.0.1:25733 ENCLAVE_PORT=33773 \
+VITE_DEV_SERVER_URL=http://127.0.0.1:25733 OHM_PORT=33773 \
   "/Applications/T3 Code (Alpha).app/Contents/MacOS/T3 Code (Alpha)"
 ```

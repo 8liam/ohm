@@ -56,7 +56,7 @@ function layerEnvironment(baseDir: string, appVersion = "0.0.17") {
       Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
-        DesktopConfig.layerTest({ ENCLAVE_HOME: baseDir }),
+        DesktopConfig.layerTest({ OHM_HOME: baseDir }),
       ),
     ),
   );

@@ -6,7 +6,7 @@ import {
 } from "./RemoteRequestHeaders.ts";
 
 const packagedPolicy: MainWindowRequestHeaderPolicy = {
-  desktopOrigin: "enclave://app",
+  desktopOrigin: "ohm://app",
   mainWebContentsId: 42,
   clerkFrontendApiHostname: "clerk.t3.codes",
   isDevelopment: false,
@@ -21,7 +21,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: 42,
         frame: { parent: null },
         requestHeaders: {
-          Origin: "enclave://app",
+          Origin: "ohm://app",
           "Sec-Fetch-Site": "cross-site",
           "Sec-Fetch-Mode": "cors",
           "Sec-Fetch-Dest": "empty",
@@ -44,7 +44,7 @@ describe("RemoteRequestHeaders", () => {
       webContentsId: 42,
       frame: null,
       requestHeaders: {
-        origin: "enclave://app",
+        origin: "ohm://app",
         "Sec-Fetch-Site": "cross-site",
         Upgrade: "websocket",
       },
@@ -62,7 +62,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: 42,
         frame: { parent: null },
         requestHeaders: {
-          Origin: "enclave://app",
+          Origin: "ohm://app",
           "Sec-Fetch-Site": "cross-site",
         },
       });
@@ -89,7 +89,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: 42,
         frame: { parent: {} },
         requestHeaders: {
-          Origin: "enclave://app",
+          Origin: "ohm://app",
           "Sec-Fetch-Site": "cross-site",
         },
       }),
@@ -101,7 +101,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: 99,
         frame: { parent: null },
         requestHeaders: {
-          Origin: "enclave://app",
+          Origin: "ohm://app",
           "Sec-Fetch-Site": "cross-site",
         },
       }),
@@ -113,7 +113,7 @@ describe("RemoteRequestHeaders", () => {
         webContentsId: undefined,
         frame: null,
         requestHeaders: {
-          Origin: "enclave://app",
+          Origin: "ohm://app",
           "Sec-Fetch-Site": "cross-site",
         },
       }),

@@ -32,7 +32,7 @@ const layerEnvironment = (input: {
       Layer.mergeAll(
         NodeServices.layer,
         DesktopConfig.layerTest({
-          ENCLAVE_HOME: input.baseDir,
+          OHM_HOME: input.baseDir,
           T3CODE_MODE: "desktop",
         }),
       ),

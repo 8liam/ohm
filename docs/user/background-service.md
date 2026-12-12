@@ -29,11 +29,11 @@ New services bind to localhost only. Run `t3 up --lan` (sets `T3CODE_LAN=true` i
 Add `KEY=VALUE` entries to `service.env` in your T3 home directory (`~/.t3/service.env` by default). Values are literal (quote spaces or `#`; no shell expansion) and survive installs and updates.
 
 ```dotenv
-ENCLAVE_PORT=3773
+OHM_PORT=3773
 T3CODE_HOST=127.0.0.1
 ```
 
-- `PATH`, `ENCLAVE_HOME`, `T3_BOOT_SERVICE_UNIT`, and `T3_SERVICE_LAUNCHER_CONTEXT` cannot be overridden here.
+- `PATH`, `OHM_HOME`, `T3_BOOT_SERVICE_UNIT`, and `T3_SERVICE_LAUNCHER_CONTEXT` cannot be overridden here.
 - Run `t3 service restart` after editing (and `chmod 600 ~/.t3/service.env` if it holds secrets).
 
 ## Platform support

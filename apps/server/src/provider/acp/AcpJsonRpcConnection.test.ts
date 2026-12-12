@@ -436,7 +436,7 @@ describe("AcpSessionRuntime", () => {
         (event) => event.method === "session/new" && event.status === "started",
       );
       expect(created?.payload).toMatchObject({
-        mcpServers: [{ type: "acp", name: "enclave", serverId: "enclave" }],
+        mcpServers: [{ type: "acp", name: "ohm", serverId: "ohm" }],
       });
       // This agent does not advertise additional directories, so the thread's other folders stay out.
       expect(created?.payload).not.toHaveProperty("additionalDirectories");
@@ -451,8 +451,8 @@ describe("AcpSessionRuntime", () => {
           cwd: process.cwd(),
           clientInfo: { name: "t3-test", version: "0.0.0" },
           authMethodId: "test",
-          mcpServers: [{ type: "stdio", name: "enclave", command: "/usr/bin/node", args: [] }],
-          acpMcpServers: [{ type: "acp", name: "enclave", serverId: "enclave" }],
+          mcpServers: [{ type: "stdio", name: "ohm", command: "/usr/bin/node", args: [] }],
+          acpMcpServers: [{ type: "acp", name: "ohm", serverId: "ohm" }],
           extraRoots: ["/tmp/t3-tracked"],
           requestLogger: (event) =>
             Effect.sync(() => {
@@ -485,9 +485,7 @@ describe("AcpSessionRuntime", () => {
           (created?.payload as { mcpServers?: ReadonlyArray<{ name: string }> } | undefined)
             ?.mcpServers ?? []
         ).map((server) => server.name);
-        expect(names).toEqual(
-          acceptsUnadvertisedHttpMcp ? ["enclave", "better-auth"] : ["enclave"],
-        );
+        expect(names).toEqual(acceptsUnadvertisedHttpMcp ? ["ohm", "better-auth"] : ["ohm"]);
       }).pipe(
         Effect.provide(
           AcpSessionRuntime.layer({
@@ -497,7 +495,7 @@ describe("AcpSessionRuntime", () => {
             authMethodId: "test",
             ...(acceptsUnadvertisedHttpMcp ? { acceptsUnadvertisedHttpMcp } : {}),
             mcpServers: [
-              { name: "enclave", command: "/usr/bin/node", args: [], env: [] },
+              { name: "ohm", command: "/usr/bin/node", args: [], env: [] },
               {
                 type: "http",
                 name: "better-auth",
@@ -506,7 +504,7 @@ describe("AcpSessionRuntime", () => {
               },
             ],
             httpMcpServers: [
-              { type: "http", name: "enclave", url: "http://127.0.0.1:1/mcp", headers: [] },
+              { type: "http", name: "ohm", url: "http://127.0.0.1:1/mcp", headers: [] },
               {
                 type: "http",
                 name: "better-auth",

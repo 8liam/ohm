@@ -1,4 +1,4 @@
-/** Worktrees use isolated .enclave state; ambient ENCLAVE_HOME could otherwise select the live userdata database. */
+/** Worktrees use isolated .ohm state; ambient OHM_HOME could otherwise select the live userdata database. */
 
 import { APP_IDENTITY } from "./appIdentity.config.ts";
 import * as Effect from "effect/Effect";

@@ -87,7 +87,7 @@ function layer(baseDir: string) {
       Layer.mergeAll(
         NodeServices.layer,
         NodeCrypto.layer,
-        DesktopConfig.layerTest({ ENCLAVE_HOME: baseDir }),
+        DesktopConfig.layerTest({ OHM_HOME: baseDir }),
       ),
     ),
   );

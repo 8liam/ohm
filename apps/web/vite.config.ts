@@ -217,7 +217,7 @@ function resolveDevProxyTarget(
 }
 
 const devProxyTarget = resolveDevProxyTarget(
-  process.env.ENCLAVE_PORT,
+  process.env.OHM_PORT,
   process.env.T3CODE_HOST,
   configuredWsUrl,
 );
@@ -495,7 +495,7 @@ export default defineConfig(({ command, mode }) => {
         clientFiles: ["./src/main.tsx"],
       },
       watch: { exclude: rolldownWatchExclude },
-      // Tests render against an in-process fake environment; a session's ENCLAVE_PORT would route them to a live server.
+      // Tests render against an in-process fake environment; a session's OHM_PORT would route them to a live server.
       ...(devProxyTarget && mode !== "test"
         ? {
             // Share prefixes with the backend catch-all so the proxy and 404 lists cannot drift.

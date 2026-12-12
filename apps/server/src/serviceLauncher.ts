@@ -335,7 +335,7 @@ async function pathExists(target: string): Promise<boolean> {
 
 const MANAGED_SERVICE_ENV_NAMES = new Set([
   "PATH",
-  "ENCLAVE_HOME",
+  "OHM_HOME",
   "T3_BOOT_SERVICE_UNIT",
   SERVICE_LAUNCHER_CONTEXT_ENV,
 ]);
@@ -1673,9 +1673,9 @@ export interface LauncherOptions {
 }
 
 export async function main(options: LauncherOptions = {}): Promise<void> {
-  const baseDir = options.baseDir ?? process.env.ENCLAVE_HOME;
+  const baseDir = options.baseDir ?? process.env.OHM_HOME;
   if (baseDir === undefined || baseDir.trim() === "") {
-    throw new Error("ENCLAVE_HOME is required by the T3 Code service launcher.");
+    throw new Error("OHM_HOME is required by the T3 Code service launcher.");
   }
   const output =
     options.logFile === undefined ? undefined : NodeFS.openSync(options.logFile, "a", 0o600);
@@ -1689,7 +1689,7 @@ export async function main(options: LauncherOptions = {}): Promise<void> {
     // changes only what the server gets.
     const managerEnvironment = {
       ...process.env,
-      ENCLAVE_HOME: baseDir,
+      OHM_HOME: baseDir,
       ...(options.serviceUnit === undefined ? {} : { [SERVICE_UNIT_ENV]: options.serviceUnit }),
     };
     const environment = await readServiceEnvironment(baseDir, managerEnvironment);

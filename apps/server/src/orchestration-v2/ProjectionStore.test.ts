@@ -5020,12 +5020,12 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           payload: item,
         });
       for (const inline of [
-        { toolName: "enclave.delegate_task" },
-        { toolName: "mcp__enclave__delegate_task" },
+        { toolName: "ohm.delegate_task" },
+        { toolName: "mcp__ohm__delegate_task" },
         { toolName: "mcp__docs__search", output: { next: "Delegate-Task" } },
         { toolName: "view_image", viewedImagePath: "/repo/screenshot.png" },
         { toolName: "mcp__docs__chart", output: { [MCP_APP_OUTPUT_KEY]: { uri: "ui://chart" } } },
-        { toolName: "mcp__enclave__send_to_user" },
+        { toolName: "mcp__ohm__send_to_user" },
         // OpenCode Code Mode reports a nested send_to_user call as one `execute` item.
         { toolName: "execute", output: JSON.stringify({ sentMessage: "Draft" }) },
       ]) {
@@ -5076,7 +5076,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       }
       // A cursor on inline output must resolve to its own row, even inside a work group.
       yield* sql`UPDATE orchestration_v2_projection_turn_items SET type = 'dynamic_tool',
-        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'enclave.delegate_task'),
+        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'ohm.delegate_task'),
         inline_work_output = 1 WHERE thread_id = ${threadId} AND ordinal = 4`;
       const sharedRunId = "run:bounded-sql-history:1";
       // A work page of rows that have no run leaves their inline output out too.
@@ -5138,7 +5138,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
             '$.runId', CASE WHEN ordinal <= 700 THEN 'run:bounded-sql-history:300' ELSE ${sharedRunId} END)
         WHERE thread_id = ${threadId} AND ordinal >= 100`;
       yield* sql`UPDATE orchestration_v2_projection_turn_items SET type = 'dynamic_tool',
-        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'enclave.delegate_task'),
+        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'ohm.delegate_task'),
         inline_work_output = 1 WHERE thread_id = ${threadId} AND ordinal = 720`;
       const beforeMissingCursor = yield* historyPage(
         threadId,
@@ -15159,13 +15159,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           "Closed #25391, #24213, and #16016 as fixed, verified all contract schemas and client caches, updated the retry loop, and pushed the rebased branch cleanly after running every targeted test suite.",
         );
         const watchOrd = ord;
-        yield* addWork(
-          anchorThread,
-          runAnchor,
-          nodeAnchor,
-          ord++,
-          "mcp__enclave__watch_pull_request",
-        );
+        yield* addWork(anchorThread, runAnchor, nodeAnchor, ord++, "mcp__ohm__watch_pull_request");
         const thinSignoff = yield* addAssistant(
           anchorThread,
           runAnchor,
@@ -15585,7 +15579,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           ord++,
           `Completed the full review across every contract, store query, and client merge path, verified all wire bounds, and confirmed no duplicate rows remain across pages. ${"Detailed verification notes. ".repeat(15)}`,
         );
-        yield* addWork(indexThread, runSel, nodeSel, ord++, "mcp__enclave__watch_pull_request");
+        yield* addWork(indexThread, runSel, nodeSel, ord++, "mcp__ohm__watch_pull_request");
         const selSignoff = yield* addAssistant(indexThread, runSel, nodeSel, ord++, "Watching PR.");
 
         // Reply-only run after runSel, plus a latest cursor run.

@@ -63,7 +63,7 @@ export class SqliteStateSharedHomeMutationError extends Schema.TaggedError<Sqlit
   {},
 ) {
   override get message(): string {
-    return "Refusing to mutate the shared ~/.enclave database. Use an isolated --base-dir.";
+    return "Refusing to mutate the shared ~/.ohm database. Use an isolated --base-dir.";
   }
 }
 

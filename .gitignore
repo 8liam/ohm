@@ -16,7 +16,7 @@ build/
 release/
 release-mock/
 .t3
-.enclave
+.ohm
 .idea/
 apps/web/.playwright
 apps/web/playwright-report

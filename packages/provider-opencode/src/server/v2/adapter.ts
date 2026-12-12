@@ -448,7 +448,7 @@ export const t3McpServerName = Effect.fn("t3McpServerName")(function* (threadId:
   const digest = yield* crypto
     .digest(Digest.sha256, new TextEncoder().encode(threadId))
     .pipe(Effect.orDie);
-  return `enclave-${Hex.encode(digest).slice(0, 16)}`;
+  return `ohm-${Hex.encode(digest).slice(0, 16)}`;
 });
 
 /**
@@ -478,7 +478,7 @@ const mcpRules = (
   ...(mcpServerName === null
     ? []
     : [
-        { action: "enclave-*", resource: "*", effect: "deny" as const },
+        { action: "ohm-*", resource: "*", effect: "deny" as const },
         { action: `${mcpServerName}_*`, resource: "*", effect: "allow" as const },
       ]),
   // Registrations are shared per directory, so another thread's user servers
@@ -699,7 +699,7 @@ const isUsageLimit = (error: {
   claudeUsageLimit(error.message) !== undefined;
 
 const INTERRUPT_TIMEOUT = 10_000;
-const INSTRUCTIONS_KEY = "enclave";
+const INSTRUCTIONS_KEY = "ohm";
 const RECONNECT_ATTEMPTS = 5;
 const RECONNECT_DELAY = "2 seconds";
 const RECONCILE_TIMEOUT = "15 seconds";
@@ -1693,7 +1693,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }> = nestedSentMessages.map(({ index, messageId, sentMessage }) => ({
         index,
         id: messageId,
-        toolName: `enclave.${SEND_TO_USER_TOOL_NAME}`,
+        toolName: `ohm.${SEND_TO_USER_TOOL_NAME}`,
         input: { message: sentMessage },
         output: { sentMessage },
       }));
@@ -1706,7 +1706,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         recoveredItems.push({
           index,
           id: pageId,
-          toolName: `enclave.${HTML_RENDER_TOOL_NAME}`,
+          toolName: `ohm.${HTML_RENDER_TOOL_NAME}`,
           input: { title: page.title, height: page.height },
           output: { htmlRender: page },
         });

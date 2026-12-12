@@ -1286,14 +1286,14 @@ describe("extractMcpToolCallIdentity", () => {
       sessionUpdate: "tool_call",
       toolCallId: "exec-f4591587-0754-4bb4-990b-f2767894ba93",
       kind: "execute",
-      title: "mcp.enclave.orchestrator_capabilities",
+      title: "mcp.ohm.orchestrator_capabilities",
       status: "in_progress",
-      rawInput: { server: "enclave", tool: "orchestrator_capabilities", arguments: {} },
+      rawInput: { server: "ohm", tool: "orchestrator_capabilities", arguments: {} },
       _meta: { is_mcp_tool_call: true },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "enclave",
+      server: "ohm",
       tool: "orchestrator_capabilities",
     });
   });
@@ -1302,19 +1302,19 @@ describe("extractMcpToolCallIdentity", () => {
     // fx 0.0.20 names the call in `name` and `_meta.fx.toolCall.mcp`; `title` is for display.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
-      toolCallId: "mcp_enclave_html_render-1796988930686612895-11",
-      name: "mcp_enclave_html_render",
+      toolCallId: "mcp_ohm_html_render-1796988930686612895-11",
+      name: "mcp_ohm_html_render",
       kind: "other",
       title: "Render HTML",
       status: "pending",
       rawInput: { path: "/tmp/demo.html", height: 720, title: "Demo" },
       _meta: {
-        fx: { toolCall: { internal: false, mcp: { server: "enclave", tool: "html_render" } } },
+        fx: { toolCall: { internal: false, mcp: { server: "ohm", tool: "html_render" } } },
       },
     } as EffectAcpSchema.SessionNotification["update"]);
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "enclave",
+      server: "ohm",
       tool: "html_render",
     });
   });
@@ -1323,8 +1323,8 @@ describe("extractMcpToolCallIdentity", () => {
     // Captured from fx 0.0.20 when it loads T3's tools lazily through tool_search.
     const toolCall = toolCallFromUpdate({
       sessionUpdate: "tool_call",
-      toolCallId: "mcp_enclave_tool_call-1796988930686612895-11",
-      name: "mcp_enclave_tool_call",
+      toolCallId: "mcp_ohm_tool_call-1796988930686612895-11",
+      name: "mcp_ohm_tool_call",
       kind: "other",
       title: "tool_call",
       status: "pending",
@@ -1333,12 +1333,12 @@ describe("extractMcpToolCallIdentity", () => {
         name: "html_render",
       },
       _meta: {
-        fx: { toolCall: { internal: false, mcp: { server: "enclave", tool: "tool_call" } } },
+        fx: { toolCall: { internal: false, mcp: { server: "ohm", tool: "tool_call" } } },
       },
     } as EffectAcpSchema.SessionNotification["update"]);
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "enclave",
+      server: "ohm",
       tool: "html_render",
       input: { height: 109, title: "Counter Demo 2", path: "/tmp/demo2.html" },
     });
@@ -1381,7 +1381,7 @@ describe("extractMcpToolCallIdentity", () => {
           '/usr/bin/node /srv/t3/bin.ts acp-mcp-call delegate_task {"task":"x"}',
         ],
       }),
-    ).toEqual({ server: "enclave", tool: "delegate_task", input: { task: "x" } });
+    ).toEqual({ server: "ohm", tool: "delegate_task", input: { task: "x" } });
   });
 
   it("recovers T3 identity from pi-acp title-only fallback execs", () => {
@@ -1403,7 +1403,7 @@ describe("extractMcpToolCallIdentity", () => {
 
     expect(toolCall.title).toBe("Ran command");
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "enclave",
+      server: "ohm",
       tool: "orchestrator_capabilities",
       input: {},
     });
@@ -1411,12 +1411,12 @@ describe("extractMcpToolCallIdentity", () => {
 
   it("recovers T3 identity across the registry agents' naming conventions", () => {
     for (const title of [
-      "enclave___delegate_task",
-      "enclave-delegate_task",
-      'mcp__enclave__delegate_task: {"mode":"async"}',
-      'enclave__delegate_task: {"mode":"async"}',
-      "delegate_task_enclave",
-      "enclave/delegate_task",
+      "ohm___delegate_task",
+      "ohm-delegate_task",
+      'mcp__ohm__delegate_task: {"mode":"async"}',
+      'ohm__delegate_task: {"mode":"async"}',
+      "delegate_task_ohm",
+      "ohm/delegate_task",
       "delegate_task",
       'delegate_task: {"mode":"async"}',
       // Kimi retitles with partial JSON and middle-truncates args over 50 characters.
@@ -1424,8 +1424,8 @@ describe("extractMcpToolCallIdentity", () => {
       'delegate_task: {"mode":"async","task":"Ru...cho child-result-42\'"}',
       // Antigravity: "Running <tool>" before agy 1.5.8, "Run mcp_<server>_<tool>" since, "?" on prompts.
       "Running delegate_task",
-      "Run mcp_enclave_delegate_task",
-      "Run mcp_enclave_delegate_task?",
+      "Run mcp_ohm_delegate_task",
+      "Run mcp_ohm_delegate_task?",
     ]) {
       const toolCall = toolCallFromUpdate({
         sessionUpdate: "tool_call",
@@ -1435,7 +1435,7 @@ describe("extractMcpToolCallIdentity", () => {
         status: "pending",
       });
       expect(extractMcpToolCallIdentity(toolCall), title).toEqual({
-        server: "enclave",
+        server: "ohm",
         tool: "delegate_task",
       });
     }
@@ -1449,13 +1449,13 @@ describe("extractMcpToolCallIdentity", () => {
           sessionUpdate: "tool_call",
           toolCallId: "proxy-1",
           kind: "other",
-          title: "Run mcp_enclave_tool_call",
+          title: "Run mcp_ohm_tool_call",
           status: "pending",
           rawInput: { name: "html_render", arguments: htmlArgs },
         }),
       ),
     ).toEqual({
-      server: "enclave",
+      server: "ohm",
       tool: "html_render",
       input: htmlArgs,
     });
@@ -1469,7 +1469,7 @@ describe("extractMcpToolCallIdentity", () => {
           title: "Running tool_call",
           status: "pending",
           rawInput: {
-            server: "enclave",
+            server: "ohm",
             tool: "tool_call",
             arguments: { name: "t3_thread_read", arguments: { threadId: "thread-1" } },
           },
@@ -1477,7 +1477,7 @@ describe("extractMcpToolCallIdentity", () => {
         }),
       ),
     ).toEqual({
-      server: "enclave",
+      server: "ohm",
       tool: "t3_thread_read",
       input: { threadId: "thread-1" },
     });
@@ -1503,11 +1503,11 @@ describe("extractMcpToolCallIdentity", () => {
         sessionUpdate: "tool_call",
         toolCallId: "kiro-1",
         kind: "other",
-        title: `@enclave/${tool}`,
+        title: `@ohm/${tool}`,
         status: "pending",
-        rawInput: { tool_id: `enclave::${tool}`, arguments: { threadId: "thread-1" } },
+        rawInput: { tool_id: `ohm::${tool}`, arguments: { threadId: "thread-1" } },
       });
-      expect(extractMcpToolCallIdentity(toolCall), tool).toEqual({ server: "enclave", tool });
+      expect(extractMcpToolCallIdentity(toolCall), tool).toEqual({ server: "ohm", tool });
     }
   });
 
@@ -1552,7 +1552,7 @@ describe("extractMcpToolCallIdentity", () => {
       title: "MCP Tool tool_call",
       status: "completed",
       rawInput: {
-        ServerName: "enclave",
+        ServerName: "ohm",
         ToolName: "tool_call",
         Arguments: {
           name: "html_render",
@@ -1562,7 +1562,7 @@ describe("extractMcpToolCallIdentity", () => {
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
-      server: "enclave",
+      server: "ohm",
       tool: "html_render",
       input: { title: "Chart", html: "<p>hi</p>", height: 240 },
     });

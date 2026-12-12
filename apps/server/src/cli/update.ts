@@ -289,7 +289,7 @@ const findWindowsShims = Effect.fn("cli.update.find_windows_shims")(function* (
   const path = yield* Path.Path;
   const environment = yield* HostProcess.Environment;
   const candidates = [
-    ...(environment["ENCLAVE_INSTALL_BIN_DIR"] ? [environment["ENCLAVE_INSTALL_BIN_DIR"]] : []),
+    ...(environment["OHM_INSTALL_BIN_DIR"] ? [environment["OHM_INSTALL_BIN_DIR"]] : []),
     ...(environment["PATH"] ?? environment["Path"] ?? "").split(";"),
   ]
     .filter((entry) => entry.trim().length > 0)

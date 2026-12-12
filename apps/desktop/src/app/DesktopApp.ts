@@ -81,7 +81,7 @@ export class DesktopDevelopmentBackendPortRequiredError extends Schema.TaggedErr
   {},
 ) {
   override get message(): string {
-    return "ENCLAVE_PORT is required in desktop development.";
+    return "OHM_PORT is required in desktop development.";
   }
 }
 

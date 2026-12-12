@@ -297,8 +297,7 @@ describe("AgentScope service", () => {
         const memoryLimits = () =>
           calls
             .filter(
-              ([, verb, , slice]) =>
-                verb === "set-property" && slice === "app-enclave-agents.slice",
+              ([, verb, , slice]) => verb === "set-property" && slice === "app-ohm-agents.slice",
             )
             .map((args) => args.slice(4));
         yield* launch;
@@ -359,7 +358,7 @@ describe("AgentScope service", () => {
             name: "terminal",
             survivesRestart: true,
           });
-          expect(sliceOf(terminal)).toBe("app-enclave-agents.slice");
+          expect(sliceOf(terminal)).toBe("app-ohm-agents.slice");
           expect(terminal.args).toContain("--no-ask-password");
           expect(stopsOf(calls)).toHaveLength(1);
         }),

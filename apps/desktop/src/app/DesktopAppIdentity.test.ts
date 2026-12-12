@@ -148,13 +148,13 @@ const withIdentity = <A, E, R>(
 };
 
 describe("DesktopAppIdentity", () => {
-  it.effect("uses its own Enclave profile even when a T3 Code profile exists", () =>
+  it.effect("uses its own Ohm profile even when a T3 Code profile exists", () =>
     withIdentity(
       Effect.gen(function* () {
         const identity = yield* DesktopAppIdentity.DesktopAppIdentity;
         const userDataPath = yield* identity.resolveUserDataPath;
 
-        assert.equal(userDataPath, "/Users/alice/Library/Application Support/Enclave");
+        assert.equal(userDataPath, "/Users/alice/Library/Application Support/Ohm");
       }),
       { legacyPathExists: true },
     ),

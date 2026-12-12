@@ -29,7 +29,7 @@ export class MigrateDevDbNotInWorktreeError extends Schema.TaggedError<MigrateDe
   {},
 ) {
   override get message(): string {
-    return "Not inside a linked git worktree. Pass --base-dir to target an isolated .enclave directory.";
+    return "Not inside a linked git worktree. Pass --base-dir to target an isolated .ohm directory.";
   }
 }
 
@@ -38,7 +38,7 @@ export class MigrateDevDbSharedHomeError extends Schema.TaggedError<MigrateDevDb
   {},
 ) {
   override get message(): string {
-    return "Refusing to rebuild the shared ~/.enclave database. Use an isolated --base-dir.";
+    return "Refusing to rebuild the shared ~/.ohm database. Use an isolated --base-dir.";
   }
 }
 
@@ -795,13 +795,11 @@ export const migrateDevDbCommand = Command.make(
     ),
     baseDir: Flag.String("base-dir").pipe(
       Flag.optional,
-      Flag.withDescription(
-        "Isolated .enclave directory. Defaults to the current worktree's .enclave.",
-      ),
+      Flag.withDescription("Isolated .ohm directory. Defaults to the current worktree's .ohm."),
     ),
     source: Flag.String("source").pipe(
       Flag.optional,
-      Flag.withDescription("Source database. Defaults to ~/.enclave/userdata/statev2.sqlite."),
+      Flag.withDescription("Source database. Defaults to ~/.ohm/userdata/statev2.sqlite."),
     ),
     dropResumable: Flag.String("drop-resumable").pipe(
       Flag.optional,
@@ -839,7 +837,7 @@ export const migrateDevDbCommand = Command.make(
     }),
 ).pipe(
   Command.withDescription(
-    "Rebuild the worktree dev database from a pruned snapshot of the real ~/.enclave data, then run migrations.",
+    "Rebuild the worktree dev database from a pruned snapshot of the real ~/.ohm data, then run migrations.",
   ),
 );
 

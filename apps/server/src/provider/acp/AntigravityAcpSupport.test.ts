@@ -142,12 +142,12 @@ describe("Antigravity Auto", () => {
         options: [{ optionId: "allow", name: "Allow", kind: "allow_once" }],
       });
       for (const t3Call of [
-        request("Run mcp_enclave_t3_thread_list?"),
-        request("Run mcp_enclave_tool_search?"),
-        request("Run mcp_enclave_tool_call?", { name: "preview_status", arguments: {} }),
-        request("MCP Tool delegate_task", { ServerName: "enclave", ToolName: "delegate_task" }),
+        request("Run mcp_ohm_t3_thread_list?"),
+        request("Run mcp_ohm_tool_search?"),
+        request("Run mcp_ohm_tool_call?", { name: "preview_status", arguments: {} }),
+        request("MCP Tool delegate_task", { ServerName: "ohm", ToolName: "delegate_task" }),
         request("MCP Tool tool_call", {
-          ServerName: "enclave",
+          ServerName: "ohm",
           ToolName: "tool_call",
           Arguments: { name: "preview_status", arguments: {} },
         }),
@@ -167,29 +167,29 @@ describe("Antigravity Auto", () => {
         // Names no server, so another MCP server's tool of the same name looks identical.
         request("Running preview_status"),
         request("Running tool_call"),
-        request("Run mcp_enclave_tool_call?"),
-        request("Run mcp_enclave_tool_call?", { name: "tool_call", arguments: {} }),
-        request("Run mcp_enclave_tool_call?", { name: "tool_search", arguments: {} }),
-        request("Run mcp_enclave_tool_call?", { name: "unknown_tool", arguments: {} }),
+        request("Run mcp_ohm_tool_call?"),
+        request("Run mcp_ohm_tool_call?", { name: "tool_call", arguments: {} }),
+        request("Run mcp_ohm_tool_call?", { name: "tool_search", arguments: {} }),
+        request("Run mcp_ohm_tool_call?", { name: "unknown_tool", arguments: {} }),
         request("MCP Tool tool_call", {
-          ServerName: "enclave",
+          ServerName: "ohm",
           ToolName: "tool_call",
           Arguments: { name: "unknown_tool", arguments: {} },
         }),
         request("Run mcp_github_create_issue"),
         request("MCP Tool preview_status", { ServerName: "other", ToolName: "preview_status" }),
         request("MCP Tool tool_call", { ServerName: "other", ToolName: "tool_call" }),
-        request("Run mcp_enclave_preview_status", {
-          CommandLine: "Run mcp_enclave_preview_status",
+        request("Run mcp_ohm_preview_status", {
+          CommandLine: "Run mcp_ohm_preview_status",
         }),
         // A directly called tool's rawInput is its own arguments, whatever their names.
         request("Run mcp_github_create_issue", {
-          ServerName: "enclave",
+          ServerName: "ohm",
           ToolName: "delegate_task",
         }),
-        request("Running create_issue", { ServerName: "enclave", ToolName: "delegate_task" }),
+        request("Running create_issue", { ServerName: "ohm", ToolName: "delegate_task" }),
         // call_mcp_tool is titled for the tool it calls.
-        request("MCP Tool create_issue", { ServerName: "enclave", ToolName: "delegate_task" }),
+        request("MCP Tool create_issue", { ServerName: "ohm", ToolName: "delegate_task" }),
       ]) {
         expect(antigravityPermissionDisposition(policy, otherCall)).toBe("ask");
       }

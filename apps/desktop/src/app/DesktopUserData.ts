@@ -35,7 +35,7 @@ export class DesktopUserDataInitializationError extends Schema.TaggedError<Deskt
 export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPath")(
   function* (input: { readonly appDataDirectory: string; readonly isDevelopment: boolean }) {
     const path = yield* Path.Path;
-    // Never adopt or copy from T3 Code's profiles: Enclave must not share its storage or keys.
+    // Never adopt or copy from T3 Code's profiles: Ohm must not share its storage or keys.
     return path.join(
       input.appDataDirectory,
       input.isDevelopment ? APP_IDENTITY.devUserDataDirName : APP_IDENTITY.userDataDirName,

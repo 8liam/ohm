@@ -21,7 +21,7 @@ describe("isAgentMcpServerInT3", () => {
   it("recognizes the numbered name an import picks for a long or reserved name", () => {
     for (const [name, taken] of [
       ["a".repeat(60), new Set(["a".repeat(48)])],
-      ["enclave", new Set(["enclave-2"])],
+      ["ohm", new Set(["ohm-2"])],
     ] as const) {
       const server = agentServer(name);
       const imported = suggestMcpServerName(name, taken);

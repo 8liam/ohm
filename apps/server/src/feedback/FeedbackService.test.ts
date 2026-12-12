@@ -77,7 +77,7 @@ const turnItems = [
   item(5, { type: "assistant_message", text: "Done in /srv/checkouts/acme-app-7." }),
   item(6, {
     type: "dynamic_tool",
-    toolName: "mcp__enclave__t3_thread_read",
+    toolName: "mcp__ohm__t3_thread_read",
     status: "failed",
     startedAt: at(0),
     completedAt: at(1_500),
@@ -99,12 +99,12 @@ const turnItems = [
       item(turn, { type: "assistant_message", text: "z".repeat(2_000) }),
     ),
   ),
-  item(6, { type: "dynamic_tool", toolName: "enclave.t3_thread_read", status: "running" }),
-  item(5, { type: "dynamic_tool", toolName: "mcp__enclave__t3_feedback", status: "running" }),
-  item(6, { type: "dynamic_tool", toolName: "mcp__enclave__t3_feedback", status: "failed" }),
+  item(6, { type: "dynamic_tool", toolName: "ohm.t3_thread_read", status: "running" }),
+  item(5, { type: "dynamic_tool", toolName: "mcp__ohm__t3_feedback", status: "running" }),
+  item(6, { type: "dynamic_tool", toolName: "mcp__ohm__t3_feedback", status: "failed" }),
   // The call making the card in the active run, as Claude names it and as OpenCode 2 does.
-  item(6, { type: "dynamic_tool", toolName: "mcp__enclave__t3_feedback", status: "running" }),
-  item(6, { type: "dynamic_tool", toolName: "enclave-thread_1_t3_feedback", status: "running" }),
+  item(6, { type: "dynamic_tool", toolName: "mcp__ohm__t3_feedback", status: "running" }),
+  item(6, { type: "dynamic_tool", toolName: "ohm-thread_1_t3_feedback", status: "running" }),
 ];
 
 const harness = Effect.gen(function* () {
@@ -407,7 +407,7 @@ it.effect("scrubs the caller's private values and sends only the event contract"
         cards,
         {
           kind: "other",
-          subject: "mcp__enclave__t3_thread_read",
+          subject: "mcp__ohm__t3_thread_read",
           expected: `Reading /srv/checkouts/acme-app-7 on acme/secret-launch as ${NodeOS.userInfo().username}`,
           actual:
             "git@github.com:acme/payments.git in Acme Payments with sk-proj-abcdefghij1234567890",
@@ -435,14 +435,14 @@ it.effect("scrubs the caller's private values and sends only the event contract"
       expect(closed.conversationTrace).toBeUndefined();
 
       yield* Ref.set(telemetry, true);
-      const sent = yield* feedback.submit({ ...input, subject: "enclave thread show" }, fromThread);
+      const sent = yield* feedback.submit({ ...input, subject: "ohm thread show" }, fromThread);
       expect("sent" in sent && sent.sent).toBe(true);
       expect(yield* Ref.get(events)).toEqual([
         [
           "agent.feedback",
           {
             kind: "bug",
-            subject: "enclave thread show",
+            subject: "ohm thread show",
             userRequested: false,
             trace: null,
             source: "mcp",
@@ -463,12 +463,9 @@ it.effect("scrubs the caller's private values and sends only the event contract"
           source: "cli",
         },
       ]);
-      yield* feedback.submit({ ...input, subject: "mcp__enclave__t3_thread_read" }, fromThread);
+      yield* feedback.submit({ ...input, subject: "mcp__ohm__t3_thread_read" }, fromThread);
       // Codex's second server, for T3 tools kept out of Code Mode, in both of its forms.
-      for (const subject of [
-        "enclave-direct.t3_thread_read",
-        "mcp__enclave-direct__t3_thread_read",
-      ])
+      for (const subject of ["ohm-direct.t3_thread_read", "mcp__ohm-direct__t3_thread_read"])
         yield* feedback.submit({ ...input, subject }, { source: "cli" });
       expect(
         (yield* listFeedbackReports).map(({ subject, userRequested, sent, threadId }) => ({
@@ -483,7 +480,7 @@ it.effect("scrubs the caller's private values and sends only the event contract"
         { subject: "t3_thread_read", userRequested: false, sent: false, threadId: null },
         { subject: "t3_thread_read", userRequested: false, sent: true, threadId },
         { subject: "general", userRequested: false, sent: true, threadId: null },
-        { subject: "enclave thread show", userRequested: false, sent: true, threadId },
+        { subject: "ohm thread show", userRequested: false, sent: true, threadId },
         { subject: "t3_thread_read", userRequested: true, sent: false, threadId },
       ]);
     }).pipe(Effect.provide(layer));
