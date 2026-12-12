@@ -161,7 +161,7 @@ export class GitHubCredentials extends Context.Service<
 export const isGitHubHost = isGitHubHostname;
 
 /** Restrict GH_ENTERPRISE_TOKEN to GH_HOST to prevent remote URLs from leaking it. */
-export function environmentToken(
+export function environmentTokenName(
   host: string,
   env: Readonly<Record<string, string | undefined>>,
 ): string | null {
@@ -171,11 +171,15 @@ export function environmentToken(
     : env.GH_HOST?.trim().toLowerCase() === host
       ? ["GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN"]
       : [];
-  for (const name of names) {
-    const value = env[name]?.trim();
-    if (value) return value;
-  }
-  return null;
+  return names.find((name) => env[name]?.trim()) ?? null;
+}
+
+export function environmentToken(
+  host: string,
+  env: Readonly<Record<string, string | undefined>>,
+): string | null {
+  const name = environmentTokenName(host, env);
+  return name === null ? null : (env[name]?.trim() ?? null);
 }
 
 /** @public */

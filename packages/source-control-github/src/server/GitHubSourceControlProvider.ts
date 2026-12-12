@@ -33,7 +33,11 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import { decodeJsonResult } from "@t3tools/shared/schemaJson";
 import { isSshRemoteUrl } from "@t3tools/shared/sourceControl";
 
-import { ACCESS_HINT_STAKES, GH_PROCESS_CONCURRENCY } from "./GitHubCredentials.ts";
+import {
+  ACCESS_HINT_STAKES,
+  environmentTokenName,
+  GH_PROCESS_CONCURRENCY,
+} from "./GitHubCredentials.ts";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";
 import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
@@ -218,10 +222,6 @@ const decodeViewer = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Struct({ login: Schema.String })),
 );
 
-function environmentTokenVariable(environment: NodeJS.ProcessEnv): string | null {
-  return ["GH_TOKEN", "GITHUB_TOKEN"].find((name) => environment[name]?.trim()) ?? null;
-}
-
 // `gh auth status` may not know environment tokens; check the API.
 export const makeDiscovery = Effect.gen(function* () {
   const api = yield* GitHubRest.GitHubRest;
@@ -246,6 +246,9 @@ export const makeDiscovery = Effect.gen(function* () {
         current?.sourceControlHosts[GitHubClient.definition.kind],
       );
       const host = GitHubClient.gitHubEnterpriseHost(settings) ?? GITHUB_DOT_COM;
+      // The app is registered on github.com only.
+      const offer = <A extends SourceControlProviderDiscoveryItem>(item: A): A =>
+        GitHubClient.APP_SIGN_IN.hosts.includes(host) ? offerAppSignIn(item) : item;
       const cli = yield* probeSourceControlProvider({
         cwd,
         process: {
@@ -257,7 +260,7 @@ export const makeDiscovery = Effect.gen(function* () {
         requireSettingsSecretLiteral(settings.tokens[host], current?.secretProviders ?? {}),
       );
       if (Result.isFailure(saved) && settings.hosts[host]?.enabled !== false) {
-        return offerAppSignIn({
+        return offer({
           ...cli,
           status: "available" as const,
           auth: providerAuth({
@@ -270,7 +273,7 @@ export const makeDiscovery = Effect.gen(function* () {
       const savedToken = Result.isSuccess(saved) && saved.success.trim() !== "";
       const signedIn =
         appSignIn.enabled && !savedToken && (settings.signIns[host] ?? "").trim() !== "";
-      const variable = environmentTokenVariable(environment);
+      const variable = environmentTokenName(host, environment);
       const appName = GitHubClient.APP_SIGN_IN.appName;
       const tokenSource = savedToken
         ? "the token saved in Settings"
@@ -278,7 +281,7 @@ export const makeDiscovery = Effect.gen(function* () {
           ? `the ${appName} sign-in`
           : variable;
       if (tokenSource === null || settings.hosts[host]?.enabled === false) {
-        return offerAppSignIn(cli);
+        return offer(cli);
       }
       const viewer = yield* api
         .rest({ host, operation: "discovery", path: "user" })
@@ -287,7 +290,7 @@ export const makeDiscovery = Effect.gen(function* () {
         ? Option.getOrUndefined(decodeViewer(viewer.success.body))?.login
         : undefined;
       const accounts = cli.auth.accounts === undefined ? {} : { accounts: cli.auth.accounts };
-      return offerAppSignIn({
+      return offer({
         ...cli,
         status: "available" as const,
         auth: {

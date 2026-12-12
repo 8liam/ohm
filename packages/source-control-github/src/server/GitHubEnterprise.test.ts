@@ -31,11 +31,14 @@ const ok = (body: string, headers: Record<string, string> = {}) => ({
   invalidUtf8: false,
 });
 
+const testConnection = (host: string) =>
+  Effect.flatMap(GitHubEnterprise.makeTestConnection, (test) => test(host));
+
 describe("GitHubEnterprise.testConnection", () => {
   it.effect("reports a GitHub Enterprise Server version from /meta", () =>
     Effect.gen(function* () {
       const seen: Array<string> = [];
-      const result = yield* GitHubEnterprise.testConnection("https://GitHub.Corp.Example/").pipe(
+      const result = yield* testConnection("https://GitHub.Corp.Example/").pipe(
         Effect.provideService(
           GitHubRest.GitHubRest,
           restAnswering((host, path) => {
@@ -55,7 +58,7 @@ describe("GitHubEnterprise.testConnection", () => {
 
   it.effect("succeeds without a version on ghe.com", () =>
     Effect.gen(function* () {
-      const result = yield* GitHubEnterprise.testConnection("acme.ghe.com").pipe(
+      const result = yield* testConnection("acme.ghe.com").pipe(
         Effect.provideService(
           GitHubRest.GitHubRest,
           restAnswering(() => ok("{}")),
@@ -71,7 +74,7 @@ describe("GitHubEnterprise.testConnection", () => {
 
   it.effect("fails with the request's own error or a bad hostname", () =>
     Effect.gen(function* () {
-      const refused = yield* GitHubEnterprise.testConnection("github.corp.example").pipe(
+      const refused = yield* testConnection("github.corp.example").pipe(
         Effect.provideService(
           GitHubRest.GitHubRest,
           restAnswering(() => null),
@@ -82,7 +85,7 @@ describe("GitHubEnterprise.testConnection", () => {
         refused.message,
         "GitHub refused the credential for github.corp.example. Run `gh auth login --hostname github.corp.example` and retry.",
       );
-      const invalid = yield* GitHubEnterprise.testConnection("github.corp.example/x").pipe(
+      const invalid = yield* testConnection("github.corp.example/x").pipe(
         Effect.provideService(
           GitHubRest.GitHubRest,
           restAnswering(() => ok("{}")),

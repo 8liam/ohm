@@ -50,19 +50,20 @@ const decodeMeta = Schema.decodeUnknownOption(
 );
 
 /**
- * Reads `/meta` on the host with the credential its requests would use. A failure is the request's
- * own error, so its message says what to fix.
+ * Reads `/meta` on a host with the credential its requests would use. A failure is the request's
+ * own error, so its message says what to fix. Built like the driver's other readers: the
+ * returned function carries the shared `GitHubRest`, so callers need no layer of their own.
  */
-export const testConnection = Effect.fn("GitHubEnterprise.testConnection")(function* (
-  rawHost: string,
-) {
-  const host = normalizeGitHubHost(rawHost);
-  if (host === null) return yield* new GitHubEnterpriseHostInvalidError({ host: rawHost });
+export const makeTestConnection = Effect.gen(function* () {
   const api = yield* GitHubRest.GitHubRest;
-  const response = yield* api.rest({ host, operation: "testEnterpriseConnection", path: "meta" });
-  const version =
-    Option.getOrUndefined(decodeMeta(response.body))?.installed_version ??
-    response.headers["x-github-enterprise-version"] ??
-    null;
-  return { host, apiUrl: gitHubApiUrls(host).rest, version } satisfies GitHubEnterpriseConnection;
+  return Effect.fn("GitHubEnterprise.testConnection")(function* (rawHost: string) {
+    const host = normalizeGitHubHost(rawHost);
+    if (host === null) return yield* new GitHubEnterpriseHostInvalidError({ host: rawHost });
+    const response = yield* api.rest({ host, operation: "testEnterpriseConnection", path: "meta" });
+    const version =
+      Option.getOrUndefined(decodeMeta(response.body))?.installed_version ??
+      response.headers["x-github-enterprise-version"] ??
+      null;
+    return { host, apiUrl: gitHubApiUrls(host).rest, version } satisfies GitHubEnterpriseConnection;
+  });
 });
