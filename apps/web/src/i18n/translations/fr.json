@@ -413,19 +413,6 @@
   "008aed57fa05dfe6": "Demande terminée",
   "383ec0d25615ca90": ["Utilisez une référence 1Password comme ", ["example"], "."],
   "27fa584b3d179633": "Impossible de répondre à la demande. Réessayez.",
-  "6e0ac92f285866e9": ["Indisponible sur ce serveur : ", ["hint"]],
-  "a033a865a7861bfe": ["Authentifié en tant que ", ["account"], " · ", ["detail"]],
-  "c0012a8eed24d513": ["Authentifié en tant que ", ["account"]],
-  "2dd1b3ac133792fd": ["Authentifié · ", ["detail"]],
-  "ba513bd51a61d626": "Authentifié",
-  "c00323370f90cbca": ["Disponible. ", ["hint"]],
-  "42ea98e35c9634c1": ["Tous les hôtes ", ["provider"], " sont désactivés."],
-  "b614bcadc63db44f": [
-    "Non authentifié sur ce serveur. Connectez-vous avec l’outil ",
-    ["tool"],
-    " sur l’hôte du serveur ou enregistrez un jeton ici."
-  ],
-  "98ab3de98919a4ea": ["Impossible de vérifier ", ["provider"], ". ", ["detail"]],
   "449bdf8b5897d197": [
     [
       "count",
@@ -2912,9 +2899,6 @@
     ["provider"],
     " n’est pas authentifié. Ouvrez les paramètres Gestion de versions pour savoir comment le configurer."
   ],
-  "34edf13e0fbde802": "Saisissez le chemin d’un projet.",
-  "4959f93cc44b0b17": "Les chemins de style Windows ne sont pris en charge que dans les environnements Windows.",
-  "f1d1686e9329c118": "Les chemins relatifs nécessitent un projet actif dans cet environnement.",
   "52e0f2acd8eefc92": "Image jointe",
   "a9406cb603a18154": "Images jointes",
   "d18a37db2d462005": ["Fichier : ", ["name"]],
@@ -2999,7 +2983,6 @@
   "95690dfe04bff138": ["Le relais a rencontré une erreur interne (", ["reason"], ")."],
   "451052f59781a678": "Le relais a expiré avant de terminer la requête (HTTP 504). Réessayez dans quelques minutes. Si l’échec persiste, copiez l’ID de trace lorsque vous le signalez.",
   "cd1b7f7fe4209f60": ["Le relais a renvoyé un HTTP ", ["status"], " inattendu."],
-  "9aaa21da01497d8d": "Hors ligne depuis un moment, son tunnel T3 Connect a donc été supprimé. Lancez T3 Code sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter.",
   "2047a3b7ca77f365": "Impossible de charger la clé de preuve DPoP du relais.",
   "9516251633488486": "Délai dépassé pour l’échange du jeton d’accès DPoP du relais.",
   "1860144bdea16f13": "Délai dépassé pour la liste des environnements du relais.",
@@ -3009,10 +2992,6 @@
   "7237ac10d727f112": "Délai dépassé pour la dissociation de l’environnement du relais.",
   "6b66574410eb43ef": "Délai dépassé pour la demande de statut de l’environnement du relais.",
   "35ff303c3f0d69f5": "Délai dépassé pour la connexion à l’environnement du relais.",
-  "8d57196a7854d2e7": "Délai dépassé pour l’inscription de l’appareil mobile auprès du relais.",
-  "fb761922741fe1c4": "Délai dépassé pour la désinscription de l’appareil mobile du relais.",
-  "3f2f592f75954336": "Délai dépassé pour l’inscription de la Live Activity auprès du relais.",
-  "0cf612f686bb2491": "Délai dépassé pour l’instantané d’activité des agents du relais.",
   "aac81e62cf8cd19b": "Délai dépassé pour la recherche de l’association T3 Chat du relais.",
   "fd16edb8e14be650": "Délai dépassé pour la demande d’association T3 Chat du relais.",
   "3757a7e7e6614061": "Délai dépassé pour la dissociation de T3 Chat du relais.",
@@ -3036,14 +3015,6 @@
   "43a4f3d9d06615c9": "Impossible d’obtenir le statut de l’environnement du relais :",
   "80b2d0995e0674a7": "Impossible de se connecter à l’environnement du relais.",
   "8a24ec2ea7eeb8de": "Impossible de se connecter à l’environnement du relais :",
-  "ea43bceb3c7ca3df": "Impossible d’inscrire l’appareil mobile auprès du relais.",
-  "4484635e6409b504": "Impossible d’inscrire l’appareil mobile auprès du relais :",
-  "a69a73702723349c": "Impossible de désinscrire l’appareil mobile du relais.",
-  "a375aa781a25da80": "Impossible de désinscrire l’appareil mobile du relais :",
-  "0252b24c45880c93": "Impossible d’inscrire la Live Activity auprès du relais.",
-  "ec24a20f52d9a3a9": "Impossible d’inscrire la Live Activity auprès du relais :",
-  "3b970dd08cd01ad7": "Impossible de lire l’instantané d’activité des agents du relais.",
-  "07e22f29bc10acdc": "Impossible de lire l’instantané d’activité des agents du relais :",
   "63e5559bcec057a3": "Impossible de lire le compte T3 Chat associé.",
   "023665709a4a8cce": "Impossible de lire le compte T3 Chat associé :",
   "95d4efeeb910db27": "Impossible de lancer l’association à T3 Chat.",
@@ -3066,8 +3037,6 @@
   "90eecee7de5a621f": "Connectez-vous à T3 Connect avant d’associer T3 Chat.",
   "165d0f587b040a74": "Connectez-vous à T3 Connect avant de dissocier T3 Chat.",
   "92ec6fee3f2afee1": "Connectez-vous à T3 Connect avant d'ajouter ou de refuser une machine.",
-  "4ab74e5b04bcbbdb": "Connectez-vous à T3 Connect avant de charger les données du relais.",
-  "f50c2c167df8c59e": "Impossible de charger les données T3 Connect.",
   "3d04fa76db44a4c8": ["Cette connexion nécessite ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " n’est pas connecté."],
   "0521142bfed308ba": [
@@ -3122,25 +3091,6 @@
     ]
   ],
   "5906e2d9c2a37c35": ["« ", ["name"], " » dépasse la limite de ", ["size"], " par pièce jointe."],
-  "2cab5cc58b8bf952": "Les versions des outils d’appareil n’ont pas été vérifiées.",
-  "faf9a54c3da0cfa0": "Hub d’appareils",
-  "dd60f32ec278b01d": "Outils de l’agent",
-  "59d37f458cb2ba37": "aucune",
-  "6953d289ea04ff15": [
-    ["name"],
-    " : installé ",
-    ["installed"],
-    " ; requis ",
-    ["required"],
-    " ; en cours ",
-    ["running"],
-    "."
-  ],
-  "ad0ab5d36745a22b": [["name"], " : installé ", ["installed"], " ; requis ", ["required"], "."],
-  "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
-  "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
-  "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "6f99299bcc321604": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "80f2e896f90df81a": "L’environnement n’est pas connecté.",
@@ -3149,9 +3099,6 @@
   "a38602a0ece3f34d": "L’environnement a rejeté l’autorisation de session renouvelée.",
   "83297c79d5753217": "Cet environnement n’est pas connecté.",
   "e97081b544864b59": "Commiter",
-  "e7b903477a595cf7": "Pousser",
-  "f6a09d428343a9b9": ["Voir ", ["shortLabel"]],
-  "2143520ca11ac13e": ["Créer ", ["shortLabel"]],
   "cdaf8495788f5c45": "Action Git en cours.",
   "0b2a63f4f56a2294": "Le statut Git est indisponible.",
   "09afcdf63ff36582": [
@@ -3172,6 +3119,8 @@
   ],
   "c8d546b7a4352f76": "Commiter et pousser",
   "8606cf0257c46069": ["Commiter, pousser et ", ["shortLabel"]],
+  "f6a09d428343a9b9": ["Voir ", ["shortLabel"]],
+  "e7b903477a595cf7": "Pousser",
   "f6aa056be674d440": [
     [
       "kind",
@@ -3193,153 +3142,8 @@
   "1c62465168172651": "Synchroniser la branche",
   "a4cec41b7334e4c0": "La branche a divergé de l’upstream. Faites d’abord un rebase ou un merge.",
   "ffc50cdf55ade72c": "Tirer",
+  "2143520ca11ac13e": ["Créer ", ["shortLabel"]],
   "773c05ddfc6e1fd3": "La branche est à jour. Aucune action nécessaire.",
-  "4ff099da295322ea": "Le worktree est propre. Apportez des modifications avant de commiter.",
-  "3185100fcff5e9b5": "Le commit est actuellement indisponible.",
-  "208b09bf47d09af2": "HEAD détachée : basculez sur une branche avant de pousser.",
-  "4c0ada2e443d6ec8": "Commitez ou mettez de côté les modifications locales avant de pousser.",
-  "967be4590b4e8cee": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de pousser.",
-  "2f6451d740159f3f": "Ajoutez un remote « origin » avant de pousser.",
-  "ab6c5c4ec7614435": "Le push est actuellement indisponible.",
-  "e0080dcb2944e8cd": ["Voir ", ["shortLabel"], " est actuellement indisponible."],
-  "c078adba3169f37a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "HEAD détachée : basculez sur une branche avant de créer une demande de modification.",
-        "mr": "HEAD détachée : basculez sur une branche avant de créer une MR.",
-        "other": [
-          "HEAD détachée : basculez sur une branche avant de créer ",
-          ["changeRequest"],
-          "."
-        ],
-        "pr": "HEAD détachée : basculez sur une branche avant de créer une PR."
-      }
-    ]
-  ],
-  "4fd533f92a56594a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Ajoutez un remote « origin » avant de créer une demande de modification.",
-        "mr": "Ajoutez un remote « origin » avant de créer une MR.",
-        "other": ["Ajoutez un remote « origin » avant de créer ", ["changeRequest"], "."],
-        "pr": "Ajoutez un remote « origin » avant de créer une PR."
-      }
-    ]
-  ],
-  "9e63c7a3ca9ae59d": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Aucun commit local à inclure dans une demande de modification.",
-        "mr": "Aucun commit local à inclure dans une MR.",
-        "other": ["Aucun commit local à inclure dans ", ["changeRequest"], "."],
-        "pr": "Aucun commit local à inclure dans une PR."
-      }
-    ]
-  ],
-  "4fcad24f8b86e331": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une demande de modification.",
-        "mr": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une MR.",
-        "other": [
-          "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer ",
-          ["changeRequest"],
-          "."
-        ],
-        "pr": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une PR."
-      }
-    ]
-  ],
-  "c81b5fc1ee2bc0e6": ["Créer ", ["shortLabel"], " est actuellement indisponible."],
-  "bc98e8d56c68de29": "Commiter et pousser sur la branche par défaut ?",
-  "7421576012c25066": [
-    "Cette action va commiter et pousser les modifications sur « ",
-    ["branch"],
-    " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-  ],
-  "cf48122cc0de72b7": ["Commiter et pousser sur ", ["branch"]],
-  "c6a62a801b7b9054": "Pousser sur la branche par défaut ?",
-  "01717a8c21b9b8f8": [
-    "Cette action va pousser les commits locaux sur « ",
-    ["branch"],
-    " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-  ],
-  "3e12875cfcd4c782": ["Pousser sur ", ["branch"]],
-  "f4f6ceda3c10578f": [
-    "Commiter, pousser et créer ",
-    ["shortLabel"],
-    " depuis la branche par défaut ?"
-  ],
-  "4680723b6d1db669": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Cette action va commiter, pousser et créer une demande de modification sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "mr": [
-          "Cette action va commiter, pousser et créer une MR sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "other": [
-          "Cette action va commiter, pousser et créer ",
-          ["changeRequest"],
-          " sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "pr": [
-          "Cette action va commiter, pousser et créer une PR sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ]
-      }
-    ]
-  ],
-  "736e4e2ee18a6b47": ["Commiter, pousser et créer ", ["shortLabel"]],
-  "5fa8f1eec56e4cc5": ["Pousser et créer ", ["shortLabel"], " depuis la branche par défaut ?"],
-  "6d3dd673a2fcb218": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Cette action va pousser les commits locaux et créer une demande de modification sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "mr": [
-          "Cette action va pousser les commits locaux et créer une MR sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "other": [
-          "Cette action va pousser les commits locaux et créer ",
-          ["changeRequest"],
-          " sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "pr": [
-          "Cette action va pousser les commits locaux et créer une PR sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ]
-      }
-    ]
-  ],
   "12ebc88b678d7a97": "Les tickets de cet hôte ne peuvent pas encore être consultés.",
   "bee6095ec0820dd2": "Non connecté. Ajoutez votre clé d’API personnelle pour lister ses tickets.",
   "6c9e9697e0097edd": "Non connecté. Ajoutez votre jeton d’API pour lister ses tickets.",
@@ -3628,15 +3432,6 @@
   "be0b1613de92e6ea": [["count"], " min"],
   "2623428ac6566efa": [["count"], " h"],
   "0494da6b334ce1dc": [["count"], " j"],
-  "41c31c6ea26aba37": "Organiser",
-  "cdba86ce40c29852": "Transférer",
-  "99176868269d7231": "Plus",
-  "768276567a03861e": "Clore",
-  "9d8419ae066f8832": "Réordonner",
-  "a0e3354bdf2fe7d5": "Épingler",
-  "08a29ac62ed7b44d": "Désépingler",
-  "912fa18b4e5bb780": "Rouvrir",
-  "1fd83569bffef27c": "Annuler le report",
   "0311ad49db915a1c": "Dépôts",
   "ffb70d35dc17a8fa": "Choisir les dépôts",
   "3b547051bce84063": "Aucun dépôt",
@@ -3818,9 +3613,6 @@
   "991b6ef93df44316": "Historique de sessions",
   "ffe2543835965fb9": ["Mise à jour de ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Mise à jour de ", ["count"], " fournisseurs…"],
-  "c0c720add533e30c": "Mise à jour…",
-  "8f1d27e2eb919df2": ["Mise à jour de ", ["environment"], "…"],
-  "08450a53b35a1bec": ["Mise à jour de ", ["count"], " environnements…"],
   "e47bff1f4fec4e62": [
     "L’opération de gestion de versions « ",
     ["operation"],
@@ -3846,34 +3638,6 @@
   "db435cff553147fd": "Exécution de l’action de gestion de versions",
   "958ec4f90d68fdc9": "Échec de l’action de gestion de versions.",
   "826ca2fdfddfd546": ["Exécution de ", ["hook"], "..."],
-  "710b4429b8e77959": "Vous êtes hors ligne",
-  "73ae933280f91012": "Synchronisation des fils...",
-  "4b1d10bc052bf149": "Chargement des fils...",
-  "b657e8b493467eb8": ["Reconnexion à ", ["environment"]],
-  "d4efac8239be04b7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Reconnexion de ", ["count"], " environnement"],
-        "other": ["Reconnexion de ", ["count"], " environnements"]
-      }
-    ]
-  ],
-  "db330a304b3c7a17": "Non connecté",
-  "5bd53cc3c8ecec50": "Chargement des environnements",
-  "06a6837ef2355d03": "Vérification des environnements enregistrés sur cet appareil.",
-  "476fd625ccf17b09": "Aucun environnement connecté",
-  "e5739bec88e46560": "Ajoutez un environnement pour charger des projets et démarrer des sessions de code.",
-  "b0a2aea74890dbd9": "Environnement indisponible",
-  "a1b1ad7638c27b05": "L’environnement enregistré est hors ligne. Vérifiez l’URL ou démarrez l’environnement, puis réessayez.",
-  "4232ec1946495fe2": "Chargement des fils",
-  "45309e4e87cd56db": "Connexion à l’environnement",
-  "552e6bb504844616": "Chargement des projets et des fils depuis l’environnement enregistré.",
-  "78ae0b1006dcefe8": "Aucun projet trouvé",
-  "f5fc4bc69775b43d": "L’environnement connecté n’a signalé aucun projet.",
-  "2451a27fb2dd15e8": "Aucun fil pour l’instant",
-  "7c2012f984145017": "Créez une tâche pour démarrer un nouvel environnement de code dans l’un de vos projets connectés.",
   "693b52d94887fcc3": "L’accès au micro est nécessaire pour la saisie vocale. Autorisez-le dans les paramètres de votre navigateur ou de votre système, puis réessayez.",
   "32797e6594b78e39": "La transcription vocale n’est pas encore terminée. Réessayez dans un instant.",
   "e0296e22375fb2af": "La transcription vocale n’est pas disponible pour cette langue.",
@@ -6615,6 +6379,7 @@
   "65c0e1f3e7dcdb5e": ["Cloner ", ["source"], " ", ["hint"]],
   "7de91e99c8908488": "Ouvrez Paramètres -> Gestion de versions et tickets pour configurer ce fournisseur.",
   "98192642bb3e48bc": "Sources",
+  "b0a2aea74890dbd9": "Environnement indisponible",
   "caa7eab3d2b45bf3": [["environment"], " n’est pas connecté."],
   "8f9283941fb0dbdb": "L’environnement sélectionné n’est pas connecté.",
   "5fc39e81d8249875": "Environnements",
@@ -6942,7 +6707,12 @@
       }
     ]
   ],
+  "4ff099da295322ea": "Le worktree est propre. Apportez des modifications avant de commiter.",
+  "3185100fcff5e9b5": "Le commit est actuellement indisponible.",
   "fc9af00a3347422a": "HEAD détachée : basculez sur une branche avant de pousser.",
+  "967be4590b4e8cee": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de pousser.",
+  "2f6451d740159f3f": "Ajoutez un remote « origin » avant de pousser.",
+  "ab6c5c4ec7614435": "Le push est actuellement indisponible.",
   "0e4a55bdfb0b9fb0": [
     "HEAD détachée : basculez sur une branche avant de créer une ",
     [
@@ -7054,12 +6824,14 @@
     ["branch"],
     " ». Vous pouvez continuer sur cette ref ou créer une ref de fonctionnalité et y lancer la même action."
   ],
+  "cf48122cc0de72b7": ["Commiter et pousser sur ", ["branch"]],
   "5f4980dd0a7a9aaf": "Pousser sur la ref par défaut ?",
   "732da04597899d56": [
     "Cette action va pousser les commits locaux sur « ",
     ["branch"],
     " ». Vous pouvez continuer sur cette ref ou créer une ref de fonctionnalité et y lancer la même action."
   ],
+  "3e12875cfcd4c782": ["Pousser sur ", ["branch"]],
   "50530ad975161ce8": [
     "Commiter, pousser et créer une ",
     [
@@ -7261,23 +7033,6 @@
   "99020a2649fd8ba8": "Donnez-nous une étoile sur GitHub pour nous le faire savoir !",
   "0bd1b8f50cb4b363": "Mettre une étoile sur GitHub",
   "a9c009ddc444e832": "Ignorer",
-  "0e79b7a6508a6286": "Puis",
-  "363b9991fa23d36b": [
-    "Ignorez l’installation si vous avez déjà ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "t3"
-    },
-    ". Si",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": "t3"
-    },
-    " est introuvable après l’installation, ajoutez à votre PATH le dossier indiqué par l’installateur."
-  ],
   "ba27e7c4e7a7e907": "Impossible d’ouvrir le fichier des raccourcis clavier",
   "36c667ef3056f8c7": "Erreur inconnue à l’ouverture du fichier.",
   "72a2da9567734e5e": [
@@ -8877,6 +8632,7 @@
   "a00152beb1dfb9b0": "Type d’image non pris en charge",
   "945fc37af717d8d2": "Le fichier d’origine n’est plus disponible",
   "9b2c37550a7641c3": "L’envoi n’a pas pu démarrer",
+  "db330a304b3c7a17": "Non connecté",
   "387850e113c7c8fc": [["reason"]],
   "aa7388bbde62cd14": "La pièce jointe envoyée n’a pas pu être vérifiée. Joignez à nouveau le fichier.",
   "62fa1bcd43970758": "La pièce jointe envoyée a expiré. Retirez-la et joignez-la à nouveau.",
@@ -11740,6 +11496,7 @@
   "97a0918368637d1a": "Le SDK Android est disponible.",
   "aa08d60db30c1d73": "Configurer les appareils",
   "66dffd5ccc368fb8": "Vérifiez ce qui s’exécute dans cet environnement avant d’utiliser des simulateurs et des émulateurs.",
+  "faf9a54c3da0cfa0": "Hub d’appareils",
   "8c17dca2ebf5a65a": "Simulateurs",
   "fe07417ad744e88c": "Accès des agents",
   "aef0117743a4cfda": "Activer le hub d’appareils",
@@ -11747,6 +11504,7 @@
   "bb13948928f4ce11": "Installation…",
   "f2a8281b4b9a0ea7": "Installation du hub d’appareils…",
   "6167b12a3a0fa3de": "Démarrage du hub d’appareils…",
+  "c0c720add533e30c": "Mise à jour…",
   "ddca2d2d63ab2f5e": "Mise à jour du hub d’appareils…",
   "c56f3a08b145b57d": "Le hub d’appareils est prêt.",
   "991c8c9cf2049469": "Installation des outils de l’agent…",
@@ -15353,9 +15111,6 @@
   "cd904b1454c70227": "Ce client peut modifier les personnes autorisées à émettre des identifiants d’appairage.",
   "83415d81aad5dbb9": "Création…",
   "ec5e89ce54bc1048": "Créer un lien",
-  "d15bc134303f23f2": "Par défaut",
-  "814f90c6276141ed": "Configurer",
-  "deac3ea8d60804a3": "Désactiver",
   "568aae4a722512f5": "Portées accordées",
   "95e792b0c8b0121a": "Créez un nouveau lien à partager depuis ce client.",
   "c70997735272aa6c": "Copiez le jeton et appairez-vous depuis un autre client avec l’hôte joignable de ce backend.",
@@ -15373,9 +15128,6 @@
   "e9b142be5c4b1e9a": "Sélectionnez au moins une autorisation.",
   "3ac47fc45cfe7327": "Ce client peut créer ou révoquer l’accès d’autres appareils.",
   "d7b3a54919b1e460": "Aucun lien d’appairage ni aucune session client.",
-  "cbff27b770de81c2": "Configuration requise",
-  "1c5879d287821457": "Définir par défaut",
-  "4082cde5252183e6": "Joignable à",
   "61918b75e76d6335": "Équilibré",
   "60be730d7d5032dc": "Performance",
   "1cf82eac83527dee": "Économie de batterie",
@@ -15841,33 +15593,10 @@
   "c4e68ca143d1cb28": "Changer de compte",
   "d356add77d113720": "Déconnecter",
   "ad6392ce4488c5dc": "Utiliser la CLI existante",
-  "4de11659532e840c": "Échec",
-  "1bd6cbce8aeaade3": "Non vérifié",
-  "7c40c7c6662797ee": "L’API Presse-papiers n’est pas disponible pour copier les diagnostics de connexion.",
-  "933e1fd1e99baa07": "Impossible de copier les diagnostics de connexion dans le presse-papiers.",
-  "60c0e3f0470094ed": "nouvelle tentative",
-  "74b46fd56ceaa769": ["nouvelle tentative dans ", ["seconds"], " s"],
-  "4187799b9263e070": "Impossible de copier les diagnostics",
-  "9c298fe9d4700ca6": [
-    "tentative ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "30da3cd3e5597bc9": "À essayer",
-  "23f769dd2971059d": "Réessayer maintenant",
-  "0d67a123a8dd869d": "Copier les diagnostics",
-  "6d8afa770f773281": "Ajouter une route directe",
   "7435b85fbb6eabfe": ["Téléchargement de la mise à jour ", ["version"]],
   "ebe3d7c09c1fc470": ["Mise à jour ", ["version"], " téléchargée"],
   "44493efcb69fb407": ["Mise à jour ", ["version"], " disponible"],
   "bc180ba81f137d59": "Mise à jour disponible",
-  "9cbd84a5ede57a8d": "L’hôte ou l’alias SSH est obligatoire.",
-  "f3e39020b6a86231": "Le port SSH doit être compris entre 1 et 65535.",
-  "55db22de95835682": "Saisissez un hôte de backend.",
-  "c6acf88eaa6bb6a3": "Saisissez un code d’appairage.",
-  "52d8d9d6e2c07f51": "Échec de la connexion à l’hôte SSH.",
   "760cd2da38226a41": [
     [
       "count",
@@ -15893,8 +15622,6 @@
   "bcc6fe6a75afe4c6": "Appareils sur votre réseau privé",
   "ceeec3aac269c31b": "Joignable de partout",
   "318e47cb88f2b022": "Clients sur cette machine",
-  "4e8cd5d0917d4178": "cet appareil",
-  "3285a72e3c54dfb1": "Appareil inconnu",
   "013949ad896e32ac": "Échec de la révocation du lien d’appairage.",
   "dff23614ef9faa84": "Impossible de révoquer le lien d’appairage",
   "c0141018210d6de2": "Échec de la révocation de l’accès du client.",
@@ -16375,6 +16102,7 @@
   "8911e269f60273b8": "Recherche de navigateurs…",
   "31188371d185c25a": "Aucun navigateur pris en charge trouvé",
   "c34451bfdacbb0a5": "Connectez-vous à un environnement pour importer des cookies",
+  "1c5879d287821457": "Définir par défaut",
   "c7bc4b65e857c63e": "Effacer les cookies et le cache",
   "78dd698804a59bd5": "Supprimer le profil et ses données",
   "17167cfc58aefeb5": [
@@ -16714,10 +16442,6 @@
   "0be6b2546df12f66": "Arrêter",
   "7dbd7e8943e8931f": "Ouverture du microphone…",
   "efa31f38b611e912": "Impossible de lire cet enregistrement. Essayez de réenregistrer.",
-  "5e863511e8af63b1": "iPhone et iPad",
-  "9c44d877725e13a7": "Connectez-vous à votre serveur depuis votre téléphone ou votre tablette.",
-  "a70037f5ab490816": ["Lien ", ["store"]],
-  "cdcdc54a444a3636": "Scannez avec l’appareil photo de votre téléphone.",
   "4d8e39af5dac3ee2": "Toutes les langues",
   "a08041ce01ad26cd": "Rechercher des modèles",
   "09239b357ef4f844": ["Filtrer par langue : ", ["languagesLabel"]],
@@ -18275,7 +17999,7 @@
     ["organization"],
     ". Certains paramètres et fonctionnalités suivent sa politique."
   ],
-  "f21837892a7c1322": "Voyez vos agents, importez des projets et configurez votre téléphone.",
+  "797e1de9bb2deae5": "Voyez vos agents et importez des projets.",
   "4caaafb5bd6e5556": "Mentions légales",
   "3f03f3e80b3c8c28": "Comment nous traitons vos données, y compris les données d’utilisation du produit pseudonymisées collectées par T3 Code.",
   "839480a750be0623": ["Comment nous traitons vos données. ", ["telemetryOff"]],
@@ -18932,6 +18656,7 @@
   "795283fe03fcfac4": "Accède aux dépôts des comptes et organisations qui ont installé l’app.",
   "834dced9a4651f60": "Installer sur une organisation",
   "d15cc7522e8d9637": "Gérer sur GitHub",
+  "ba513bd51a61d626": "Authentifié",
   "70a1cf200c5e035f": "Non authentifié",
   "4a9aafccd5a90045": "Statut inconnu",
   "00d2c8feec6306fc": ["Afficher ou masquer les détails de ", ["label"]],
@@ -19280,6 +19005,7 @@
   "a6fb4a7a5e002875": "Défini par l’environnement",
   "f0381bc9a7b934d9": "Défini par le bureau",
   "af08214326726066": "Désactivé",
+  "1bd6cbce8aeaade3": "Non vérifié",
   "c27287920a7628e6": ["Connecté · ", ["ms"], " ms"],
   "a93110dedc086b1c": ["Refusé · HTTP ", ["status"]],
   "1471c1a627424816": "Délai dépassé",
@@ -20245,8 +19971,6 @@
   "44d8a71d6a8af6ff": "canal de publication stable latest nightly préversion",
   "57e546f4a6e5972e": "Commande t3",
   "53950e7deed2d40e": "cli terminal shell chemin installer ligne de commande",
-  "91b2507cf21becbe": "App mobile",
-  "9fd00997254ee3c0": "téléphone tablette iPhone iPad iOS Android App Store Google Play QR",
   "85f5f7c3376675f8": "Page d’accueil",
   "52cc0414cbdbfbcf": "prise en main configuration premier lancement démarrer agents importer projets",
   "c3bdc69d53bbc007": "Politique de confidentialité",

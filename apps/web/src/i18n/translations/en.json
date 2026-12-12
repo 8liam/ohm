@@ -387,19 +387,6 @@
   "008aed57fa05dfe6": "Request ended",
   "383ec0d25615ca90": ["Use a 1Password reference like ", ["example"], "."],
   "27fa584b3d179633": "Could not answer the request. Try again.",
-  "6e0ac92f285866e9": ["Not available on this server: ", ["hint"]],
-  "a033a865a7861bfe": ["Authenticated as ", ["account"], " · ", ["detail"]],
-  "c0012a8eed24d513": ["Authenticated as ", ["account"]],
-  "2dd1b3ac133792fd": ["Authenticated · ", ["detail"]],
-  "ba513bd51a61d626": "Authenticated",
-  "c00323370f90cbca": ["Available. ", ["hint"]],
-  "42ea98e35c9634c1": ["Every ", ["provider"], " host is turned off."],
-  "b614bcadc63db44f": [
-    "Not authenticated on this server. Sign in with the ",
-    ["tool"],
-    " tool on the server host, or save a token here."
-  ],
-  "98ab3de98919a4ea": ["Could not verify ", ["provider"], ". ", ["detail"]],
   "449bdf8b5897d197": [
     [
       "count",
@@ -2842,9 +2829,6 @@
     ["provider"],
     " is not authenticated. Open Source Control settings for setup guidance."
   ],
-  "34edf13e0fbde802": "Enter a project path.",
-  "4959f93cc44b0b17": "Windows-style paths are only supported on Windows environments.",
-  "f1d1686e9329c118": "Relative paths require an active project in this environment.",
   "52e0f2acd8eefc92": "Attached image",
   "a9406cb603a18154": "Attached images",
   "d18a37db2d462005": ["File: ", ["name"]],
@@ -2909,7 +2893,6 @@
   "95690dfe04bff138": ["Relay encountered an internal error (", ["reason"], ")."],
   "451052f59781a678": "Relay timed out before it finished the request (HTTP 504). Try again in a few minutes. If it keeps failing, copy the trace ID when you report it.",
   "cd1b7f7fe4209f60": ["Relay returned an unexpected HTTP ", ["status"], "."],
-  "9aaa21da01497d8d": "Offline for a while, so its T3 Connect tunnel was removed. Start T3 Code on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "Could not load relay DPoP proof key.",
   "9516251633488486": "Relay DPoP access token exchange timed out.",
   "1860144bdea16f13": "Relay environment listing timed out.",
@@ -2919,10 +2902,6 @@
   "7237ac10d727f112": "Relay environment unlinking timed out.",
   "6b66574410eb43ef": "Relay environment status request timed out.",
   "35ff303c3f0d69f5": "Relay environment connection timed out.",
-  "8d57196a7854d2e7": "Relay mobile device registration timed out.",
-  "fb761922741fe1c4": "Relay mobile device unregistration timed out.",
-  "3f2f592f75954336": "Relay Live Activity registration timed out.",
-  "0cf612f686bb2491": "Relay agent activity snapshot timed out.",
   "aac81e62cf8cd19b": "Relay T3 Chat link lookup timed out.",
   "fd16edb8e14be650": "Relay T3 Chat link request timed out.",
   "3757a7e7e6614061": "Relay T3 Chat unlinking timed out.",
@@ -2946,14 +2925,6 @@
   "43a4f3d9d06615c9": "Could not get relay environment status:",
   "80b2d0995e0674a7": "Could not connect relay environment.",
   "8a24ec2ea7eeb8de": "Could not connect relay environment:",
-  "ea43bceb3c7ca3df": "Could not register relay mobile device.",
-  "4484635e6409b504": "Could not register relay mobile device:",
-  "a69a73702723349c": "Could not unregister relay mobile device.",
-  "a375aa781a25da80": "Could not unregister relay mobile device:",
-  "0252b24c45880c93": "Could not register relay live activity.",
-  "ec24a20f52d9a3a9": "Could not register relay live activity:",
-  "3b970dd08cd01ad7": "Could not read relay agent activity snapshot.",
-  "07e22f29bc10acdc": "Could not read relay agent activity snapshot:",
   "63e5559bcec057a3": "Could not read linked T3 Chat account.",
   "023665709a4a8cce": "Could not read linked T3 Chat account:",
   "95d4efeeb910db27": "Could not start T3 Chat linking.",
@@ -2976,8 +2947,6 @@
   "90eecee7de5a621f": "Sign in to T3 Connect before linking T3 Chat.",
   "165d0f587b040a74": "Sign in to T3 Connect before unlinking T3 Chat.",
   "92ec6fee3f2afee1": "Sign in to T3 Connect before adding or rejecting a machine.",
-  "4ab74e5b04bcbbdb": "Sign in to T3 Connect before loading relay data.",
-  "f50c2c167df8c59e": "Could not load T3 Connect data.",
   "3d04fa76db44a4c8": ["This connection requires ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " is not connected."],
   "0521142bfed308ba": [
@@ -3029,25 +2998,6 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' exceeds the ", ["size"], " attachment limit."],
-  "2cab5cc58b8bf952": "Device tool versions have not been checked.",
-  "faf9a54c3da0cfa0": "Device hub",
-  "dd60f32ec278b01d": "Agent tools",
-  "59d37f458cb2ba37": "none",
-  "6953d289ea04ff15": [
-    ["name"],
-    ": installed ",
-    ["installed"],
-    "; required ",
-    ["required"],
-    "; running ",
-    ["running"],
-    "."
-  ],
-  "ad0ab5d36745a22b": [["name"], ": installed ", ["installed"], "; required ", ["required"], "."],
-  "805d4132c9755233": "Versions have not been checked. Reconnect the host and check versions.",
-  "ee8f10f9673d9aa2": "Update pending. Required tools will install automatically when next used. The host needs network access; an older install is not used as a fallback.",
-  "97ecf466ac79272d": "Required tools are installed automatically when needed. Checking versions does not install or start anything.",
-  "6f99299bcc321604": "This environment's T3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "No DPoP signer is available to authorize the environment request.",
   "1cc3606699b32265": "Could not create the environment request authorization proof.",
   "80f2e896f90df81a": "The environment is not connected.",
@@ -3056,9 +3006,6 @@
   "a38602a0ece3f34d": "The environment rejected the renewed session authorization.",
   "83297c79d5753217": "This environment is not connected.",
   "e97081b544864b59": "Commit",
-  "e7b903477a595cf7": "Push",
-  "f6a09d428343a9b9": ["View ", ["shortLabel"]],
-  "2143520ca11ac13e": ["Create ", ["shortLabel"]],
   "cdaf8495788f5c45": "Git action in progress.",
   "0b2a63f4f56a2294": "Git status is unavailable.",
   "09afcdf63ff36582": [
@@ -3079,6 +3026,8 @@
   ],
   "c8d546b7a4352f76": "Commit & push",
   "8606cf0257c46069": ["Commit, push & ", ["shortLabel"]],
+  "f6a09d428343a9b9": ["View ", ["shortLabel"]],
+  "e7b903477a595cf7": "Push",
   "f6aa056be674d440": [
     [
       "kind",
@@ -3096,145 +3045,8 @@
   "1c62465168172651": "Sync branch",
   "a4cec41b7334e4c0": "Branch has diverged from upstream. Rebase/merge first.",
   "ffc50cdf55ade72c": "Pull",
+  "2143520ca11ac13e": ["Create ", ["shortLabel"]],
   "773c05ddfc6e1fd3": "Branch is up to date. No action needed.",
-  "4ff099da295322ea": "Worktree is clean. Make changes before committing.",
-  "3185100fcff5e9b5": "Commit is currently unavailable.",
-  "208b09bf47d09af2": "Detached HEAD: checkout a branch before pushing.",
-  "4c0ada2e443d6ec8": "Commit or stash local changes before pushing.",
-  "967be4590b4e8cee": "Branch is behind upstream. Pull/rebase before pushing.",
-  "2f6451d740159f3f": "Add an \"origin\" remote before pushing.",
-  "ab6c5c4ec7614435": "Push is currently unavailable.",
-  "e0080dcb2944e8cd": ["View ", ["shortLabel"], " is currently unavailable."],
-  "c078adba3169f37a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Detached HEAD: checkout a branch before creating a change request.",
-        "mr": "Detached HEAD: checkout a branch before creating an MR.",
-        "other": ["Detached HEAD: checkout a branch before creating ", ["changeRequest"], "."],
-        "pr": "Detached HEAD: checkout a branch before creating a PR."
-      }
-    ]
-  ],
-  "4fd533f92a56594a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Add an \"origin\" remote before creating a change request.",
-        "mr": "Add an \"origin\" remote before creating an MR.",
-        "other": ["Add an \"origin\" remote before creating ", ["changeRequest"], "."],
-        "pr": "Add an \"origin\" remote before creating a PR."
-      }
-    ]
-  ],
-  "9e63c7a3ca9ae59d": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "No local commits to include in a change request.",
-        "mr": "No local commits to include in an MR.",
-        "other": ["No local commits to include in ", ["changeRequest"], "."],
-        "pr": "No local commits to include in a PR."
-      }
-    ]
-  ],
-  "4fcad24f8b86e331": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Branch is behind upstream. Pull/rebase before creating a change request.",
-        "mr": "Branch is behind upstream. Pull/rebase before creating an MR.",
-        "other": [
-          "Branch is behind upstream. Pull/rebase before creating ",
-          ["changeRequest"],
-          "."
-        ],
-        "pr": "Branch is behind upstream. Pull/rebase before creating a PR."
-      }
-    ]
-  ],
-  "c81b5fc1ee2bc0e6": ["Create ", ["shortLabel"], " is currently unavailable."],
-  "bc98e8d56c68de29": "Commit & push to default branch?",
-  "7421576012c25066": [
-    "This action will commit and push changes on \"",
-    ["branch"],
-    "\". You can continue on this branch or create a feature branch and run the same action there."
-  ],
-  "cf48122cc0de72b7": ["Commit & push to ", ["branch"]],
-  "c6a62a801b7b9054": "Push to default branch?",
-  "01717a8c21b9b8f8": [
-    "This action will push local commits on \"",
-    ["branch"],
-    "\". You can continue on this branch or create a feature branch and run the same action there."
-  ],
-  "3e12875cfcd4c782": ["Push to ", ["branch"]],
-  "f4f6ceda3c10578f": ["Commit, push & create ", ["shortLabel"], " from default branch?"],
-  "4680723b6d1db669": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "This action will commit, push, and create a change request on \"",
-          ["branch"],
-          "\". You can continue on this branch or create a feature branch and run the same action there."
-        ],
-        "mr": [
-          "This action will commit, push, and create an MR on \"",
-          ["branch"],
-          "\". You can continue on this branch or create a feature branch and run the same action there."
-        ],
-        "other": [
-          "This action will commit, push, and create ",
-          ["changeRequest"],
-          " on \"",
-          ["branch"],
-          "\". You can continue on this branch or create a feature branch and run the same action there."
-        ],
-        "pr": [
-          "This action will commit, push, and create a PR on \"",
-          ["branch"],
-          "\". You can continue on this branch or create a feature branch and run the same action there."
-        ]
-      }
-    ]
-  ],
-  "736e4e2ee18a6b47": ["Commit, push & create ", ["shortLabel"]],
-  "5fa8f1eec56e4cc5": ["Push & create ", ["shortLabel"], " from default branch?"],
-  "6d3dd673a2fcb218": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "This action will push local commits and create a change request on \"",
-          ["branch"],
-          "\". You can continue on this branch or create a feature branch and run the same action there."
-        ],
-        "mr": [
-          "This action will push local commits and create an MR on \"",
-          ["branch"],
-          "\". You can continue on this branch or create a feature branch and run the same action there."
-        ],
-        "other": [
-          "This action will push local commits and create ",
-          ["changeRequest"],
-          " on \"",
-          ["branch"],
-          "\". You can continue on this branch or create a feature branch and run the same action there."
-        ],
-        "pr": [
-          "This action will push local commits and create a PR on \"",
-          ["branch"],
-          "\". You can continue on this branch or create a feature branch and run the same action there."
-        ]
-      }
-    ]
-  ],
   "12ebc88b678d7a97": "Issues cannot be browsed for this host yet.",
   "bee6095ec0820dd2": "Not connected. Add your personal API key to list its issues.",
   "6c9e9697e0097edd": "Not connected. Add your API token to list its issues.",
@@ -3523,15 +3335,6 @@
   "be0b1613de92e6ea": [["count"], "m"],
   "2623428ac6566efa": [["count"], "h"],
   "0494da6b334ce1dc": [["count"], "d"],
-  "41c31c6ea26aba37": "Organize",
-  "cdba86ce40c29852": "Hand off",
-  "99176868269d7231": "More",
-  "768276567a03861e": "Settle",
-  "9d8419ae066f8832": "Reorder",
-  "a0e3354bdf2fe7d5": "Pin",
-  "08a29ac62ed7b44d": "Unpin",
-  "912fa18b4e5bb780": "Unsettle",
-  "1fd83569bffef27c": "Unsnooze",
   "0311ad49db915a1c": "Repositories",
   "ffb70d35dc17a8fa": "Choose repositories",
   "3b547051bce84063": "No repositories",
@@ -3713,9 +3516,6 @@
   "991b6ef93df44316": "Session history",
   "ffe2543835965fb9": ["Updating ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Updating ", ["count"], " providers…"],
-  "c0c720add533e30c": "Updating…",
-  "8f1d27e2eb919df2": ["Updating ", ["environment"], "…"],
-  "08450a53b35a1bec": ["Updating ", ["count"], " environments…"],
   "e47bff1f4fec4e62": ["Source control operation '", ["operation"], "' is unavailable."],
   "a901983e4e48c1a4": ["Source control action '", ["action"], "' failed during execution."],
   "bbf692be592c65d3": ["Source control action '", ["action"], "' failed during ", ["phase"], "."],
@@ -3723,34 +3523,6 @@
   "db435cff553147fd": "Running source control action",
   "958ec4f90d68fdc9": "Source control action failed.",
   "826ca2fdfddfd546": ["Running ", ["hook"], "..."],
-  "710b4429b8e77959": "You are offline",
-  "73ae933280f91012": "Syncing threads...",
-  "4b1d10bc052bf149": "Loading threads...",
-  "b657e8b493467eb8": ["Reconnecting to ", ["environment"]],
-  "d4efac8239be04b7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Reconnecting ", ["count"], " environment"],
-        "other": ["Reconnecting ", ["count"], " environments"]
-      }
-    ]
-  ],
-  "db330a304b3c7a17": "Not connected",
-  "5bd53cc3c8ecec50": "Loading environments",
-  "06a6837ef2355d03": "Checking saved environments on this device.",
-  "476fd625ccf17b09": "No environments connected",
-  "e5739bec88e46560": "Add an environment to load projects and start coding sessions.",
-  "b0a2aea74890dbd9": "Environment unavailable",
-  "a1b1ad7638c27b05": "The saved environment is offline. Check the URL or start the environment, then retry.",
-  "4232ec1946495fe2": "Loading threads",
-  "45309e4e87cd56db": "Connecting to environment",
-  "552e6bb504844616": "Loading projects and threads from the saved environment.",
-  "78ae0b1006dcefe8": "No projects found",
-  "f5fc4bc69775b43d": "The connected environment did not report any projects.",
-  "2451a27fb2dd15e8": "No threads yet",
-  "7c2012f984145017": "Create a task to start a new coding runtime in one of your connected projects.",
   "693b52d94887fcc3": "Microphone access is required for voice input. Allow access in your browser or system settings and try again.",
   "32797e6594b78e39": "Voice transcription is still finishing. Try again shortly.",
   "e0296e22375fb2af": "Voice transcription is not available for this language.",
@@ -6455,6 +6227,7 @@
   "65c0e1f3e7dcdb5e": ["Clone ", ["source"], " ", ["hint"]],
   "7de91e99c8908488": "Open Settings -> Source control & issues to configure this provider.",
   "98192642bb3e48bc": "Sources",
+  "b0a2aea74890dbd9": "Environment unavailable",
   "caa7eab3d2b45bf3": [["environment"], " is not connected."],
   "8f9283941fb0dbdb": "The selected environment is not connected.",
   "5fc39e81d8249875": "Environments",
@@ -6782,7 +6555,12 @@
       }
     ]
   ],
+  "4ff099da295322ea": "Worktree is clean. Make changes before committing.",
+  "3185100fcff5e9b5": "Commit is currently unavailable.",
   "fc9af00a3347422a": "Detached HEAD: check out a branch before pushing.",
+  "967be4590b4e8cee": "Branch is behind upstream. Pull/rebase before pushing.",
+  "2f6451d740159f3f": "Add an \"origin\" remote before pushing.",
+  "ab6c5c4ec7614435": "Push is currently unavailable.",
   "0e4a55bdfb0b9fb0": [
     "Detached HEAD: check out a branch before creating a ",
     [
@@ -6894,12 +6672,14 @@
     ["branch"],
     "\". You can continue on this ref or create a feature ref and run the same action there."
   ],
+  "cf48122cc0de72b7": ["Commit & push to ", ["branch"]],
   "5f4980dd0a7a9aaf": "Push to default ref?",
   "732da04597899d56": [
     "This action will push local commits on \"",
     ["branch"],
     "\". You can continue on this ref or create a feature ref and run the same action there."
   ],
+  "3e12875cfcd4c782": ["Push to ", ["branch"]],
   "50530ad975161ce8": [
     "Commit, push & create ",
     [
@@ -7102,23 +6882,6 @@
   "99020a2649fd8ba8": "Give us a star on GitHub to let us know!",
   "0bd1b8f50cb4b363": "Star on GitHub",
   "a9c009ddc444e832": "Dismiss",
-  "0e79b7a6508a6286": "Then",
-  "363b9991fa23d36b": [
-    "Skip the install if you already have ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "t3"
-    },
-    ". If",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": "t3"
-    },
-    " is not found after installing, add the folder the installer names to your PATH."
-  ],
   "ba27e7c4e7a7e907": "Unable to open keybindings file",
   "36c667ef3056f8c7": "Unknown error opening file.",
   "72a2da9567734e5e": [
@@ -8697,6 +8460,7 @@
   "a00152beb1dfb9b0": "Unsupported image type",
   "945fc37af717d8d2": "Original file is no longer available",
   "9b2c37550a7641c3": "Upload could not start",
+  "db330a304b3c7a17": "Not connected",
   "387850e113c7c8fc": [["reason"]],
   "aa7388bbde62cd14": "Uploaded attachment could not be verified. Attach the file again.",
   "62fa1bcd43970758": "Uploaded attachment expired. Remove it and attach it again.",
@@ -11490,6 +11254,7 @@
   "97a0918368637d1a": "The Android SDK is available.",
   "aa08d60db30c1d73": "Set up devices",
   "66dffd5ccc368fb8": "Review what runs on this environment before using simulators and emulators.",
+  "faf9a54c3da0cfa0": "Device hub",
   "8c17dca2ebf5a65a": "Simulators",
   "fe07417ad744e88c": "Agent access",
   "aef0117743a4cfda": "Enable device hub",
@@ -11497,6 +11262,7 @@
   "bb13948928f4ce11": "Installing…",
   "f2a8281b4b9a0ea7": "Installing device hub…",
   "6167b12a3a0fa3de": "Starting device hub…",
+  "c0c720add533e30c": "Updating…",
   "ddca2d2d63ab2f5e": "Updating device hub…",
   "c56f3a08b145b57d": "Device hub is ready.",
   "991c8c9cf2049469": "Installing agent tools…",
@@ -15120,9 +14886,6 @@
   "cd904b1454c70227": "This client can change who can issue pairing credentials.",
   "83415d81aad5dbb9": "Creating…",
   "ec5e89ce54bc1048": "Create link",
-  "d15bc134303f23f2": "Default",
-  "814f90c6276141ed": "Setup",
-  "deac3ea8d60804a3": "Disable",
   "568aae4a722512f5": "Granted scopes",
   "95e792b0c8b0121a": "Create a new link to share from this client.",
   "c70997735272aa6c": "Copy the token and pair from another client using this backend's reachable host.",
@@ -15140,9 +14903,6 @@
   "e9b142be5c4b1e9a": "Select at least one permission.",
   "3ac47fc45cfe7327": "This client can create or revoke access for other devices.",
   "d7b3a54919b1e460": "No pairing links or client sessions.",
-  "cbff27b770de81c2": "Setup required",
-  "1c5879d287821457": "Set as default",
-  "4082cde5252183e6": "Reachable at",
   "61918b75e76d6335": "Balanced",
   "60be730d7d5032dc": "Performance",
   "1cf82eac83527dee": "Battery saver",
@@ -15601,33 +15361,10 @@
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
   "ad6392ce4488c5dc": "Use existing CLI",
-  "4de11659532e840c": "Failed",
-  "1bd6cbce8aeaade3": "Not checked",
-  "7c40c7c6662797ee": "Clipboard API is unavailable while copying connection diagnostics.",
-  "933e1fd1e99baa07": "Failed to copy connection diagnostics to the clipboard.",
-  "60c0e3f0470094ed": "retrying",
-  "74b46fd56ceaa769": ["retrying in ", ["seconds"], "s"],
-  "4187799b9263e070": "Could not copy diagnostics",
-  "9c298fe9d4700ca6": [
-    "attempt ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "30da3cd3e5597bc9": "What to try",
-  "23f769dd2971059d": "Retry now",
-  "0d67a123a8dd869d": "Copy diagnostics",
-  "6d8afa770f773281": "Add direct route",
   "7435b85fbb6eabfe": ["Downloading update ", ["version"]],
   "ebe3d7c09c1fc470": ["Update ", ["version"], " downloaded"],
   "44493efcb69fb407": ["Update ", ["version"], " available"],
   "bc180ba81f137d59": "Update available",
-  "9cbd84a5ede57a8d": "SSH host or alias is required.",
-  "f3e39020b6a86231": "SSH port must be between 1 and 65535.",
-  "55db22de95835682": "Enter a backend host.",
-  "c6acf88eaa6bb6a3": "Enter a pairing code.",
-  "52d8d9d6e2c07f51": "Failed to connect SSH host.",
   "760cd2da38226a41": [
     [
       "count",
@@ -15653,8 +15390,6 @@
   "bcc6fe6a75afe4c6": "Devices on your private network",
   "ceeec3aac269c31b": "Reachable from anywhere",
   "318e47cb88f2b022": "Clients on this machine",
-  "4e8cd5d0917d4178": "this device",
-  "3285a72e3c54dfb1": "Unknown device",
   "013949ad896e32ac": "Failed to revoke pairing link.",
   "dff23614ef9faa84": "Could not revoke pairing link",
   "c0141018210d6de2": "Failed to revoke client access.",
@@ -16127,6 +15862,7 @@
   "8911e269f60273b8": "Looking for browsers…",
   "31188371d185c25a": "No supported browsers found",
   "c34451bfdacbb0a5": "Connect to an environment to import cookies",
+  "1c5879d287821457": "Set as default",
   "c7bc4b65e857c63e": "Clear cookies and cache",
   "78dd698804a59bd5": "Remove profile and data",
   "17167cfc58aefeb5": [
@@ -16459,10 +16195,6 @@
   "0be6b2546df12f66": "Stop",
   "7dbd7e8943e8931f": "Opening microphone…",
   "efa31f38b611e912": "Could not play this recording. Try recording again.",
-  "5e863511e8af63b1": "iPhone and iPad",
-  "9c44d877725e13a7": "Connect to your server from your phone or tablet.",
-  "a70037f5ab490816": [["store"], " link"],
-  "cdcdc54a444a3636": "Scan with your phone camera.",
   "4d8e39af5dac3ee2": "All languages",
   "a08041ce01ad26cd": "Search models",
   "09239b357ef4f844": ["Filter by language: ", ["languagesLabel"]],
@@ -18004,7 +17736,7 @@
     ["organization"],
     ". Some settings and features follow its policy."
   ],
-  "f21837892a7c1322": "See your agents, import projects, and set up your phone.",
+  "797e1de9bb2deae5": "See your agents and import projects.",
   "4caaafb5bd6e5556": "Legal",
   "3f03f3e80b3c8c28": "How we handle your data, including the pseudonymous product usage data T3 Code collects.",
   "839480a750be0623": ["How we handle your data. ", ["telemetryOff"]],
@@ -18661,6 +18393,7 @@
   "795283fe03fcfac4": "Reaches repositories in accounts and organizations that installed the app.",
   "834dced9a4651f60": "Install on an organization",
   "d15cc7522e8d9637": "Manage on GitHub",
+  "ba513bd51a61d626": "Authenticated",
   "70a1cf200c5e035f": "Not authenticated",
   "4a9aafccd5a90045": "Status unknown",
   "00d2c8feec6306fc": ["Toggle ", ["label"], " details"],
@@ -19002,6 +18735,7 @@
   "a6fb4a7a5e002875": "Set by environment",
   "f0381bc9a7b934d9": "Set by desktop",
   "af08214326726066": "Off",
+  "1bd6cbce8aeaade3": "Not checked",
   "c27287920a7628e6": ["Connected · ", ["ms"], " ms"],
   "a93110dedc086b1c": ["Rejected · HTTP ", ["status"]],
   "1471c1a627424816": "Timed out",
@@ -19922,8 +19656,6 @@
   "44d8a71d6a8af6ff": "release channel stable latest nightly prerelease",
   "57e546f4a6e5972e": "t3 command",
   "53950e7deed2d40e": "cli terminal shell path install command line",
-  "91b2507cf21becbe": "Mobile app",
-  "9fd00997254ee3c0": "phone tablet iPhone iPad iOS Android App Store Google Play QR",
   "85f5f7c3376675f8": "Welcome page",
   "52cc0414cbdbfbcf": "onboarding setup first run getting started agents import projects",
   "c3bdc69d53bbc007": "Privacy policy",

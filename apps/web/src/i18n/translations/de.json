@@ -413,19 +413,6 @@
   "008aed57fa05dfe6": "Anfrage beendet",
   "383ec0d25615ca90": ["Verwende eine 1Password-Referenz wie ", ["example"], "."],
   "27fa584b3d179633": "Die Anfrage konnte nicht beantwortet werden. Versuche es erneut.",
-  "6e0ac92f285866e9": ["Auf diesem Server nicht verfügbar: ", ["hint"]],
-  "a033a865a7861bfe": ["Authentifiziert als ", ["account"], " · ", ["detail"]],
-  "c0012a8eed24d513": ["Authentifiziert als ", ["account"]],
-  "2dd1b3ac133792fd": ["Authentifiziert · ", ["detail"]],
-  "ba513bd51a61d626": "Authentifiziert",
-  "c00323370f90cbca": ["Verfügbar. ", ["hint"]],
-  "42ea98e35c9634c1": ["Alle ", ["provider"], "-Hosts sind ausgeschaltet."],
-  "b614bcadc63db44f": [
-    "Auf diesem Server nicht authentifiziert. Melde dich mit dem Tool ",
-    ["tool"],
-    " auf dem Server-Host an oder speichere hier ein Token."
-  ],
-  "98ab3de98919a4ea": [["provider"], " konnte nicht überprüft werden. ", ["detail"]],
   "449bdf8b5897d197": [
     [
       "count",
@@ -2917,9 +2904,6 @@
     ["provider"],
     " ist nicht authentifiziert. Öffne die Einstellungen zur Versionskontrolle für eine Einrichtungsanleitung."
   ],
-  "34edf13e0fbde802": "Gib einen Projektpfad ein.",
-  "4959f93cc44b0b17": "Windows-Pfade werden nur in Windows-Umgebungen unterstützt.",
-  "f1d1686e9329c118": "Relative Pfade erfordern ein aktives Projekt in dieser Umgebung.",
   "52e0f2acd8eefc92": "Angehängtes Bild",
   "a9406cb603a18154": "Angehängte Bilder",
   "d18a37db2d462005": ["Datei: ", ["name"]],
@@ -3004,7 +2988,6 @@
   "95690dfe04bff138": ["Im Relay ist ein interner Fehler aufgetreten (", ["reason"], ")."],
   "451052f59781a678": "Zeitüberschreitung des Relays vor Abschluss der Anfrage (HTTP 504). Versuche es in ein paar Minuten erneut. Wenn es weiter fehlschlägt, kopiere beim Melden die Trace-ID.",
   "cd1b7f7fe4209f60": ["Das Relay hat unerwartet HTTP ", ["status"], " zurückgegeben."],
-  "9aaa21da01497d8d": "Eine Weile offline, daher wurde der T3-Connect-Tunnel entfernt. Starte T3 Code auf diesem Computer und aktualisiere es auf die neueste Version, um die Verbindung wiederherzustellen.",
   "2047a3b7ca77f365": "Der DPoP-Nachweisschlüssel des Relays konnte nicht geladen werden.",
   "9516251633488486": "Zeitüberschreitung beim Austausch des DPoP-Zugriffstokens des Relays.",
   "1860144bdea16f13": "Zeitüberschreitung beim Auflisten der Relay-Umgebungen.",
@@ -3014,10 +2997,6 @@
   "7237ac10d727f112": "Zeitüberschreitung beim Trennen der Relay-Umgebung.",
   "6b66574410eb43ef": "Zeitüberschreitung bei der Statusabfrage der Relay-Umgebung.",
   "35ff303c3f0d69f5": "Zeitüberschreitung bei der Verbindung zur Relay-Umgebung.",
-  "8d57196a7854d2e7": "Zeitüberschreitung bei der Registrierung des Mobilgeräts beim Relay.",
-  "fb761922741fe1c4": "Zeitüberschreitung beim Abmelden des Mobilgeräts vom Relay.",
-  "3f2f592f75954336": "Zeitüberschreitung bei der Registrierung der Live-Aktivität beim Relay.",
-  "0cf612f686bb2491": "Zeitüberschreitung beim Abruf des Agentenaktivitäts-Snapshots vom Relay.",
   "aac81e62cf8cd19b": "Zeitüberschreitung bei der Suche nach der T3-Chat-Verknüpfung über das Relay.",
   "fd16edb8e14be650": "Zeitüberschreitung bei der T3-Chat-Verknüpfungsanfrage über das Relay.",
   "3757a7e7e6614061": "Zeitüberschreitung beim Trennen von T3 Chat über das Relay.",
@@ -3041,14 +3020,6 @@
   "43a4f3d9d06615c9": "Der Status der Relay-Umgebung konnte nicht abgerufen werden:",
   "80b2d0995e0674a7": "Die Relay-Umgebung konnte nicht verbunden werden.",
   "8a24ec2ea7eeb8de": "Die Relay-Umgebung konnte nicht verbunden werden:",
-  "ea43bceb3c7ca3df": "Das Mobilgerät konnte nicht beim Relay registriert werden.",
-  "4484635e6409b504": "Das Mobilgerät konnte nicht beim Relay registriert werden:",
-  "a69a73702723349c": "Das Mobilgerät konnte nicht vom Relay abgemeldet werden.",
-  "a375aa781a25da80": "Das Mobilgerät konnte nicht vom Relay abgemeldet werden:",
-  "0252b24c45880c93": "Die Live-Aktivität konnte nicht beim Relay registriert werden.",
-  "ec24a20f52d9a3a9": "Die Live-Aktivität konnte nicht beim Relay registriert werden:",
-  "3b970dd08cd01ad7": "Der Agentenaktivitäts-Snapshot des Relays konnte nicht gelesen werden.",
-  "07e22f29bc10acdc": "Der Agentenaktivitäts-Snapshot des Relays konnte nicht gelesen werden:",
   "63e5559bcec057a3": "Das verknüpfte T3-Chat-Konto konnte nicht gelesen werden.",
   "023665709a4a8cce": "Das verknüpfte T3-Chat-Konto konnte nicht gelesen werden:",
   "95d4efeeb910db27": "Die Verknüpfung mit T3 Chat konnte nicht gestartet werden.",
@@ -3071,8 +3042,6 @@
   "90eecee7de5a621f": "Melde dich bei T3 Connect an, bevor du T3 Chat verknüpfst.",
   "165d0f587b040a74": "Melde dich bei T3 Connect an, bevor du T3 Chat trennst.",
   "92ec6fee3f2afee1": "Melde dich bei T3 Connect an, bevor du einen Rechner hinzufügst oder ablehnst.",
-  "4ab74e5b04bcbbdb": "Melde dich bei T3 Connect an, bevor du Relay-Daten lädst.",
-  "f50c2c167df8c59e": "T3-Connect-Daten konnten nicht geladen werden.",
   "3d04fa76db44a4c8": ["Diese Verbindung erfordert ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " ist nicht verbunden."],
   "0521142bfed308ba": [
@@ -3127,32 +3096,6 @@
     ]
   ],
   "5906e2d9c2a37c35": ["„", ["name"], "“ überschreitet das Anhanglimit von ", ["size"], "."],
-  "2cab5cc58b8bf952": "Die Versionen der Geräte-Tools wurden nicht geprüft.",
-  "faf9a54c3da0cfa0": "Geräte-Hub",
-  "dd60f32ec278b01d": "Agenten-Tools",
-  "59d37f458cb2ba37": "keine",
-  "6953d289ea04ff15": [
-    ["name"],
-    ": installiert ",
-    ["installed"],
-    "; erforderlich ",
-    ["required"],
-    "; aktiv ",
-    ["running"],
-    "."
-  ],
-  "ad0ab5d36745a22b": [
-    ["name"],
-    ": installiert ",
-    ["installed"],
-    "; erforderlich ",
-    ["required"],
-    "."
-  ],
-  "805d4132c9755233": "Die Versionen wurden nicht geprüft. Verbinde den Host neu und prüfe die Versionen.",
-  "ee8f10f9673d9aa2": "Update ausstehend. Die erforderlichen Tools werden bei der nächsten Verwendung automatisch installiert. Der Host braucht Netzwerkzugriff; eine ältere Installation wird nicht als Ersatz verwendet.",
-  "97ecf466ac79272d": "Erforderliche Tools werden bei Bedarf automatisch installiert. Das Prüfen der Versionen installiert oder startet nichts.",
-  "6f99299bcc321604": "Der T3-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
   "eb6ece736b73c30b": "Kein DPoP-Signierer verfügbar, um die Anfrage an die Umgebung zu autorisieren.",
   "1cc3606699b32265": "Der Autorisierungsnachweis für die Anfrage an die Umgebung konnte nicht erstellt werden.",
   "80f2e896f90df81a": "Die Umgebung ist nicht verbunden.",
@@ -3161,9 +3104,6 @@
   "a38602a0ece3f34d": "Die Umgebung hat die erneuerte Sitzungsautorisierung abgelehnt.",
   "83297c79d5753217": "Diese Umgebung ist nicht verbunden.",
   "e97081b544864b59": "Committen",
-  "e7b903477a595cf7": "Pushen",
-  "f6a09d428343a9b9": [["shortLabel"], " anzeigen"],
-  "2143520ca11ac13e": [["shortLabel"], " erstellen"],
   "cdaf8495788f5c45": "Git-Aktion läuft.",
   "0b2a63f4f56a2294": "Git-Status ist nicht verfügbar.",
   "09afcdf63ff36582": [
@@ -3184,6 +3124,8 @@
   ],
   "c8d546b7a4352f76": "Committen & pushen",
   "8606cf0257c46069": ["Committen, pushen & ", ["shortLabel"]],
+  "f6a09d428343a9b9": [["shortLabel"], " anzeigen"],
+  "e7b903477a595cf7": "Pushen",
   "f6aa056be674d440": [
     [
       "kind",
@@ -3205,153 +3147,8 @@
   "1c62465168172651": "Branch synchronisieren",
   "a4cec41b7334e4c0": "Der Branch ist vom Upstream abgewichen. Zuerst rebasen/mergen.",
   "ffc50cdf55ade72c": "Pullen",
+  "2143520ca11ac13e": [["shortLabel"], " erstellen"],
   "773c05ddfc6e1fd3": "Der Branch ist auf dem neuesten Stand. Keine Aktion nötig.",
-  "4ff099da295322ea": "Der Worktree ist sauber. Nimm Änderungen vor, bevor du committest.",
-  "3185100fcff5e9b5": "Committen ist derzeit nicht verfügbar.",
-  "208b09bf47d09af2": "Detached HEAD: Checke vor dem Pushen einen Branch aus.",
-  "4c0ada2e443d6ec8": "Committe oder stashe lokale Änderungen vor dem Pushen.",
-  "967be4590b4e8cee": "Der Branch liegt hinter dem Upstream. Vor dem Pushen pullen/rebasen.",
-  "2f6451d740159f3f": "Füge vor dem Pushen ein „origin“-Remote hinzu.",
-  "ab6c5c4ec7614435": "Pushen ist derzeit nicht verfügbar.",
-  "e0080dcb2944e8cd": [["shortLabel"], " anzeigen ist derzeit nicht verfügbar."],
-  "c078adba3169f37a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Detached HEAD: Checke einen Branch aus, bevor du eine Änderungsanfrage erstellst.",
-        "mr": "Detached HEAD: Checke einen Branch aus, bevor du einen MR erstellst.",
-        "other": [
-          "Detached HEAD: Checke einen Branch aus, bevor du ",
-          ["changeRequest"],
-          " erstellst."
-        ],
-        "pr": "Detached HEAD: Checke einen Branch aus, bevor du einen PR erstellst."
-      }
-    ]
-  ],
-  "4fd533f92a56594a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Füge ein „origin“-Remote hinzu, bevor du eine Änderungsanfrage erstellst.",
-        "mr": "Füge ein „origin“-Remote hinzu, bevor du einen MR erstellst.",
-        "other": ["Füge ein „origin“-Remote hinzu, bevor du ", ["changeRequest"], " erstellst."],
-        "pr": "Füge ein „origin“-Remote hinzu, bevor du einen PR erstellst."
-      }
-    ]
-  ],
-  "9e63c7a3ca9ae59d": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Keine lokalen Commits für eine Änderungsanfrage.",
-        "mr": "Keine lokalen Commits für einen MR.",
-        "other": ["Keine lokalen Commits für ", ["changeRequest"], "."],
-        "pr": "Keine lokalen Commits für einen PR."
-      }
-    ]
-  ],
-  "4fcad24f8b86e331": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Der Branch liegt hinter dem Upstream. Pulle/rebase, bevor du eine Änderungsanfrage erstellst.",
-        "mr": "Der Branch liegt hinter dem Upstream. Pulle/rebase, bevor du einen MR erstellst.",
-        "other": [
-          "Der Branch liegt hinter dem Upstream. Pulle/rebase, bevor du ",
-          ["changeRequest"],
-          " erstellst."
-        ],
-        "pr": "Der Branch liegt hinter dem Upstream. Pulle/rebase, bevor du einen PR erstellst."
-      }
-    ]
-  ],
-  "c81b5fc1ee2bc0e6": [["shortLabel"], " erstellen ist derzeit nicht verfügbar."],
-  "bc98e8d56c68de29": "In den Standard-Branch committen & pushen?",
-  "7421576012c25066": [
-    "Diese Aktion committet und pusht Änderungen auf „",
-    ["branch"],
-    "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-  ],
-  "cf48122cc0de72b7": ["Nach ", ["branch"], " committen & pushen"],
-  "c6a62a801b7b9054": "In den Standard-Branch pushen?",
-  "01717a8c21b9b8f8": [
-    "Diese Aktion pusht lokale Commits auf „",
-    ["branch"],
-    "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-  ],
-  "3e12875cfcd4c782": ["Nach ", ["branch"], " pushen"],
-  "f4f6ceda3c10578f": [
-    "Committen, pushen & ",
-    ["shortLabel"],
-    " aus dem Standard-Branch erstellen?"
-  ],
-  "4680723b6d1db669": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Diese Aktion committet, pusht und erstellt eine Änderungsanfrage auf „",
-          ["branch"],
-          "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-        ],
-        "mr": [
-          "Diese Aktion committet, pusht und erstellt einen MR auf „",
-          ["branch"],
-          "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-        ],
-        "other": [
-          "Diese Aktion committet, pusht und erstellt ",
-          ["changeRequest"],
-          " auf „",
-          ["branch"],
-          "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-        ],
-        "pr": [
-          "Diese Aktion committet, pusht und erstellt einen PR auf „",
-          ["branch"],
-          "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-        ]
-      }
-    ]
-  ],
-  "736e4e2ee18a6b47": ["Committen, pushen & ", ["shortLabel"], " erstellen"],
-  "5fa8f1eec56e4cc5": ["Pushen & ", ["shortLabel"], " aus dem Standard-Branch erstellen?"],
-  "6d3dd673a2fcb218": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Diese Aktion pusht lokale Commits und erstellt eine Änderungsanfrage auf „",
-          ["branch"],
-          "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-        ],
-        "mr": [
-          "Diese Aktion pusht lokale Commits und erstellt einen MR auf „",
-          ["branch"],
-          "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-        ],
-        "other": [
-          "Diese Aktion pusht lokale Commits und erstellt ",
-          ["changeRequest"],
-          " auf „",
-          ["branch"],
-          "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-        ],
-        "pr": [
-          "Diese Aktion pusht lokale Commits und erstellt einen PR auf „",
-          ["branch"],
-          "“. Du kannst auf diesem Branch weitermachen oder einen Feature-Branch erstellen und dieselbe Aktion dort ausführen."
-        ]
-      }
-    ]
-  ],
   "12ebc88b678d7a97": "Issues dieses Hosts können noch nicht angezeigt werden.",
   "bee6095ec0820dd2": "Nicht verbunden. Füge deinen persönlichen API-Schlüssel hinzu, um die Issues aufzulisten.",
   "6c9e9697e0097edd": "Nicht verbunden. Füge dein API-Token hinzu, um die Issues aufzulisten.",
@@ -3640,15 +3437,6 @@
   "be0b1613de92e6ea": [["count"], " Min."],
   "2623428ac6566efa": [["count"], " Std."],
   "0494da6b334ce1dc": [["count"], " T."],
-  "41c31c6ea26aba37": "Organisieren",
-  "cdba86ce40c29852": "Übergeben",
-  "99176868269d7231": "Mehr",
-  "768276567a03861e": "Erledigen",
-  "9d8419ae066f8832": "Neu anordnen",
-  "a0e3354bdf2fe7d5": "Anheften",
-  "08a29ac62ed7b44d": "Loslösen",
-  "912fa18b4e5bb780": "Erledigt aufheben",
-  "1fd83569bffef27c": "Zurückstellen aufheben",
   "0311ad49db915a1c": "Repositorys",
   "ffb70d35dc17a8fa": "Repositorys auswählen",
   "3b547051bce84063": "Keine Repositorys",
@@ -3830,9 +3618,6 @@
   "991b6ef93df44316": "Sitzungsverlauf",
   "ffe2543835965fb9": [["provider"], " wird aktualisiert…"],
   "5bf4e4a7d3901fc7": [["count"], " Anbieter werden aktualisiert…"],
-  "c0c720add533e30c": "Wird aktualisiert…",
-  "8f1d27e2eb919df2": [["environment"], " wird aktualisiert…"],
-  "08450a53b35a1bec": [["count"], " Umgebungen werden aktualisiert…"],
   "e47bff1f4fec4e62": ["Der Versionskontrollvorgang „", ["operation"], "“ ist nicht verfügbar."],
   "a901983e4e48c1a4": [
     "Die Versionskontrollaktion „",
@@ -3854,34 +3639,6 @@
   "db435cff553147fd": "Versionskontrollaktion wird ausgeführt",
   "958ec4f90d68fdc9": "Die Versionskontrollaktion ist fehlgeschlagen.",
   "826ca2fdfddfd546": [["hook"], " wird ausgeführt..."],
-  "710b4429b8e77959": "Du bist offline",
-  "73ae933280f91012": "Threads werden synchronisiert...",
-  "4b1d10bc052bf149": "Threads werden geladen...",
-  "b657e8b493467eb8": ["Verbindung zu ", ["environment"], " wird wiederhergestellt"],
-  "d4efac8239be04b7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Verbindung zu ", ["count"], " Umgebung wird wiederhergestellt"],
-        "other": ["Verbindung zu ", ["count"], " Umgebungen wird wiederhergestellt"]
-      }
-    ]
-  ],
-  "db330a304b3c7a17": "Nicht verbunden",
-  "5bd53cc3c8ecec50": "Umgebungen werden geladen",
-  "06a6837ef2355d03": "Gespeicherte Umgebungen auf diesem Gerät werden geprüft.",
-  "476fd625ccf17b09": "Keine Umgebungen verbunden",
-  "e5739bec88e46560": "Füge eine Umgebung hinzu, um Projekte zu laden und Coding-Sitzungen zu starten.",
-  "b0a2aea74890dbd9": "Umgebung nicht verfügbar",
-  "a1b1ad7638c27b05": "Die gespeicherte Umgebung ist offline. Prüfe die URL oder starte die Umgebung und versuch es dann erneut.",
-  "4232ec1946495fe2": "Threads werden geladen",
-  "45309e4e87cd56db": "Verbindung zur Umgebung wird hergestellt",
-  "552e6bb504844616": "Projekte und Threads werden aus der gespeicherten Umgebung geladen.",
-  "78ae0b1006dcefe8": "Keine Projekte gefunden",
-  "f5fc4bc69775b43d": "Die verbundene Umgebung hat keine Projekte gemeldet.",
-  "2451a27fb2dd15e8": "Noch keine Threads",
-  "7c2012f984145017": "Erstelle eine Aufgabe, um eine neue Coding-Laufzeit in einem deiner verbundenen Projekte zu starten.",
   "693b52d94887fcc3": "Für die Spracheingabe ist Mikrofonzugriff erforderlich. Erlaube den Zugriff in den Browser- oder Systemeinstellungen und versuche es erneut.",
   "32797e6594b78e39": "Die Sprachtranskription wird noch abgeschlossen. Versuche es gleich noch einmal.",
   "e0296e22375fb2af": "Die Sprachtranskription ist für diese Sprache nicht verfügbar.",
@@ -6641,6 +6398,7 @@
   "65c0e1f3e7dcdb5e": [["source"], " klonen ", ["hint"]],
   "7de91e99c8908488": "Öffne Einstellungen -> Versionskontrolle & Issues, um diesen Anbieter zu konfigurieren.",
   "98192642bb3e48bc": "Quellen",
+  "b0a2aea74890dbd9": "Umgebung nicht verfügbar",
   "caa7eab3d2b45bf3": [["environment"], " ist nicht verbunden."],
   "8f9283941fb0dbdb": "Die ausgewählte Umgebung ist nicht verbunden.",
   "5fc39e81d8249875": "Umgebungen",
@@ -6967,7 +6725,12 @@
       }
     ]
   ],
+  "4ff099da295322ea": "Der Worktree ist sauber. Nimm Änderungen vor, bevor du committest.",
+  "3185100fcff5e9b5": "Committen ist derzeit nicht verfügbar.",
   "fc9af00a3347422a": "Detached HEAD: Checke vor dem Pushen einen Branch aus.",
+  "967be4590b4e8cee": "Der Branch liegt hinter dem Upstream. Vor dem Pushen pullen/rebasen.",
+  "2f6451d740159f3f": "Füge vor dem Pushen ein „origin“-Remote hinzu.",
+  "ab6c5c4ec7614435": "Pushen ist derzeit nicht verfügbar.",
   "0e4a55bdfb0b9fb0": [
     [
       "term",
@@ -7065,12 +6828,14 @@
     ["branch"],
     "“. Du kannst auf dieser Ref weitermachen oder eine Feature-Ref erstellen und dieselbe Aktion dort ausführen."
   ],
+  "cf48122cc0de72b7": ["Nach ", ["branch"], " committen & pushen"],
   "5f4980dd0a7a9aaf": "In die Standard-Ref pushen?",
   "732da04597899d56": [
     "Diese Aktion pusht lokale Commits auf „",
     ["branch"],
     "“. Du kannst auf dieser Ref weitermachen oder eine Feature-Ref erstellen und dieselbe Aktion dort ausführen."
   ],
+  "3e12875cfcd4c782": ["Nach ", ["branch"], " pushen"],
   "50530ad975161ce8": [
     [
       "term",
@@ -7282,23 +7047,6 @@
   "99020a2649fd8ba8": "Gib uns einen Stern auf GitHub und lass es uns wissen!",
   "0bd1b8f50cb4b363": "Stern auf GitHub",
   "a9c009ddc444e832": "Verwerfen",
-  "0e79b7a6508a6286": "Dann",
-  "363b9991fa23d36b": [
-    "Überspringe die Installation, wenn du ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "t3"
-    },
-    " bereits hast. Wenn",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": "t3"
-    },
-    " nach der Installation nicht gefunden wird, füge den Ordner, den das Installationsprogramm nennt, zu deinem PATH hinzu."
-  ],
   "ba27e7c4e7a7e907": "Tastenkürzel-Datei kann nicht geöffnet werden",
   "36c667ef3056f8c7": "Unbekannter Fehler beim Öffnen der Datei.",
   "72a2da9567734e5e": [
@@ -8908,6 +8656,7 @@
   "a00152beb1dfb9b0": "Nicht unterstützter Bildtyp",
   "945fc37af717d8d2": "Die Originaldatei ist nicht mehr verfügbar",
   "9b2c37550a7641c3": "Upload konnte nicht gestartet werden",
+  "db330a304b3c7a17": "Nicht verbunden",
   "387850e113c7c8fc": [["reason"]],
   "aa7388bbde62cd14": "Hochgeladener Anhang konnte nicht überprüft werden. Hänge die Datei erneut an.",
   "62fa1bcd43970758": "Hochgeladener Anhang ist abgelaufen. Entferne ihn und hänge ihn erneut an.",
@@ -11781,6 +11530,7 @@
   "97a0918368637d1a": "Das Android SDK ist verfügbar.",
   "aa08d60db30c1d73": "Geräte einrichten",
   "66dffd5ccc368fb8": "Prüfe, was in dieser Umgebung läuft, bevor du Simulatoren und Emulatoren verwendest.",
+  "faf9a54c3da0cfa0": "Geräte-Hub",
   "8c17dca2ebf5a65a": "Simulatoren",
   "fe07417ad744e88c": "Agentenzugriff",
   "aef0117743a4cfda": "Geräte-Hub aktivieren",
@@ -11788,6 +11538,7 @@
   "bb13948928f4ce11": "Wird installiert…",
   "f2a8281b4b9a0ea7": "Geräte-Hub wird installiert…",
   "6167b12a3a0fa3de": "Geräte-Hub wird gestartet…",
+  "c0c720add533e30c": "Wird aktualisiert…",
   "ddca2d2d63ab2f5e": "Geräte-Hub wird aktualisiert…",
   "c56f3a08b145b57d": "Der Geräte-Hub ist bereit.",
   "991c8c9cf2049469": "Agenten-Tools werden installiert…",
@@ -15338,9 +15089,6 @@
   "cd904b1454c70227": "Dieser Client kann ändern, wer Kopplungsdaten ausstellen darf.",
   "83415d81aad5dbb9": "Wird erstellt…",
   "ec5e89ce54bc1048": "Link erstellen",
-  "d15bc134303f23f2": "Standard",
-  "814f90c6276141ed": "Einrichten",
-  "deac3ea8d60804a3": "Deaktivieren",
   "568aae4a722512f5": "Erteilte Berechtigungen",
   "95e792b0c8b0121a": "Erstelle einen neuen Link, den du von diesem Client aus teilen kannst.",
   "c70997735272aa6c": "Kopiere das Token und kopple von einem anderen Client über den erreichbaren Host dieses Backends.",
@@ -15358,9 +15106,6 @@
   "e9b142be5c4b1e9a": "Wähle mindestens eine Berechtigung.",
   "3ac47fc45cfe7327": "Dieser Client kann Zugriff für andere Geräte erstellen oder widerrufen.",
   "d7b3a54919b1e460": "Keine Kopplungslinks oder Client-Sitzungen.",
-  "cbff27b770de81c2": "Einrichtung erforderlich",
-  "1c5879d287821457": "Als Standard festlegen",
-  "4082cde5252183e6": "Erreichbar unter",
   "61918b75e76d6335": "Ausgewogen",
   "60be730d7d5032dc": "Leistung",
   "1cf82eac83527dee": "Energiesparen",
@@ -15832,33 +15577,10 @@
   "c4e68ca143d1cb28": "Konto wechseln",
   "d356add77d113720": "Trennen",
   "ad6392ce4488c5dc": "Vorhandene CLI verwenden",
-  "4de11659532e840c": "Fehlgeschlagen",
-  "1bd6cbce8aeaade3": "Nicht geprüft",
-  "7c40c7c6662797ee": "Die Zwischenablage-API ist beim Kopieren der Verbindungsdiagnose nicht verfügbar.",
-  "933e1fd1e99baa07": "Die Verbindungsdiagnose konnte nicht in die Zwischenablage kopiert werden.",
-  "60c0e3f0470094ed": "neuer Versuch",
-  "74b46fd56ceaa769": ["neuer Versuch in ", ["seconds"], " s"],
-  "4187799b9263e070": "Diagnosedaten konnten nicht kopiert werden",
-  "9c298fe9d4700ca6": [
-    "Versuch ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "30da3cd3e5597bc9": "Was du versuchen kannst",
-  "23f769dd2971059d": "Jetzt erneut versuchen",
-  "0d67a123a8dd869d": "Diagnosedaten kopieren",
-  "6d8afa770f773281": "Direkte Route hinzufügen",
   "7435b85fbb6eabfe": ["Update ", ["version"], " wird heruntergeladen"],
   "ebe3d7c09c1fc470": ["Update ", ["version"], " heruntergeladen"],
   "44493efcb69fb407": ["Update ", ["version"], " verfügbar"],
   "bc180ba81f137d59": "Update verfügbar",
-  "9cbd84a5ede57a8d": "SSH-Host oder Alias ist erforderlich.",
-  "f3e39020b6a86231": "Der SSH-Port muss zwischen 1 und 65535 liegen.",
-  "55db22de95835682": "Gib einen Backend-Host ein.",
-  "c6acf88eaa6bb6a3": "Gib einen Kopplungscode ein.",
-  "52d8d9d6e2c07f51": "Verbindung mit dem SSH-Host fehlgeschlagen.",
   "760cd2da38226a41": [
     [
       "count",
@@ -15884,8 +15606,6 @@
   "bcc6fe6a75afe4c6": "Geräte in deinem privaten Netzwerk",
   "ceeec3aac269c31b": "Von überall erreichbar",
   "318e47cb88f2b022": "Clients auf diesem Rechner",
-  "4e8cd5d0917d4178": "dieses Gerät",
-  "3285a72e3c54dfb1": "Unbekanntes Gerät",
   "013949ad896e32ac": "Der Kopplungslink konnte nicht widerrufen werden.",
   "dff23614ef9faa84": "Kopplungslink konnte nicht widerrufen werden",
   "c0141018210d6de2": "Der Client-Zugriff konnte nicht widerrufen werden.",
@@ -16367,6 +16087,7 @@
   "8911e269f60273b8": "Browser werden gesucht…",
   "31188371d185c25a": "Keine unterstützten Browser gefunden",
   "c34451bfdacbb0a5": "Verbinde dich mit einer Umgebung, um Cookies zu importieren",
+  "1c5879d287821457": "Als Standard festlegen",
   "c7bc4b65e857c63e": "Cookies und Cache löschen",
   "78dd698804a59bd5": "Profil und Daten entfernen",
   "17167cfc58aefeb5": [
@@ -16702,10 +16423,6 @@
   "0be6b2546df12f66": "Stoppen",
   "7dbd7e8943e8931f": "Mikrofon wird geöffnet…",
   "efa31f38b611e912": "Diese Aufnahme konnte nicht abgespielt werden. Versuch erneut aufzunehmen.",
-  "5e863511e8af63b1": "iPhone und iPad",
-  "9c44d877725e13a7": "Verbinde dich von deinem Smartphone oder Tablet mit deinem Server.",
-  "a70037f5ab490816": [["store"], "-Link"],
-  "cdcdc54a444a3636": "Mit der Kamera deines Smartphones scannen.",
   "4d8e39af5dac3ee2": "Alle Sprachen",
   "a08041ce01ad26cd": "Modelle suchen",
   "09239b357ef4f844": ["Nach Sprache filtern: ", ["languagesLabel"]],
@@ -18239,7 +17956,7 @@
     ["organization"],
     " verwaltet. Einige Einstellungen und Funktionen folgen deren Richtlinie."
   ],
-  "f21837892a7c1322": "Sieh deine Agenten, importiere Projekte und richte dein Smartphone ein.",
+  "797e1de9bb2deae5": "Sieh deine Agenten und importiere Projekte.",
   "4caaafb5bd6e5556": "Rechtliches",
   "3f03f3e80b3c8c28": "Wie wir mit deinen Daten umgehen, einschließlich der pseudonymen Produktnutzungsdaten, die T3 Code erfasst.",
   "839480a750be0623": ["Wie wir mit deinen Daten umgehen. ", ["telemetryOff"]],
@@ -18901,6 +18618,7 @@
   "795283fe03fcfac4": "Erreicht Repositorys in Konten und Organisationen, die die App installiert haben.",
   "834dced9a4651f60": "In einer Organisation installieren",
   "d15cc7522e8d9637": "Auf GitHub verwalten",
+  "ba513bd51a61d626": "Authentifiziert",
   "70a1cf200c5e035f": "Nicht authentifiziert",
   "4a9aafccd5a90045": "Status unbekannt",
   "00d2c8feec6306fc": ["Details zu ", ["label"], " umschalten"],
@@ -19248,6 +18966,7 @@
   "a6fb4a7a5e002875": "Durch Umgebung festgelegt",
   "f0381bc9a7b934d9": "Durch Desktop festgelegt",
   "af08214326726066": "Aus",
+  "1bd6cbce8aeaade3": "Nicht geprüft",
   "c27287920a7628e6": ["Verbunden · ", ["ms"], " ms"],
   "a93110dedc086b1c": ["Abgelehnt · HTTP ", ["status"]],
   "1471c1a627424816": "Zeitüberschreitung",
@@ -20201,8 +19920,6 @@
   "44d8a71d6a8af6ff": "release-kanal stabil latest nightly vorabversion",
   "57e546f4a6e5972e": "t3-Befehl",
   "53950e7deed2d40e": "cli terminal shell pfad installieren kommandozeile",
-  "91b2507cf21becbe": "Mobile App",
-  "9fd00997254ee3c0": "telefon tablet iPhone iPad iOS Android App Store Google Play QR",
   "85f5f7c3376675f8": "Willkommensseite",
   "52cc0414cbdbfbcf": "onboarding einrichtung erster start erste schritte agenten import projekte",
   "c3bdc69d53bbc007": "Datenschutzerklärung",

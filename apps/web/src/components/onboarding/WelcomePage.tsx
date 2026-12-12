@@ -356,7 +356,7 @@ export function WelcomePage({
   );
 }
 
-/** A bright first sentence and a muted second one, as on the phone's Welcome. */
+/** A bright first sentence and a muted second one. */
 function WelcomeHeadline({
   readyCount,
   label,

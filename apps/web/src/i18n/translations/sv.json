@@ -409,19 +409,6 @@
   "008aed57fa05dfe6": "Begäran avslutades",
   "383ec0d25615ca90": ["Använd en 1Password-referens som ", ["example"], "."],
   "27fa584b3d179633": "Kunde inte svara på begäran. Försök igen.",
-  "6e0ac92f285866e9": ["Inte tillgängligt på den här servern: ", ["hint"]],
-  "a033a865a7861bfe": ["Autentiserad som ", ["account"], " · ", ["detail"]],
-  "c0012a8eed24d513": ["Autentiserad som ", ["account"]],
-  "2dd1b3ac133792fd": ["Autentiserad · ", ["detail"]],
-  "ba513bd51a61d626": "Autentiserad",
-  "c00323370f90cbca": ["Tillgänglig. ", ["hint"]],
-  "42ea98e35c9634c1": ["Alla värdar för ", ["provider"], " är avstängda."],
-  "b614bcadc63db44f": [
-    "Inte autentiserad på den här servern. Logga in med verktyget ",
-    ["tool"],
-    " på servervärden eller spara en token här."
-  ],
-  "98ab3de98919a4ea": ["Kunde inte verifiera ", ["provider"], ". ", ["detail"]],
   "449bdf8b5897d197": [
     [
       "count",
@@ -2894,9 +2881,6 @@
     ["provider"],
     " är inte autentiserad. Öppna inställningarna för versionshantering för hjälp med konfigurationen."
   ],
-  "34edf13e0fbde802": "Ange en projektsökväg.",
-  "4959f93cc44b0b17": "Sökvägar i Windows-stil stöds bara i Windows-miljöer.",
-  "f1d1686e9329c118": "Relativa sökvägar kräver ett aktivt projekt i den här miljön.",
   "52e0f2acd8eefc92": "Bifogad bild",
   "a9406cb603a18154": "Bifogade bilder",
   "d18a37db2d462005": ["Fil: ", ["name"]],
@@ -2965,7 +2949,6 @@
   "95690dfe04bff138": ["Reläet råkade ut för ett internt fel (", ["reason"], ")."],
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
-  "9aaa21da01497d8d": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta T3 Code på den datorn och uppdatera till den senaste versionen för att återansluta.",
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
   "1860144bdea16f13": "Tidsgränsen nåddes vid listning av reläets miljöer.",
@@ -2975,10 +2958,6 @@
   "7237ac10d727f112": "Tidsgränsen nåddes vid borttagning av länk till relämiljö.",
   "6b66574410eb43ef": "Tidsgränsen nåddes för statusbegäran för relämiljö.",
   "35ff303c3f0d69f5": "Tidsgränsen nåddes vid anslutning till relämiljö.",
-  "8d57196a7854d2e7": "Tidsgränsen nåddes vid registrering av mobil enhet hos reläet.",
-  "fb761922741fe1c4": "Tidsgränsen nåddes vid avregistrering av mobil enhet hos reläet.",
-  "3f2f592f75954336": "Tidsgränsen nåddes vid registrering av liveaktivitet hos reläet.",
-  "0cf612f686bb2491": "Tidsgränsen nåddes för reläets ögonblicksbild av agentaktivitet.",
   "aac81e62cf8cd19b": "Tidsgränsen nåddes vid uppslag av T3 Chat-länk hos reläet.",
   "fd16edb8e14be650": "Tidsgränsen nåddes för begäran om T3 Chat-länk hos reläet.",
   "3757a7e7e6614061": "Tidsgränsen nåddes vid borttagning av T3 Chat-länk hos reläet.",
@@ -3002,14 +2981,6 @@
   "43a4f3d9d06615c9": "Kunde inte hämta relämiljöns status:",
   "80b2d0995e0674a7": "Kunde inte ansluta relämiljön.",
   "8a24ec2ea7eeb8de": "Kunde inte ansluta relämiljön:",
-  "ea43bceb3c7ca3df": "Kunde inte registrera mobil enhet hos reläet.",
-  "4484635e6409b504": "Kunde inte registrera mobil enhet hos reläet:",
-  "a69a73702723349c": "Kunde inte avregistrera mobil enhet hos reläet.",
-  "a375aa781a25da80": "Kunde inte avregistrera mobil enhet hos reläet:",
-  "0252b24c45880c93": "Kunde inte registrera liveaktivitet hos reläet.",
-  "ec24a20f52d9a3a9": "Kunde inte registrera liveaktivitet hos reläet:",
-  "3b970dd08cd01ad7": "Kunde inte läsa reläets ögonblicksbild av agentaktivitet.",
-  "07e22f29bc10acdc": "Kunde inte läsa reläets ögonblicksbild av agentaktivitet:",
   "63e5559bcec057a3": "Kunde inte läsa länkat T3 Chat-konto.",
   "023665709a4a8cce": "Kunde inte läsa länkat T3 Chat-konto:",
   "95d4efeeb910db27": "Kunde inte starta länkning av T3 Chat.",
@@ -3032,8 +3003,6 @@
   "90eecee7de5a621f": "Logga in på T3 Connect innan du länkar T3 Chat.",
   "165d0f587b040a74": "Logga in på T3 Connect innan du tar bort länken till T3 Chat.",
   "92ec6fee3f2afee1": "Logga in på T3 Connect innan du lägger till eller avvisar en dator.",
-  "4ab74e5b04bcbbdb": "Logga in på T3 Connect innan du läser in reläets data.",
-  "f50c2c167df8c59e": "Kunde inte läsa in data från T3 Connect.",
   "3d04fa76db44a4c8": ["Den här anslutningen kräver ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " är inte ansluten."],
   "0521142bfed308ba": [
@@ -3078,25 +3047,6 @@
     ]
   ],
   "5906e2d9c2a37c35": ["”", ["name"], "” överskrider gränsen på ", ["size"], " för bilagor."],
-  "2cab5cc58b8bf952": "Versionerna av enhetsverktygen har inte kontrollerats.",
-  "faf9a54c3da0cfa0": "Enhetshubb",
-  "dd60f32ec278b01d": "Agentverktyg",
-  "59d37f458cb2ba37": "inga",
-  "6953d289ea04ff15": [
-    ["name"],
-    ": installerad ",
-    ["installed"],
-    "; krävs ",
-    ["required"],
-    "; körs ",
-    ["running"],
-    "."
-  ],
-  "ad0ab5d36745a22b": [["name"], ": installerad ", ["installed"], "; krävs ", ["required"], "."],
-  "805d4132c9755233": "Versionerna har inte kontrollerats. Återanslut värden och kontrollera versionerna.",
-  "ee8f10f9673d9aa2": "Uppdatering väntar. Nödvändiga verktyg installeras automatiskt nästa gång de används. Värden behöver nätverksåtkomst; en äldre installation används inte som reserv.",
-  "97ecf466ac79272d": "Nödvändiga verktyg installeras automatiskt när de behövs. Att kontrollera versioner installerar eller startar ingenting.",
-  "6f99299bcc321604": "Den här miljöns T3-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
   "eb6ece736b73c30b": "Ingen DPoP-signerare finns för att auktorisera miljöbegäran.",
   "1cc3606699b32265": "Kunde inte skapa auktoriseringsbeviset för miljöbegäran.",
   "80f2e896f90df81a": "Miljön är inte ansluten.",
@@ -3105,9 +3055,6 @@
   "a38602a0ece3f34d": "Miljön avvisade den förnyade sessionsauktoriseringen.",
   "83297c79d5753217": "Den här miljön är inte ansluten.",
   "e97081b544864b59": "Committa",
-  "e7b903477a595cf7": "Pusha",
-  "f6a09d428343a9b9": ["Visa ", ["shortLabel"]],
-  "2143520ca11ac13e": ["Skapa ", ["shortLabel"]],
   "cdaf8495788f5c45": "Git-åtgärd pågår.",
   "0b2a63f4f56a2294": "Git-status är inte tillgänglig.",
   "09afcdf63ff36582": [
@@ -3128,6 +3075,8 @@
   ],
   "c8d546b7a4352f76": "Committa och pusha",
   "8606cf0257c46069": ["Committa, pusha och ", ["shortLabel"]],
+  "f6a09d428343a9b9": ["Visa ", ["shortLabel"]],
+  "e7b903477a595cf7": "Pusha",
   "f6aa056be674d440": [
     [
       "kind",
@@ -3149,145 +3098,8 @@
   "1c62465168172651": "Synka gren",
   "a4cec41b7334e4c0": "Grenen har divergerat från upstream. Rebasa/merga först.",
   "ffc50cdf55ade72c": "Pulla",
+  "2143520ca11ac13e": ["Skapa ", ["shortLabel"]],
   "773c05ddfc6e1fd3": "Grenen är uppdaterad. Ingen åtgärd behövs.",
-  "4ff099da295322ea": "Worktree är ren. Gör ändringar innan du committar.",
-  "3185100fcff5e9b5": "Commit är inte tillgängligt just nu.",
-  "208b09bf47d09af2": "Frånkopplat HEAD: checka ut en gren innan du pushar.",
-  "4c0ada2e443d6ec8": "Committa eller stasha lokala ändringar innan du pushar.",
-  "967be4590b4e8cee": "Grenen ligger efter upstream. Pulla/rebasa innan du pushar.",
-  "2f6451d740159f3f": "Lägg till en ”origin”-remote innan du pushar.",
-  "ab6c5c4ec7614435": "Push är inte tillgängligt just nu.",
-  "e0080dcb2944e8cd": ["Visa ", ["shortLabel"], " är inte tillgängligt just nu."],
-  "c078adba3169f37a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Frånkopplat HEAD: checka ut en gren innan du skapar en ändringsbegäran.",
-        "mr": "Frånkopplat HEAD: checka ut en gren innan du skapar en MR.",
-        "other": ["Frånkopplat HEAD: checka ut en gren innan du skapar ", ["changeRequest"], "."],
-        "pr": "Frånkopplat HEAD: checka ut en gren innan du skapar en PR."
-      }
-    ]
-  ],
-  "4fd533f92a56594a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Lägg till en fjärr som heter ”origin” innan du skapar en ändringsbegäran.",
-        "mr": "Lägg till en fjärr som heter ”origin” innan du skapar en MR.",
-        "other": ["Lägg till en fjärr som heter ”origin” innan du skapar ", ["changeRequest"], "."],
-        "pr": "Lägg till en fjärr som heter ”origin” innan du skapar en PR."
-      }
-    ]
-  ],
-  "9e63c7a3ca9ae59d": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Inga lokala commits att ta med i en ändringsbegäran.",
-        "mr": "Inga lokala commits att ta med i en MR.",
-        "other": ["Inga lokala commits att ta med i ", ["changeRequest"], "."],
-        "pr": "Inga lokala commits att ta med i en PR."
-      }
-    ]
-  ],
-  "4fcad24f8b86e331": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en ändringsbegäran.",
-        "mr": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en MR.",
-        "other": [
-          "Grenen ligger efter upstream. Gör pull/rebase innan du skapar ",
-          ["changeRequest"],
-          "."
-        ],
-        "pr": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en PR."
-      }
-    ]
-  ],
-  "c81b5fc1ee2bc0e6": ["Skapa ", ["shortLabel"], " är inte tillgängligt just nu."],
-  "bc98e8d56c68de29": "Committa och pusha till standardgrenen?",
-  "7421576012c25066": [
-    "Den här åtgärden committar och pushar ändringar på ”",
-    ["branch"],
-    "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-  ],
-  "cf48122cc0de72b7": ["Committa och pusha till ", ["branch"]],
-  "c6a62a801b7b9054": "Pusha till standardgrenen?",
-  "01717a8c21b9b8f8": [
-    "Den här åtgärden pushar lokala commits på ”",
-    ["branch"],
-    "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-  ],
-  "3e12875cfcd4c782": ["Pusha till ", ["branch"]],
-  "f4f6ceda3c10578f": ["Committa, pusha och skapa ", ["shortLabel"], " från standardgrenen?"],
-  "4680723b6d1db669": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Den här åtgärden committar, pushar och skapar en ändringsbegäran på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "mr": [
-          "Den här åtgärden committar, pushar och skapar en MR på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "other": [
-          "Den här åtgärden committar, pushar och skapar ",
-          ["changeRequest"],
-          " på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "pr": [
-          "Den här åtgärden committar, pushar och skapar en PR på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ]
-      }
-    ]
-  ],
-  "736e4e2ee18a6b47": ["Committa, pusha och skapa ", ["shortLabel"]],
-  "5fa8f1eec56e4cc5": ["Pusha och skapa ", ["shortLabel"], " från standardgrenen?"],
-  "6d3dd673a2fcb218": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Den här åtgärden pushar lokala commits och skapar en ändringsbegäran på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "mr": [
-          "Den här åtgärden pushar lokala commits och skapar en MR på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "other": [
-          "Den här åtgärden pushar lokala commits och skapar ",
-          ["changeRequest"],
-          " på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "pr": [
-          "Den här åtgärden pushar lokala commits och skapar en PR på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ]
-      }
-    ]
-  ],
   "12ebc88b678d7a97": "Det går inte att bläddra bland ärenden för den här värden än.",
   "bee6095ec0820dd2": "Inte ansluten. Lägg till din personliga API-nyckel för att lista dess ärenden.",
   "6c9e9697e0097edd": "Inte ansluten. Lägg till din API-token för att lista dess ärenden.",
@@ -3576,15 +3388,6 @@
   "be0b1613de92e6ea": [["count"], " min"],
   "2623428ac6566efa": [["count"], " h"],
   "0494da6b334ce1dc": [["count"], " d"],
-  "41c31c6ea26aba37": "Organisera",
-  "cdba86ce40c29852": "Lämna över",
-  "99176868269d7231": "Mer",
-  "768276567a03861e": "Markera som klar",
-  "9d8419ae066f8832": "Ändra ordning",
-  "a0e3354bdf2fe7d5": "Fäst",
-  "08a29ac62ed7b44d": "Lossa",
-  "912fa18b4e5bb780": "Markera som ej klar",
-  "1fd83569bffef27c": "Avsluta snooze",
   "0311ad49db915a1c": "Repon",
   "ffb70d35dc17a8fa": "Välj repon",
   "3b547051bce84063": "Inga repon",
@@ -3766,9 +3569,6 @@
   "991b6ef93df44316": "Sessionshistorik",
   "ffe2543835965fb9": ["Uppdaterar ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Uppdaterar ", ["count"], " leverantörer…"],
-  "c0c720add533e30c": "Uppdaterar…",
-  "8f1d27e2eb919df2": ["Uppdaterar ", ["environment"], "…"],
-  "08450a53b35a1bec": ["Uppdaterar ", ["count"], " miljöer…"],
   "e47bff1f4fec4e62": ["Versionshanteringsåtgärden ”", ["operation"], "” är inte tillgänglig."],
   "a901983e4e48c1a4": [
     "Versionshanteringsåtgärden ”",
@@ -3790,34 +3590,6 @@
   "db435cff553147fd": "Kör versionshanteringsåtgärd",
   "958ec4f90d68fdc9": "Versionshanteringsåtgärden misslyckades.",
   "826ca2fdfddfd546": ["Kör ", ["hook"], "..."],
-  "710b4429b8e77959": "Du är offline",
-  "73ae933280f91012": "Synkroniserar trådar...",
-  "4b1d10bc052bf149": "Läser in trådar...",
-  "b657e8b493467eb8": ["Återansluter till ", ["environment"]],
-  "d4efac8239be04b7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Återansluter ", ["count"], " miljö"],
-        "other": ["Återansluter ", ["count"], " miljöer"]
-      }
-    ]
-  ],
-  "db330a304b3c7a17": "Inte ansluten",
-  "5bd53cc3c8ecec50": "Läser in miljöer",
-  "06a6837ef2355d03": "Kontrollerar sparade miljöer på den här enheten.",
-  "476fd625ccf17b09": "Inga miljöer anslutna",
-  "e5739bec88e46560": "Lägg till en miljö för att läsa in projekt och starta kodsessioner.",
-  "b0a2aea74890dbd9": "Miljön är inte tillgänglig",
-  "a1b1ad7638c27b05": "Den sparade miljön är offline. Kontrollera URL:en eller starta miljön och försök sedan igen.",
-  "4232ec1946495fe2": "Läser in trådar",
-  "45309e4e87cd56db": "Ansluter till miljön",
-  "552e6bb504844616": "Läser in projekt och trådar från den sparade miljön.",
-  "78ae0b1006dcefe8": "Inga projekt hittades",
-  "f5fc4bc69775b43d": "Den anslutna miljön rapporterade inga projekt.",
-  "2451a27fb2dd15e8": "Inga trådar än",
-  "7c2012f984145017": "Skapa en uppgift för att starta en ny kodkörning i ett av dina anslutna projekt.",
   "693b52d94887fcc3": "Mikrofonåtkomst krävs för röstinmatning. Tillåt åtkomst i webbläsarens eller systemets inställningar och försök igen.",
   "32797e6594b78e39": "Rösttranskriberingen håller fortfarande på att slutföras. Försök igen snart.",
   "e0296e22375fb2af": "Rösttranskribering är inte tillgänglig för det här språket.",
@@ -6525,6 +6297,7 @@
   "65c0e1f3e7dcdb5e": ["Klona ", ["source"], " ", ["hint"]],
   "7de91e99c8908488": "Öppna Inställningar -> Versionshantering och ärenden för att konfigurera den här leverantören.",
   "98192642bb3e48bc": "Källor",
+  "b0a2aea74890dbd9": "Miljön är inte tillgänglig",
   "caa7eab3d2b45bf3": [["environment"], " är inte ansluten."],
   "8f9283941fb0dbdb": "Den valda miljön är inte ansluten.",
   "5fc39e81d8249875": "Miljöer",
@@ -6852,7 +6625,12 @@
       }
     ]
   ],
+  "4ff099da295322ea": "Worktree är ren. Gör ändringar innan du committar.",
+  "3185100fcff5e9b5": "Commit är inte tillgängligt just nu.",
   "fc9af00a3347422a": "Frånkopplat HEAD: checka ut en gren innan du pushar.",
+  "967be4590b4e8cee": "Grenen ligger efter upstream. Pulla/rebasa innan du pushar.",
+  "2f6451d740159f3f": "Lägg till en ”origin”-remote innan du pushar.",
+  "ab6c5c4ec7614435": "Push är inte tillgängligt just nu.",
   "0e4a55bdfb0b9fb0": [
     "Frånkopplat HEAD: checka ut en gren innan du skapar en ",
     [
@@ -6964,12 +6742,14 @@
     ["branch"],
     "”. Du kan fortsätta på den här ref:en eller skapa en funktions-ref och köra samma åtgärd där."
   ],
+  "cf48122cc0de72b7": ["Committa och pusha till ", ["branch"]],
   "5f4980dd0a7a9aaf": "Pusha till standard-ref?",
   "732da04597899d56": [
     "Den här åtgärden pushar lokala commits på ”",
     ["branch"],
     "”. Du kan fortsätta på den här ref:en eller skapa en funktions-ref och köra samma åtgärd där."
   ],
+  "3e12875cfcd4c782": ["Pusha till ", ["branch"]],
   "50530ad975161ce8": [
     "Committa, pusha och skapa ",
     [
@@ -7172,23 +6952,6 @@
   "99020a2649fd8ba8": "Ge oss en stjärna på GitHub och berätta det!",
   "0bd1b8f50cb4b363": "Stjärnmärk på GitHub",
   "a9c009ddc444e832": "Stäng",
-  "0e79b7a6508a6286": "Sedan",
-  "363b9991fa23d36b": [
-    "Hoppa över installationen om du redan har ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "t3"
-    },
-    ". Om",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": "t3"
-    },
-    " inte hittas efter installationen, lägg till mappen som installationsprogrammet anger i din PATH."
-  ],
   "ba27e7c4e7a7e907": "Det gick inte att öppna filen med kortkommandon",
   "36c667ef3056f8c7": "Okänt fel när filen öppnades.",
   "72a2da9567734e5e": [
@@ -8793,6 +8556,7 @@
   "a00152beb1dfb9b0": "Bildtypen stöds inte",
   "945fc37af717d8d2": "Originalfilen är inte längre tillgänglig",
   "9b2c37550a7641c3": "Uppladdningen kunde inte starta",
+  "db330a304b3c7a17": "Inte ansluten",
   "387850e113c7c8fc": [["reason"]],
   "aa7388bbde62cd14": "Den uppladdade bilagan kunde inte verifieras. Bifoga filen igen.",
   "62fa1bcd43970758": "Den uppladdade bilagan har gått ut. Ta bort den och bifoga den igen.",
@@ -11621,6 +11385,7 @@
   "97a0918368637d1a": "Android SDK är tillgängligt.",
   "aa08d60db30c1d73": "Konfigurera enheter",
   "66dffd5ccc368fb8": "Granska vad som körs i den här miljön innan du använder simulatorer och emulatorer.",
+  "faf9a54c3da0cfa0": "Enhetshubb",
   "8c17dca2ebf5a65a": "Simulatorer",
   "fe07417ad744e88c": "Agentåtkomst",
   "aef0117743a4cfda": "Aktivera enhetshubben",
@@ -11628,6 +11393,7 @@
   "bb13948928f4ce11": "Installerar…",
   "f2a8281b4b9a0ea7": "Installerar enhetshubben…",
   "6167b12a3a0fa3de": "Startar enhetshubben…",
+  "c0c720add533e30c": "Uppdaterar…",
   "ddca2d2d63ab2f5e": "Uppdaterar enhetshubben…",
   "c56f3a08b145b57d": "Enhetshubben är redo.",
   "991c8c9cf2049469": "Installerar agentverktyg…",
@@ -15224,9 +14990,6 @@
   "cd904b1454c70227": "Den här klienten kan ändra vem som får utfärda parkopplingsuppgifter.",
   "83415d81aad5dbb9": "Skapar…",
   "ec5e89ce54bc1048": "Skapa länk",
-  "d15bc134303f23f2": "Standard",
-  "814f90c6276141ed": "Konfigurera",
-  "deac3ea8d60804a3": "Inaktivera",
   "568aae4a722512f5": "Beviljade omfång",
   "95e792b0c8b0121a": "Skapa en ny länk att dela från den här klienten.",
   "c70997735272aa6c": "Kopiera token och parkoppla från en annan klient med den här backendens nåbara värd.",
@@ -15244,9 +15007,6 @@
   "e9b142be5c4b1e9a": "Välj minst en behörighet.",
   "3ac47fc45cfe7327": "Den här klienten kan skapa eller återkalla åtkomst för andra enheter.",
   "d7b3a54919b1e460": "Inga parkopplingslänkar eller klientsessioner.",
-  "cbff27b770de81c2": "Konfiguration krävs",
-  "1c5879d287821457": "Ange som standard",
-  "4082cde5252183e6": "Nås på",
   "61918b75e76d6335": "Balanserad",
   "60be730d7d5032dc": "Prestanda",
   "1cf82eac83527dee": "Batterisparläge",
@@ -15704,33 +15464,10 @@
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
   "ad6392ce4488c5dc": "Använd befintligt CLI",
-  "4de11659532e840c": "Misslyckades",
-  "1bd6cbce8aeaade3": "Inte kontrollerad",
-  "7c40c7c6662797ee": "Urklipps-API:t är inte tillgängligt vid kopiering av anslutningsdiagnostiken.",
-  "933e1fd1e99baa07": "Kunde inte kopiera anslutningsdiagnostiken till urklipp.",
-  "60c0e3f0470094ed": "försöker igen",
-  "74b46fd56ceaa769": ["försöker igen om ", ["seconds"], " s"],
-  "4187799b9263e070": "Kunde inte kopiera diagnostiken",
-  "9c298fe9d4700ca6": [
-    "försök ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "30da3cd3e5597bc9": "Vad du kan prova",
-  "23f769dd2971059d": "Försök igen nu",
-  "0d67a123a8dd869d": "Kopiera diagnostik",
-  "6d8afa770f773281": "Lägg till direkt rutt",
   "7435b85fbb6eabfe": ["Laddar ned uppdateringen ", ["version"]],
   "ebe3d7c09c1fc470": ["Uppdateringen ", ["version"], " har laddats ned"],
   "44493efcb69fb407": ["Uppdateringen ", ["version"], " är tillgänglig"],
   "bc180ba81f137d59": "Uppdatering tillgänglig",
-  "9cbd84a5ede57a8d": "SSH-värd eller alias krävs.",
-  "f3e39020b6a86231": "SSH-porten måste vara mellan 1 och 65535.",
-  "55db22de95835682": "Ange en backend-värd.",
-  "c6acf88eaa6bb6a3": "Ange en parkopplingskod.",
-  "52d8d9d6e2c07f51": "Det gick inte att ansluta SSH-värden.",
   "760cd2da38226a41": [
     [
       "count",
@@ -15756,8 +15493,6 @@
   "bcc6fe6a75afe4c6": "Enheter på ditt privata nätverk",
   "ceeec3aac269c31b": "Kan nås från var som helst",
   "318e47cb88f2b022": "Klienter på den här datorn",
-  "4e8cd5d0917d4178": "den här enheten",
-  "3285a72e3c54dfb1": "Okänd enhet",
   "013949ad896e32ac": "Det gick inte att återkalla parkopplingslänken.",
   "dff23614ef9faa84": "Kunde inte återkalla parkopplingslänken",
   "c0141018210d6de2": "Det gick inte att återkalla klientåtkomsten.",
@@ -16232,6 +15967,7 @@
   "8911e269f60273b8": "Letar efter webbläsare…",
   "31188371d185c25a": "Inga webbläsare som stöds hittades",
   "c34451bfdacbb0a5": "Anslut till en miljö för att importera cookies",
+  "1c5879d287821457": "Ange som standard",
   "c7bc4b65e857c63e": "Rensa cookies och cache",
   "78dd698804a59bd5": "Ta bort profil och data",
   "17167cfc58aefeb5": [
@@ -16567,10 +16303,6 @@
   "0be6b2546df12f66": "Stoppa",
   "7dbd7e8943e8931f": "Öppnar mikrofonen…",
   "efa31f38b611e912": "Kunde inte spela upp inspelningen. Försök spela in igen.",
-  "5e863511e8af63b1": "iPhone och iPad",
-  "9c44d877725e13a7": "Anslut till din server från din telefon eller surfplatta.",
-  "a70037f5ab490816": ["Länk till ", ["store"]],
-  "cdcdc54a444a3636": "Skanna med telefonens kamera.",
   "4d8e39af5dac3ee2": "Alla språk",
   "a08041ce01ad26cd": "Sök modeller",
   "09239b357ef4f844": ["Filtrera efter språk: ", ["languagesLabel"]],
@@ -18108,7 +17840,7 @@
     ["organization"],
     ". Vissa inställningar och funktioner följer dess policy."
   ],
-  "f21837892a7c1322": "Se dina agenter, importera projekt och konfigurera din telefon.",
+  "797e1de9bb2deae5": "Se dina agenter och importera projekt.",
   "4caaafb5bd6e5556": "Juridiskt",
   "3f03f3e80b3c8c28": "Hur vi hanterar dina data, inklusive de pseudonyma produktanvändningsdata som T3 Code samlar in.",
   "839480a750be0623": ["Hur vi hanterar dina data. ", ["telemetryOff"]],
@@ -18765,6 +18497,7 @@
   "795283fe03fcfac4": "Når repon i konton och organisationer som har installerat appen.",
   "834dced9a4651f60": "Installera i en organisation",
   "d15cc7522e8d9637": "Hantera på GitHub",
+  "ba513bd51a61d626": "Autentiserad",
   "70a1cf200c5e035f": "Inte autentiserad",
   "4a9aafccd5a90045": "Status okänd",
   "00d2c8feec6306fc": ["Växla detaljer för ", ["label"]],
@@ -19113,6 +18846,7 @@
   "a6fb4a7a5e002875": "Angiven av miljön",
   "f0381bc9a7b934d9": "Angiven av skrivbordsappen",
   "af08214326726066": "Av",
+  "1bd6cbce8aeaade3": "Inte kontrollerad",
   "c27287920a7628e6": ["Ansluten · ", ["ms"], " ms"],
   "a93110dedc086b1c": ["Avvisad · HTTP ", ["status"]],
   "1471c1a627424816": "Tidsgränsen överskreds",
@@ -20062,8 +19796,6 @@
   "44d8a71d6a8af6ff": "versionskanal stabil latest nightly förhandsversion",
   "57e546f4a6e5972e": "Kommandot t3",
   "53950e7deed2d40e": "cli terminal skal sökväg installera kommandorad",
-  "91b2507cf21becbe": "Mobilapp",
-  "9fd00997254ee3c0": "telefon surfplatta iPhone iPad iOS Android App Store Google Play QR",
   "85f5f7c3376675f8": "Välkomstsida",
   "52cc0414cbdbfbcf": "introduktion konfiguration första start kom igång agenter importera projekt",
   "c3bdc69d53bbc007": "Integritetspolicy",
