@@ -35,12 +35,12 @@ Ohm gives the coding agents installed on your computer one interface for threads
 - [Install Ohm](./install.md) — Desktop app, `ohm` CLI, and agent setup.
 - [Welcome page](./welcome-page.md) — First-run agent setup.
 - [FAQ](./faq.md) — Common questions on pricing, subscriptions, privacy, limits, and troubleshooting.
-- [Threads from older T3 Code versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
+- [Threads from older Ohm versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
 
 ### Everyday workflow
 
 - [Working with threads](./thread-sidebar.md) — Starting threads, scratch threads, pinning, settling, snoozing, archiving, and side chats.
-- [Messages and context](./composer.md) — Composer formatting, attachments, queueing/steering, `@` threads/models, `#` PRs, `/goal`, stash, and rewind.
+- [Messages and context](./composer.md) — Composer formatting, attachments, queueing/steering, `@` threads/models, `#` PRs, stash, and rewind.
 - [Permission modes](./permission-modes.md) — Supervised, Auto-accept edits, Auto, Full access, push-hook prompts, and provider differences.
 - [Diffs and workspace files](./diffs.md) — Turn diffs, branch comparisons, commits view, file editor, and inline review comments.
 - [Source control](./source-control.md) — GitHub, GitHub Enterprise, Bitbucket Cloud and Data Center, PR review guides, stacks, and PR watching.
@@ -93,6 +93,5 @@ Ohm gives the coding agents installed on your computer one interface for threads
 - [Maintenance, power, and diagnostics](./diagnostics.md) — Background activity profiles, keep awake, Diagnostics UI, and `ohm trace`.
 - [CLI reference (`ohm`)](./cli.md) — Complete overview of `ohm` subcommands.
 - [Data egress](./data-egress.md) — Every host Ohm can contact, and the allowlist settings.
-- [Triage an issue](./triage.md) — Letting an agent investigate an Ohm bug and draft an issue.
 - [Managed policy](./managed-policy.md) — Machine-wide enterprise configuration via JSON, macOS profiles, and Windows GPO/registry.
 - [Open source licenses](./open-source-licenses.md) — Viewing third-party license notices in the app.

@@ -48,20 +48,20 @@ Shortcuts while a turn is running:
 
 - **Edit most recently queued message**: `Option+Up` (macOS) or `Alt+Up` (Windows/Linux) at the start of the composer (`thread.editQueuedMessage`).
 
-Slash commands (such as `/compact` or `/context`) wait for the current turn to finish rather than steering into it. [Goal](#goals) commands are the exception.
+Slash commands (such as `/compact` or `/context`) wait for the current turn to finish rather than steering into it.
 
 ## Custom models and defaults
 
-- **Remembered defaults**: T3 Code remembers your last provider, model, and options for new threads. A project's configured model overrides this. Leaving reasoning level or service tier unset uses the provider's default.
-- **Custom models**: Add unlisted models in **Settings → Providers → Models** (web and desktop; not supported for Antigravity, which uses its account catalog).
+- **Remembered defaults**: Ohm remembers your last provider, model, and options for new threads. A project's configured model overrides this. Leaving reasoning level or service tier unset uses the provider's default.
+- **Custom models**: Add unlisted models in **Settings → Providers → Models** (web and desktop).
 - **Rename a built-in model across all clients**: Add an entry in the server's `userdata/settings.json`:
 
 ```json
 {
   "providerInstances": {
-    "codex": {
-      "driver": "codex",
-      "config": { "customModels": [{ "slug": "gpt-5.5", "name": "Team GPT" }] }
+    "amp": {
+      "driver": "amp",
+      "config": { "customModels": [{ "slug": "model-slug", "name": "Team model" }] }
     }
   }
 }
@@ -79,11 +79,9 @@ On web and desktop, press `ArrowUp` in an empty composer to recall earlier promp
 
 ## Suggested next prompt
 
-After a Claude or Codex turn completes, the empty composer shows a predicted next message (tab complete). This is on by default. Turn it off in **Settings → Threads → Suggest next prompt** (web and desktop). Each environment keeps its own setting.
+After a turn completes, the empty composer shows a predicted next message (tab complete). This is on by default. Turn it off in **Settings → Threads → Suggest next prompt** (web and desktop). Each environment keeps its own setting.
 
 - Press `Tab` or `Right Arrow` to accept or `Escape` to dismiss.
-- Each suggestion uses one cached request against your plan's usage. Claude skips suggestions on the first turn and near usage limits.
-- Codex requires CLI version 0.165+ (update in **Settings → Providers**). Open Claude threads pick up the setting after restarting.
 
 ## Edit an earlier prompt
 
@@ -124,7 +122,7 @@ through your selected environment and use API billing. They share the API keys s
 voice, then use the preview to try it. For OpenRouter, you can choose **Sign in with OpenRouter**
 instead of pasting a key: OpenRouter creates a key for your environment after you approve it. If
 your environment isn't reachable over HTTPS or on this computer, OpenRouter shows a code to paste
-back into T3 Code instead.
+back into Ohm instead.
 
 **Local model** reads replies on your selected environment, so the text never leaves it.
 Download a model once from the same settings page, where you can search models and filter them by
@@ -159,20 +157,11 @@ If you stop the agent or the server restarts, queued messages pause in order. Cl
 Type `/` for commands or `$` for skills from the selected environment and provider.
 
 - Skills also appear in the `/` menu unless you disable **Settings → Chat → Show skills in slash menu** (under Advanced).
-- Provider commands must start the message; T3 Code commands (like `/model`) and `$` skills work on any line.
+- Provider commands must start the message; Ohm commands (like `/model`) and `$` skills work on any line.
 - `/compact` reduces context usage when supported by the provider.
 - `/clear` starts a fresh provider session in the same thread (earlier messages and diffs stay visible above a **New session** divider).
 - After adding or changing skills, plugins, or MCP servers, run **Restart agent session** from the command palette so your next message picks up the new config.
 - Turn on **Settings → Appearance → Thread details → Context window** to view reported context usage.
-
-## Goals
-
-With Codex, Claude, and OpenCode 2.2.5+, send `/goal <criteria>` (for example, `/goal all tests in packages/api pass`) so the agent keeps working across turns until the goal is met.
-
-- `/goal` shows the current goal; `/goal clear` removes it.
-- Codex and OpenCode support `/goal pause` and `/goal resume` (stopping pauses the goal).
-- On Claude, stopping ends the current turn but keeps the goal active for your next message.
-- Sending a new goal or `/goal resume` while working interrupts the current turn unless queued; `/goal clear` and `/goal pause` interrupt only when the agent is actively working on the goal.
 
 ## Context in your message
 
@@ -181,14 +170,14 @@ Attached context—files, terminal excerpts, diff/file review comments, preview 
 - **Pull requests (`#`)**: On web and desktop, type `#` to browse recent PRs in the current repository (linked PRs appear first), type digits to match by number, or type a word to search by text.
 - **Threads (`@`)**: Type `@` and part of a thread title to reference a thread on the same server (or on a linked machine when Linked environments is enabled). You can also drag threads from the sidebar onto the composer, or paste a copied thread link. The prompt carries only a reference—the agent reads the thread on demand. Dropping a thread from an unlinked environment attaches a snapshot transcript file instead.
 - **Projects (`@`)**: Type `@` and part of a project name to insert its folder path. Projects on the thread's machine appear with their full paths, even outside the current workspace. This references the project folder without changing the thread's workspace; the agent's file access permissions still apply.
-- **Models (`@`)**: Type `@` and part of a model or provider name (e.g. `@opus` or `@opus:opencode`) to reference a model in your prompt (such as for delegation) without changing the thread's model.
+- **Models (`@`)**: Type `@` and part of a model or provider name (e.g. `@sonnet`) to reference a model in your prompt (such as for delegation) without changing the thread's model.
 - **Images vs. files**: Images keep a thumbnail shelf above the composer plus optional inline chips; files live only as inline chips (deleting the last chip removes the file).
 
 ## Attached files
 
 Select any file chip in a draft or sent message to preview it (syntax-highlighted code/JSON, rendered/raw Markdown/HTML/CSV/TSV, audio playback, and ZIP folder browsing). Select **Load anyway** when a remote attachment exceeds the preview download limit.
 
-When a preview asks for a file password, enter it and select **Unlock**. T3 Code uses the password on your device. Web and desktop can unlock supported PDF, ZIP, Office, and OpenDocument files. Ebooks protected by DRM need a compatible reader.
+When a preview asks for a file password, enter it and select **Unlock**. Ohm uses the password on your device. Web and desktop can unlock supported PDF, ZIP, Office, and OpenDocument files. Ebooks protected by DRM need a compatible reader.
 
 ## Images and videos in messages
 
@@ -204,4 +193,4 @@ Following an agent's file link to a file outside the workspace opens it read-onl
 
 ## HTML and PDF files in the file viewer
 
-On web and desktop, HTML and PDF files open rendered (HTML previews are sandboxed from your T3 Code session; line-specific HTML links open source view).
+On web and desktop, HTML and PDF files open rendered (HTML previews are sandboxed from your Ohm session; line-specific HTML links open source view).
