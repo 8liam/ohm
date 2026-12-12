@@ -65,17 +65,13 @@ export interface SettingsSearchItem {
   readonly secretProvidersOnly?: boolean;
   /** Shown only where the Labs MCP gateway is on. */
   readonly mcpGatewayOnly?: boolean;
-  readonly cloudOnly?: boolean;
   readonly environmentOnly?: boolean;
   readonly providerSettingsOnly?: boolean;
   readonly localBackendManagementOnly?: boolean;
   readonly localEnvironmentOnly?: boolean;
   readonly primaryEnvironmentOnly?: boolean;
   readonly wslAvailableOnly?: boolean;
-  readonly managedTunnelOnly?: boolean;
-  readonly peerLinksOnly?: boolean;
   readonly fastWorktreeCheckoutOnly?: boolean;
-  readonly agentFeedbackOnly?: boolean;
   readonly textGeneratorsOnly?: boolean;
   readonly secondary?: boolean;
   readonly requiresThreadAutoSettlement?: boolean;
@@ -83,16 +79,12 @@ export interface SettingsSearchItem {
 
 export interface SettingsSearchAvailability {
   readonly localEnvironmentDisabled?: boolean;
-  readonly hasCloudPublicConfig: boolean;
   readonly hasEnvironment: boolean;
   readonly hasProviderSettingsEnvironment: boolean;
   readonly canManageLocalBackend: boolean;
   readonly isWslSettingsRowVisible: boolean;
   readonly hasThreadAutoSettlement: boolean;
-  readonly managedTunnelActive?: boolean;
-  readonly hasPeerLinkHost?: boolean;
   readonly hasFastWorktreeCheckoutEnvironment?: boolean;
-  readonly hasAgentFeedbackEnvironment?: boolean;
   /** An environment without a provider allow-list, which hides text generators. */
   readonly hasTextGeneratorsEnvironment?: boolean;
   readonly hasPrimaryEnvironment?: boolean;
@@ -613,13 +605,6 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
-    id: "guest-links",
-    title: msg("Guest links"),
-    to: "/settings/labs",
-    scope: "environment-defaults",
-    searchTerms: [msg("beta share guest invite link teammate watch t3 connect tunnel")],
-  },
-  {
     id: "workflows-beta",
     title: msg("Workflows"),
     to: "/settings/labs",
@@ -1102,31 +1087,11 @@ const SETTINGS_SEARCH_ITEMS = [
     desktopOnly: true,
   },
   {
-    id: "mobile-app",
-    title: msg("Mobile app"),
-    to: "/settings/about",
-    searchTerms: [msg("phone tablet iPhone iPad iOS Android App Store Google Play QR")],
-  },
-  {
     id: "welcome-page",
     title: msg("Welcome page"),
     to: "/settings/about",
     primaryEnvironmentOnly: true,
     searchTerms: [msg("onboarding setup first run getting started agents import projects")],
-  },
-  {
-    id: "privacy-policy",
-    title: msg("Privacy policy"),
-    to: "/settings/about",
-    searchTerms: [msg("Legal"), msg("telemetry analytics usage data tracking legal opt out")],
-  },
-  {
-    id: "telemetry-export",
-    title: msg("OpenTelemetry export"),
-    to: "/settings/diagnostics",
-    targetId: "telemetry-export",
-    scope: "environment",
-    searchTerms: [msg("OTel OTLP telemetry export endpoints logs traces metrics Grafana")],
   },
   {
     id: "diagnostics",
@@ -1144,16 +1109,6 @@ const SETTINGS_SEARCH_ITEMS = [
       msg("Resource timeline"),
       msg("Live process tree"),
       msg("Instrumented application I/O"),
-    ],
-  },
-  {
-    id: "agent-feedback",
-    title: msg("Agent feedback"),
-    to: "/settings/labs",
-    scope: "environment-defaults",
-    agentFeedbackOnly: true,
-    searchTerms: [
-      msg("report bug problem t3 team send feedback agents tools automatic when i ask"),
     ],
   },
   {
@@ -1536,23 +1491,6 @@ const SETTINGS_SEARCH_ITEMS = [
     desktopOnly: true,
   },
   {
-    id: "network-access",
-    title: msg("Network access"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("expose backend remote pairing local machine interfaces host restart")],
-    localBackendManagementOnly: true,
-  },
-  {
-    id: "tailscale-https",
-    title: msg("Tailscale HTTPS"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("serve magicdns endpoint remote secure network")],
-    desktopOnly: true,
-    localBackendManagementOnly: true,
-  },
-  {
     id: "wsl-backend",
     title: msg("WSL backend"),
     to: "/settings/access",
@@ -1567,52 +1505,12 @@ const SETTINGS_SEARCH_ITEMS = [
     wslAvailableOnly: true,
   },
   {
-    id: "t3-connect",
-    localEnvironmentOnly: true,
-    title: msg("T3 Connect"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("managed tunnel cloud other devices remote tunnels limit t3 chat")],
-    desktopOnly: true,
-    cloudOnly: true,
-  },
-  {
     id: "mcp-url",
     localEnvironmentOnly: true,
     title: msg("MCP URL"),
     to: "/settings/access",
     targetId: "connections-environment",
     searchTerms: [msg("outside agents chatgpt claude codex hosted bot oauth server address copy")],
-  },
-  {
-    id: "connect-device-approval",
-    title: msg("Require approval for new devices"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [
-      msg("t3 connect devices approve deny trust revoke pairing code security account"),
-    ],
-    cloudOnly: true,
-    managedTunnelOnly: true,
-  },
-  {
-    id: "hold-webhooks-while-offline",
-    localEnvironmentOnly: true,
-    title: msg("Hold webhooks while offline"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("webhook automations offline queue mailbox t3 connect")],
-    cloudOnly: true,
-    managedTunnelOnly: true,
-  },
-  {
-    id: "publish-agent-activity",
-    localEnvironmentOnly: true,
-    title: msg("Publish agent activity"),
-    to: "/settings/access",
-    targetId: "connections-environment",
-    searchTerms: [msg("mobile push notifications live activities cloud tunnel")],
-    cloudOnly: true,
   },
   {
     id: "preview-tunnel",
@@ -1634,18 +1532,10 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
-    id: "linked-environments",
-    peerLinksOnly: true,
-    title: msg("Linked environments"),
-    to: "/settings/connections",
-    targetId: "linked-environments",
-    searchTerms: [msg("link peer another machine vps agents work there handoff pairing code")],
-  },
-  {
     id: "remote-environments",
     title: msg("Environments"),
     to: "/settings/connections",
-    searchTerms: [msg("add pair backend host code ssh config agent tunnel saved t3 connect")],
+    searchTerms: [msg("add pair backend host code saved")],
   },
   {
     id: "load-balancing",
@@ -1760,7 +1650,6 @@ export function getSettingsSearchTargetScope(targetId: string) {
         title: item.title,
         scope: item.scope ?? SETTINGS_CATEGORY_SCOPES[item.to],
         ...(item.requiresThreadAutoSettlement ? { requiresThreadAutoSettlement: true } : {}),
-        ...(item.agentFeedbackOnly ? { agentFeedbackOnly: true } : {}),
       }
     : null;
 }
@@ -1841,7 +1730,6 @@ export function filterAvailableSettingsSearchItems(
   const items: ReadonlyArray<SettingsSearchItem> = SETTINGS_SEARCH_ITEMS;
   return items.filter(
     (item) =>
-      (!item.cloudOnly || availability.hasCloudPublicConfig) &&
       (!item.environmentOnly || availability.hasEnvironment) &&
       (!item.providerSettingsOnly || availability.hasProviderSettingsEnvironment) &&
       (!item.localBackendManagementOnly || availability.canManageLocalBackend) &&
@@ -1849,11 +1737,8 @@ export function filterAvailableSettingsSearchItems(
       (!item.primaryEnvironmentOnly || availability.hasPrimaryEnvironment === true) &&
       (!item.wslAvailableOnly || availability.isWslSettingsRowVisible) &&
       (!item.requiresThreadAutoSettlement || availability.hasThreadAutoSettlement) &&
-      (!item.managedTunnelOnly || availability.managedTunnelActive === true) &&
-      (!item.peerLinksOnly || availability.hasPeerLinkHost === true) &&
       (!item.fastWorktreeCheckoutOnly ||
         availability.hasFastWorktreeCheckoutEnvironment === true) &&
-      (!item.agentFeedbackOnly || availability.hasAgentFeedbackEnvironment === true) &&
       (!item.textGeneratorsOnly || availability.hasTextGeneratorsEnvironment === true) &&
       (!item.secretProvidersOnly || availability.hasSecretProvidersEnvironment === true) &&
       (!item.mcpGatewayOnly || availability.hasMcpGatewayEnvironment === true),

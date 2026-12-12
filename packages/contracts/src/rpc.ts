@@ -23,25 +23,6 @@ import {
   McpAppUpdateModelContextInput,
 } from "./mcpApps.ts";
 import {
-  PeerLink,
-  PeerLinkClientPairingInput,
-  PeerLinkLinkPairingInput,
-  PeerLinkClientPairingResult,
-  PeerLinkCreateInput,
-  PeerLinkError,
-  PeerLinkName,
-  PeerLinkRemoveInput,
-  PeerLinkRemoveResult,
-  PeerLinkRequestAnswerInput,
-  PeerLinkRequestError,
-  ThreadHandoffError,
-  PeerLinkSummary,
-  PeerLinkThreadHistoryInput,
-  PeerLinkSubscribeThreadInput,
-  PeerLinkThreadItemInput,
-  PeerLinkThreadReadError,
-} from "./peerLink.ts";
-import {
   ChatGptReconnectProfileInput,
   ChatGptReconnectProfile,
   ChatGptImportProfileInput,
@@ -53,13 +34,11 @@ import * as Rpc from "effect/rpc/Rpc";
 import * as RpcGroup from "effect/rpc/RpcGroup";
 import * as RpcMiddleware from "effect/rpc/RpcMiddleware";
 import {
-  EnvironmentId,
   IsoDateTime,
   NonNegativeInt,
   ProjectId,
   ThreadId,
   TrimmedNonEmptyString,
-  TurnItemId,
 } from "./baseSchemas.ts";
 import { SecretSourceCheckResult } from "./settingsSecretValue.ts";
 import { SecretReference } from "./secretReference.ts";
@@ -244,11 +223,6 @@ import {
   IssueUpdateInput,
   ThreadIssueKey,
 } from "./issue.ts";
-import {
-  GuestShareCreateError,
-  GuestShareCreateInput,
-  GuestShareCreateResult,
-} from "./guestShare.ts";
 import { PullRequestReviewGuideResult } from "./pullRequestReviewGuide.ts";
 import {
   PullRequestActionInput,
@@ -296,11 +270,6 @@ import {
   PullRequestUpdateInput,
 } from "./pullRequest.ts";
 import {
-  RelayClientInstallFailedError,
-  RelayClientInstallProgressEventSchema,
-  RelayClientStatusSchema,
-} from "./relayClient.ts";
-import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationGetWorkflowScriptError,
   OrchestrationV2GetNativeChildWorkError,
@@ -311,8 +280,6 @@ import {
   OrchestrationV2CommandOutputError,
   OrchestrationV2GetThreadProjectionError,
   OrchestrationV2RpcSchemas,
-  OrchestrationV2ThreadHistoryPage,
-  OrchestrationV2ThreadHandoff,
   OrchestrationV2ThreadLaunchError,
 } from "./orchestrationV2.ts";
 import {
@@ -396,11 +363,9 @@ import {
 import {
   ServerConfigStreamEvent,
   DesktopUpdateCommitInput,
-  OtlpEndpointCheckInput,
   ServerPrepareTriageError,
   ServerPrepareTriageInput,
   ServerPrepareTriageResult,
-  OtlpEndpointCheckResult,
   ServerConfig,
   ServerProviderUpdateError,
   ServerProviderUpdateInput,
@@ -640,20 +605,6 @@ export const WS_METHODS = {
   serverGetStorageCleanupReport: "server.getStorageCleanupReport",
   serverGetDatabaseStorage: "server.getDatabaseStorage",
   serverReclaimDatabaseSpace: "server.reclaimDatabaseSpace",
-  peerLinksList: "peerLinks.list",
-  peerLinksNames: "peerLinks.names",
-  threadHandoffOptions: "threadHandoff.options",
-  threadHandoffStart: "threadHandoff.start",
-  threadHandoffCancel: "threadHandoff.cancel",
-  threadHandoffAdopt: "threadHandoff.adopt",
-  peerLinksLink: "peerLinks.link",
-  peerLinksUnlink: "peerLinks.unlink",
-  peerLinksAnswerRequest: "peerLinks.answerRequest",
-  peerLinksSubscribeThread: "peerLinks.subscribeThread",
-  peerLinksThreadHistoryPage: "peerLinks.threadHistoryPage",
-  peerLinksThreadItem: "peerLinks.threadItem",
-  peerLinksPairClient: "peerLinks.pairClient",
-  peerLinksPairLink: "peerLinks.pairLink",
   serverGetSettings: "server.getSettings",
   serverUpdateSettings: "server.updateSettings",
   serverDiscoverSourceControl: "server.discoverSourceControl",
@@ -675,7 +626,6 @@ export const WS_METHODS = {
   serverGetProcessResourceHistory: "server.getProcessResourceHistory",
   serverGetResourceTelemetryHistory: "server.getResourceTelemetryHistory",
   serverRetryResourceTelemetry: "server.retryResourceTelemetry",
-  serverCheckOtlpEndpoint: "server.checkOtlpEndpoint",
   serverListTextGeneratorModels: "server.listTextGeneratorModels",
   serverPrepareTriage: "server.prepareTriage",
   serverSignalProcess: "server.signalProcess",
@@ -702,12 +652,8 @@ export const WS_METHODS = {
   scheduledTasksRotateWebhookToken: "scheduledTasks.rotateWebhookToken",
   secretsAnswerRequest: "secrets.answerRequest",
   agentFeedbackAnswerRequest: "agentFeedback.answerRequest",
-  guestShareCreate: "guestShare.create",
   scheduledTasksListWebhookDeliveries: "scheduledTasks.listWebhookDeliveries",
   scheduledTasksGetWebhookDelivery: "scheduledTasks.getWebhookDelivery",
-
-  cloudGetRelayClientStatus: "cloud.getRelayClientStatus",
-  cloudInstallRelayClient: "cloud.installRelayClient",
 
   pullRequestsList: "pullRequests.list",
   pullRequestsListStats: "pullRequests.listStats",
@@ -1029,128 +975,9 @@ const WsServerGetDatabaseStorageRpc = Rpc.make(WS_METHODS.serverGetDatabaseStora
   error: EnvironmentAuthorizationError,
 });
 
-const ThreadHandoffProjectChoice = Schema.Struct({
-  id: Project.fields.id,
-  title: Project.fields.title,
-  workspaceRoot: Project.fields.workspaceRoot,
-});
-export type ThreadHandoffProjectChoice = typeof ThreadHandoffProjectChoice.Type;
-
-const ThreadHandoffOption = Schema.Struct({
-  environmentId: EnvironmentId,
-  label: Schema.String,
-  projectId: Schema.NullOr(ProjectId),
-  reason: Schema.NullOr(Schema.String),
-  projectSelectionRequired: Schema.optionalKey(Schema.Boolean),
-  projectChoices: Schema.optionalKey(Schema.Array(ThreadHandoffProjectChoice)),
-});
-export type ThreadHandoffOption = typeof ThreadHandoffOption.Type;
-
-const WsThreadHandoffOptionsRpc = Rpc.make(WS_METHODS.threadHandoffOptions, {
-  payload: Schema.Struct({ threadId: ThreadId }),
-  success: Schema.Struct({ options: Schema.Array(ThreadHandoffOption) }),
-  error: Schema.Union([ThreadHandoffError, EnvironmentAuthorizationError]),
-});
-
-const WsThreadHandoffStartRpc = Rpc.make(WS_METHODS.threadHandoffStart, {
-  payload: Schema.Struct({
-    threadId: ThreadId,
-    environmentId: EnvironmentId,
-    projectId: Schema.optional(ProjectId),
-    /** The agent's request this accepts, when the move answers one. */
-    turnItemId: Schema.optional(TurnItemId),
-  }),
-  success: OrchestrationV2ThreadHandoff,
-  error: Schema.Union([ThreadHandoffError, EnvironmentAuthorizationError]),
-});
-
-const WsThreadHandoffCancelRpc = Rpc.make(WS_METHODS.threadHandoffCancel, {
-  /**
-   * With `turnItemId` it declines that request; without, it cancels a move waiting on its turn
-   * or clears a failed one. `handoffId` limits it to that move, so a stale dismiss can't end a
-   * newer one.
-   */
-  payload: Schema.Struct({
-    threadId: ThreadId,
-    turnItemId: Schema.optional(TurnItemId),
-    handoffId: Schema.optional(TrimmedNonEmptyString),
-  }),
-  success: Schema.Struct({}),
-  error: Schema.Union([ThreadHandoffError, EnvironmentAuthorizationError]),
-});
-
-/** Makes a thread that was moved here over a limited link an ordinary thread of this environment. */
-const WsThreadHandoffAdoptRpc = Rpc.make(WS_METHODS.threadHandoffAdopt, {
-  payload: Schema.Struct({ threadId: ThreadId }),
-  success: Schema.Struct({}),
-  error: Schema.Union([ThreadHandoffError, EnvironmentAuthorizationError]),
-});
-
 const WsServerReclaimDatabaseSpaceRpc = Rpc.make(WS_METHODS.serverReclaimDatabaseSpace, {
   payload: Schema.Struct({}),
   error: Schema.Union([DatabaseReclaimError, EnvironmentAuthorizationError]),
-});
-
-const WsPeerLinksListRpc = Rpc.make(WS_METHODS.peerLinksList, {
-  payload: Schema.Struct({}),
-  success: Schema.Struct({ links: Schema.Array(PeerLinkSummary) }),
-  error: Schema.Union([PeerLinkError, EnvironmentAuthorizationError]),
-});
-
-/** The unexpired links' names, readable with thread read access. */
-const WsPeerLinksNamesRpc = Rpc.make(WS_METHODS.peerLinksNames, {
-  payload: Schema.Struct({}),
-  success: Schema.Struct({ links: Schema.Array(PeerLinkName) }),
-  error: Schema.Union([PeerLinkError, EnvironmentAuthorizationError]),
-});
-
-const WsPeerLinksLinkRpc = Rpc.make(WS_METHODS.peerLinksLink, {
-  payload: PeerLinkCreateInput,
-  success: PeerLink,
-  error: Schema.Union([PeerLinkError, EnvironmentAuthorizationError]),
-});
-
-const WsPeerLinksUnlinkRpc = Rpc.make(WS_METHODS.peerLinksUnlink, {
-  payload: PeerLinkRemoveInput,
-  success: PeerLinkRemoveResult,
-  error: Schema.Union([PeerLinkError, EnvironmentAuthorizationError]),
-});
-
-/** A linked environment's thread, as its own thread subscription streams it. */
-const WsPeerLinksSubscribeThreadRpc = Rpc.make(WS_METHODS.peerLinksSubscribeThread, {
-  payload: PeerLinkSubscribeThreadInput,
-  success: OrchestrationV2RpcSchemas.subscribeThread.output,
-  error: Schema.Union([PeerLinkThreadReadError, EnvironmentAuthorizationError]),
-  stream: true,
-});
-
-const WsPeerLinksThreadHistoryPageRpc = Rpc.make(WS_METHODS.peerLinksThreadHistoryPage, {
-  payload: PeerLinkThreadHistoryInput,
-  success: OrchestrationV2ThreadHistoryPage,
-  error: Schema.Union([PeerLinkThreadReadError, EnvironmentAuthorizationError]),
-});
-
-const WsPeerLinksThreadItemRpc = Rpc.make(WS_METHODS.peerLinksThreadItem, {
-  payload: PeerLinkThreadItemInput,
-  success: OrchestrationV2RpcSchemas.getTurnItem.output,
-  error: Schema.Union([PeerLinkThreadReadError, EnvironmentAuthorizationError]),
-});
-
-const WsPeerLinksPairClientRpc = Rpc.make(WS_METHODS.peerLinksPairClient, {
-  payload: PeerLinkClientPairingInput,
-  success: PeerLinkClientPairingResult,
-  error: Schema.Union([PeerLinkError, EnvironmentAuthorizationError]),
-});
-
-const WsPeerLinksPairLinkRpc = Rpc.make(WS_METHODS.peerLinksPairLink, {
-  payload: PeerLinkLinkPairingInput,
-  success: PeerLinkClientPairingResult,
-  error: Schema.Union([PeerLinkError, EnvironmentAuthorizationError]),
-});
-
-const WsPeerLinksAnswerRequestRpc = Rpc.make(WS_METHODS.peerLinksAnswerRequest, {
-  payload: PeerLinkRequestAnswerInput,
-  error: Schema.Union([PeerLinkRequestError, EnvironmentAuthorizationError]),
 });
 
 // No in-tree caller; installed Swift TestFlight builds still request it.
@@ -1296,12 +1123,6 @@ const WsServerRetryResourceTelemetryRpc = Rpc.make(WS_METHODS.serverRetryResourc
   error: EnvironmentAuthorizationError,
 });
 
-const WsServerCheckOtlpEndpointRpc = Rpc.make(WS_METHODS.serverCheckOtlpEndpoint, {
-  payload: OtlpEndpointCheckInput,
-  success: OtlpEndpointCheckResult,
-  error: EnvironmentAuthorizationError,
-});
-
 const WsServerListTextGeneratorModelsRpc = Rpc.make(WS_METHODS.serverListTextGeneratorModels, {
   payload: ListTextGeneratorModelsInput,
   success: ListTextGeneratorModelsResult,
@@ -1330,19 +1151,6 @@ const WsServerSignalProcessRpc = Rpc.make(WS_METHODS.serverSignalProcess, {
   payload: ServerSignalProcessInput,
   success: ServerSignalProcessResult,
   error: EnvironmentAuthorizationError,
-});
-
-const WsCloudGetRelayClientStatusRpc = Rpc.make(WS_METHODS.cloudGetRelayClientStatus, {
-  payload: Schema.Struct({}),
-  success: RelayClientStatusSchema,
-  error: EnvironmentAuthorizationError,
-});
-
-const WsCloudInstallRelayClientRpc = Rpc.make(WS_METHODS.cloudInstallRelayClient, {
-  payload: Schema.Struct({}),
-  success: RelayClientInstallProgressEventSchema,
-  error: Schema.Union([RelayClientInstallFailedError, EnvironmentAuthorizationError]),
-  stream: true,
 });
 
 const WsServerReportClientActivityRpc = Rpc.make(WS_METHODS.serverReportClientActivity, {
@@ -2652,12 +2460,6 @@ const WsScheduledTasksRotateWebhookTokenRpc = Rpc.make(
   },
 );
 
-const WsGuestShareCreateRpc = Rpc.make(WS_METHODS.guestShareCreate, {
-  payload: GuestShareCreateInput,
-  success: GuestShareCreateResult,
-  error: Schema.Union([GuestShareCreateError, EnvironmentAuthorizationError]),
-});
-
 const WsSecretsAnswerRequestRpc = Rpc.make(WS_METHODS.secretsAnswerRequest, {
   payload: SecretRequestAnswerInput,
   error: Schema.Union([SecretRequestError, EnvironmentAuthorizationError]),
@@ -2720,7 +2522,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsIssueTrackersListRpc,
   WsIssueTrackersConnectRpc,
   WsIssueTrackersBindProjectRpc,
-  WsGuestShareCreateRpc,
   WsServerProbeRpc,
   WsServerGetConfigRpc,
   WsServerRefreshProvidersRpc,
@@ -2754,20 +2555,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerGetSettingsRpc,
   WsServerReclaimDatabaseSpaceRpc,
   WsServerUpdateSettingsRpc,
-  WsPeerLinksListRpc,
-  WsPeerLinksNamesRpc,
-  WsThreadHandoffOptionsRpc,
-  WsThreadHandoffStartRpc,
-  WsThreadHandoffCancelRpc,
-  WsThreadHandoffAdoptRpc,
-  WsPeerLinksLinkRpc,
-  WsPeerLinksUnlinkRpc,
-  WsPeerLinksAnswerRequestRpc,
-  WsPeerLinksSubscribeThreadRpc,
-  WsPeerLinksThreadHistoryPageRpc,
-  WsPeerLinksThreadItemRpc,
-  WsPeerLinksPairClientRpc,
-  WsPeerLinksPairLinkRpc,
   WsServerDiscoverSourceControlRpc,
   WsServerCheckSecretSourceRpc,
   WsServerSearchAcpRegistryRpc,
@@ -2788,7 +2575,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsServerGetProcessResourceHistoryRpc,
   WsServerGetResourceTelemetryHistoryRpc,
   WsServerRetryResourceTelemetryRpc,
-  WsServerCheckOtlpEndpointRpc,
   WsServerListTextGeneratorModelsRpc,
   WsServerPrepareTriageRpc,
   WsServerGetUsageSummaryRpc,
@@ -2815,8 +2601,6 @@ export const WsRpcGroup = RpcGroup.make(
   WsScheduledTasksListWebhookDeliveriesRpc,
   WsScheduledTasksGetWebhookDeliveryRpc,
   WsServerReportClientActivityRpc,
-  WsCloudGetRelayClientStatusRpc,
-  WsCloudInstallRelayClientRpc,
   WsPullRequestsListRpc,
   WsPullRequestsListStatsRpc,
   WsPullRequestsFilterOptionsRpc,

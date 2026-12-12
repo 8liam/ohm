@@ -7,7 +7,6 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";
 
-import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";
@@ -96,7 +95,3 @@ function createDesktopNetworkAccessStateAtom(
 export const desktopNetworkAccessStateAtom = createDesktopNetworkAccessStateAtom(
   getDesktopNetworkAccessBridge,
 );
-
-export function refreshDesktopNetworkAccessState(): void {
-  appAtomRegistry.refresh(desktopNetworkAccessStateAtom);
-}

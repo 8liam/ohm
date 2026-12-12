@@ -3,12 +3,7 @@ import {
   type ConnectionRoute,
   type ConnectionTarget,
 } from "@t3tools/client-runtime/connection";
-import {
-  REMOTE_CAPABLE_EDITOR_IDS,
-  type EditorId,
-  type EnvironmentId,
-  type RemoteOpenTarget,
-} from "@t3tools/contracts";
+import { REMOTE_CAPABLE_EDITOR_IDS, type EditorId, type EnvironmentId } from "@t3tools/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";
@@ -22,7 +17,7 @@ import { environmentPresentations } from "~/state/presentation";
 import { hostEnvironmentIdAtom } from "~/state/primaryEnvironment";
 
 export interface RemoteOpenHost {
-  readonly kind: "ssh-alias" | RemoteOpenTarget["kind"];
+  readonly kind: "ssh-alias";
   readonly host: string;
   readonly username?: string;
 }
@@ -68,7 +63,6 @@ export function resolveRemoteOpenState(input: {
   readonly target: ConnectionTarget | null;
   /** The environment's saved routes, preferred route first. */
   readonly routes: ReadonlyArray<ConnectionRoute>;
-  readonly remoteOpenTargets: ReadonlyArray<RemoteOpenTarget> | undefined;
   readonly isDesktopRenderer: boolean;
   readonly hostEnvironmentId: string | null;
 }): RemoteOpenState {
@@ -105,10 +99,6 @@ export function resolveRemoteOpenState(input: {
       },
     };
   }
-  const advertised = input.remoteOpenTargets?.[0];
-  if (advertised !== undefined) {
-    return { mode: "remote-links", host: advertised };
-  }
   return REMOTE_UNAVAILABLE;
 }
 
@@ -134,7 +124,6 @@ const remoteOpenResolutionAtom = Atom.family((environmentId: EnvironmentId) =>
       state: resolveRemoteOpenState({
         target: entry.target,
         routes: connectionRoutes(entry),
-        remoteOpenTargets: presentation?.serverConfig?.remoteOpenTargets,
         isDesktopRenderer: window.desktopBridge !== undefined,
         hostEnvironmentId: get(hostEnvironmentIdAtom),
       }),

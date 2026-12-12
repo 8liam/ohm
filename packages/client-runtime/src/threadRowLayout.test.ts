@@ -2,14 +2,12 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   insertSidebarRowSpacer,
-  MOBILE_DEFAULT_STORED_LAYOUT,
   moveSidebarRowToken,
   resolveSidebarRowLayout,
   setSidebarRowLineKept,
   setSidebarRowTokenForm,
   SIDEBAR_ROW_ITEMS,
   storedSidebarRowLayout,
-  withoutSidebarRowItem,
   type SidebarRowLayout,
 } from "./threadRowLayout.ts";
 
@@ -48,10 +46,7 @@ function random(seed: number) {
   };
 }
 
-describe.each([
-  { name: "web", defaults: undefined },
-  { name: "mobile", defaults: MOBILE_DEFAULT_STORED_LAYOUT },
-])("$name layout edits", ({ defaults }) => {
+describe.each([{ name: "web", defaults: undefined }])("$name layout edits", ({ defaults }) => {
   it("keep every item once, the title visible, and survive a save after any edit sequence", () => {
     const next = random(42);
     const pick = <T>(values: ReadonlyArray<T>) => values[Math.floor(next() * values.length)]!;
@@ -73,7 +68,6 @@ describe.each([
             );
           },
           () => insertSidebarRowSpacer(layout, pick(VISIBLE_LINES), index).layout,
-          () => withoutSidebarRowItem(layout, pick(SIDEBAR_ROW_ITEMS).id),
         ])();
         const tokens = LINES.flatMap((line) => layout[line]);
         const keysAfter = tokens.map((token) => token.key);

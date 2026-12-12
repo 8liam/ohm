@@ -285,26 +285,6 @@ describe("resolveActiveReferenceCopyTarget", () => {
       description: "Side investigation",
       successTitle: "Thread copied",
     });
-
-    expect(
-      resolveActiveReferenceCopyTarget({
-        activeSurface: {
-          id: "linked-thread:env-1:env-2:remote-1",
-          kind: "linked-thread",
-          viaEnvironmentId: envId,
-          environmentId: EnvironmentId.make("env-2"),
-          threadId: ThreadId.make("remote-1"),
-          label: "Remote box",
-          title: "Remote thread",
-        },
-        thread,
-      }),
-    ).toMatchObject({
-      kind: "thread",
-      value: "https://app.t3.codes/threads/env-2/remote-1",
-      description: "Remote thread",
-      successTitle: "Thread copied",
-    });
   });
 
   it("preserves thread and linked PR fallback when the right panel is closed", () => {

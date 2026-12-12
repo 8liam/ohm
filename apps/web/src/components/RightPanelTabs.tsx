@@ -83,7 +83,6 @@ import {
 
 import { isElectron } from "~/env";
 import type { DesktopPreviewOverlay } from "~/previewStateStore";
-import { linkedThreadTitle } from "~/linkedThreadSurface";
 import { isPreviewFileSurface, type RightPanelSurface } from "~/rightPanelStore";
 import { cn } from "~/lib/utils";
 import { issueStatePresentation } from "~/components/issue/issuePresentation";
@@ -111,7 +110,6 @@ import {
 import { useBrowserDefaults } from "~/browser/browserDefaults";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { PanelTabCloseButton } from "~/components/ui/panel-tab-close-button";
-import { faviconUrlForOrigin } from "@t3tools/shared/favicon";
 import { useTheme } from "~/hooks/useTheme";
 import { useDeviceState } from "~/state/device";
 import type { PreviewPanelInlineSize } from "~/hooks/usePreviewPanelInlineSize";
@@ -170,9 +168,7 @@ export interface RightPanelTabsProps {
   onCloseSurface: (surface: RightPanelSurface) => void;
   onCloseSelectedSurfaces: (surfaces: readonly RightPanelSurface[]) => void;
   /** Moves a subagent, side chat or linked thread tab to the main screen. */
-  onOpenInMainView?: (
-    surface: Extract<RightPanelSurface, { kind: "thread" | "linked-thread" }>,
-  ) => void;
+  onOpenInMainView?: (surface: Extract<RightPanelSurface, { kind: "thread" }>) => void;
   onCloseOtherSurfaces: (surface: RightPanelSurface) => void;
   onCloseSurfacesToRight: (surface: RightPanelSurface) => void;
   onCloseAllSurfaces: () => void;
@@ -694,8 +690,6 @@ function surfaceTitle(
       return resolve(msg("Thread"));
     case "workflow-run":
       return surface.title;
-    case "linked-thread":
-      return linkedThreadTitle(surface, resolve(msg`Thread on ${{ label: surface.label }}`));
     case "preview": {
       const snapshot = surface.resourceId ? sessions[surface.resourceId] : null;
       if (!snapshot || snapshot.navStatus._tag === "Idle") return resolve(msg("Browser"));
@@ -709,11 +703,10 @@ function surfaceTitle(
   }
 }
 
-function PreviewFavicon({ capturedUrl, url }: { capturedUrl: string | null; url: string | null }) {
-  const publicProviderUrl = faviconUrlForOrigin(url, 32);
+function PreviewFavicon({ capturedUrl }: { capturedUrl: string | null }) {
   return (
     <FaviconImage
-      sources={[capturedUrl, publicProviderUrl]}
+      sources={[capturedUrl]}
       fallback={<Globe2 className="size-3 shrink-0" />}
       className="size-3 shrink-0 rounded-sm object-contain"
     />
@@ -743,7 +736,6 @@ function previewFaviconOf(
 
 function SurfaceIcon({
   surface,
-  previewUrl,
   previewCapturedUrl,
   theme,
   environmentId,
@@ -751,7 +743,6 @@ function SurfaceIcon({
   subagentsStatus,
 }: {
   surface: RightPanelSurface;
-  previewUrl: string | null;
   previewCapturedUrl: string | null;
   theme: "light" | "dark";
   environmentId: EnvironmentId | null;
@@ -760,7 +751,7 @@ function SurfaceIcon({
 }) {
   switch (surface.kind) {
     case "preview":
-      return <PreviewFavicon capturedUrl={previewCapturedUrl} url={previewUrl} />;
+      return <PreviewFavicon capturedUrl={previewCapturedUrl} />;
     case "diff":
       return <FileDiff className="size-3 shrink-0" />;
     case "files":
@@ -805,8 +796,6 @@ function SurfaceIcon({
       return <IssueSurfaceIcon surface={surface} environmentId={environmentId} />;
     case "thread":
       return <SideChatTabIcon environmentId={environmentId} threadId={surface.threadId} />;
-    case "linked-thread":
-      return <MessagesSquare className="size-3 shrink-0" />;
     case "workflow-run":
       return <WorkflowIcon className="size-3 shrink-0" />;
     case "device":
@@ -1081,7 +1070,6 @@ function RightPanelTab(
     title: string;
     audio: TabAudioState;
     audioRuntimeTabId: string | null;
-    previewUrl: string | null;
     previewCapturedUrl: string | null;
     theme: "light" | "dark";
     environmentId: EnvironmentId | null;
@@ -1153,7 +1141,6 @@ function RightPanelTab(
       <PanelTabCloseButton label={gt`Close ${{ title }}`} onClick={() => onClose(surface)}>
         <SurfaceIcon
           surface={surface}
-          previewUrl={props.previewUrl}
           previewCapturedUrl={props.previewCapturedUrl}
           theme={props.theme}
           environmentId={props.environmentId}
@@ -1523,7 +1510,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
     if (surfaceIndex < 0) return;
 
     const items: ContextMenuItem<TabContextMenuAction>[] = [];
-    if ((surface.kind === "thread" || surface.kind === "linked-thread") && props.onOpenInMainView) {
+    if (surface.kind === "thread" && props.onOpenInMainView) {
       items.push({ id: "open-in-main-view", label: gt`Open in main view` });
     }
     if (isPreviewFileSurface(surface) && props.onKeepFile) {
@@ -1582,7 +1569,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
     );
     switch (action) {
       case "open-in-main-view":
-        if (surface.kind === "thread" || surface.kind === "linked-thread") {
+        if (surface.kind === "thread") {
           props.onOpenInMainView?.(surface);
         }
         break;
@@ -1812,7 +1799,6 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
                       audioRuntimeTabId={
                         previewTabId ? (props.previewRuntimeTabId?.(previewTabId) ?? null) : null
                       }
-                      previewUrl={favicon.url}
                       previewCapturedUrl={favicon.capturedUrl}
                       theme={resolvedTheme}
                       environmentId={props.environmentId}

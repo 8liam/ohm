@@ -38,12 +38,7 @@ import * as Connectivity from "./connectivity.ts";
 import * as ConnectionCredentialStore from "./credentialStore.ts";
 import * as ConnectionDriver from "./driver.ts";
 import type { RouteCheck } from "./driver.ts";
-import {
-  connectionRouteId,
-  connectionRouteKind,
-  connectionRoutes,
-  isRelayLearnedRoute,
-} from "./routes.ts";
+import { connectionRouteId, connectionRoutes } from "./routes.ts";
 import {
   ConnectionTransientError,
   ConnectionBlockedError,
@@ -172,7 +167,6 @@ const makeHarness = Effect.fn("TestEnvironmentRegistry.makeHarness")(function* (
     ) => Effect.Effect<ConnectionBlockedError | undefined>;
     readonly initialDisabled?: ReadonlyArray<EnvironmentId>;
     readonly initialPinned?: ReadonlyArray<EnvironmentId>;
-    readonly directEndpoints?: ServerConfig["directEndpoints"];
     readonly configEvents?: Stream.Stream<ServerConfigStreamEvent>;
     readonly beforeProfilePut?: Effect.Effect<void, ConnectionTransientError>;
     readonly beforeSetRoutes?: Effect.Effect<void>;
@@ -460,19 +454,8 @@ const makeHarness = Effect.fn("TestEnvironmentRegistry.makeHarness")(function* (
       const session = yield* Effect.acquireRelease(
         Effect.succeed({
           client: {} as RpcSession.RpcSession["client"],
-          initialConfig:
-            options?.directEndpoints === undefined
-              ? Effect.die(new Error("Config is not used by registry tests."))
-              : Effect.succeed({ directEndpoints: options.directEndpoints } as ServerConfig),
-          subscribeServerConfig: () =>
-            options?.configEvents ??
-            (options?.directEndpoints === undefined
-              ? Stream.never
-              : Stream.make({
-                  version: 1 as const,
-                  type: "snapshot" as const,
-                  config: { directEndpoints: options.directEndpoints } as ServerConfig,
-                })),
+          initialConfig: Effect.die(new Error("Config is not used by registry tests.")),
+          subscribeServerConfig: () => options?.configEvents ?? Stream.never,
           ready: Effect.void,
           probe: Effect.void,
           inboundFrames: Effect.succeed(0),
@@ -1327,19 +1310,7 @@ describe("EnvironmentRegistry", () => {
   it.effect("keeps durable streams on the same supervisor across in-place catalog updates", () =>
     Effect.gen(function* () {
       const environmentId = RELAY_TARGET.environmentId;
-      const harness = yield* makeHarness([RELAY_TARGET], [], [], {
-        configEvents: Stream.fromEffect(
-          Effect.sleep("1 second").pipe(
-            Effect.as({
-              version: 1,
-              type: "snapshot",
-              config: {
-                directEndpoints: [{ kind: "lan", httpBaseUrl: "http://192.168.1.10:3773/" }],
-              } as unknown as ServerConfig,
-            } satisfies ServerConfigStreamEvent),
-          ),
-        ),
-      });
+      const harness = yield* makeHarness([RELAY_TARGET], [], []);
       // `TestClock.adjust` returns once all work woken by the sleep is idle,
       // including the follower reacting to the catalog change.
       const afterClockTick = <A, E>(effect: Effect.Effect<A, E>) =>
@@ -1385,10 +1356,6 @@ describe("EnvironmentRegistry", () => {
           .pipe(Stream.runDrain, Effect.forkScoped);
         yield* Deferred.await(firstStarted);
 
-        yield* TestClock.adjust("1 second");
-        expect(
-          (yield* SubscriptionRef.get(registry.entries)).get(environmentId)?.alternateRoutes,
-        ).toHaveLength(1);
         yield* afterClockTick(registry.setEnabled(environmentId, false));
         yield* afterClockTick(
           registry.setCompatibility(
@@ -1965,79 +1932,6 @@ describe("EnvironmentRegistry routes", () => {
     }),
   );
 
-  const makeRelayWithLan = () =>
-    makeHarness([RELAY_TARGET], [], [], {
-      directEndpoints: [{ kind: "lan", httpBaseUrl: LAN_PROFILE.httpBaseUrl }],
-    });
-  const discoverLan = Effect.gen(function* () {
-    const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
-    yield* registry.start;
-    const route = yield* SubscriptionRef.changes(registry.entries).pipe(
-      Stream.map((entries) => {
-        const entry = entries.get(LAN_TARGET.environmentId);
-        return entry && connectionRoutes(entry).find(isRelayLearnedRoute);
-      }),
-      Stream.filter((route) => route !== undefined),
-      Stream.runHead,
-      Effect.map(Option.getOrThrow),
-    );
-    return connectionRouteId(route.target);
-  });
-
-  it.effect.each(["removed", "paired manually"])(
-    "discards a direct pairing if the route was %s while it was in flight",
-    (change) =>
-      Effect.gen(function* () {
-        const harness = yield* makeRelayWithLan();
-        yield* Effect.gen(function* () {
-          const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
-          const directPairing = {
-            generation: yield* registry.relayGeneration,
-            routeId: yield* discoverLan,
-          };
-          if (change === "removed") yield* registry.remove(LAN_TARGET.environmentId);
-          else yield* registry.register(lanRegistration());
-
-          const late = lanRegistration(
-            LAN_TARGET,
-            new BearerConnectionProfile({ ...LAN_PROFILE, pairedOver: "t3-connect" }),
-          );
-          expect(yield* Effect.flip(registry.register(late, { directPairing }))).toBeInstanceOf(
-            ConnectionBlockedError,
-          );
-          expect((yield* Ref.get(harness.storedCredentials)).size).toBe(
-            change === "removed" ? 0 : 1,
-          );
-          yield* registry.removeRelayEnvironments();
-          expect(routesOf(yield* Ref.get(harness.storedTargets), LAN_TARGET.environmentId)).toEqual(
-            change === "removed" ? [] : [LAN_TARGET],
-          );
-        }).pipe(Effect.provide(harness.layer), Effect.scoped);
-      }),
-  );
-
-  it.effect("signing back in and rediscovering the same route only allows a fresh pairing", () =>
-    Effect.gen(function* () {
-      const harness = yield* makeRelayWithLan();
-      yield* Effect.gen(function* () {
-        const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
-        const generation = yield* registry.relayGeneration;
-        yield* registry.removeRelayEnvironments();
-        yield* registry.register(new RelayConnectionRegistration({ target: RELAY_TARGET }));
-        const routeId = yield* discoverLan;
-        expect(
-          yield* registry.register(lanRegistration(), { directPairing: { generation, routeId } }),
-        ).toBe(false);
-        expect((yield* Ref.get(harness.storedCredentials)).size).toBe(0);
-        expect(
-          yield* registry.register(lanRegistration(), {
-            directPairing: { generation: yield* registry.relayGeneration, routeId },
-          }),
-        ).toBe(true);
-      }).pipe(Effect.provide(harness.layer), Effect.scoped);
-    }),
-  );
-
   it.effect("a server rename updates every route's label without reconnecting", () =>
     Effect.gen(function* () {
       const environmentId = LAN_TARGET.environmentId;
@@ -2156,47 +2050,6 @@ describe("EnvironmentRegistry routes", () => {
         expect(entries.get(LAN_TARGET.environmentId)?.alternateRoutes?.[0]?.target).toEqual(
           RELAY_TARGET,
         );
-      }).pipe(Effect.provide(harness.layer), Effect.scoped);
-    }),
-  );
-
-  it.effect("saves the Tailscale mark when the server reports a learned address as tailnet", () =>
-    Effect.gen(function* () {
-      const httpBaseUrl = "http://100.101.102.103:3773/";
-      const learnedId = `learned:${LAN_TARGET.environmentId}:http://100.101.102.103:3773@${LAN_TARGET.connectionId}`;
-      const learned = new BearerConnectionTarget({ ...LAN_TARGET, connectionId: learnedId });
-      const learnedProfile = new BearerConnectionProfile({
-        connectionId: learnedId,
-        environmentId: LAN_TARGET.environmentId,
-        label: LAN_TARGET.label,
-        httpBaseUrl,
-        wsBaseUrl: "ws://100.101.102.103:3773/",
-        learned: true,
-      });
-      const harness = yield* makeHarness(
-        [LAN_TARGET, learned],
-        [LAN_PROFILE, learnedProfile],
-        [[LAN_TARGET.connectionId, BEARER_CREDENTIAL]],
-        {
-          directEndpoints: [
-            { kind: "lan", httpBaseUrl: LAN_PROFILE.httpBaseUrl },
-            { kind: "tailnet", httpBaseUrl },
-          ],
-        },
-      );
-      yield* Effect.gen(function* () {
-        const registry = yield* EnvironmentRegistry.EnvironmentRegistry;
-        yield* registry.start;
-        yield* SubscriptionRef.changes(registry.entries).pipe(
-          Stream.map((entries) => entries.get(LAN_TARGET.environmentId)?.alternateRoutes?.[0]),
-          Stream.filter((route) => route !== undefined && connectionRouteKind(route) === "tailnet"),
-          Stream.runHead,
-        );
-        expect((yield* Ref.get(harness.storedProfiles)).get(learnedId)).toMatchObject({
-          network: "tailscale",
-          learned: true,
-          httpBaseUrl,
-        });
       }).pipe(Effect.provide(harness.layer), Effect.scoped);
     }),
   );
