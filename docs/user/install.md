@@ -1,6 +1,6 @@
 # Install T3 Code
 
-T3 Code runs coding agents on your computer (or server) and lets you control them from the desktop app, web app, or mobile app. Install T3 Code on the machine where your agents will run first.
+T3 Code runs coding agents on your computer (or server) and lets you control them from the desktop app or web app. Install T3 Code on the machine where your agents will run first.
 
 ## Requirements
 
