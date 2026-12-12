@@ -1,5 +1,4 @@
 import type { ThreadPendingApproval, ThreadPendingUserInput } from "../state/threadRequests.ts";
-import { linkRequestTargetName } from "../linkRequest.ts";
 import {
   selectRetainedTurnFoldAssistantIds,
   turnItemFoldReplyEntry,
@@ -733,7 +732,9 @@ function itemSummary(
     case "handoff_request":
       return resolve(msg("Move this thread"));
     case "link_request":
-      return resolve(msg`Link ${{ target: linkRequestTargetName(item, resolve) }}`);
+      return resolve(
+        msg`Link ${{ target: item.url === undefined ? resolve(msg("a machine")) : item.url.trim() }}`,
+      );
     case "dynamic_tool": {
       const classified = classifyToolActivity({
         itemType: "dynamic_tool_call",

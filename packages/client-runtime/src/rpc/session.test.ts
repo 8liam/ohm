@@ -1682,8 +1682,6 @@ describe("RpcSessionFactory", () => {
           availableEditors: ["file-manager", "zed"],
           shellRevealInFileManager: true,
           shellRevealInFileManagerKind: "finder",
-          remoteOpenTargets: [{ kind: "mdns", host: "box.local" }],
-          directEndpoints: [{ kind: "tailnet", httpBaseUrl: "https://box.ts.net/" }],
         },
       };
       yield* publishConfigEvents(socket, [delta]);
@@ -1700,8 +1698,6 @@ describe("RpcSessionFactory", () => {
             availableEditors: ["file-manager", "zed"],
             shellRevealInFileManager: true,
             shellRevealInFileManagerKind: "finder",
-            remoteOpenTargets: [{ kind: "mdns", host: "box.local" }],
-            directEndpoints: [{ kind: "tailnet", httpBaseUrl: "https://box.ts.net/" }],
           },
         },
       });

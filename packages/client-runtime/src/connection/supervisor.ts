@@ -1,11 +1,9 @@
-import { WS_METHODS } from "@t3tools/contracts";
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
-import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -16,7 +14,6 @@ import * as Random from "effect/Random";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Scope from "effect/Scope";
-import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as Tracer from "effect/Tracer";
@@ -47,11 +44,9 @@ import {
   entryWithRoutes,
   insertRoute,
   usableRoutes,
-  type ReportedEndpoint,
 } from "./routes.ts";
 
 const RETRY_BASE_DELAY_MS = 1_000;
-const LEARNED_ROUTE_SAVE_RETRY_DELAY_MS = 1_000;
 const RETRY_MAX_DELAY_MS = 300_000;
 const SESSION_LOSS_RETRY_DELAY_MS = 250;
 // Someone is approving this device on the host; check back soon rather than climbing the ladder.
@@ -104,7 +99,6 @@ const SILENT_ROUTE_BACKOFF_MAX_MS = 1_800_000;
 const BETTER_ROUTE_COOLDOWN_MS = 300_000;
 const HTTP_ORIGIN_CHECK_COOLDOWN_MS = 5_000;
 // Server config discovery runs sequential 5s timeouts (editors -> file manager), so wait past both.
-const HTTP_ORIGIN_CONFIG_REFRESH_TIMEOUT = "15 seconds";
 
 interface SupervisorIntent {
   readonly desired: boolean;
@@ -133,9 +127,6 @@ interface PendingRetryTrace {
 type ConnectedLease = ConnectionDriver.EnvironmentConnectionLease & {
   readonly activeRoute: ConnectionRoute | undefined;
   readonly generation: number;
-  readonly applyReportedEndpoints?: (
-    reported: ReadonlyArray<ReportedEndpoint>,
-  ) => Effect.Effect<void>;
 };
 
 function mergeRefusedRoutes(
@@ -217,13 +208,6 @@ type EstablishmentEvent =
 
 export interface EnvironmentSupervisorOptions {
   readonly initiallyDesired?: boolean;
-  readonly learnRoutes?: (input: {
-    readonly activeRoute: ConnectionRoute;
-    readonly reported: ReadonlyArray<ReportedEndpoint>;
-  }) => Effect.Effect<
-    Option.Option<ConnectionCatalogEntry>,
-    ConnectionAttemptError | ConnectionPersistenceError
-  >;
   /** Saves the name the connected server reports for itself, as it changes. */
   readonly followLabel?: (
     label: string,
@@ -437,117 +421,6 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       : entryWithRoutes(latest, [route, ...routes.filter((candidate) => candidate !== route)]);
   });
 
-  const makeRouteLearner = Effect.fnUntraced(function* (
-    learn: NonNullable<EnvironmentSupervisorOptions["learnRoutes"]>,
-    lease: ConnectedLease,
-    activeRoute: ConnectionRoute,
-  ) {
-    const scope = yield* Scope.Scope;
-    const lock = yield* Semaphore.make(1);
-    let handled: string | undefined;
-    let pendingRetry:
-      | {
-          cancel: Deferred.Deferred<void>;
-          fiber: Fiber.Fiber<void>;
-          requestUpgrade: boolean;
-          requestHttpOriginCheck: boolean;
-        }
-      | undefined;
-    const save = Effect.fnUntraced(function* (
-      reported: ReadonlyArray<ReportedEndpoint>,
-      fingerprint: string,
-      requestUpgrade: boolean,
-    ) {
-      const updated = yield* learn({ activeRoute, reported }).pipe(
-        Effect.orElseSucceed(() => undefined),
-      );
-      handled = updated === undefined ? undefined : fingerprint;
-      if (updated === undefined) return false;
-      if (Option.isSome(updated)) {
-        if (!(yield* isLiveLease(lease))) return true;
-        yield* Ref.set(currentEntry, updated.value);
-        if (requestUpgrade) {
-          yield* requestBetterRouteCheck(lease);
-        }
-      }
-      return true;
-    });
-    const applyReport = Effect.fnUntraced(function* (
-      reported: ReadonlyArray<ReportedEndpoint>,
-      options: {
-        readonly requestUpgrade: boolean;
-        readonly requestHttpOriginCheck: boolean;
-      },
-    ) {
-      let retryRequestUpgrade = options.requestUpgrade;
-      let pendingHttpOriginCheck = false;
-      if (pendingRetry !== undefined) {
-        retryRequestUpgrade = retryRequestUpgrade || pendingRetry.requestUpgrade;
-        pendingHttpOriginCheck = pendingRetry.requestHttpOriginCheck;
-        // Cancel the delay, or wait for an in-flight save without adopting its interruption.
-        yield* Deferred.succeed(pendingRetry.cancel, undefined);
-        yield* Fiber.await(pendingRetry.fiber);
-        pendingRetry = undefined;
-      }
-      if (!(yield* isLiveLease(lease))) return;
-      const fingerprint = reported
-        .map((endpoint) => `${endpoint.kind ?? ""}\0${endpoint.httpBaseUrl}`)
-        .join("\n");
-      if (fingerprint === handled) {
-        if (pendingHttpOriginCheck && !options.requestHttpOriginCheck) {
-          yield* retryHttpOriginCheck(lease);
-        }
-        return;
-      }
-      if (yield* save(reported, fingerprint, retryRequestUpgrade)) {
-        if (pendingHttpOriginCheck && !options.requestHttpOriginCheck) {
-          yield* retryHttpOriginCheck(lease);
-        }
-        return;
-      }
-      const retryRequestHttpOriginCheck = options.requestHttpOriginCheck || pendingHttpOriginCheck;
-      const cancel = yield* Deferred.make<void>();
-      const fiber = yield* Effect.gen(function* () {
-        let delay = LEARNED_ROUTE_SAVE_RETRY_DELAY_MS;
-        while (true) {
-          const canceled = yield* Deferred.await(cancel).pipe(Effect.timeoutOption(delay));
-          if (Option.isSome(canceled)) return;
-          if (yield* save(reported, fingerprint, retryRequestUpgrade)) {
-            if (retryRequestHttpOriginCheck) {
-              yield* retryHttpOriginCheck(lease);
-            }
-            return;
-          }
-          delay = Math.min(delay * 2, RETRY_MAX_DELAY_MS);
-        }
-      }).pipe(Effect.forkIn(scope));
-      pendingRetry = {
-        cancel,
-        fiber,
-        requestUpgrade: retryRequestUpgrade,
-        requestHttpOriginCheck: retryRequestHttpOriginCheck,
-      };
-    }, lock.withPermits(1));
-
-    const subscribe = lease.session.subscribeServerConfig().pipe(
-      Stream.map((event) =>
-        event.type === "snapshot"
-          ? event.config.directEndpoints
-          : event.type === "discoveryUpdated"
-            ? event.payload.directEndpoints
-            : undefined,
-      ),
-      Stream.filter((reported) => reported !== undefined),
-      Stream.runForEach((reported) =>
-        applyReport(reported, { requestUpgrade: true, requestHttpOriginCheck: false }),
-      ),
-      Effect.ignoreCause({ log: true }),
-    );
-    const applyNow = (reported: ReadonlyArray<ReportedEndpoint>) =>
-      applyReport(reported, { requestUpgrade: false, requestHttpOriginCheck: true });
-    return { subscribe, applyNow };
-  });
-
   // Renames arrive as config snapshots on the live session, so they show without a reconnect.
   const followServerLabel = (
     follow: NonNullable<EnvironmentSupervisorOptions["followLabel"]>,
@@ -676,22 +549,6 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
     if ((yield* driver.checkHost(lease.prepared)) !== "silent") return;
     if (!(yield* isLiveLease(lease))) return;
 
-    // A renamed host can keep an open socket alive after its old DNS name stops resolving.
-    if (
-      lease.applyReportedEndpoints !== undefined &&
-      typeof lease.session.client[WS_METHODS.serverGetConfig] === "function"
-    ) {
-      const refreshed = yield* lease.session.client[WS_METHODS.serverGetConfig]({}).pipe(
-        Effect.map((config) => config.directEndpoints),
-        Effect.timeoutOption(HTTP_ORIGIN_CONFIG_REFRESH_TIMEOUT),
-        Effect.catchCause(() => Effect.succeedNone),
-      );
-      if (!(yield* isLiveLease(lease))) return;
-      if (Option.isSome(refreshed) && refreshed.value !== undefined && refreshed.value.length > 0) {
-        yield* lease.applyReportedEndpoints(refreshed.value);
-      }
-    }
-
     const latest = yield* Ref.get(currentEntry);
     const activeId = connectionRouteId(lease.prepared.target);
     const checkNow = yield* Clock.monotonicTimeNanos;
@@ -739,16 +596,6 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
     routeIndex(lease).pipe(
       Effect.flatMap((index) =>
         index > 0 ? Queue.offer(betterRouteChecks, lease).pipe(Effect.asVoid) : Effect.void,
-      ),
-    );
-  const retryHttpOriginCheck = (lease: ConnectedLease) =>
-    isLiveLease(lease).pipe(
-      Effect.flatMap((live) =>
-        live
-          ? Ref.update(lastHttpOriginCheck, (last) =>
-              last?.session === lease.session ? undefined : last,
-            ).pipe(Effect.andThen(Queue.offer(httpOriginChecks, lease)), Effect.asVoid)
-          : Effect.void,
       ),
     );
 
@@ -1532,14 +1379,7 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       activeRoute,
       generation: nextGeneration,
     };
-    const learner =
-      options?.learnRoutes !== undefined && activeRoute !== undefined
-        ? yield* makeRouteLearner(options.learnRoutes, baseLease, activeRoute)
-        : undefined;
-    const connectedLease: ConnectedLease =
-      learner === undefined
-        ? baseLease
-        : { ...baseLease, applyReportedEndpoints: learner.applyNow };
+    const connectedLease = baseLease;
     const refusedRouteIds = yield* Ref.updateAndGet(refusedRoutes, (known) =>
       mergeRefusedRoutes(
         known,
@@ -1554,9 +1394,6 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
     yield* setLease(prepared, Option.some(connectedLease.prepared));
     yield* setLease(session, Option.some(connectedLease.session));
     yield* setLease(openingSession, Option.none());
-    if (learner !== undefined) {
-      yield* learner.subscribe.pipe(Effect.forkScoped);
-    }
     if (options?.followLabel !== undefined) {
       yield* followServerLabel(options.followLabel, connectedLease).pipe(Effect.forkScoped);
     }
