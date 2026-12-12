@@ -350,14 +350,6 @@ describe("server config forward compatibility", () => {
         availableEditors: ["zed", "future-editor", "file-manager"],
         shellRevealInFileManager: true,
         shellRevealInFileManagerKind: "finder",
-        remoteOpenTargets: [
-          { kind: "mdns", host: "box.local" },
-          { kind: "future-kind", host: "ignored" },
-        ],
-        directEndpoints: [
-          { kind: "tailnet", httpBaseUrl: "https://box.ts.net/" },
-          { kind: "future-kind", httpBaseUrl: "https://ignored/" },
-        ],
       },
     });
 
@@ -368,8 +360,6 @@ describe("server config forward compatibility", () => {
         availableEditors: ["zed", "file-manager"],
         shellRevealInFileManager: true,
         shellRevealInFileManagerKind: "finder",
-        remoteOpenTargets: [{ kind: "mdns", host: "box.local" }],
-        directEndpoints: [{ kind: "tailnet", httpBaseUrl: "https://box.ts.net/" }],
       },
     });
     expect(Schema.decodeSync(codec)(Schema.encodeSync(codec)(decoded))).toEqual(decoded);
@@ -565,9 +555,6 @@ describe("model capability profiles", () => {
           observability: {
             logsDirectoryPath: "/tmp/logs",
             localTracingEnabled: false,
-            otlpTracesEnabled: false,
-            otlpMetricsEnabled: false,
-            otlpLogsEnabled: false,
           },
           sparseSettings: {},
           modelCapabilityProfiles: rawProfiles,
@@ -638,7 +625,7 @@ describe("SERVER_SETTINGS_DEFAULTS_DIGEST", () => {
       nested: [
         "agentFeedback",
         "cloudSpeechCredentials",
-        "observability",
+        "egress",
         "sourceControlWritingStyle",
         "storageCleanup",
       ],
@@ -687,10 +674,6 @@ describe("sparse ServerSettings wire encoding", () => {
         ...DEFAULT_SERVER_SETTINGS.storageCleanup,
         worktreeOnMerge: true,
         logsAfterDays: 14,
-      },
-      observability: {
-        ...DEFAULT_SERVER_SETTINGS.observability,
-        otlpTracesUrl: "https://collector.example.test/v1/traces",
       },
       cloudSpeechCredentials: {
         ...DEFAULT_SERVER_SETTINGS.cloudSpeechCredentials,
@@ -751,9 +734,6 @@ describe("sparse ServerSettings wire encoding", () => {
     expect(sparseCustom).not.toHaveProperty("projectAgentBrowserAccessOverrides");
     expect(sparseCustom).not.toHaveProperty("projectScriptOverrides");
     expect(sparseCustom.storageCleanup).toEqual({ worktreeOnMerge: true, logsAfterDays: 14 });
-    expect(sparseCustom.observability).toEqual({
-      otlpTracesUrl: "https://collector.example.test/v1/traces",
-    });
 
     const roundTripped = decodeSparseServerSettings(JSON.parse(JSON.stringify(sparseCustom)));
     expect(roundTripped).toEqual(customSettings);
@@ -863,9 +843,6 @@ describe("sparse ServerSettings wire encoding", () => {
       observability: {
         logsDirectoryPath: "/tmp/logs",
         localTracingEnabled: false,
-        otlpTracesEnabled: false,
-        otlpMetricsEnabled: false,
-        otlpLogsEnabled: false,
       },
       sparseSettings: { defaultAutoPull: true },
     });
@@ -898,9 +875,6 @@ describe("sparse ServerSettings wire encoding", () => {
       observability: {
         logsDirectoryPath: "/tmp/logs",
         localTracingEnabled: false,
-        otlpTracesEnabled: false,
-        otlpMetricsEnabled: false,
-        otlpLogsEnabled: false,
       },
     };
 

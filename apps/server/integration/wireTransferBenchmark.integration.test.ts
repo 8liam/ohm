@@ -70,7 +70,6 @@ import {
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
 import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybindings";
 import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
-import * as RelayClient from "@t3tools/shared/relayClient";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
@@ -108,14 +107,10 @@ import * as DeviceService from "../src/device/DeviceService.ts";
 import * as ProcessDiagnostics from "../src/diagnostics/ProcessDiagnostics.ts";
 import * as ProcessResourceMonitor from "../src/diagnostics/ProcessResourceMonitor.ts";
 import * as TraceDiagnostics from "../src/diagnostics/TraceDiagnostics.ts";
-import * as DirectEndpoints from "../src/environment/DirectEndpoints.ts";
-import * as RemoteOpenTargets from "../src/environment/RemoteOpenTargets.ts";
 import * as ServerEnvironment from "../src/environment/ServerEnvironment.ts";
 import * as EnvironmentTheme from "../src/environmentTheme.ts";
 import { eventStreamResponse } from "../src/eventStreamResponse.ts";
-import * as FeedbackStore from "../src/feedback/FeedbackStore.ts";
 import * as GitWorkflowService from "../src/git/GitWorkflowService.ts";
-import * as GuestShareService from "../src/guest/GuestShareService.ts";
 import * as ServerHttp from "../src/http.ts";
 import * as IssueService from "../src/issue/IssueService.ts";
 import * as IssueTrackerConnections from "../src/issue/IssueTrackerConnections.ts";
@@ -123,7 +118,6 @@ import * as Keybindings from "../src/keybindings.ts";
 import * as AgentMcpServers from "../src/mcp/AgentMcpServers.ts";
 import * as McpAppRequests from "../src/mcpApps/McpAppRequests.ts";
 import * as McpSignIn from "../src/mcpApps/McpSignIn.ts";
-import * as OtlpEndpointCheck from "../src/observability/OtlpEndpointCheck.ts";
 import * as CommandOutputHub from "../src/orchestration-v2/CommandOutputHub.ts";
 import * as EventSink from "../src/orchestration-v2/EventSink.ts";
 import * as EventStore from "../src/orchestration-v2/EventStore.ts";
@@ -139,11 +133,6 @@ import * as ThreadLaunchService from "../src/orchestration-v2/ThreadLaunchServic
 import * as ThreadManagementService from "../src/orchestration-v2/ThreadManagementService.ts";
 import * as ThreadSearch from "../src/orchestration-v2/ThreadSearch.ts";
 import * as ThreadViewers from "../src/orchestration-v2/ThreadViewers.ts";
-import * as PeerClientPairing from "../src/peer/PeerClientPairing.ts";
-import * as PeerLinkRequests from "../src/peer/PeerLinkRequests.ts";
-import * as PeerLinks from "../src/peer/PeerLinks.ts";
-import * as PeerThreadRelay from "../src/peer/PeerThreadRelay.ts";
-import * as ThreadHandoff from "../src/peer/handoff/ThreadHandoff.ts";
 import * as DatabaseStorage from "../src/persistence/DatabaseStorage.ts";
 import * as OrchestrationEventStore from "../src/persistence/OrchestrationEventStore.ts";
 import * as SqlitePersistence from "../src/persistence/Sqlite.ts";
@@ -193,9 +182,9 @@ import * as ServerSettings from "../src/serverSettings.ts";
 import * as BuiltInDrivers from "../src/sourceControl/builtInDrivers.ts";
 import * as SourceControlDiscovery from "../src/sourceControl/SourceControlDiscovery.ts";
 import * as SourceControlRepositoryService from "../src/sourceControl/SourceControlRepositoryService.ts";
+import * as SourceControlConnectionTest from "../src/sourceControl/SourceControlConnectionTest.ts";
 import * as SourceControlSignIn from "../src/sourceControl/SourceControlSignIn.ts";
 import * as StorageCleanup from "../src/storageCleanup.ts";
-import * as AnalyticsService from "../src/telemetry/AnalyticsService.ts";
 import * as TerminalManager from "../src/terminal/Manager.ts";
 import * as TextGenerators from "../src/textGeneration/TextGenerators.ts";
 import * as TriageService from "../src/triage/TriageService.ts";
@@ -1009,8 +998,6 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
       yield* fs.makeDirectory(terminalLogsDir, { recursive: true });
 
       const lateEditorsGate = yield* Deferred.make<void>();
-      const lateRemoteTargetsGate = yield* Deferred.make<void>();
-      const lateDirectEndpointsGate = yield* Deferred.make<void>();
       const providerChanges = yield* Queue.unbounded<ReadonlyArray<ServerProvider>>();
       const initialProviders = makeBenchmarkProviders(FIXED_ISO);
       let currentVcsLocalStatus = makeVcsLocalStatus(40, 0);
@@ -1321,10 +1308,6 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         Layer.mock(AcpRegistrySessions.AcpRegistrySessions)({}),
         Layer.mock(AgentSessionImporter.AgentSessionImporter)({}),
         Layer.mock(AgentSessionScanner.AgentSessionScanner)({}),
-        Layer.mock(AnalyticsService.AnalyticsService)({
-          record: () => Effect.succeed(false),
-          recordOwners: () => Effect.void,
-        }),
         Layer.mock(AntigravityInstallation.AntigravityInstallation)({
           managedDirectory: "/unused",
           supported: true,
@@ -1338,13 +1321,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         Layer.mock(McpAppRequests.McpAppRequests)({}),
         Layer.mock(McpSignIn.McpSignIn)({}),
         Layer.mock(ModelManifest.ModelManifest)({}),
-        Layer.mock(OtlpEndpointCheck.OtlpEndpointCheck)({}),
         Layer.mock(PairingGrantStore.PairingGrantStore)({}),
-        Layer.mock(PeerLinks.PeerLinks)({}),
-        Layer.mock(PeerLinkRequests.PeerLinkRequests)({}),
-        Layer.mock(PeerThreadRelay.PeerThreadRelay)({}),
-        Layer.mock(PeerClientPairing.PeerClientPairing)({}),
-        Layer.mock(ThreadHandoff.ThreadHandoff)({}),
         Layer.mock(PortScanner.PortDiscovery)({ trackAgent: () => () => undefined }),
         Layer.mock(PreviewManager.PreviewManager)({}),
         Layer.mock(ProcessDiagnostics.ProcessDiagnostics)({}),
@@ -1371,7 +1348,6 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         Layer.mock(ThreadIssueService.ThreadIssueService)({}),
         Layer.mock(IssueTrackerConnections.IssueTrackerConnections)({}),
         Layer.mock(PullRequestSyncReactor.PullRequestSyncReactor)({}),
-        Layer.mock(RelayClient.RelayClient)({}),
         Layer.mock(RepositoryIdentityResolver.RepositoryIdentityResolver)({}),
         Layer.mock(ReviewService.ReviewService)({
           getDiffPreview: () => Effect.succeed(reviewDiffFixture),
@@ -1380,9 +1356,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         Workflows.layerDisabled,
         Layer.mock(WorkflowRuntime.WorkflowDefinitions)({}),
         Layer.mock(SecretRequests.SecretRequests)({}),
-        Layer.mock(FeedbackStore.FeedbackStore)({}),
         Layer.mock(SecretResolver.SecretResolver)({}),
-        Layer.mock(GuestShareService.GuestShareService)({}),
         Layer.mock(ServerRuntimeStartup.ServerRuntimeStartup)({
           enqueueCommand: (effect) => effect,
         }),
@@ -1391,6 +1365,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         Layer.mock(SourceControlDiscovery.SourceControlDiscovery)({}),
         Layer.mock(SourceControlRepositoryService.SourceControlRepositoryService)({}),
         Layer.mock(SourceControlSignIn.SourceControlSignIn)({}),
+        Layer.mock(SourceControlConnectionTest.SourceControlConnectionTest)({}),
         Layer.mock(StorageCleanup.StorageCleanup)({}),
         Layer.mock(DatabaseStorage.DatabaseStorage)({}),
         Layer.mock(ThreadLaunchService.ThreadLaunchService)({}),
@@ -1466,27 +1441,6 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
             ),
           resolveFileManagerRevealKind: () => Effect.succeed("file-explorer" as const),
           resolveSettledFileManagerRevealKind: () => Effect.succeed("file-explorer" as const),
-        }),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-          resolveTargets: () =>
-            Deferred.await(lateRemoteTargetsGate).pipe(
-              Effect.as([{ kind: "mdns" as const, host: "bench.local" }]),
-            ),
-          resolveSettledTargets: () =>
-            Deferred.await(lateRemoteTargetsGate).pipe(
-              Effect.as([{ kind: "mdns" as const, host: "bench.local" }]),
-            ),
-        }),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({
-          resolveAvailable: () =>
-            Effect.succeed([{ kind: "lan" as const, httpBaseUrl: "http://127.0.0.1:3773/" }]),
-          resolve: () =>
-            Deferred.await(lateDirectEndpointsGate).pipe(
-              Effect.as([
-                { kind: "lan" as const, httpBaseUrl: "http://127.0.0.1:3773/" },
-                { kind: "tailnet" as const, httpBaseUrl: "https://bench.ts.net/" },
-              ]),
-            ),
         }),
         Layer.succeed(ServerEnvironment.ServerEnvironmentIdentity, {
           getEnvironmentId: Effect.succeed(BENCH_ENV_ID),
@@ -1753,20 +1707,6 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
           (isCompactSnapshotEvent(event) && event.config.availableEditors.includes("cursor")) ||
           (event.type === "discoveryUpdated" &&
             (event.payload.availableEditors?.includes("cursor") ?? false)),
-      );
-      yield* Deferred.succeed(lateRemoteTargetsGate, undefined);
-      yield* collectUntil(
-        configQueue,
-        (event) =>
-          (isCompactSnapshotEvent(event) && (event.config.remoteOpenTargets?.length ?? 0) > 0) ||
-          (event.type === "discoveryUpdated" && (event.payload.remoteOpenTargets?.length ?? 0) > 0),
-      );
-      yield* Deferred.succeed(lateDirectEndpointsGate, undefined);
-      yield* collectUntil(
-        configQueue,
-        (event) =>
-          (isCompactSnapshotEvent(event) && (event.config.directEndpoints?.length ?? 0) >= 2) ||
-          (event.type === "discoveryUpdated" && (event.payload.directEndpoints?.length ?? 0) >= 2),
       );
       yield* wsConfig.recorder.awaitFlushed;
       const afterLateDiscovery = wsConfig.recorder.totals();

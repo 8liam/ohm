@@ -49,17 +49,6 @@ export const track = Effect.fn("desktop.sshOnboarding.track")(function* (
   document.set(token, { finish, saving: false });
 });
 
-export const finish = Effect.fn("desktop.sshOnboarding.finish")(function* (
-  renderer: Renderer,
-  token: string,
-) {
-  const document = documents.get(renderer);
-  const claim = document?.get(token);
-  if (claim === undefined || claim.saving) return;
-  document?.delete(token);
-  yield* claim.finish(false);
-});
-
 export const save = Effect.fn("desktop.sshOnboarding.save")(function* <E, R>(
   renderer: Renderer,
   token: string,

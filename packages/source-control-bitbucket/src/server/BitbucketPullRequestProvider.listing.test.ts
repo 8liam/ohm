@@ -4,7 +4,15 @@ import * as Layer from "effect/Layer";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";
+import * as BitbucketDataCenterApi from "./BitbucketDataCenterApi.ts";
 import * as BitbucketPullRequestProvider from "./BitbucketPullRequestProvider.ts";
+
+const noDataCenter = Layer.merge(
+  Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterApi)({
+    servesHost: () => Effect.succeed(false),
+  }),
+  Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterPullRequestApi)({}),
+);
 
 it.effect("pages through rows that share an update instant by excluding those already sent", () =>
   Effect.gen(function* () {
@@ -27,28 +35,31 @@ it.effect("pages through rows that share an update instant by excluding those al
     const filters: string[] = [];
     const provider = yield* BitbucketPullRequestProvider.make.pipe(
       Effect.provide(
-        BitbucketPullRequestApi.layer.pipe(
-          Layer.provide(
-            Layer.mock(BitbucketApi.BitbucketApi)({
-              request: ({ url }) => {
-                const filter =
-                  new URL(url, "https://api.bitbucket.org").searchParams.get("q") ?? "";
-                filters.push(filter);
-                const [, operator, bound] = /updated_on (<=?) (\S+)/.exec(filter) ?? [];
-                const excluded = new Set(
-                  Array.from(filter.matchAll(/id != (\d+)/g), (match) => Number(match[1])),
-                );
-                const values = rows.filter(
-                  (row) =>
-                    (bound === undefined ||
-                      (operator === "<"
-                        ? micros(row.updated_on) < micros(bound)
-                        : micros(row.updated_on) <= micros(bound))) &&
-                    !excluded.has(row.id),
-                );
-                return Effect.succeed({ body: JSON.stringify({ values }), truncated: false });
-              },
-            }),
+        Layer.merge(
+          noDataCenter,
+          BitbucketPullRequestApi.layer.pipe(
+            Layer.provide(
+              Layer.mock(BitbucketApi.BitbucketApi)({
+                request: ({ url }) => {
+                  const filter =
+                    new URL(url, "https://api.bitbucket.org").searchParams.get("q") ?? "";
+                  filters.push(filter);
+                  const [, operator, bound] = /updated_on (<=?) (\S+)/.exec(filter) ?? [];
+                  const excluded = new Set(
+                    Array.from(filter.matchAll(/id != (\d+)/g), (match) => Number(match[1])),
+                  );
+                  const values = rows.filter(
+                    (row) =>
+                      (bound === undefined ||
+                        (operator === "<"
+                          ? micros(row.updated_on) < micros(bound)
+                          : micros(row.updated_on) <= micros(bound))) &&
+                      !excluded.has(row.id),
+                  );
+                  return Effect.succeed({ body: JSON.stringify({ values }), truncated: false });
+                },
+              }),
+            ),
           ),
         ),
       ),

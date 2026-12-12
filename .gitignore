@@ -16,6 +16,7 @@ build/
 release/
 release-mock/
 .t3
+.ohm
 .idea/
 apps/web/.playwright
 apps/web/playwright-report
@@ -31,13 +32,7 @@ squashfs-root/
 dist-electron/
 .electron-runtime/
 .showcase/
-apps/mobile/.showcase/
-apps/mobile/.generated/
-apps/mobile/.android-cache/
 /.generated/
-artifacts/app-store/screenshots/
-artifacts/mobile-e2e/
-artifacts/mobile-behavior/
 scripts/.e2e/
 .github/pr-assets/
 native/**/target/
@@ -50,4 +45,3 @@ node_modules/
 # pnpm content-addressable store; never belongs in the repo.
 .pnpm-store/
 
-/packages/ssh/.ssh-launcher-test-*/

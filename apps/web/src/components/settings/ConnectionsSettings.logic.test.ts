@@ -36,7 +36,7 @@ describe("togglePairingScopeSelection", () => {
 
 describe("resolveCurrentOriginPairingUrl", () => {
   it.each([
-    ["t3code://app/settings/connections", null],
+    ["ohm://app/settings/connections", null],
     ["http://127.0.0.1:3774/settings", null],
     ["https://host.example.ts.net/settings", "https://host.example.ts.net/pair#token=abc"],
   ])("from %s", (href, expected) => {
@@ -76,12 +76,10 @@ describe("selectQrEndpointOption", () => {
 });
 
 describe("isServerNetworkAccessible", () => {
-  const served = [{ kind: "tailnet", httpBaseUrl: "https://host.example.ts.net:8443/" }] as const;
   it.each([
-    { authPolicy: "remote-reachable", directEndpoints: undefined, expected: true },
-    { authPolicy: "loopback-browser", directEndpoints: undefined, expected: false },
-    { authPolicy: "loopback-browser", directEndpoints: served, expected: true },
-  ] as const)("$authPolicy with $directEndpoints.length endpoints", (row) => {
+    { authPolicy: "remote-reachable", expected: true },
+    { authPolicy: "loopback-browser", expected: false },
+  ] as const)("$authPolicy", (row) => {
     expect(isServerNetworkAccessible(row)).toBe(row.expected);
   });
 });

@@ -19,18 +19,6 @@ const github = (path: string) => ({
   url: `https://github.com/${path}`,
 });
 
-const forgejoMounted = {
-  host: "forgejo.example.com",
-  path: "a/b/src/branch/owner/repo",
-  url: "https://forgejo.example.com/a/b/src/branch/owner/repo",
-};
-
-const tanstack = {
-  host: "source.tanstack.com",
-  path: "@TanStack/router",
-  url: "https://source.tanstack.com/@TanStack/router",
-};
-
 describe("parseNewThreadLink", () => {
   const parse = (params: Record<string, string>) =>
     parseNewThreadLink(new URLSearchParams(params).toString());
@@ -71,66 +59,12 @@ describe("parseNewThreadLink", () => {
         },
       ],
       [
-        "https://gitlab.com/group/sub/project/-/merge_requests/4",
-        {
-          host: "gitlab.com",
-          path: "group/sub/project",
-          url: "https://gitlab.com/group/sub/project",
-        },
-      ],
-      [
         "https://bitbucket.org/atlassian/python-bitbucket/src/main/README.md",
         {
           host: "bitbucket.org",
           path: "atlassian/python-bitbucket",
           url: "https://bitbucket.org/atlassian/python-bitbucket",
         },
-      ],
-      [
-        "https://dev.azure.com/org/project/_git/web.git",
-        {
-          host: "dev.azure.com",
-          path: "org/project/_git/web.git",
-          url: "https://dev.azure.com/org/project/_git/web.git",
-        },
-      ],
-      ...(
-        [
-          "https://cursor.com/codebase/acme/app",
-          "https://cursor.com/codebase/acme/app/tree/main",
-          "https://cursor.com/codebase/acme/app/pull/42",
-          "https://cursor.com/codebase/acme/app/commit/0123456",
-          "https://cursor.com/codebase/acme/app/commit/0123456789abcdef0123456789abcdef01234567",
-        ] as const
-      ).map(
-        (page) =>
-          [
-            page,
-            {
-              host: "origin.cursor.com",
-              path: "acme/app",
-              url: "https://origin.cursor.com/acme/app",
-            },
-          ] as const,
-      ),
-      ...(
-        [
-          "https://forgejo.example.com/a/b/src/branch/owner/repo/commit/0123456789abcdef0123456789abcdef01234567",
-          "https://forgejo.example.com/a/b/src/branch/owner/repo/pulls/1",
-        ] as const
-      ).map((page) => [page, forgejoMounted] as const),
-      [
-        "https://gitlab.com/group/sub/project",
-        {
-          host: "gitlab.com",
-          path: "group/sub/project",
-          url: "https://gitlab.com/group/sub/project",
-        },
-      ],
-      ["https://source.tanstack.com/@TanStack/router", tanstack],
-      [
-        "https://git.cafe/owner/repo",
-        { host: "git.cafe", path: "owner/repo", url: "https://git.cafe/owner/repo" },
       ],
     ] as const) {
       const link = parse({ prompt: "x", repo });
@@ -155,16 +89,8 @@ describe("parseNewThreadLink", () => {
           number: 7,
         },
       ],
-      ["https://source.tanstack.com/TanStack/router/pull/42", { repository: tanstack, number: 42 }],
-      [
-        "https://forgejo.example.com/a/b/src/branch/owner/repo/pulls/1",
-        { repository: forgejoMounted, number: 1 },
-      ],
     ] as const) {
-      const route =
-        { "bitbucket.org": "pull-requests", "forgejo.example.com": "pulls" }[
-          pullRequest.repository.host
-        ] ?? "pull";
+      const route = { "bitbucket.org": "pull-requests" }[pullRequest.repository.host] ?? "pull";
       const expected = {
         ...pullRequest,
         url: `${pullRequest.repository.url}/${route}/${pullRequest.number}`,
@@ -183,13 +109,8 @@ describe("parseNewThreadLink", () => {
     // Pages that are not a repository, and Bitbucket Data Center routes no definition reads.
     for (const repo of [
       "https://github.com/a/b/issues/9",
-      "https://gitlab.com/group/project/-/issues/9",
       "https://github.com/a/b/c",
       "https://bitbucket.org/ws/web/downloads",
-      "https://source.tanstack.com/@TanStack/router/settings",
-      "https://git.cafe/owner/repo/settings",
-      "https://git.cafe/owner/repo/commit/0123456",
-      "https://source.tanstack.com/@TanStack/router.private",
       "https://bitbucket.example.test/projects/PROJ/repos/web/browse",
       "https://bitbucket.example.test/scm/proj/web.git",
     ]) {
@@ -268,38 +189,6 @@ describe("findPromptLinkPullRequestThread", () => {
       { repository: github("acme/web"), number: 7, url: "https://github.com/acme/web/pull/7" },
     );
     expect(found?.id).toBe("parent");
-  });
-
-  it("matches a pull request on a non-default port only to links on that port", () => {
-    const thread = (id: string, updatedAt: string, origin: string) => ({
-      id,
-      updatedAt,
-      pullRequests: [
-        {
-          host: "forgejo.example.com",
-          repository: "owner/repo",
-          number: 1,
-          url: `${origin}/owner/repo/pulls/1`,
-          source: "manual",
-          linkedAt: "2026-01-01T00:00:00.000Z",
-          snapshot: null,
-          stack: null,
-        } satisfies ThreadPullRequestLink,
-      ],
-    });
-    const parsed = parseNewThreadLink(
-      new URLSearchParams({ pr: "https://forgejo.example.com:3000/owner/repo/pulls/1" }).toString(),
-    );
-    if (!parsed.ok || parsed.value.kind !== "pull-request") throw new Error("unparsed link");
-    const found = findPromptLinkPullRequestThread(
-      [
-        thread("port-3000", "2026-01-01T00:00:00.000Z", "https://forgejo.example.com:3000"),
-        thread("port-3001", "2026-01-02T00:00:00.000Z", "https://forgejo.example.com:3001"),
-        thread("default-port", "2026-01-03T00:00:00.000Z", "https://forgejo.example.com"),
-      ],
-      parsed.value.pullRequest,
-    );
-    expect(found?.id).toBe("port-3000");
   });
 });
 

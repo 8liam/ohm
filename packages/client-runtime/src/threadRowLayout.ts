@@ -103,15 +103,6 @@ function parseToken(stored: string): Omit<SidebarRowToken, "key"> | null {
   };
 }
 
-/** Mobile's thread list keeps its two-line look until someone edits the layout. */
-export const MOBILE_DEFAULT_STORED_LAYOUT: DefaultStoredLayout = {
-  top: ["projectIcon", "title:wrap", "time"],
-  middle: [],
-  bottom: ["environment:wide", "spacer", "pullRequest", "agents"],
-  hidden: ["projectName", "branch:wide", "terminals", "subagents", "issues"],
-  keep: ["middle", "bottom"],
-};
-
 export function resolveSidebarRowLayout(
   stored: StoredSidebarRowLayout,
   defaults: DefaultStoredLayout = DEFAULT_STORED_LAYOUT,
@@ -279,14 +270,6 @@ export function insertSidebarRowSpacer(
     key,
   });
   return { layout: next, key };
-}
-
-/** Hides an item without saving, as mobile does for terminals, which its list does not track. */
-export function withoutSidebarRowItem(
-  layout: SidebarRowLayout,
-  id: SidebarRowItemId,
-): SidebarRowLayout {
-  return moveSidebarRowToken(layout, id, "hidden", Number.POSITIVE_INFINITY);
 }
 
 export type SidebarRowVisibleLine = Exclude<SidebarRowLine, "hidden">;

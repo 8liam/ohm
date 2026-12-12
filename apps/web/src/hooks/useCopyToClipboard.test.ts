@@ -116,25 +116,25 @@ describe("resolveActiveReferenceCopyTarget", () => {
     });
   });
 
-  it("copies the open PR or MR link and returns null while an open PR is still loading", () => {
+  it("copies the open PR link and returns null while an open PR is still loading", () => {
     expect(
       resolveActiveReferenceCopyTarget({
         activeSurface: {
-          id: "pull-request:gitlab.com:group/repo#42",
+          id: "pull-request:bitbucket.org:group/repo#42",
           kind: "pull-request",
           projectId: "proj-1",
-          host: "gitlab.com",
+          host: "bitbucket.org",
           repository: "group/repo",
           number: 42,
         },
-        pullRequestUrl: "https://gitlab.com/group/repo/-/merge_requests/42",
+        pullRequestUrl: "https://bitbucket.org/group/repo/pull-requests/42",
         thread,
       }),
     ).toMatchObject({
       kind: "pull-request",
-      value: "https://gitlab.com/group/repo/-/merge_requests/42",
-      paletteTitle: "Copy MR link",
-      successTitle: "MR link copied",
+      value: "https://bitbucket.org/group/repo/pull-requests/42",
+      paletteTitle: "Copy PR link",
+      successTitle: "PR link copied",
     });
 
     expect(
@@ -283,26 +283,6 @@ describe("resolveActiveReferenceCopyTarget", () => {
       kind: "thread",
       value: "https://app.t3.codes/threads/env-1/side-1",
       description: "Side investigation",
-      successTitle: "Thread copied",
-    });
-
-    expect(
-      resolveActiveReferenceCopyTarget({
-        activeSurface: {
-          id: "linked-thread:env-1:env-2:remote-1",
-          kind: "linked-thread",
-          viaEnvironmentId: envId,
-          environmentId: EnvironmentId.make("env-2"),
-          threadId: ThreadId.make("remote-1"),
-          label: "Remote box",
-          title: "Remote thread",
-        },
-        thread,
-      }),
-    ).toMatchObject({
-      kind: "thread",
-      value: "https://app.t3.codes/threads/env-2/remote-1",
-      description: "Remote thread",
       successTitle: "Thread copied",
     });
   });

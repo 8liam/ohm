@@ -2,7 +2,6 @@ import { mFallback, msg, plural, part, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
 import type {
-  PullRequestComment,
   PullRequestDetail,
   PullRequestReaction,
   PullRequestReactionContent,
@@ -10,12 +9,8 @@ import type {
 
 export function canReactPullRequestComment(
   detail: Pick<PullRequestDetail, "provider" | "capabilities">,
-  comment: Pick<PullRequestComment, "kind">,
 ): boolean {
-  return (
-    detail.capabilities.reactions === true &&
-    !(detail.provider === "gitcafe" && comment.kind === "review")
-  );
+  return detail.capabilities.reactions === true;
 }
 
 export const PULL_REQUEST_REACTION_ORDER: ReadonlyArray<PullRequestReactionContent> = [

@@ -25,6 +25,7 @@ import type {
 } from "@t3tools/contracts";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
+import type { BitbucketDataCenterError } from "./bitbucketDataCenterErrors.ts";
 import { parseDiffFileRevisions } from "@t3tools/source-control-core/server/diffFileRevisions";
 import { sortChecks } from "@t3tools/source-control-core/server/pullRequestChecks";
 import {
@@ -108,7 +109,8 @@ export type BitbucketPullRequestApiError =
   | BitbucketPullRequestReadError
   | BitbucketViewerUnavailableError
   | BitbucketRepositoryUnsupportedError
-  | BitbucketDiffCommitError;
+  | BitbucketDiffCommitError
+  | BitbucketDataCenterError;
 
 function isRepositoryPermissionUnavailableError(
   error: BitbucketPullRequestApiError,

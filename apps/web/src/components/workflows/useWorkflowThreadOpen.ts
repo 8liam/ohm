@@ -4,28 +4,21 @@ import {
 } from "@t3tools/client-runtime/linked-thread";
 import type { EnvironmentId } from "@t3tools/contracts";
 
-import { useConnectedEnvironmentIds, useEnvironment } from "../../state/environments";
-import { useLinkedEnvironments } from "../../state/peerLinks";
+import { useEnvironment } from "../../state/environments";
 
 /**
  * How this client opens an agent's thread on `environmentId` from a run on `viaEnvironmentId`:
- * its own connection, else through the run's server when that server links to it.
+ * through its own saved connection, else not at all.
  */
 export function useWorkflowThreadOpen(
   viaEnvironmentId: EnvironmentId,
   environmentId: EnvironmentId,
 ): { readonly open: LinkedThreadOpen; readonly label: string | null } {
   const own = useEnvironment(environmentId);
-  const connected = useConnectedEnvironmentIds().includes(environmentId);
-  const linkedLabel = useLinkedEnvironments(
-    connected || environmentId === viaEnvironmentId ? null : viaEnvironmentId,
-    environmentId,
-  ).get(environmentId);
   const open = resolveLinkedThreadOpen({
     environmentId,
     viaEnvironmentId,
-    own: own === null ? undefined : { connected },
-    linked: linkedLabel !== undefined,
+    saved: own !== null,
   });
-  return { open, label: open === "linked" ? (linkedLabel ?? null) : (own?.label ?? null) };
+  return { open, label: own?.label ?? null };
 }

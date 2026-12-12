@@ -148,33 +148,34 @@ function makeWebContents(options?: {
 }
 
 describe("captureFavicon", () => {
-  it.each([
-    {
-      label: "same-origin",
-      pageUrl: "https://example.com/page",
-      faviconUrl: "https://example.com/favicon.png",
-      credentials: "include",
-    },
-    {
-      label: "cross-origin",
-      pageUrl: "https://example.com/page",
-      faviconUrl: "https://cdn.example.net/favicon.png",
-      credentials: "omit",
-    },
-  ])("uses the explicit credential policy for $label requests", async (testCase) => {
+  it("fetches same-origin favicons with credentials", async () => {
     const { webContents, fetch } = makeWebContents();
+    const faviconUrl = "https://example.com/favicon.png";
     const result = await captureFavicon({
       webContents,
-      pageUrl: testCase.pageUrl,
-      candidates: [testCase.faviconUrl],
+      pageUrl: "https://example.com/page",
+      candidates: [faviconUrl],
       signal: new AbortController().signal,
     });
 
     expect(result).toEqual({ kind: "captured", dataUrl: PNG });
     expect(fetch).toHaveBeenCalledWith(
-      testCase.faviconUrl,
-      expect.objectContaining({ credentials: testCase.credentials, redirect: "error" }),
+      faviconUrl,
+      expect.objectContaining({ credentials: "include", redirect: "error" }),
     );
+  });
+
+  it("never fetches cross-origin favicons", async () => {
+    const { webContents, fetch } = makeWebContents();
+    const result = await captureFavicon({
+      webContents,
+      pageUrl: "https://example.com/page",
+      candidates: ["https://cdn.example.net/favicon.png"],
+      signal: new AbortController().signal,
+    });
+
+    expect(result).toEqual({ kind: "none" });
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("decodes base64 and percent-encoded inline images without fetching", async () => {

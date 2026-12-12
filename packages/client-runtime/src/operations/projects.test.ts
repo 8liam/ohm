@@ -24,32 +24,26 @@ describe("add project shared logic", () => {
   });
 
   it("keeps explicit clone URLs and local paths unchanged", () => {
-    expect(normalizePastedCloneUrl("https://gitlab.com/group/project.git")).toBe(
-      "https://gitlab.com/group/project.git",
+    expect(normalizePastedCloneUrl("https://git.example.test/group/project.git")).toBe(
+      "https://git.example.test/group/project.git",
     );
     expect(normalizePastedCloneUrl("git@github.com:owner/repo.git")).toBe(
       "git@github.com:owner/repo.git",
     );
     expect(normalizePastedCloneUrl("group/subgroup/project")).toBe("group/subgroup/project");
     expect(normalizePastedCloneUrl("/srv/git/repo.git")).toBe("/srv/git/repo.git");
-    for (const gitlabProject of [
-      "https://gitlab.com/acme/tools/src/branch/worker.git",
+    for (const pathProject of [
       "https://scm.example.test/acme/tools/src/branch/worker.git",
       "https://scm.example.test/acme/tools/src/branch/worker",
       "https://scm.example.test/team/repo/src/branch/main/-/README.md",
-      "https://forgejo.example.test/a/b/src/branch/mount/team/repo.git",
     ]) {
-      expect(normalizePastedCloneUrl(gitlabProject)).toBe(gitlabProject);
+      expect(normalizePastedCloneUrl(pathProject)).toBe(pathProject);
     }
   });
 
   it("clones the repository when given a page URL copied from the browser", () => {
     for (const [pageUrl, pageRoute, repository] of [
       ["https://github.com/pingdotgg/t3code/tree/main", "/tree/", "t3code"],
-      ["https://gitlab.com/gitlab-org/gitlab-runner/-/tree/main", "/-/", "gitlab-runner"],
-      ["https://git.cafe/pingdotgg/t3code/tree/main", "/tree/", "t3code"],
-      ["https://gitlab.example.test/g/p/-/blob/main/src/branch/x", "/-/", "p"],
-      ["https://code.company.test/g/p/-/tree/main", "/-/", "p"],
       ["https://github.com/pingdotgg/t3code/tree/release.git", "/tree/", "t3code"],
     ] as const) {
       const cloneUrl = normalizePastedCloneUrl(pageUrl);

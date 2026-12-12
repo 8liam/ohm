@@ -249,7 +249,7 @@ const brokenBody = () =>
 for (const [name, { feed, pointer }, expected] of [
   [
     "a nightly crowded out of the feed and a missing pointer",
-    { feed: atomFeed(["v1.0.2-preview.1", "mobile-android-build/2.3.0/abc"]), pointer: missing() },
+    { feed: atomFeed(["v1.0.2-preview.1", "update-feed"]), pointer: missing() },
     { pointerTag: undefined, feedNightly: undefined },
   ],
   [

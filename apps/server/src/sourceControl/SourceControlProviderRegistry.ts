@@ -287,11 +287,6 @@ const makeRegistry = Effect.fn("makeSourceControlProviderRegistry")(function* (i
         Exit.isSuccess(exit) && exit.value.settled ? UNKNOWN_REMOTE_CACHE_TTL : Duration.zero,
     },
   );
-  const settingsChanges = yield* serverSettings.subscribeChanges;
-  yield* Stream.runForEach(settingsChanges, () => Cache.invalidateAll(unknownRemoteCache)).pipe(
-    Effect.forkScoped,
-  );
-
   let lastDiscovery: string | undefined;
 
   const refineContext = (
@@ -352,6 +347,14 @@ const makeRegistry = Effect.fn("makeSourceControlProviderRegistry")(function* (i
     capacity: PROVIDER_DETECTION_CACHE_CAPACITY,
     timeToLive: (exit) => (Exit.isSuccess(exit) ? PROVIDER_DETECTION_CACHE_TTL : Duration.zero),
   });
+  // A setting can name the server a remote's host is, such as a Bitbucket Data Center URL.
+  const settingsChanges = yield* serverSettings.subscribeChanges;
+  yield* Stream.runForEach(settingsChanges, () =>
+    Effect.andThen(
+      Cache.invalidateAll(unknownRemoteCache),
+      Cache.invalidateAll(providerContextCache),
+    ),
+  ).pipe(Effect.forkScoped);
 
   const resolveHandle: SourceControlProviderRegistry["Service"]["resolveHandle"] = (input) =>
     (input.context === undefined
