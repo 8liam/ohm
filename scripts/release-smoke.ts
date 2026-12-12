@@ -16,23 +16,7 @@ const workspaceFiles = [
   "apps/server/package.json",
   "apps/desktop/package.json",
   "apps/web/package.json",
-  "apps/mobile/package.json",
-  "apps/mobile/modules/t3-highlights/package.json",
-  "apps/mobile/modules/t3-source-text/package.json",
-  "apps/mobile/modules/t3-review-diff/package.json",
-  "apps/mobile/modules/t3-terminal/package.json",
-  "apps/mobile-nitro/package.json",
-  "apps/mobile-nitro/Modules/T3Clerk/package.json",
-  "apps/mobile-nitro/Modules/T3Highlights/package.json",
-  "apps/mobile-nitro/Modules/T3Markdown/package.json",
-  "apps/mobile-nitro/Modules/T3Platform/package.json",
-  "apps/mobile-nitro/Modules/T3ReviewDiff/package.json",
-  "apps/mobile-nitro/Modules/T3Terminal/package.json",
-  "apps/mobile-nitro/Modules/T3UIKit/package.json",
-  "apps/mobile-nitro/Modules/T3Voice/package.json",
   "apps/docs/package.json",
-  "apps/marketing/package.json",
-  "infra/relay/package.json",
   "oxlint-plugin-t3code/package.json",
   "packages/audio-cpp/package.json",
   "packages/client-runtime/package.json",
@@ -80,7 +64,7 @@ function copyWorkspaceManifestFixture(targetRoot: string): void {
   }
 
   // Fork tarballs that file: dependencies install from.
-  for (const forks of ["apps/mobile/deps", "apps/web/deps"]) {
+  for (const forks of ["apps/web/deps"]) {
     const source = NodePath.resolve(repoRoot, forks);
     if (NodeFS.existsSync(source)) {
       NodeFS.cpSync(source, NodePath.resolve(targetRoot, forks), { recursive: true });
@@ -233,12 +217,6 @@ function assertMissing(path: string, message: string): void {
 const tempRoot = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-release-smoke-"));
 
 try {
-  NodeChildProcess.execFileSync(
-    process.execPath,
-    ["--test", NodePath.resolve(repoRoot, ".github/scripts/relay-state-output.test.cjs")],
-    { stdio: "inherit" },
-  );
-
   copyWorkspaceManifestFixture(tempRoot);
 
   NodeChildProcess.execFileSync(
