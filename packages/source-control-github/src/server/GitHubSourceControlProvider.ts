@@ -76,6 +76,8 @@ import {
 } from "@t3tools/source-control-core/shared/definition";
 
 import * as GitHubClient from "../shared/definition.ts";
+import { GITHUB_DOT_COM } from "../shared/gitHubHost.ts";
+import * as GitHubEnterprise from "./GitHubEnterprise.ts";
 import { makeGhProcess } from "./gitHubCliProcess.ts";
 import {
   PullRequestByNumber,
@@ -243,6 +245,7 @@ export const makeDiscovery = Effect.gen(function* () {
         GitHubClient.settings,
         current?.sourceControlHosts[GitHubClient.definition.kind],
       );
+      const host = GitHubClient.gitHubEnterpriseHost(settings) ?? GITHUB_DOT_COM;
       const cli = yield* probeSourceControlProvider({
         cwd,
         process: {
@@ -251,22 +254,22 @@ export const makeDiscovery = Effect.gen(function* () {
         spec: { ...discovery, parseAuth: (input) => parseGitHubAuth(input, settings) },
       });
       const saved = yield* Effect.result(
-        requireSettingsSecretLiteral(settings.tokens["github.com"], current?.secretProviders ?? {}),
+        requireSettingsSecretLiteral(settings.tokens[host], current?.secretProviders ?? {}),
       );
-      if (Result.isFailure(saved) && settings.hosts["github.com"]?.enabled !== false) {
+      if (Result.isFailure(saved) && settings.hosts[host]?.enabled !== false) {
         return offerAppSignIn({
           ...cli,
           status: "available" as const,
           auth: providerAuth({
             status: "unauthenticated",
-            host: "github.com",
+            host,
             detail: saved.failure.message,
           }),
         });
       }
       const savedToken = Result.isSuccess(saved) && saved.success.trim() !== "";
       const signedIn =
-        appSignIn.enabled && !savedToken && (settings.signIns["github.com"] ?? "").trim() !== "";
+        appSignIn.enabled && !savedToken && (settings.signIns[host] ?? "").trim() !== "";
       const variable = environmentTokenVariable(environment);
       const appName = GitHubClient.APP_SIGN_IN.appName;
       const tokenSource = savedToken
@@ -274,11 +277,11 @@ export const makeDiscovery = Effect.gen(function* () {
         : signedIn
           ? `the ${appName} sign-in`
           : variable;
-      if (tokenSource === null || settings.hosts["github.com"]?.enabled === false) {
+      if (tokenSource === null || settings.hosts[host]?.enabled === false) {
         return offerAppSignIn(cli);
       }
       const viewer = yield* api
-        .rest({ host: "github.com", operation: "discovery", path: "user" })
+        .rest({ host, operation: "discovery", path: "user" })
         .pipe(Effect.result);
       const login = Result.isSuccess(viewer)
         ? Option.getOrUndefined(decodeViewer(viewer.success.body))?.login
@@ -292,7 +295,7 @@ export const makeDiscovery = Effect.gen(function* () {
             ? providerAuth({
                 status: "authenticated",
                 account: login,
-                host: "github.com",
+                host,
                 detail: savedToken
                   ? "Using the token saved in Settings; it overrides GH_TOKEN and the gh login."
                   : signedIn
@@ -302,12 +305,12 @@ export const makeDiscovery = Effect.gen(function* () {
             : Result.isFailure(viewer) && viewer.failure._tag !== "GitHubApiAuthenticationError"
               ? providerAuth({
                   status: "unknown",
-                  host: "github.com",
+                  host,
                   detail: `Could not check ${savedToken || signedIn ? tokenSource : `the token in ${tokenSource}`}: ${viewer.failure.message}`,
                 })
               : providerAuth({
                   status: "unauthenticated",
-                  host: "github.com",
+                  host,
                   detail: savedToken
                     ? "GitHub refused the token saved in Settings. Replace or remove it in Settings → Source control & issues."
                     : signedIn
@@ -322,21 +325,29 @@ export const makeDiscovery = Effect.gen(function* () {
     refineUnknownRemote: ({ context }) => {
       const url = URL.parse(context.provider.baseUrl);
       if (!url?.host) return Effect.succeed(null);
-      const host = gitHubApiHostForRemote(context.remoteUrl) ?? url.host;
-      // A timeout or keyring failure propagates: the registry does not keep that answer.
-      return api.credential(host).pipe(
-        Effect.as(true),
-        Effect.catchTags({
-          GitHubCliMissingError: () => Effect.succeed(false),
-          GitHubHostDisabledError: () => Effect.succeed(true),
-          GitHubNotSignedInError: () => Effect.succeed(false),
-        }),
-        Effect.map((known) =>
+      const urlHost = url.host;
+      return Effect.gen(function* () {
+        const enterpriseHost = yield* GitHubEnterprise.readEnterpriseHost(sourceControlHost);
+        const host = gitHubApiHostForRemote(context.remoteUrl, enterpriseHost) ?? urlHost;
+        // The configured enterprise host is GitHub without a sign-in to prove it.
+        if (host === enterpriseHost) return { host, known: true };
+        // A timeout or keyring failure propagates: the registry does not keep that answer.
+        const known = yield* api.credential(host).pipe(
+          Effect.as(true),
+          Effect.catchTags({
+            GitHubCliMissingError: () => Effect.succeed(false),
+            GitHubHostDisabledError: () => Effect.succeed(true),
+            GitHubNotSignedInError: () => Effect.succeed(false),
+          }),
+        );
+        return { host, known };
+      }).pipe(
+        Effect.map(({ host, known }) =>
           known
             ? ({
                 kind: SourceControlProviderKind.make("github"),
-                name: host === "github.com" ? "GitHub" : "GitHub Self-Hosted",
-                baseUrl: host === url.host ? context.provider.baseUrl : `https://${host}`,
+                name: host === GITHUB_DOT_COM ? "GitHub" : "GitHub Self-Hosted",
+                baseUrl: host === urlHost ? context.provider.baseUrl : `https://${host}`,
               } as const)
             : null,
         ),
@@ -632,7 +643,10 @@ export const make = Effect.gen(function* () {
     }) {
       const envRepository = environment.GH_REPO?.trim();
       const hostHint = input.host ?? contextHost(input.context);
-      const defaultHost = (hostHint ?? environment.GH_HOST ?? "github.com").toLowerCase();
+      const enterpriseHost = yield* GitHubEnterprise.readEnterpriseHost(sourceControlHost);
+      const defaultHost =
+        hostHint?.toLowerCase() ??
+        GitHubClient.defaultGitHubHost({ enterpriseHost, ghHost: environment.GH_HOST });
       if (envRepository) {
         const locator = parseGitHubRepositorySelector(envRepository, defaultHost);
         if (locator !== null) return locator;
@@ -641,6 +655,7 @@ export const make = Effect.gen(function* () {
         ...(yield* readRemotes(input.cwd)),
         hostHint,
         defaultHost,
+        enterpriseHost,
       });
       if (locator !== null) return locator;
       if (input.context) {
@@ -925,10 +940,11 @@ export const make = Effect.gen(function* () {
         Effect.map((result) => (result.exitCode === 0 ? result.stdout : "")),
         Effect.mapError(gitFailure),
       );
+      const enterpriseHost = yield* GitHubEnterprise.readEnterpriseHost(sourceControlHost);
       const remoteFor = (nameWithOwner: string) =>
         parseFetchRemotes(remotes).find(
           (remote) =>
-            (gitHubApiHostForRemote(remote.url) ??
+            (gitHubApiHostForRemote(remote.url, enterpriseHost) ??
               normalizeGitRemoteUrl(remote.url).split("/")[0]) === base.host &&
             normalizeGitRemoteUrl(remote.url).split("/").slice(1).join("/") ===
               nameWithOwner.toLowerCase(),
@@ -1105,7 +1121,10 @@ export const make = Effect.gen(function* () {
     kind: SourceControlProviderKind.make("github"),
     refineRepositoryIdentity,
     resolveRemoteWebHost: Effect.fn("GitHubSourceControlProvider.resolveRemoteWebHost")(
-      ({ context }) => Effect.succeed(gitHubApiHostForRemote(context.remoteUrl)),
+      ({ context }) =>
+        GitHubEnterprise.readEnterpriseHost(sourceControlHost).pipe(
+          Effect.map((enterpriseHost) => gitHubApiHostForRemote(context.remoteUrl, enterpriseHost)),
+        ),
     ),
     // GitHub matches bare heads; read a full page to disambiguate forks by owner. A default branch
     // collides with most forks, so its owner-qualified lookup has GitHub filter by owner instead.
@@ -1147,10 +1166,13 @@ export const make = Effect.gen(function* () {
           const selected = `${owner}/${name}`.toLowerCase();
           return selected === target || (yield* sameRepository(host, selected, target));
         }
+        const enterpriseHost = yield* GitHubEnterprise.readEnterpriseHost(sourceControlHost);
         const { locator } = resolveGitHubRepository({
           ...(yield* readRemotes(cwd)),
           hostHint: host ?? undefined,
-          defaultHost: host ?? "github.com",
+          defaultHost:
+            host ?? GitHubClient.defaultGitHubHost({ enterpriseHost, ghHost: environment.GH_HOST }),
+          enterpriseHost,
         });
         return locator === null || `${locator.owner}/${locator.name}`.toLowerCase() === target;
       },
@@ -1255,7 +1277,9 @@ export const make = Effect.gen(function* () {
           input.host ??
           (yield* resolveRepository(input).pipe(
             Effect.map((locator) => locator.host),
-            Effect.orElseSucceed(() => environment.GH_HOST ?? "github.com"),
+            Effect.catch(() =>
+              GitHubEnterprise.readDefaultHost(sourceControlHost, environment.GH_HOST),
+            ),
           ))
         ).toLowerCase();
         const bareName = input.repository.trim().replace(/\.git$/i, "");
@@ -1301,14 +1325,15 @@ export const make = Effect.gen(function* () {
     ),
     createRepository: Effect.fn("GitHubSourceControlProvider.createRepository")(
       function* (input) {
-        const locator = parseGitHubRepositorySelector(
-          input.repository,
-          (environment.GH_HOST ?? "github.com").toLowerCase(),
+        const defaultHost = yield* GitHubEnterprise.readDefaultHost(
+          sourceControlHost,
+          environment.GH_HOST,
         );
+        const locator = parseGitHubRepositorySelector(input.repository, defaultHost);
         const viewer = locator === null ? null : yield* readViewerLogin(locator.host);
         const owner = locator?.owner ?? viewer;
         const name = locator?.name ?? input.repository.trim();
-        const host = locator?.host ?? (environment.GH_HOST?.trim().toLowerCase() || "github.com");
+        const host = locator?.host ?? defaultHost;
         const isViewer = viewer !== null && owner?.toLowerCase() === viewer.toLowerCase();
         const response = yield* rest(
           {

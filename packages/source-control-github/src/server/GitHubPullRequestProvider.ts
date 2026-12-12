@@ -31,6 +31,7 @@ import type {
   GitHubWorkflowRunApproval,
 } from "./gitHubPullRequestJson.ts";
 import { definition } from "../shared/definition.ts";
+import { GITHUB_DOT_COM } from "../shared/gitHubHost.ts";
 
 /**
  * `review-requested:<viewer>` search rows include the viewer's team requests, which name no login,
@@ -414,7 +415,7 @@ export const make = Effect.gen(function* () {
 
     getViewer: (input) =>
       cli
-        .getViewerLogin({ cwd: input.cwd, host: input.host ?? "github.com" })
+        .getViewerLogin({ cwd: input.cwd, host: input.host ?? GITHUB_DOT_COM })
         .pipe(Effect.mapError(fail("getViewer"))),
 
     listChangeRequests: (input) =>
