@@ -1,3 +1,5 @@
+import { vendorCliBinary } from "@t3tools/shared/vendorCliInstall";
+
 import type { AcpRegistryAgent, AcpRegistryIndex } from "./AcpRegistrySupport.ts";
 
 /**
@@ -9,7 +11,13 @@ export const COPILOT_ACP_AGENT_ID = "github-copilot-cli";
 
 /** A command on PATH the agent may launch with instead of its pinned distribution. */
 export const PREFERRED_PATH_COMMANDS: Readonly<Record<string, string>> = {
-  [COPILOT_ACP_AGENT_ID]: "copilot",
+  [COPILOT_ACP_AGENT_ID]: vendorCliBinary("copilot"),
+};
+
+/** The vendor CLI each pinned agent drives. The agent counts as installed only when it is on PATH. */
+export const REQUIRED_PATH_COMMANDS: Readonly<Record<string, string>> = {
+  [AMP_ACP_AGENT_ID]: vendorCliBinary("amp"),
+  [COPILOT_ACP_AGENT_ID]: vendorCliBinary("copilot"),
 };
 
 const AMP_ACP_VERSION = "0.13.0";

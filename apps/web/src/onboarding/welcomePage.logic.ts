@@ -1,5 +1,4 @@
 import {
-  isAcpAgentDriverKind,
   isProviderAvailable,
   type ProviderInstanceConfig,
   ProviderInstanceId,
@@ -36,9 +35,9 @@ export function welcomeAgentState(
     return "disabled";
   }
   const state = getOnboardingProviderState(provider);
-  if (state === "ready" && provider.compatibilityAdvisory?.status === "broken") return "attention";
-  // An ACP agent that is not prepared reports the same fields as one still being checked.
-  return state === "checking" && isAcpAgentDriverKind(provider.driver) ? "attention" : state;
+  return state === "ready" && provider.compatibilityAdvisory?.status === "broken"
+    ? "attention"
+    : state;
 }
 
 /** Amp and GitHub Copilot head the Welcome page in this order, whatever their state. */

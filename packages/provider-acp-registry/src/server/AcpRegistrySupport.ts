@@ -44,7 +44,11 @@ import { collectUint8StreamText } from "@t3tools/provider-core/server/collectStr
 import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
 
-import { PINNED_ACP_INDEX, PREFERRED_PATH_COMMANDS } from "./pinnedAgents.config.ts";
+import {
+  PINNED_ACP_INDEX,
+  PREFERRED_PATH_COMMANDS,
+  REQUIRED_PATH_COMMANDS,
+} from "./pinnedAgents.config.ts";
 
 const MAX_ARCHIVE_BYTES = 1024 * 1024 * 1024;
 const MAX_COMMAND_OUTPUT_BYTES = 1024 * 1024;
@@ -1561,6 +1565,20 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
       });
       if (distribution === undefined) {
         return { status: "unsupported", agentId, version: agent.version } as const;
+      }
+      const requiredCommand =
+        settings.commandPath.trim() === "" ? REQUIRED_PATH_COMMANDS[agent.id] : undefined;
+      if (
+        requiredCommand !== undefined &&
+        (yield* resolveExecutable(requiredCommand, environment ?? hostEnvironment)) === undefined
+      ) {
+        return {
+          status: "missing_runner",
+          agentId,
+          version: agent.version,
+          distribution: distribution.kind,
+          runner: requiredCommand,
+        } as const;
       }
 
       const launchIdentity = registryLaunchIdentity({

@@ -21,34 +21,21 @@ const readyCodex: ServerProvider = {
 };
 
 describe("getOnboardingProviderState", () => {
-  it("treats authenticated providers as ready only when their provider status is ready", () => {
+  it("treats an installed provider as ready unless the server reports it signed out", () => {
+    expect(getOnboardingProviderState(readyCodex)).toBe("ready");
     expect(getOnboardingProviderState({ ...readyCodex, auth: { status: "authenticated" } })).toBe(
       "ready",
     );
     expect(
       getOnboardingProviderState({
         ...readyCodex,
-        auth: { status: "authenticated" },
-        status: "error",
-      }),
-    ).toBe("attention");
-    expect(
-      getOnboardingProviderState({
-        ...readyCodex,
-        auth: { status: "authenticated" },
         status: "warning",
-      }),
-    ).toBe("attention");
-  });
-
-  it("offers sign-in only when the server reports an authentication failure", () => {
-    expect(
-      getOnboardingProviderState({
-        ...readyCodex,
-        status: "error",
         auth: { status: "unauthenticated" },
       }),
     ).toBe("signIn");
+  });
+
+  it("asks for a look when an installed provider is not ready", () => {
     expect(getOnboardingProviderState({ ...readyCodex, status: "error" })).toBe("attention");
     expect(getOnboardingProviderState({ ...readyCodex, status: "warning" })).toBe("attention");
   });
@@ -61,13 +48,12 @@ describe("getOnboardingProviderState", () => {
 });
 
 describe("resolveOnboardingProviderLoginCommand", () => {
-  it("signs in to Amp and Copilot from a terminal, and has no command for other agents", () => {
+  it("signs in to Amp from a terminal, and has no command for other agents", () => {
     const withDriver = (driver: string) => ({
       ...readyCodex,
       driver: ProviderDriverKind.make(driver),
     });
     expect(resolveOnboardingProviderLoginCommand(withDriver("amp"))).toBe("amp login");
-    expect(resolveOnboardingProviderLoginCommand(withDriver("copilot"))).toBe("copilot");
     expect(resolveOnboardingProviderLoginCommand(withDriver("devReplay"))).toBeNull();
   });
 });

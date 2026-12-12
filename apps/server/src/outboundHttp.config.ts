@@ -3,8 +3,15 @@ export const LOOPBACK_HOSTNAMES: ReadonlySet<string> = new Set(["localhost", "::
 
 export const IPV4_LOOPBACK_PREFIX = "127.";
 
-/** API hosts a configured site also needs, keyed by the site's host. */
+/**
+ * Hosts a configured site also needs, keyed by the site's host. GitHub release downloads, such as
+ * the pinned Amp ACP adapter, redirect to its asset hosts.
+ */
 export const COMPANION_API_HOSTS: Readonly<Record<string, ReadonlyArray<string>>> = {
-  "github.com": ["api.github.com"],
+  "github.com": [
+    "api.github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com",
+  ],
   "bitbucket.org": ["api.bitbucket.org"],
 };

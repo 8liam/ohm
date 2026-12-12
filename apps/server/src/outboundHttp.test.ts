@@ -153,7 +153,9 @@ describe("egress allowlist", () => {
       "ampcode.com",
       "api.github.com",
       "github.com",
+      "objects.githubusercontent.com",
       "registry.npmjs.org",
+      "release-assets.githubusercontent.com",
     ]);
     const org = allowedHostsFromSettings(
       egress({

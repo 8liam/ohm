@@ -89,15 +89,17 @@ describe("banner dismissal", () => {
 });
 
 describe("welcomeSetupFor", () => {
-  it("sends a CLI that was never installed, or a signed-out one, to Welcome when the server can set it up", () => {
-    const canSetUp = { canInstall: true, canAuthenticate: true };
+  it("sends a missing CLI, or a signed-out Amp or Copilot, to Welcome", () => {
+    const canSetUp = { canInstall: true, canAuthenticate: false };
     const missing = { installed: false, status: "error", auth: { status: "unknown" } } as const;
-    const signedOut = { status: "error", auth: { status: "unauthenticated" } } as const;
+    const signedOut = { status: "warning", auth: { status: "unauthenticated" } } as const;
+    const amp = { driver: ProviderDriverKind.make("amp") };
     expect(welcomeSetupFor({ ...provider, ...missing, setup: canSetUp })).toBe("install");
-    expect(welcomeSetupFor({ ...provider, ...signedOut, setup: canSetUp })).toBe("signIn");
+    expect(welcomeSetupFor({ ...provider, ...amp, ...signedOut, setup: canSetUp })).toBe("signIn");
+    // Only Amp and Copilot sign in from a terminal.
+    expect(welcomeSetupFor({ ...provider, ...signedOut, setup: canSetUp })).toBe(null);
     // An older server keeps the usual banner with its PATH advice.
     expect(welcomeSetupFor({ ...provider, ...missing })).toBe(null);
-    expect(welcomeSetupFor({ ...provider, ...signedOut })).toBe(null);
     expect(welcomeSetupFor({ ...provider, setup: canSetUp })).toBe(null);
   });
 });
