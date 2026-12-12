@@ -13,10 +13,10 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "T3 Code (Dev)" : "T3 Code (Beta)";
+const APP_DISPLAY_NAME = isDevelopment ? "Enclave (Dev)" : "Enclave";
 const APP_BUNDLE_ID = isDevelopment
-  ? `com.t3tools.t3code.dev.${devBundleIdSuffix || "local"}`
-  : "com.t3tools.t3code";
+  ? `dev.enclave.app.dev.${devBundleIdSuffix || "local"}`
+  : "dev.enclave.app";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["enclave-dev"] : ["enclave"];
 const LAUNCHER_VERSION = 20;
 const developmentMacIconPngPath = NodePath.join(
