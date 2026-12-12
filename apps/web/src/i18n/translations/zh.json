@@ -66,57 +66,7 @@
     ["cli"],
     "）。"
   ],
-  "6f62a89b8062fabc": [
-    "请从 ",
-    ["url"],
-    " 或包管理器（例如 ",
-    ["command"],
-    "）安装 GitLab 命令行工具（",
-    ["cli"],
-    "）。"
-  ],
-  "d5cc844bdcc7fde5": [
-    "请安装 Azure 命令行工具（",
-    ["cli"],
-    "），然后使用 ",
-    ["command"],
-    " 启用 Azure DevOps 支持。"
-  ],
   "9596ea2497ab3328": "请在“设置 → 版本控制与 issue”中添加 Bitbucket token。",
-  "6af062189346cfa1": ["请使用 ", ["install"], " 安装 Origin CLI，然后运行 ", ["login"], "。"],
-  "795d518c8f085157": [
-    "请从 ",
-    ["fjUrl"],
-    " 安装 ",
-    ["fj"],
-    " 0.6 或更高版本并运行 ",
-    ["fjLogin"],
-    "，或从 ",
-    ["gtUrl"],
-    " 安装 ",
-    ["gt"],
-    " 2.0 或更高版本，并为每个 Forgejo 或 Gitea 服务器运行 ",
-    ["gtLogin"],
-    "。"
-  ],
-  "b7670144df114730": [
-    "请使用 ",
-    ["install"],
-    " 安装 GitCafe CLI，然后运行 ",
-    ["login"],
-    "、在设置中保存 token，或在服务器上设置 ",
-    ["variable"],
-    "。"
-  ],
-  "95195e5e89d4070e": [
-    "请使用 ",
-    ["install"],
-    " 安装 TanStack Source CLI，然后运行 ",
-    ["login"],
-    "、在设置中保存 token，或在服务器上设置 ",
-    ["variable"],
-    "。"
-  ],
   "a279312cbf1d834e": "正在原始对话中等待",
   "ba8d5d38bac36bdf": "已发送",
   "d9fb5f81e4193e31": "未发送",
@@ -14781,7 +14731,15 @@
   "e05df18a60c4310e": "共享策略",
   "1a242d5421628927": "控制后台任务达到设定间隔后是否允许运行。",
   "77fdf9a4e5c0285d": "在后台刷新远程分支状态。",
-  "f611fca39aa67e8f": [["count", "plural", { "other": "秒" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "other": "秒"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "提供方状态检查间隔",
   "bae66b38e31db722": "刷新提供方的可用状态、版本和认证状态。模型目录是否更新取决于“提供方更新检查”设置。",
   "4105164e21ea3baf": "主机电源监测",
@@ -16975,7 +16933,6 @@
   "5de5b5e2925cbf52": "作用范围为一个仓库、项目或工作区。请在该项的 Bitbucket 设置中创建。",
   "9e5b039959e38eb3": "使用 API token 而不是访问 token。",
   "cdeb60d92a16086a": "可访问你的 Atlassian 账户能访问的所有仓库。请授予其仓库和 pull request 的读写权限，以及 read:user:bitbucket 和 read:workspace:bitbucket。",
-  "733db4a56e82c7a4": "git.cafe token，优先于 CAFE_TOKEN 和 cafe 登录使用，因此无需登录 CLI 即可使用 GitCafe。",
   "cac6fd72a138de86": "例如：--chrome",
   "517b443f80c8d58e": "例如：300000",
   "f3d4fabbd2a83a79": "可选",
@@ -21808,7 +21765,15 @@
   "1d0c0c1419decff5": "置顶",
   "aefb74928bd5de6a": "搞定",
   "4412f47232ce48f8": "移交",
-  "079c938b15263152": [["count", "plural", { "other": [["shown"], "个包含拉取请求的线程"] }]],
+  "079c938b15263152": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["shown"], "个包含拉取请求的线程"]
+      }
+    ]
+  ],
   "41c31c6ea26aba37": "整理",
   "cdba86ce40c29852": "交接",
   "1957ad8996a70911": [

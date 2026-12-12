@@ -235,12 +235,6 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
       "Reaches every repository your Atlassian account can. Give it read and write access to repositories and pull requests, plus read:user:bitbucket and read:workspace:bitbucket.",
     ),
   ],
-  [
-    "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",
-    msg(
-      "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",
-    ),
-  ],
   ["e.g. --chrome", msg("e.g. --chrome")],
   ["e.g. 300000", msg("e.g. 300000")],
   ["Optional", msg({ context: "placeholder of an optional settings field" })`Optional`],

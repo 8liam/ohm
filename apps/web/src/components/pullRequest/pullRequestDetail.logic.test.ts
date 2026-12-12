@@ -38,7 +38,6 @@ import {
   latestPullRequestReviewOutcomes,
   mergePullRequestThreadComments,
   orderPullRequestComments,
-  pullRequestCheckoutCommand,
   pullRequestLinkSubject,
   readPullRequestDetailSnapshot,
   resolveDisplayedPullRequestDetail,
@@ -54,22 +53,6 @@ import {
   seenPullRequestHead,
 } from "./pullRequestDetail.logic";
 import type { ReviewCommentContext } from "~/reviewCommentContext";
-
-describe("pull request checkout commands", () => {
-  it("quotes shell metacharacters in Forgejo repository URLs", () => {
-    expect(
-      pullRequestCheckoutCommand(
-        SourceControlProviderKind.make("forgejo"),
-        42,
-        "feature",
-        null,
-        "https://forgejo.local/maria/repo'$(echo nope)",
-      ),
-    ).toBe(
-      "git fetch 'https://forgejo.local/maria/repo'\\''$(echo nope)' refs/pull/42/head && git checkout -B pulls/42 FETCH_HEAD",
-    );
-  });
-});
 
 const TIMELINE_SOURCE: Pick<
   PullRequestDetailView,
@@ -987,7 +970,6 @@ describe("cached pull request detail", () => {
     expect(storage.size()).toBe(21);
   });
 
-  // regression: a Source PR in a GitHub checkout offered "Open on GitHub" at a GitHub URL
   it("opens a reference on its own host, not the project's", () => {
     const github = {
       canonicalKey: "github.com/pingdotgg/t3code",
@@ -999,9 +981,9 @@ describe("cached pull request detail", () => {
       provider: SourceControlProviderKind.make("github"),
     } as const;
     const pr = { projectId: reference.projectId, repository: "pingdotgg/t3code", number: 49038 };
-    expect(pullRequestReferenceHostTarget({ ...pr, host: "source.tanstack.com" }, github)).toEqual({
-      provider: "tanstack-source",
-      url: "https://source.tanstack.com/@pingdotgg/t3code/pull/49038",
+    expect(pullRequestReferenceHostTarget({ ...pr, host: "bitbucket.org" }, github)).toEqual({
+      provider: "bitbucket",
+      url: "https://bitbucket.org/pingdotgg/t3code/pull-requests/49038",
     });
     expect(pullRequestReferenceHostTarget(pr, github)).toEqual({
       provider: "github",

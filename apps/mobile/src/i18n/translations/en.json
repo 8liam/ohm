@@ -4454,57 +4454,7 @@
     ["command"],
     ")."
   ],
-  "6f62a89b8062fabc": [
-    "Install the GitLab command-line tool (",
-    ["cli"],
-    ") from ",
-    ["url"],
-    " or your package manager (for example ",
-    ["command"],
-    ")."
-  ],
-  "d5cc844bdcc7fde5": [
-    "Install the Azure command-line tools (",
-    ["cli"],
-    "), then enable Azure DevOps support with ",
-    ["command"],
-    "."
-  ],
   "9596ea2497ab3328": "Add a Bitbucket token in Settings → Source control & issues.",
-  "6af062189346cfa1": ["Install the Origin CLI with ", ["install"], ", then run ", ["login"], "."],
-  "795d518c8f085157": [
-    "Install ",
-    ["fj"],
-    " 0.6 or later from ",
-    ["fjUrl"],
-    " and run ",
-    ["fjLogin"],
-    ", or install ",
-    ["gt"],
-    " 2.0 or later from ",
-    ["gtUrl"],
-    " and run ",
-    ["gtLogin"],
-    " for each Forgejo or Gitea server."
-  ],
-  "b7670144df114730": [
-    "Install the GitCafe CLI with ",
-    ["install"],
-    ", then run ",
-    ["login"],
-    ", save a token in Settings, or set ",
-    ["variable"],
-    " on the server."
-  ],
-  "95195e5e89d4070e": [
-    "Install the TanStack Source CLI with ",
-    ["install"],
-    ", then run ",
-    ["login"],
-    ", save a token in Settings, or set ",
-    ["variable"],
-    " on the server."
-  ],
   "a279312cbf1d834e": "Waiting in the original thread",
   "ba8d5d38bac36bdf": "Sent",
   "d9fb5f81e4193e31": "Not sent",
@@ -13904,7 +13854,14 @@
   ],
   "675ace56292fd9f2": "Filter by project",
   "7a101aceb8045610": [
-    ["count", "plural", { "one": [["count"], " running"], "other": [["count"], " running"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " running"],
+        "other": [["count"], " running"]
+      }
+    ]
   ],
   "ed38905fcb789a13": ["Your session on ", ["targetName"], " cannot create pairing codes."],
   "1ea17acfdb86b419": "Use a pairing code instead",

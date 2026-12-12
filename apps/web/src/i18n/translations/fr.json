@@ -88,63 +88,7 @@
     ["command"],
     ")."
   ],
-  "6f62a89b8062fabc": [
-    "Installez l’outil en ligne de commande GitLab (",
-    ["cli"],
-    ") depuis ",
-    ["url"],
-    " ou votre gestionnaire de paquets (par exemple ",
-    ["command"],
-    ")."
-  ],
-  "d5cc844bdcc7fde5": [
-    "Installez les outils en ligne de commande Azure (",
-    ["cli"],
-    "), puis activez la prise en charge d’Azure DevOps avec ",
-    ["command"],
-    "."
-  ],
   "9596ea2497ab3328": "Ajoutez un jeton Bitbucket dans Paramètres → Gestion de versions et tickets.",
-  "6af062189346cfa1": [
-    "Installez la CLI Origin avec ",
-    ["install"],
-    ", puis exécutez ",
-    ["login"],
-    "."
-  ],
-  "795d518c8f085157": [
-    "Installez ",
-    ["fj"],
-    " 0.6 ou version ultérieure depuis ",
-    ["fjUrl"],
-    " et exécutez ",
-    ["fjLogin"],
-    ", ou installez ",
-    ["gt"],
-    " 2.0 ou version ultérieure depuis ",
-    ["gtUrl"],
-    " et exécutez ",
-    ["gtLogin"],
-    " pour chaque serveur Forgejo ou Gitea."
-  ],
-  "b7670144df114730": [
-    "Installez la CLI GitCafe avec ",
-    ["install"],
-    ", puis exécutez ",
-    ["login"],
-    ", enregistrez un jeton dans Paramètres ou définissez ",
-    ["variable"],
-    " sur le serveur."
-  ],
-  "95195e5e89d4070e": [
-    "Installez la CLI TanStack Source avec ",
-    ["install"],
-    ", puis exécutez ",
-    ["login"],
-    ", enregistrez un jeton dans Paramètres ou définissez ",
-    ["variable"],
-    " sur le serveur."
-  ],
   "a279312cbf1d834e": "En attente dans le fil d'origine",
   "ba8d5d38bac36bdf": "Envoyé",
   "d9fb5f81e4193e31": "Non envoyé",
@@ -16017,7 +15961,16 @@
   "e05df18a60c4310e": "Politique partagée",
   "1a242d5421628927": "Détermine si le travail en arrière-plan peut s’exécuter après le déclenchement d’un intervalle abonné.",
   "77fdf9a4e5c0285d": "Actualiser l’état des branches distantes en arrière-plan.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "seconde", "other": "secondes" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "seconde",
+        "other": "secondes"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalle de santé des fournisseurs",
   "bae66b38e31db722": "Actualise la disponibilité, les versions et l’état d’authentification des fournisseurs. Les mises à jour du catalogue de modèles suivent les vérifications de mise à jour des fournisseurs.",
   "4105164e21ea3baf": "Moniteur d’alimentation de l’hôte",
@@ -18318,7 +18271,6 @@
   "5de5b5e2925cbf52": "Limité à un dépôt, un projet ou un espace de travail. Créez-le dans les paramètres Bitbucket de cet élément.",
   "9e5b039959e38eb3": "Avec un jeton d’API au lieu d’un jeton d’accès.",
   "cdeb60d92a16086a": "Accède à tous les dépôts accessibles à votre compte Atlassian. Accordez-lui l’accès en lecture et en écriture aux dépôts et aux pull requests, ainsi que read:user:bitbucket et read:workspace:bitbucket.",
-  "733db4a56e82c7a4": "Un jeton git.cafe, utilisé avant CAFE_TOKEN et la connexion cafe, pour que GitCafe fonctionne sans connexion à la CLI.",
   "cac6fd72a138de86": "p. ex. --chrome",
   "517b443f80c8d58e": "p. ex. 300000",
   "f3d4fabbd2a83a79": "Facultatif",

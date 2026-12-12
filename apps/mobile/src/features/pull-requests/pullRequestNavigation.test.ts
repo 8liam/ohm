@@ -41,17 +41,6 @@ describe("native PR entry points", () => {
       number: 12,
       navigationUrl: "https://github.com/org/repo/pull/12/files#diff",
     });
-    expect(
-      nativePullRequestDestination(
-        "https://git.example/group/sub/repo/-/merge_requests/9",
-        context,
-        projects,
-      ),
-    ).toMatchObject({ projectId: "gitlab", repository: "group/sub/repo" });
-    expect(
-      nativePullRequestDestination("http://forgejo.test:3000/org/repo/pulls/3", context, projects)
-        ?.host,
-    ).toBe("forgejo.test:3000");
   });
 
   it("leaves issues, unknown sites, and unscoped links to the external opener", () => {

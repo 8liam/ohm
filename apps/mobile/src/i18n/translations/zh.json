@@ -4263,57 +4263,7 @@
     ["cli"],
     "）。"
   ],
-  "6f62a89b8062fabc": [
-    "请从 ",
-    ["url"],
-    " 或包管理器（例如 ",
-    ["command"],
-    "）安装 GitLab 命令行工具（",
-    ["cli"],
-    "）。"
-  ],
-  "d5cc844bdcc7fde5": [
-    "请安装 Azure 命令行工具（",
-    ["cli"],
-    "），然后使用 ",
-    ["command"],
-    " 启用 Azure DevOps 支持。"
-  ],
   "9596ea2497ab3328": "请在“设置 → 版本控制与 issue”中添加 Bitbucket token。",
-  "6af062189346cfa1": ["请使用 ", ["install"], " 安装 Origin CLI，然后运行 ", ["login"], "。"],
-  "795d518c8f085157": [
-    "请从 ",
-    ["fjUrl"],
-    " 安装 ",
-    ["fj"],
-    " 0.6 或更高版本并运行 ",
-    ["fjLogin"],
-    "，或从 ",
-    ["gtUrl"],
-    " 安装 ",
-    ["gt"],
-    " 2.0 或更高版本，并为每个 Forgejo 或 Gitea 服务器运行 ",
-    ["gtLogin"],
-    "。"
-  ],
-  "b7670144df114730": [
-    "请使用 ",
-    ["install"],
-    " 安装 GitCafe CLI，然后运行 ",
-    ["login"],
-    "、在设置中保存 token，或在服务器上设置 ",
-    ["variable"],
-    "。"
-  ],
-  "95195e5e89d4070e": [
-    "请使用 ",
-    ["install"],
-    " 安装 TanStack Source CLI，然后运行 ",
-    ["login"],
-    "、在设置中保存 token，或在服务器上设置 ",
-    ["variable"],
-    "。"
-  ],
   "a279312cbf1d834e": "正在原始对话中等待",
   "ba8d5d38bac36bdf": "已发送",
   "d9fb5f81e4193e31": "未发送",
@@ -12961,7 +12911,14 @@
   ],
   "675ace56292fd9f2": "按项目筛选",
   "7a101aceb8045610": [
-    ["count", "plural", { "one": [["count"], " 个正在运行"], "other": [["count"], " 个正在运行"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " 个正在运行"],
+        "other": [["count"], " 个正在运行"]
+      }
+    ]
   ],
   "ed38905fcb789a13": ["你在 ", ["targetName"], " 上的会话无法创建配对码。"],
   "1ea17acfdb86b419": "改用配对码",

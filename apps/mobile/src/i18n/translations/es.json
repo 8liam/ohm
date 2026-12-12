@@ -4532,57 +4532,7 @@
     ["command"],
     ")."
   ],
-  "6f62a89b8062fabc": [
-    "Instala la herramienta de línea de comandos de GitLab (",
-    ["cli"],
-    ") desde ",
-    ["url"],
-    " o con tu gestor de paquetes (por ejemplo, ",
-    ["command"],
-    ")."
-  ],
-  "d5cc844bdcc7fde5": [
-    "Instala las herramientas de línea de comandos de Azure (",
-    ["cli"],
-    ") y activa la compatibilidad con Azure DevOps con ",
-    ["command"],
-    "."
-  ],
   "9596ea2497ab3328": "Añade un token de Bitbucket en Ajustes → Control de versiones e issues.",
-  "6af062189346cfa1": ["Instala la CLI de Origin con ", ["install"], " y ejecuta ", ["login"], "."],
-  "795d518c8f085157": [
-    "Instala ",
-    ["fj"],
-    " 0.6 o posterior desde ",
-    ["fjUrl"],
-    " y ejecuta ",
-    ["fjLogin"],
-    ", o instala ",
-    ["gt"],
-    " 2.0 o posterior desde ",
-    ["gtUrl"],
-    " y ejecuta ",
-    ["gtLogin"],
-    " para cada servidor de Forgejo o Gitea."
-  ],
-  "b7670144df114730": [
-    "Instala la CLI de GitCafe con ",
-    ["install"],
-    " y ejecuta ",
-    ["login"],
-    ", guarda un token en Ajustes o define ",
-    ["variable"],
-    " en el servidor."
-  ],
-  "95195e5e89d4070e": [
-    "Instala la CLI de TanStack Source con ",
-    ["install"],
-    " y ejecuta ",
-    ["login"],
-    ", guarda un token en Ajustes o define ",
-    ["variable"],
-    " en el servidor."
-  ],
   "a279312cbf1d834e": "En espera en el hilo original",
   "ba8d5d38bac36bdf": "Enviado",
   "d9fb5f81e4193e31": "No enviado",
@@ -14134,7 +14084,10 @@
     [
       "count",
       "plural",
-      { "one": [["count"], " en ejecución"], "other": [["count"], " en ejecución"] }
+      {
+        "one": [["count"], " en ejecución"],
+        "other": [["count"], " en ejecución"]
+      }
     ]
   ],
   "ed38905fcb789a13": [

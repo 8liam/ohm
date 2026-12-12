@@ -85,57 +85,7 @@
     ["command"],
     ")."
   ],
-  "6f62a89b8062fabc": [
-    "Instale a ferramenta de linha de comando do GitLab (",
-    ["cli"],
-    ") em ",
-    ["url"],
-    " ou pelo seu gerenciador de pacotes (por exemplo, ",
-    ["command"],
-    ")."
-  ],
-  "d5cc844bdcc7fde5": [
-    "Instale as ferramentas de linha de comando do Azure (",
-    ["cli"],
-    ") e ative o suporte ao Azure DevOps com ",
-    ["command"],
-    "."
-  ],
   "9596ea2497ab3328": "Adicione um token do Bitbucket em Configurações → Controle de versão e issues.",
-  "6af062189346cfa1": ["Instale a CLI do Origin com ", ["install"], " e execute ", ["login"], "."],
-  "795d518c8f085157": [
-    "Instale o ",
-    ["fj"],
-    " 0.6 ou posterior em ",
-    ["fjUrl"],
-    " e execute ",
-    ["fjLogin"],
-    ", ou instale o ",
-    ["gt"],
-    " 2.0 ou posterior em ",
-    ["gtUrl"],
-    " e execute ",
-    ["gtLogin"],
-    " para cada servidor Forgejo ou Gitea."
-  ],
-  "b7670144df114730": [
-    "Instale a CLI do GitCafe com ",
-    ["install"],
-    " e execute ",
-    ["login"],
-    ", salve um token nas Configurações ou defina ",
-    ["variable"],
-    " no servidor."
-  ],
-  "95195e5e89d4070e": [
-    "Instale a CLI do TanStack Source com ",
-    ["install"],
-    " e execute ",
-    ["login"],
-    ", salve um token nas Configurações ou defina ",
-    ["variable"],
-    " no servidor."
-  ],
   "a279312cbf1d834e": "Aguardando na thread original",
   "ba8d5d38bac36bdf": "Enviado",
   "d9fb5f81e4193e31": "Não enviada",
@@ -15976,7 +15926,16 @@
   "e05df18a60c4310e": "Política compartilhada",
   "1a242d5421628927": "Controla se o trabalho em segundo plano pode rodar depois que um intervalo inscrito dispara.",
   "77fdf9a4e5c0285d": "Atualiza o status dos branches remotos em segundo plano.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "segundo", "other": "segundos" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "segundo",
+        "other": "segundos"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalo de saúde dos provedores",
   "bae66b38e31db722": "Atualiza a disponibilidade, as versões e o estado de autenticação dos provedores. As atualizações do catálogo de modelos seguem as verificações de atualização dos provedores.",
   "4105164e21ea3baf": "Monitor de energia do host",
@@ -18262,7 +18221,6 @@
   "5de5b5e2925cbf52": "Restrito a um repositório, projeto ou workspace. Crie-o nas configurações do Bitbucket desse item.",
   "9e5b039959e38eb3": "Com um token de API em vez de um token de acesso.",
   "cdeb60d92a16086a": "Acessa todos os repositórios que sua conta Atlassian acessa. Dê a ele acesso de leitura e gravação a repositórios e pull requests, além de read:user:bitbucket e read:workspace:bitbucket.",
-  "733db4a56e82c7a4": "Um token do git.cafe, usado antes de CAFE_TOKEN e do cafe login, para que o GitCafe funcione sem login na CLI.",
   "cac6fd72a138de86": "ex.: --chrome",
   "517b443f80c8d58e": "ex.: 300000",
   "f3d4fabbd2a83a79": "Opcional",

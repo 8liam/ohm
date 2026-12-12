@@ -75,57 +75,7 @@
     ["command"],
     ")."
   ],
-  "6f62a89b8062fabc": [
-    "Install the GitLab command-line tool (",
-    ["cli"],
-    ") from ",
-    ["url"],
-    " or your package manager (for example ",
-    ["command"],
-    ")."
-  ],
-  "d5cc844bdcc7fde5": [
-    "Install the Azure command-line tools (",
-    ["cli"],
-    "), then enable Azure DevOps support with ",
-    ["command"],
-    "."
-  ],
   "9596ea2497ab3328": "Add a Bitbucket token in Settings → Source control & issues.",
-  "6af062189346cfa1": ["Install the Origin CLI with ", ["install"], ", then run ", ["login"], "."],
-  "795d518c8f085157": [
-    "Install ",
-    ["fj"],
-    " 0.6 or later from ",
-    ["fjUrl"],
-    " and run ",
-    ["fjLogin"],
-    ", or install ",
-    ["gt"],
-    " 2.0 or later from ",
-    ["gtUrl"],
-    " and run ",
-    ["gtLogin"],
-    " for each Forgejo or Gitea server."
-  ],
-  "b7670144df114730": [
-    "Install the GitCafe CLI with ",
-    ["install"],
-    ", then run ",
-    ["login"],
-    ", save a token in Settings, or set ",
-    ["variable"],
-    " on the server."
-  ],
-  "95195e5e89d4070e": [
-    "Install the TanStack Source CLI with ",
-    ["install"],
-    ", then run ",
-    ["login"],
-    ", save a token in Settings, or set ",
-    ["variable"],
-    " on the server."
-  ],
   "a279312cbf1d834e": "Waiting in the original thread",
   "ba8d5d38bac36bdf": "Sent",
   "d9fb5f81e4193e31": "Not sent",
@@ -15746,7 +15696,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -18011,7 +17970,6 @@
   "5de5b5e2925cbf52": "Scoped to one repository, project, or workspace. Create it in that item's Bitbucket settings.",
   "9e5b039959e38eb3": "With an API token instead of an access token.",
   "cdeb60d92a16086a": "Reaches every repository your Atlassian account can. Give it read and write access to repositories and pull requests, plus read:user:bitbucket and read:workspace:bitbucket.",
-  "733db4a56e82c7a4": "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",
   "cac6fd72a138de86": "e.g. --chrome",
   "517b443f80c8d58e": "e.g. 300000",
   "f3d4fabbd2a83a79": "Optional",

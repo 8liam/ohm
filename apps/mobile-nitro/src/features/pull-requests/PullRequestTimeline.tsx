@@ -180,7 +180,7 @@ export function CommentFooter(props: {
   const reactions = comment.reactions ?? [];
   const editableKind = comment.kind === "review" ? null : comment.kind;
   const canEdit = editableKind !== null && props.permissions.canEditComment(comment);
-  const canReact = props.permissions.canReactComment(comment);
+  const canReact = props.permissions.canReactComment();
   if (reactions.length === 0 && !canReact && !canEdit) return null;
   return (
     <View layout={FOOTER_LAYOUT}>

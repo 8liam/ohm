@@ -26,15 +26,7 @@ const HAIRLINE = 1 / 3;
 // apps/mobile's "mention" chip accent, the color file links take.
 const FILE_LINK_ACCENT = "#0096af";
 // Bundled with the T3Markdown module (scripts/vendor.sh copies apps/mobile's link icons).
-const LINK_ICON_KINDS = new Set([
-  "azure-devops",
-  "bitbucket",
-  "cursor-origin",
-  "forgejo",
-  "gitcafe",
-  "github",
-  "gitlab",
-]);
+const LINK_ICON_KINDS = new Set(["bitbucket", "github"]);
 
 /** Native link pills parse opaque hex only. */
 function hex(theme: Theme, color: string): string {
