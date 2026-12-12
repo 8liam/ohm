@@ -24,6 +24,7 @@ import {
   isSecretReference,
   type SecretReference,
   withIdleCompaction,
+  isAcpAgentDriverKind,
 } from "@t3tools/contracts";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
@@ -195,6 +196,7 @@ export function redactServerSettingsForClient(
       );
   return redactMcpServerSecrets({
     ...shaped,
+    providerInstances: withoutRemovedDriverConfigs(shaped.providerInstances),
     observability: mapObservabilityUrls(shaped.observability, redactConfiguredUrl),
     secretProviders: withoutUnknownSecretProviderConfigs(shaped),
     // Older clients decode only "cliproxy" sources and reject the whole settings payload otherwise.
@@ -207,6 +209,20 @@ export function redactServerSettingsForClient(
         ),
   });
 }
+
+/**
+ * Instances of removed drivers keep their saved config on disk, but no schema marks its secrets
+ * (an old OpenCode server password, say), so clients never see it.
+ */
+const withoutRemovedDriverConfigs = (
+  instances: ServerSettings["providerInstances"],
+): ServerSettings["providerInstances"] =>
+  Object.fromEntries(
+    Object.entries(instances).map(([instanceId, instance]) => [
+      instanceId,
+      isAcpAgentDriverKind(instance.driver) ? instance : { ...instance, config: {} },
+    ]),
+  );
 
 const mapObservabilityUrls = (
   observability: ServerSettings["observability"],
