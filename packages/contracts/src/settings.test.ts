@@ -183,6 +183,31 @@ describe("ClientSettings quit confirmation", () => {
   });
 });
 
+describe("removed provider instances", () => {
+  it("decode from older settings and leave Amp and Copilot enabled by default", () => {
+    const settings = decodeServerSettings({
+      providerInstances: {
+        claudeAgent: { driver: "claudeAgent", config: { binaryPath: "/opt/claude" } },
+        codex: { driver: "codex", enabled: true, config: { homePath: "~/.codex" } },
+        "acp-custom": {
+          driver: "acpRegistry",
+          config: { source: "local", commandPath: "/opt/agent", commandArgs: ["--acp"] },
+        },
+      },
+    });
+    expect(Object.keys(settings.providerInstances).toSorted()).toEqual([
+      "acp-custom",
+      "claudeAgent",
+      "codex",
+    ]);
+    for (const instanceId of ["amp", "copilot"]) {
+      expect(
+        resolveProjectProviderInstanceEnabled(settings, null, ProviderInstanceId.make(instanceId)),
+      ).toBe(true);
+    }
+  });
+});
+
 describe("provider enabled defaults", () => {
   it("resolves instance enabled state with explicit false winning", () => {
     const cursor = ProviderDriverKind.make("cursor");
