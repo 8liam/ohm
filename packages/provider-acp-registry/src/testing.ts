@@ -23,3 +23,5 @@ export {
   type AcpRegistryLiveConfiguration,
 } from "./server/probe.ts";
 export { makeAcpRegistryTextGeneration } from "./server/textGeneration.ts";
+export { ampEnvironmentVariables } from "./server/agents.ts";
+export { AMP_ACP_AGENT_ID } from "./server/pinnedAgents.config.ts";

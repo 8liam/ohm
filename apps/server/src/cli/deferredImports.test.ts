@@ -12,9 +12,6 @@ import { cli } from "../binCli.ts";
 
 const hooks = vi.hoisted(() => ({
   importsAttempted: [] as string[],
-  historyImportStarted: Promise.withResolvers<void>(),
-  releaseHistoryImport: Promise.withResolvers<void>(),
-  runClaudeHistoryWorker: vi.fn(async () => {}),
 }));
 
 vi.mock("../server.ts", () => {
@@ -24,12 +21,6 @@ vi.mock("../server.ts", () => {
 vi.mock("../orchestration-v2/runtimeLayer.ts", () => {
   hooks.importsAttempted.push("runtimeLayer");
   throw new Error("runtime import failed");
-});
-vi.mock("../claudeHistoryWorker.ts", async () => {
-  hooks.importsAttempted.push("claudeHistoryWorker");
-  hooks.historyImportStarted.resolve();
-  await hooks.releaseHistoryImport.promise;
-  return { runClaudeHistoryWorker: hooks.runClaudeHistoryWorker };
 });
 
 const layerCliRuntime = Layer.mergeAll(NodeServices.layer, NetService.layer, FetchHttpClient.layer);

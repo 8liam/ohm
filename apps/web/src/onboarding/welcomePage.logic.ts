@@ -1,9 +1,9 @@
 import {
+  isAcpAgentDriverKind,
   isProviderAvailable,
   managedCapabilityDenial,
   type ManagedPolicySummary,
   type ProviderInstanceConfig,
-  ProviderDriverKind,
   ProviderInstanceId,
   resolveProjectProviderInstanceEnabled,
   type ServerProvider,
@@ -20,7 +20,6 @@ type FoundState = keyof typeof FOUND_ORDER;
 
 const isFoundState = (state: string): state is FoundState => state in FOUND_ORDER;
 
-const ACP_REGISTRY_DRIVER = ProviderDriverKind.make("acpRegistry");
 // Dev servers register this free agent (see ProviderInstanceRegistryHydration.ts). It is always
 // ready, so it would tell a new machine it is set up; it waits under More agents instead.
 const DEV_REPLAY_INSTANCE_ID = ProviderInstanceId.make("devReplay");
@@ -41,11 +40,11 @@ export function welcomeAgentState(
   const state = getOnboardingProviderState(provider);
   if (state === "ready" && provider.compatibilityAdvisory?.status === "broken") return "attention";
   // An ACP agent that is not prepared reports the same fields as one still being checked.
-  return state === "checking" && provider.driver === ACP_REGISTRY_DRIVER ? "attention" : state;
+  return state === "checking" && isAcpAgentDriverKind(provider.driver) ? "attention" : state;
 }
 
-/** Claude Code, Codex, and Antigravity head the Welcome page in this order, whatever their state. */
-const FIRST_CLASS_AGENT_DRIVERS = ["claudeAgent", "codex", "antigravity"] as const;
+/** Amp and GitHub Copilot head the Welcome page in this order, whatever their state. */
+const FIRST_CLASS_AGENT_DRIVERS = ["amp", "copilot"] as const;
 export type FirstClassAgentDriver = (typeof FIRST_CLASS_AGENT_DRIVERS)[number];
 export const isFirstClassAgentDriver = (driver: string): driver is FirstClassAgentDriver =>
   (FIRST_CLASS_AGENT_DRIVERS as ReadonlyArray<string>).includes(driver);
@@ -60,7 +59,7 @@ const firstClassAgents = (allowed: ReadonlyArray<ServerProvider>) =>
 
 /**
  * Whether the Welcome page guides this instance's setup. It guides only the first-class rows, so
- * a second account of the same agent, such as `codex-work`, is set up in Settings instead.
+ * a second account of the same agent, such as `amp-work`, is set up in Settings instead.
  */
 export const welcomeGuidesInstance = (
   allowed: ReadonlyArray<ServerProvider>,

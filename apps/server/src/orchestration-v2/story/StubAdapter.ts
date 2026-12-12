@@ -17,7 +17,7 @@ import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 
-import { CodexProviderCapabilitiesV2 } from "../Adapters/CodexAdapterV2.ts";
+import { TestProviderCapabilitiesV2 } from "../testkit/TestProviderCapabilities.ts";
 import type { Calls } from "./Calls.ts";
 
 export interface StoryProviderConfig {
@@ -61,11 +61,11 @@ export interface StubTurn {
 }
 
 const capabilitiesOf = (config: StoryProviderConfig): OrchestrationV2ProviderCapabilities => ({
-  ...CodexProviderCapabilitiesV2,
+  ...TestProviderCapabilitiesV2,
   ...config.capabilities,
-  sessions: { ...CodexProviderCapabilitiesV2.sessions, ...config.capabilities?.sessions },
-  threads: { ...CodexProviderCapabilitiesV2.threads, ...config.capabilities?.threads },
-  turns: { ...CodexProviderCapabilitiesV2.turns, ...config.capabilities?.turns },
+  sessions: { ...TestProviderCapabilitiesV2.sessions, ...config.capabilities?.sessions },
+  threads: { ...TestProviderCapabilitiesV2.threads, ...config.capabilities?.threads },
+  turns: { ...TestProviderCapabilitiesV2.turns, ...config.capabilities?.turns },
 });
 
 /** A provider whose every operation parks as a pending call until the story answers it. */

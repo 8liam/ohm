@@ -24,7 +24,6 @@ const EXPORT_WORKSPACES = [
   "packages/client-runtime",
   "packages/contracts",
   "packages/effect-acp",
-  "packages/effect-codex-app-server",
   "packages/shared",
   "packages/ssh",
   "packages/tailscale",

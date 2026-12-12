@@ -26,14 +26,14 @@ import * as TestClock from "effect/testing/TestClock";
 
 import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
+import { TestProviderCapabilitiesV2 } from "./testkit/TestProviderCapabilities.ts";
 import * as EventSink from "./EventSink.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProviderReplayHarness from "./testkit/ProviderReplayHarness.ts";
 
-const driver = ProviderDriverKind.make("codex");
-const instanceId = ProviderInstanceId.make("codex");
+const driver = ProviderDriverKind.make("amp");
+const instanceId = ProviderInstanceId.make("amp");
 const modelSelection = { instanceId, model: "gpt-5.4" };
 const projectId = ProjectId.make("project:provider-continuation");
 const threadId = ThreadId.make("thread:provider-continuation");
@@ -42,7 +42,7 @@ const providerThreadId = ProviderThreadId.make("provider-thread:continuation");
 const idleAdapter: ProviderAdapter.ProviderAdapterV2["Service"] = {
   instanceId,
   driver,
-  getCapabilities: () => Effect.succeed(CodexProviderCapabilitiesV2),
+  getCapabilities: () => Effect.succeed(TestProviderCapabilitiesV2),
   planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" }),
   openSession: () => Effect.die("ProviderContinuationService tests do not run provider sessions."),
 };

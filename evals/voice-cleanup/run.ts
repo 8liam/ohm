@@ -1,11 +1,7 @@
 import * as NodeUtil from "node:util";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import {
-  CodexSettings,
-  DEFAULT_SPEECH_POST_PROCESSING_PROMPT,
-  ProviderInstanceId,
-} from "@t3tools/contracts";
+import { DEFAULT_SPEECH_POST_PROCESSING_PROMPT } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -15,8 +11,12 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as ServerConfig from "../../apps/server/src/config.ts";
-import { makeCodexTextGeneration } from "../../apps/server/src/textGeneration/CodexTextGeneration.ts";
 import { buildTranscriptionPostProcessingPrompt } from "../../apps/server/src/textGeneration/TranscriptionPostProcessing.ts";
+import {
+  AMP_EVAL_INSTANCE_ID,
+  layerAmpTextGeneration,
+  makeAmpTextGeneration,
+} from "../shared/ampTextGeneration.ts";
 import { cases } from "./cases.ts";
 
 const { values } = NodeUtil.parseArgs({
@@ -47,7 +47,6 @@ const Results = Schema.fromJsonString(
     }),
   ),
 );
-const decodeSettings = Schema.decodeEffect(CodexSettings);
 const decodeResults = Schema.decodeEffect(Results);
 const encodeRows = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 await Effect.runPromise(
@@ -55,7 +54,7 @@ await Effect.runPromise(
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3-voice-eval-" });
-    const service = yield* makeCodexTextGeneration(yield* decodeSettings({}));
+    const service = yield* makeAmpTextGeneration;
     const baseline = values.baseline
       ? yield* fs.readFileString(values.baseline).pipe(Effect.flatMap(decodeResults))
       : [];
@@ -86,7 +85,7 @@ await Effect.runPromise(
           .generateTranscriptionPostProcessing({
             cwd,
             prompt,
-            modelSelection: { instanceId: ProviderInstanceId.make("codex"), model },
+            modelSelection: { instanceId: AMP_EVAL_INSTANCE_ID, model },
           })
           .pipe(Effect.result);
         const output = Result.isSuccess(generated)
@@ -123,6 +122,7 @@ await Effect.runPromise(
         Layer.provideMerge(
           Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer),
         ),
+        Layer.provideMerge(layerAmpTextGeneration),
       ),
     ),
     Effect.scoped,

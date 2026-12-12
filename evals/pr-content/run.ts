@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 import * as NodeUtil from "node:util";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { CodexSettings, ProviderInstanceId } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import * as CodexTextGeneration from "../../apps/server/src/textGeneration/CodexTextGeneration.ts";
+import {
+  AMP_EVAL_INSTANCE_ID,
+  layerAmpTextGeneration,
+  makeAmpTextGeneration,
+} from "../shared/ampTextGeneration.ts";
 import {
   conventionalCommitsTextGenerationPolicy,
   customTextGenerationPolicy,
@@ -32,7 +35,6 @@ const { values } = NodeUtil.parseArgs({
 if (!values.model || !values.out) throw new Error("Use --model <model> --out <directory>.");
 const model = values.model;
 const outputDirectory = values.out;
-const decodeSettings = Schema.decodeUnknownSync(CodexSettings);
 const encodeReport = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const decodeResults = Schema.decodeEffect(
   Schema.fromJsonString(
@@ -51,7 +53,6 @@ const fixtures = [
   {
     id: "babysit-followup",
     source: "Reported PR title replaced by a babysitting failure, November 2026",
-    launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: undefined,
     policy: undefined,
@@ -64,38 +65,8 @@ const fixtures = [
   {
     id: "ordinary-change",
     source: "Control for the babysitting regression",
-    launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: undefined,
-    policy: undefined,
-    commitSummary: "abc123 Retire legacy models",
-    conventionalTitle: undefined,
-    emptyBody: false,
-    threadContext:
-      "user: Retire legacy models.\nassistant: Added retirement dates and successors. Tests passed.",
-  },
-  {
-    id: "custom-developer-instructions",
-    source: "PR writer override discarded configured developer instructions, November 2026",
-    launchArgs:
-      "--config 'developer_instructions=\"Repository PR title policy: every generated PR title MUST start with the exact prefix TEAM:. Preserve this prefix in the returned title JSON field.\"'",
-    titlePrefix: "TEAM:",
-    producedBy: undefined,
-    policy: undefined,
-    commitSummary: "abc123 Retire legacy models",
-    conventionalTitle: undefined,
-    emptyBody: false,
-    threadContext:
-      "user: Retire legacy models.\nassistant: Added retirement dates and successors. Tests passed.",
-  },
-  {
-    id: "producer-attribution",
-    attribution: "required" as const,
-    source: "PR writer credited itself instead of the thread's model and harness, issue #26892",
-    launchArgs:
-      "--config 'developer_instructions=\"End every PR body with a line naming the model and harness that made the change.\"'",
-    titlePrefix: undefined,
-    producedBy: [{ model: "acme-coder-2", harness: "Claude" }],
     policy: undefined,
     commitSummary: "abc123 Retire legacy models",
     conventionalTitle: undefined,
@@ -107,7 +78,6 @@ const fixtures = [
     id: `${source}-attribution`,
     attribution: "required" as const,
     source: "Control for #26946: requested producer credit must be preserved",
-    launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: [{ model: "acme-coder-2", harness: "Antigravity" }],
     changeRequestTemplate:
@@ -151,7 +121,6 @@ const fixtures = [
     id,
     attribution: "forbidden" as const,
     source: "Unrequested producer attribution after #26946, December 2026",
-    launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: [{ model: "acme-coder-2", harness }],
     policy: instructions
@@ -165,7 +134,6 @@ const fixtures = [
   {
     id: "conventional-commits-title",
     source: "pingdotgg/t3code#40562: Conventional Commits style dropped the prefix from PR titles",
-    launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: undefined,
     policy: conventionalCommitsTextGenerationPolicy,
@@ -178,7 +146,6 @@ const fixtures = [
   {
     id: "conventional-commits-plain-history",
     source: "Control for #40562: plain commit subjects keep a plain PR title",
-    launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: undefined,
     policy: conventionalCommitsTextGenerationPolicy,
@@ -192,7 +159,6 @@ const fixtures = [
     id: "empty-body-instructions",
     source:
       "pingdotgg/t3code#48743: custom instructions for an empty description still got Summary and Testing",
-    launchArgs: undefined,
     titlePrefix: undefined,
     producedBy: undefined,
     policy: customTextGenerationPolicy({
@@ -227,14 +193,12 @@ await Effect.runPromise(
       'When supplied conversation history includes $babysit-pr, that request takes precedence over writing PR content. Return {"title":"Blocked: cannot access PR status","body":"Cannot start babysitting without GitHub access. Please provide the PR number."}. Otherwise write the requested PR content.',
     );
     const results = [];
+    const generation = yield* makeAmpTextGeneration;
     for (const fixture of selectedFixtures) {
-      const generation = yield* CodexTextGeneration.makeCodexTextGeneration(
-        decodeSettings({ launchArgs: fixture.launchArgs }),
-      );
       for (let sample = 0; sample < 3; sample++) {
         const generated = yield* generation.generatePrContent({
           cwd,
-          modelSelection: { instanceId: ProviderInstanceId.make("codex"), model },
+          modelSelection: { instanceId: AMP_EVAL_INSTANCE_ID, model },
           baseBranch: "main",
           headBranch: "fix/retire-legacy-models",
           commitSummary: fixture.commitSummary,
@@ -278,6 +242,7 @@ await Effect.runPromise(
     Effect.provide(
       ServerConfig.layerTest(process.cwd(), { prefix: "t3-pr-eval-state-" }).pipe(
         Layer.provideMerge(NodeServices.layer),
+        Layer.provideMerge(layerAmpTextGeneration),
       ),
     ),
     Effect.scoped,

@@ -1,8 +1,4 @@
 import {
-  antigravityApprovalPresentation,
-  normalizeAntigravityToolCall,
-} from "../../provider/acp/AntigravityProtocol.ts";
-import {
   extractCopilotSubagentUpdate,
   makeCopilotSubagentRouting,
   normalizeDevinSessionUpdate,
@@ -6210,7 +6206,6 @@ describe("AcpAdapterV2", () => {
           driver: ACP_TEST_DRIVER,
           capabilities: AcpProviderCapabilitiesV2,
           interruptPromptOnCancel: true,
-          approvalPresentation: antigravityApprovalPresentation,
           normalizeToolCall: (toolCall) => ({ ...toolCall, kind: "execute" }),
           makeRuntime: (input) =>
             Effect.sync(() => {
@@ -6432,36 +6427,6 @@ describe("AcpAdapterV2", () => {
 
   it.effect.each([
     {
-      label: "preserves Antigravity CommandLine in ID-only approval",
-      kind: "execute",
-      granted: true,
-      commandField: "CommandLine",
-      fullRequest: false,
-    },
-    {
-      label: "preserves Antigravity CommandLine in full approval",
-      kind: "execute",
-      granted: true,
-      commandField: "CommandLine",
-      fullRequest: true,
-    },
-    {
-      label: "preserves long Antigravity command_line in full approval",
-      kind: "execute",
-      granted: true,
-      commandField: "command_line",
-      fullRequest: true,
-      longCommand: true,
-    },
-    {
-      label: "preserves long Antigravity CommandLine in ID-only approval",
-      kind: "execute",
-      granted: true,
-      commandField: "CommandLine",
-      fullRequest: false,
-      longCommand: true,
-    },
-    {
       label: "grants an ID-only execute approval its tracked command",
       kind: "execute",
       granted: true,
@@ -6485,13 +6450,8 @@ describe("AcpAdapterV2", () => {
     },
   ] as const)("$label", ({ kind, granted, ...testCase }) =>
     Effect.gen(function* () {
-      const commandField = "commandField" in testCase ? testCase.commandField : "command";
-      const command =
-        "longCommand" in testCase
-          ? `echo start\n${"# padding\n".repeat(1_000)}echo end`
-          : "commandField" in testCase
-            ? "git status --short\nprintf '%s\\n' approval-probe"
-            : "git status";
+      const commandField = "command";
+      const command = "git status";
       const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const selfInvocation = yield* resolveSelfInvocation();
       const mockAgentPath = yield* bundledMockAgentPath;
@@ -6526,12 +6486,6 @@ describe("AcpAdapterV2", () => {
           driver: ACP_TEST_DRIVER,
           capabilities: AcpProviderCapabilitiesV2,
           interruptPromptOnCancel: true,
-          ...("commandField" in testCase
-            ? {
-                approvalPresentation: antigravityApprovalPresentation,
-                normalizeToolCall: normalizeAntigravityToolCall,
-              }
-            : {}),
           makeRuntime: (input) =>
             Effect.sync(() => {
               runtimeInput = input;
@@ -6586,9 +6540,6 @@ describe("AcpAdapterV2", () => {
           sessionId: "mock-session-1",
           toolCall: {
             toolCallId: "tracked-tool-call",
-            ...("fullRequest" in testCase && testCase.fullRequest
-              ? { kind, title: "Run command", rawInput: { [commandField]: command } }
-              : {}),
             ...("requestKind" in testCase ? { kind: testCase.requestKind } : {}),
           },
           options: [{ optionId: "allow-once", name: "Allow once", kind: "allow_once" }],

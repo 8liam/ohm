@@ -46,7 +46,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { CodexProviderCapabilitiesV2 } from "../orchestration-v2/Adapters/CodexAdapterV2.ts";
+import { TestProviderCapabilitiesV2 } from "../orchestration-v2/testkit/TestProviderCapabilities.ts";
 import * as CommandReceiptStore from "../orchestration-v2/CommandReceiptStore.ts";
 import * as EffectWorker from "../orchestration-v2/EffectWorker.ts";
 import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/LegacyV1ThreadImporter.ts";
@@ -107,7 +107,7 @@ describe("OrchestratorMcpService", () => {
             origin: "app_owned",
             childThreadId,
             title: "Merge",
-            driver: "codex",
+            driver: "amp",
             model: "gpt-5.6-terra",
             result: "terminal result",
             completionDelivery: { state: "pending" },
@@ -223,7 +223,7 @@ describe("OrchestratorMcpService", () => {
         thread: {
           threadId: parentThreadId,
           providerSessionId: "provider-session:mcp-ack",
-          providerInstanceId: ProviderInstanceId.make("codex"),
+          providerInstanceId: ProviderInstanceId.make("amp"),
         },
         client: undefined,
         capabilities: new Set(["orchestration"]),
@@ -285,7 +285,7 @@ describe("OrchestratorMcpService", () => {
             threadId: parentThreadId,
             origin: "app_owned",
             childThreadId,
-            driver: "codex",
+            driver: "amp",
             model: "gpt-5.6-terra",
             status: "running",
             result: null,
@@ -347,7 +347,7 @@ describe("OrchestratorMcpService", () => {
         thread: {
           threadId: parentThreadId,
           providerSessionId: "provider-session:mcp-restart",
-          providerInstanceId: ProviderInstanceId.make("codex"),
+          providerInstanceId: ProviderInstanceId.make("amp"),
         },
         client: undefined,
         capabilities: new Set(["orchestration"]),
@@ -441,7 +441,7 @@ describe("OrchestratorMcpService", () => {
           threadId: parentThreadId,
           origin: "app_owned",
           childThreadId,
-          driver: "codex",
+          driver: "amp",
           model: "gpt-5.6-terra",
           status: "running",
           result: null,
@@ -503,7 +503,7 @@ describe("OrchestratorMcpService", () => {
         thread: {
           threadId: parentThreadId,
           providerSessionId: "provider-session:mcp-report",
-          providerInstanceId: ProviderInstanceId.make("codex"),
+          providerInstanceId: ProviderInstanceId.make("amp"),
         },
         client: undefined,
         capabilities: new Set(["orchestration"]),
@@ -550,7 +550,7 @@ describe("OrchestratorMcpService", () => {
               threadId: parentThreadId,
               origin: "app_owned",
               childThreadId,
-              driver: "codex",
+              driver: "amp",
               model: "gpt-5.6-terra",
               status: finished ? "completed" : "running",
               result: finished ? "done" : null,
@@ -623,7 +623,7 @@ describe("OrchestratorMcpService", () => {
         thread: {
           threadId: parentThreadId,
           providerSessionId: "provider-session:mcp-next",
-          providerInstanceId: ProviderInstanceId.make("codex"),
+          providerInstanceId: ProviderInstanceId.make("amp"),
         },
         client: undefined,
         capabilities: new Set(["orchestration"]),
@@ -694,7 +694,7 @@ describe("OrchestratorMcpService", () => {
                 runId: parentRunId,
                 origin: "app_owned",
                 childThreadId,
-                driver: "codex",
+                driver: "amp",
                 model: "gpt-5.6-terra",
                 status: taskStatus,
                 result: null,
@@ -756,7 +756,7 @@ describe("OrchestratorMcpService", () => {
           thread: {
             threadId: parentThreadId,
             providerSessionId: "provider-session:mcp-orphan",
-            providerInstanceId: ProviderInstanceId.make("codex"),
+            providerInstanceId: ProviderInstanceId.make("amp"),
           },
           client: undefined,
           capabilities: new Set(["orchestration"]),
@@ -805,7 +805,7 @@ describe("OrchestratorMcpService", () => {
             threadId: parentThreadId,
             origin: "app_owned",
             childThreadId,
-            driver: "codex",
+            driver: "amp",
             model: "gpt-5.6-terra",
             result: null,
             completionDelivery: { state: "pending" },
@@ -860,7 +860,7 @@ describe("OrchestratorMcpService", () => {
         thread: {
           threadId: parentThreadId,
           providerSessionId: "provider-session:mcp-cancel-dispose-failed",
-          providerInstanceId: ProviderInstanceId.make("codex"),
+          providerInstanceId: ProviderInstanceId.make("amp"),
         },
         client: undefined,
         capabilities: new Set(["orchestration"]),
@@ -899,7 +899,7 @@ describe("OrchestratorMcpService", () => {
             threadId: parentThreadId,
             origin: "app_owned",
             childThreadId,
-            driver: "codex",
+            driver: "amp",
             model: "gpt-5.6-terra",
             result: null,
             completionDelivery: { state: "pending" },
@@ -954,7 +954,7 @@ describe("OrchestratorMcpService", () => {
         thread: {
           threadId: parentThreadId,
           providerSessionId: "provider-session:mcp-cancel-dispose-failed",
-          providerInstanceId: ProviderInstanceId.make("codex"),
+          providerInstanceId: ProviderInstanceId.make("amp"),
         },
         client: undefined,
         capabilities: new Set(["orchestration"]),
@@ -995,7 +995,7 @@ describe("OrchestratorMcpService", () => {
         threadId,
         origin: "app_owned",
         childThreadId: childId,
-        driver: "codex",
+        driver: "amp",
         model: "gpt-5.6-terra",
         status: settled === undefined ? "running" : "completed",
         result: settled === undefined ? null : "Done.",
@@ -1145,7 +1145,7 @@ describe("OrchestratorMcpService", () => {
         thread: {
           threadId: parentThreadId,
           providerSessionId: "provider-session:mcp-cancel-grandchild",
-          providerInstanceId: ProviderInstanceId.make("codex"),
+          providerInstanceId: ProviderInstanceId.make("amp"),
         },
         client: undefined,
         capabilities: new Set(["orchestration"]),
@@ -1211,7 +1211,7 @@ describe("OrchestratorMcpService provider resolution", () => {
   const parentNodeId = NodeId.make("node:mcp-providers-root");
   const taskId = NodeId.make("node:mcp-providers-task");
   const projectId = ProjectId.make("project:mcp-providers");
-  const codexInstanceId = ProviderInstanceId.make("codex");
+  const codexInstanceId = ProviderInstanceId.make("amp");
   const antigravityInstanceId = ProviderInstanceId.make("antigravity");
 
   const scope: McpInvocationScope = {
@@ -1347,7 +1347,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         parentNodeId,
         origin: "app_owned",
         providerInstanceId: codexInstanceId,
-        driver: "codex",
+        driver: "amp",
         childThreadId,
         model: "gpt-5.4",
         status: ready && terminal ? "completed" : "running",
@@ -1413,7 +1413,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         providerRegistryLayer([
           providerSnapshot({
             instanceId: codexInstanceId,
-            driver: ProviderDriverKind.make("codex"),
+            driver: ProviderDriverKind.make("amp"),
             model: "gpt-5.4",
           }),
         ]),
@@ -1502,7 +1502,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         parentNodeId,
         origin: "app_owned",
         providerInstanceId: codexInstanceId,
-        driver: "codex",
+        driver: "amp",
         childThreadId,
         model: "gpt-5.4",
         status: "running",
@@ -1547,7 +1547,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         providerRegistryLayer([
           providerSnapshot({
             instanceId: codexInstanceId,
-            driver: ProviderDriverKind.make("codex"),
+            driver: ProviderDriverKind.make("amp"),
             model: "gpt-5.4",
           }),
         ]),
@@ -1753,12 +1753,12 @@ describe("OrchestratorMcpService provider resolution", () => {
         let providers: ReadonlyArray<ServerProvider> = [
           providerSnapshot({
             instanceId: codexInstanceId,
-            driver: ProviderDriverKind.make("codex"),
+            driver: ProviderDriverKind.make("amp"),
             model: "gpt-5.4",
           }),
           providerSnapshot({
-            instanceId: ProviderInstanceId.make("claudeAgent"),
-            driver: ProviderDriverKind.make("claudeAgent"),
+            instanceId: ProviderInstanceId.make("copilot"),
+            driver: ProviderDriverKind.make("copilot"),
             model: "claude-sonnet-4-6",
           }),
           providerSnapshot({
@@ -1784,13 +1784,13 @@ describe("OrchestratorMcpService provider resolution", () => {
           }),
           providerSnapshot({
             instanceId: disabledWithoutAdapterInstanceId,
-            driver: ProviderDriverKind.make("codex"),
+            driver: ProviderDriverKind.make("amp"),
             model: "gpt-5.4",
             enabled: false,
           }),
           providerSnapshot({
             instanceId: projectDisabledInstanceId,
-            driver: ProviderDriverKind.make("codex"),
+            driver: ProviderDriverKind.make("amp"),
             model: "gpt-5.4",
           }),
           forkShadow,
@@ -1815,7 +1815,7 @@ describe("OrchestratorMcpService provider resolution", () => {
                 driver: ProviderDriverKind.make("antigravity"),
                 enabled: true,
               },
-              [projectDisabledInstanceId]: { driver: ProviderDriverKind.make("codex") },
+              [projectDisabledInstanceId]: { driver: ProviderDriverKind.make("amp") },
             },
             projectSettingsOverrides: {
               [projectId]: {
@@ -1829,7 +1829,7 @@ describe("OrchestratorMcpService provider resolution", () => {
           adapterRegistryLayer([
             codexInstanceId,
             projectDisabledInstanceId,
-            ProviderInstanceId.make("claudeAgent"),
+            ProviderInstanceId.make("copilot"),
             ProviderInstanceId.make("pi"),
             ProviderInstanceId.make("acpRegistry"),
             antigravityInstanceId,
@@ -1878,7 +1878,7 @@ describe("OrchestratorMcpService provider resolution", () => {
 
           for (const instanceId of [
             codexInstanceId,
-            ProviderInstanceId.make("claudeAgent"),
+            ProviderInstanceId.make("copilot"),
             ProviderInstanceId.make("pi"),
             ProviderInstanceId.make("acpRegistry"),
             antigravityInstanceId,
@@ -1943,7 +1943,7 @@ describe("OrchestratorMcpService provider resolution", () => {
       {
         ...providerSnapshot({
           instanceId: codexInstanceId,
-          driver: ProviderDriverKind.make("codex"),
+          driver: ProviderDriverKind.make("amp"),
         }),
         displayName: "Codex",
         models: [
@@ -2244,7 +2244,7 @@ describe("OrchestratorMcpService provider resolution", () => {
       });
       const codex = providerSnapshot({
         instanceId: codexInstanceId,
-        driver: ProviderDriverKind.make("codex"),
+        driver: ProviderDriverKind.make("amp"),
         model: "gpt-5.4",
       });
       let providers: ReadonlyArray<ServerProvider> = [
@@ -2342,7 +2342,7 @@ describe("OrchestratorMcpService provider resolution", () => {
           providerRegistryLayer([
             providerSnapshot({
               instanceId: codexInstanceId,
-              driver: ProviderDriverKind.make("codex"),
+              driver: ProviderDriverKind.make("amp"),
               model: "gpt-5.4",
             }),
           ]),
@@ -2458,7 +2458,7 @@ describe("OrchestratorMcpService provider resolution", () => {
           providerRegistryLayer([
             providerSnapshot({
               instanceId: codexInstanceId,
-              driver: ProviderDriverKind.make("codex"),
+              driver: ProviderDriverKind.make("amp"),
               model: "gpt-5.4",
             }),
           ]),
@@ -2519,7 +2519,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         parentNodeId,
         origin: "app_owned",
         createdBy: "agent",
-        driver: ProviderDriverKind.make("codex"),
+        driver: ProviderDriverKind.make("amp"),
         providerInstanceId: altInstanceId,
         providerThreadId: null,
         childThreadId,
@@ -2577,12 +2577,12 @@ describe("OrchestratorMcpService provider resolution", () => {
         providerRegistryLayer([
           providerSnapshot({
             instanceId: codexInstanceId,
-            driver: ProviderDriverKind.make("codex"),
+            driver: ProviderDriverKind.make("amp"),
             model: "gpt-5.4",
           }),
           providerSnapshot({
             instanceId: altInstanceId,
-            driver: ProviderDriverKind.make("codex"),
+            driver: ProviderDriverKind.make("amp"),
             model: "gpt-5.4",
           }),
         ]),
@@ -2598,7 +2598,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         const service = yield* OrchestratorMcpService.OrchestratorMcpService;
         const result = yield* service.delegateTask(scope, {
           task: "Summarize the diff.",
-          target: { driverKind: ProviderDriverKind.make("codex") },
+          target: { driverKind: ProviderDriverKind.make("amp") },
           mode: "async",
           clientRequestId: "delegate-driver-skip-disabled-1",
         });
@@ -2629,7 +2629,7 @@ describe("OrchestratorMcpService provider resolution", () => {
           parentNodeId,
           origin: "app_owned",
           createdBy: "agent",
-          driver: ProviderDriverKind.make("codex"),
+          driver: ProviderDriverKind.make("amp"),
           providerInstanceId: codexInstanceId,
           providerThreadId: null,
           childThreadId,
@@ -2683,7 +2683,7 @@ describe("OrchestratorMcpService provider resolution", () => {
           providerRegistryLayer([
             providerSnapshot({
               instanceId: codexInstanceId,
-              driver: ProviderDriverKind.make("codex"),
+              driver: ProviderDriverKind.make("amp"),
               model: "gpt-5.4",
             }),
           ]),
@@ -2709,7 +2709,7 @@ describe("OrchestratorMcpService provider resolution", () => {
           const delegation = yield* Effect.forkChild(
             service.delegateTask(scope, {
               task: "Summarize the diff.",
-              target: { driverKind: ProviderDriverKind.make("codex") },
+              target: { driverKind: ProviderDriverKind.make("amp") },
               mode,
               clientRequestId: `delegate-caller-gone-${mode}`,
             }),
@@ -2732,13 +2732,13 @@ describe("OrchestratorMcpService provider resolution", () => {
     ({ parentEnabled, model }) =>
       Effect.gen(function* () {
         const altInstanceId = ProviderInstanceId.make("codex-alt");
-        const driver = ProviderDriverKind.make("codex");
+        const driver = ProviderDriverKind.make("amp");
         const cwd = yield* checkpointWorkspace("mcp-create-retry");
         const layerRegistry = ProviderAdapterRegistry.layerFromAdapters(
           [codexInstanceId, altInstanceId].map((instanceId) => ({
             instanceId,
             driver,
-            getCapabilities: () => Effect.succeed(CodexProviderCapabilitiesV2),
+            getCapabilities: () => Effect.succeed(TestProviderCapabilitiesV2),
             planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" as const }),
             openSession: () =>
               Effect.die("These tests exercise committed commands before provider execution."),
@@ -2752,8 +2752,8 @@ describe("OrchestratorMcpService provider resolution", () => {
         );
         const layerSettings = ServerSettings.layerTest({
           providerInstances: {
-            [codexInstanceId]: { driver: "codex", enabled: true },
-            [altInstanceId]: { driver: "codex", enabled: true },
+            [codexInstanceId]: { driver: "amp", enabled: true },
+            [altInstanceId]: { driver: "amp", enabled: true },
           },
           projectSettingsOverrides: {
             [projectId]: { providerInstances: { [codexInstanceId]: { enabled: parentEnabled } } },
@@ -2972,13 +2972,13 @@ describe("OrchestratorMcpService provider resolution", () => {
     "a blocking %s delegation cancelled mid-wait wakes its parent like an async task",
     (placement) =>
       Effect.gen(function* () {
-        const driver = ProviderDriverKind.make("codex");
+        const driver = ProviderDriverKind.make("amp");
         const options = [{ id: "reasoningEffort", value: "medium" }];
         const layerRegistry = ProviderAdapterRegistry.layerFromAdapters([
           {
             instanceId: codexInstanceId,
             driver,
-            getCapabilities: () => Effect.succeed(CodexProviderCapabilitiesV2),
+            getCapabilities: () => Effect.succeed(TestProviderCapabilitiesV2),
             planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" as const }),
             openSession: () => Effect.die("The child never starts: the effect worker is off."),
           },
@@ -2990,7 +2990,7 @@ describe("OrchestratorMcpService provider resolution", () => {
           { databaseLayer: layerDatabase, runEffectWorker: false },
         );
         const layerSettings = ServerSettings.layerTest({
-          providerInstances: { [codexInstanceId]: { driver: "codex", enabled: true } },
+          providerInstances: { [codexInstanceId]: { driver: "amp", enabled: true } },
         });
         const layerThreads = ThreadManagementService.layer.pipe(
           Layer.provideMerge(layerOrchestrator),
@@ -3132,8 +3132,8 @@ describe("OrchestratorMcpService provider resolution", () => {
     () =>
       Effect.gen(function* () {
         const codexAltInstanceId = ProviderInstanceId.make("codex-alt");
-        const driver = ProviderDriverKind.make("codex");
-        const claudeDriver = ProviderDriverKind.make("claudeAgent");
+        const driver = ProviderDriverKind.make("amp");
+        const claudeDriver = ProviderDriverKind.make("copilot");
         const parentModelSelection = {
           instanceId: codexInstanceId,
           model: "gpt-5.4",
@@ -3332,7 +3332,7 @@ describe("OrchestratorMcpService provider resolution", () => {
                 assert.equal(threadError.message, expectedMessage);
               }
               if (testCase.name === "cross-driver-no-available-candidate") {
-                assert.isTrue(error.message.includes("driver claudeAgent"), testCase.name);
+                assert.isTrue(error.message.includes("driver copilot"), testCase.name);
                 const threadError = yield* service
                   .createThreads(scope, {
                     threads: [{ prompt: "Summarize the diff.", target }],
@@ -3345,7 +3345,7 @@ describe("OrchestratorMcpService provider resolution", () => {
                   `${testCase.name}-createThreads`,
                 );
                 assert.isTrue(
-                  threadError.message.includes("driver claudeAgent"),
+                  threadError.message.includes("driver copilot"),
                   `${testCase.name}-createThreads`,
                 );
               }
@@ -3397,7 +3397,7 @@ describe("OrchestratorMcpService provider resolution", () => {
       projectId,
       threadId: null,
       workspaceStrategy: { type: "root" },
-      modelSelection: { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5" },
+      modelSelection: { instanceId: ProviderInstanceId.make("amp"), model: "gpt-5" },
       runtimeMode: "approval-required",
       interactionMode: "default",
       createdBy: "agent",
@@ -3629,7 +3629,7 @@ describe("OrchestratorMcpService provider resolution", () => {
       projectId,
       threadId: null,
       workspaceStrategy: { type: "root" },
-      modelSelection: { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5" },
+      modelSelection: { instanceId: ProviderInstanceId.make("amp"), model: "gpt-5" },
       runtimeMode: "approval-required",
       interactionMode: "default",
       createdBy: "agent",
@@ -3732,7 +3732,7 @@ describe("OrchestratorMcpService provider resolution", () => {
     it.effect("uses the environment's default model when the project inherits it", () =>
       Effect.gen(function* () {
         const environmentDefault = {
-          instanceId: ProviderInstanceId.make("claudeAgent"),
+          instanceId: ProviderInstanceId.make("copilot"),
           model: "claude-opus-5-5",
         };
         const inputs = yield* Ref.make<ReadonlyArray<ScheduledTaskUpsertInput>>([]);
@@ -3821,7 +3821,7 @@ describe("OrchestratorMcpService provider resolution", () => {
       Effect.gen(function* () {
         const peerId = ProviderInstanceId.make("codex-subscription-2");
         const antigravityId = ProviderInstanceId.make("antigravity");
-        const driver = ProviderDriverKind.make("codex");
+        const driver = ProviderDriverKind.make("amp");
         const inherited = {
           instanceId: codexInstanceId,
           model: "gpt-5.4",
@@ -4314,7 +4314,7 @@ describe("OrchestratorMcpService thread list", () => {
             kind: "subagent" as const,
             description: "Review the diff",
             parentTaskId: "task-parent",
-            providerInstanceId: ProviderInstanceId.make("codex"),
+            providerInstanceId: ProviderInstanceId.make("amp"),
             childThreadId: ThreadId.make("thread:b-child"),
           },
           { taskId: "task-tests", kind: "command" as const, awaited: true as const },
@@ -4477,8 +4477,8 @@ describe("OrchestratorMcpService thread list", () => {
 });
 
 describe("OrchestratorMcpService thread stop", () => {
-  const driver = ProviderDriverKind.make("codex");
-  const instanceId = ProviderInstanceId.make("codex");
+  const driver = ProviderDriverKind.make("amp");
+  const instanceId = ProviderInstanceId.make("amp");
   const modelSelection = { instanceId, model: "gpt-5.4" };
   const threadId = ThreadId.make("thread:mcp-stop");
   const client: McpInvocationScope = {
@@ -4494,7 +4494,7 @@ describe("OrchestratorMcpService thread stop", () => {
   const liveAdapter = (cwd: string): ProviderAdapter.ProviderAdapterV2["Service"] => ({
     instanceId,
     driver,
-    getCapabilities: () => Effect.succeed(CodexProviderCapabilitiesV2),
+    getCapabilities: () => Effect.succeed(TestProviderCapabilitiesV2),
     planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" }),
     openSession: (input) =>
       Effect.gen(function* () {
@@ -4511,7 +4511,7 @@ describe("OrchestratorMcpService thread stop", () => {
             status: "ready",
             cwd,
             model: modelSelection.model,
-            capabilities: CodexProviderCapabilitiesV2,
+            capabilities: TestProviderCapabilitiesV2,
             createdAt: now,
             updatedAt: now,
             lastError: null,

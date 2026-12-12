@@ -47,7 +47,7 @@ export interface VendorCliExecutable {
   readonly version: string | null;
 }
 
-/** Another installer that takes over when the vendor script fails, as Antigravity's managed runtime does. */
+/** Another installer that takes over when the vendor script fails, such as a managed runtime. */
 export interface VendorCliFallback {
   readonly start: Effect.Effect<ProviderInstallState, { readonly detail: string }>;
   readonly state: Effect.Effect<ProviderInstallState>;
@@ -80,9 +80,8 @@ export class VendorCliInstallation extends Context.Service<
 >()("t3/provider/VendorCliInstallation") {}
 
 const DISPLAY_NAMES: Record<VendorCliInstallDriver, string> = {
-  claudeAgent: "Claude Code",
-  codex: "Codex",
-  antigravity: "Antigravity",
+  amp: "Amp",
+  copilot: "GitHub Copilot CLI",
 };
 const SCRIPT_TIMEOUT = "15 minutes";
 const VERSION_TIMEOUT = "30 seconds";
@@ -156,9 +155,8 @@ export const make = Effect.fn("VendorCliInstallation.make")(function* (
     message: null,
   });
   const states = {
-    claudeAgent: yield* SubscriptionRef.make(idle("claudeAgent")),
-    codex: yield* SubscriptionRef.make(idle("codex")),
-    antigravity: yield* SubscriptionRef.make(idle("antigravity")),
+    amp: yield* SubscriptionRef.make(idle("amp")),
+    copilot: yield* SubscriptionRef.make(idle("copilot")),
   } satisfies Record<VendorCliInstallDriver, SubscriptionRef.SubscriptionRef<ProviderInstallState>>;
   // The one install running per driver. While it runs, its operation is the driver's state.
   const running = new Map<

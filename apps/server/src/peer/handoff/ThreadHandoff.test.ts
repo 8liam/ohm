@@ -50,8 +50,8 @@ import * as ThreadLaunch from "../../orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadManagement from "../../orchestration-v2/ThreadManagementService.ts";
 import {
   type CapturedTurn,
-  makeCapturingCodexAdapter,
-} from "../../orchestration-v2/testkit/CapturingCodexAdapter.ts";
+  makeCapturingAdapter,
+} from "../../orchestration-v2/testkit/CapturingAdapter.ts";
 import * as ProviderReplayHarness from "../../orchestration-v2/testkit/ProviderReplayHarness.ts";
 import * as SqlitePersistence from "../../persistence/Sqlite.ts";
 import * as ManagedProjectFolders from "../../project/ManagedProjectFolders.ts";
@@ -82,7 +82,7 @@ import * as PeerLinkRequests from "../PeerLinkRequests.ts";
 
 const laptop = descriptorOf("environment-laptop", "Laptop");
 const box = descriptorOf("environment-box", "Box");
-const modelSelection = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" };
+const modelSelection = { instanceId: ProviderInstanceId.make("amp"), model: "gpt-5.4" };
 
 const git = (cwd: string, args: ReadonlyArray<string>) =>
   VcsProcess.VcsProcess.pipe(
@@ -196,7 +196,7 @@ const layerOrchestration = (
       },
     },
     ProviderAdapterRegistry.layerSingle(
-      makeCapturingCodexAdapter(captured, {
+      makeCapturingAdapter(captured, {
         response: `${name} replied.`,
         modelSelection,
         ...(holdTurn === undefined ? {} : { holdTurn }),

@@ -1,4 +1,5 @@
 import {
+  ACP_REGISTRY_DRIVER_KIND,
   AgentToolsListError,
   GitCommandError,
   OrchestrationDispatchCommandError,
@@ -38,7 +39,6 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { rpcInitialItems } from "./rpcInitialItems.ts";
-import { subscribeChatGptHandoff } from "./provider/CodexChatGptHandoff.ts";
 import {
   AcpRegistryOperationError,
   CommandId,
@@ -49,7 +49,6 @@ import {
   AuthTerminalOperateScope,
   AuthProvidersManageScope,
   type AuthEnvironmentScope,
-  ProviderDriverKind,
   type ScheduledTaskListResult,
   WorkflowRequestError,
   AuthSessionId,
@@ -228,6 +227,7 @@ import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
 import * as SecretCheck from "./secrets/SecretCheck.ts";
 import * as AcpRegistrySessions from "./provider/AcpRegistrySessions.ts";
 import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
+import { pinnedAgentDriver } from "@t3tools/provider-acp-registry/server";
 import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
 import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
@@ -3247,7 +3247,7 @@ export const layerWsRpc = (
               Effect.suspend(() => {
                 const blocked = ManagedProviders.disallowedDriverReason(
                   serverSettings.managedPolicy,
-                  ProviderDriverKind.make("acpRegistry"),
+                  pinnedAgentDriver(input.agentId) ?? ACP_REGISTRY_DRIVER_KIND,
                 );
                 return blocked === undefined
                   ? acpRegistryCatalog
@@ -3560,7 +3560,13 @@ export const layerWsRpc = (
         [WS_METHODS.chatGptReconnectProfile]: (input) => providerAuth.reconnectProfile(input),
         [WS_METHODS.chatGptImportProfile]: (input) => providerAuth.importProfile(input),
         [WS_METHODS.chatGptHandoffSubscribe]: (input) =>
-          subscribeChatGptHandoff(input, currentSessionId),
+          Stream.fail(
+            new ProviderSetupError({
+              instanceId: input.instanceId,
+              operation: "chatgpt-handoff",
+              detail: "ChatGPT sign-in is not available in this build.",
+            }),
+          ),
         [WS_METHODS.providerAuthCancel]: (input) => providerAuth.cancel(input, currentSessionId),
         [WS_METHODS.providerAuthRemoveMethod]: (input) => providerAuth.removeMethod(input),
         [WS_METHODS.providerAuthLogout]: (input) => providerAuth.logout(input),

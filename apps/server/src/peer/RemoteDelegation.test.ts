@@ -43,7 +43,7 @@ import * as ServerConfig from "../config.ts";
 import * as McpHttpServer from "../mcp/McpHttpServer.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import { idleThreadProjection, liveThreadShell } from "../mcp/McpToolAccess.testkit.ts";
-import { CodexProviderCapabilitiesV2 } from "../orchestration-v2/Adapters/CodexAdapterV2.ts";
+import { TestProviderCapabilitiesV2 } from "../orchestration-v2/testkit/TestProviderCapabilities.ts";
 import * as EventSink from "../orchestration-v2/EventSink.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
@@ -83,8 +83,8 @@ const box = descriptorOf("environment-box", "Box", { runScopedThreadWait: true }
 /** The box on a version whose thread waits name the thread's latest answer, whoever sent it. */
 const olderBox = descriptorOf("environment-box", "Box");
 const boxProject = ProjectId.make("project:box");
-const instanceId = ProviderInstanceId.make("codex");
-const driver = ProviderDriverKind.make("codex");
+const instanceId = ProviderInstanceId.make("amp");
+const driver = ProviderDriverKind.make("amp");
 const modelSelection = { instanceId, model: "gpt-5.4" };
 
 type LaunchedWith = Pick<
@@ -747,7 +747,7 @@ const mcpClient = McpSchema.McpServerClient.of({
 /** The box's only provider: a Claude instance, under its own id. */
 const boxClaude: ServerProvider = {
   instanceId: ProviderInstanceId.make("claude-box"),
-  driver: ProviderDriverKind.make("claudeAgent"),
+  driver: ProviderDriverKind.make("copilot"),
   enabled: true,
   installed: true,
   version: "test",
@@ -764,7 +764,7 @@ const boxClaude: ServerProvider = {
 const adapter = {
   instanceId,
   driver,
-  getCapabilities: () => Effect.succeed(CodexProviderCapabilitiesV2),
+  getCapabilities: () => Effect.succeed(TestProviderCapabilitiesV2),
   planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" as const }),
   openSession: () => Effect.die("No provider process needed"),
 } as ProviderAdapter.ProviderAdapterV2["Service"];
@@ -1434,7 +1434,7 @@ it.effect("a task naming another driver there never runs its model on the parent
         task: "Run the suite on the box.",
         target: {
           environmentId: box.environmentId,
-          driverKind: "claudeAgent",
+          driverKind: "copilot",
           model: "claude-sonnet-4-6",
         },
       });

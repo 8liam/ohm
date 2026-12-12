@@ -4,26 +4,13 @@ import {
   AmpDriver,
   CopilotDriver,
 } from "@t3tools/provider-acp-registry/server";
-import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
-import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
-import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
-import type {
-  AnyProviderDriver,
-  ProviderUsageReaderEnv,
-} from "@t3tools/provider-core/server/driver";
+import type { AnyProviderDriver } from "@t3tools/provider-core/server/driver";
 
-export type BuiltInDriversEnv =
-  | AcpRegistryDriverEnv
-  | AntigravityDriverEnv
-  | ClaudeDriverEnv
-  | CodexDriverEnv;
+export type BuiltInDriversEnv = AcpRegistryDriverEnv;
 
 export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
   AmpDriver,
   CopilotDriver,
-  CodexDriver,
-  ClaudeDriver,
-  AntigravityDriver,
 ];
 
 /** Dev servers only: the generic ACP driver runs the free `Replay (dev)` agent. */
@@ -31,12 +18,10 @@ export const DEV_ONLY_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv
   AcpRegistryDriver,
 ];
 
-export type BuiltInUsageReadersEnv =
-  | ProviderUsageReaderEnv<typeof ClaudeDriver>
-  | ProviderUsageReaderEnv<typeof CodexDriver>
-  | ProviderUsageReaderEnv<typeof AntigravityDriver>;
+/** Neither Amp nor Copilot leaves local transcripts to count, so no driver reads usage. */
+export type BuiltInUsageReadersEnv = never;
 
 /** Order matters: aggregation keeps the first duplicate record. */
 export const BUILT_IN_USAGE_DRIVERS: ReadonlyArray<
   AnyProviderDriver<BuiltInDriversEnv, BuiltInUsageReadersEnv>
-> = [ClaudeDriver, CodexDriver, AntigravityDriver];
+> = [];

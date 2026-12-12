@@ -119,7 +119,6 @@ import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRe
 import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
 import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
 import * as AnalyticsService from "./telemetry/AnalyticsService.ts";
-import * as AntigravityInstallation from "./provider/AntigravityInstallation.ts";
 import * as ProviderInstallation from "./provider/providerInstallation.ts";
 import * as BackgroundPolicy from "./background/BackgroundPolicy.ts";
 import * as CheckpointDiffQuery from "./checkpointing/CheckpointDiffQuery.ts";
@@ -127,7 +126,6 @@ import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.t
 import * as CommandOutputHub from "./orchestration-v2/CommandOutputHub.ts";
 import * as ThreadViewers from "./orchestration-v2/ThreadViewers.ts";
 import * as BuiltInDrivers from "./sourceControl/builtInDrivers.ts";
-import * as CodexInstallation from "./provider/CodexInstallation.ts";
 import * as DeviceService from "./device/DeviceService.ts";
 import * as DocumentText from "./provider/DocumentText.ts";
 import {
@@ -1622,16 +1620,11 @@ const layerUnusedConfigRpcServices = Layer.mergeAll(
   Layer.mock(AgentSessionImporter.AgentSessionImporter)({}),
   Layer.mock(AgentSessionScanner.AgentSessionScanner)({}),
   Layer.mock(AnalyticsService.AnalyticsService)({}),
-  Layer.mock(AntigravityInstallation.AntigravityInstallation)({
-    managedDirectory: "/unused",
-    supported: true,
-  }),
   Layer.mock(BackgroundPolicy.BackgroundPolicy)({}),
   Layer.mock(CheckpointDiffQuery.CheckpointDiffQuery)({}),
   Layer.mock(NativeChildWorkQuery.NativeChildWorkQuery)({}),
   Layer.mock(CommandOutputHub.CommandOutputHub)({}),
   ThreadViewers.layer,
-  Layer.mock(CodexInstallation.CodexInstallation)({ managedDirectory: "/unused" }),
   Layer.mock(DeviceService.DeviceService)({}),
   Layer.mock(EnvironmentTheme.EnvironmentThemeService)({}),
   Layer.mock(GitWorkflowService.GitWorkflowService)({}),
@@ -4980,7 +4973,7 @@ const makeAcpRegistryClient = Effect.fn("test.makeAcpRegistryClient")(function* 
   );
 });
 
-it.effect("preparing an ACP Registry agent follows the policy's allowed providers", () =>
+it.effect("preparing a pinned ACP agent follows the policy's allowed providers", () =>
   Effect.gen(function* () {
     const calls: Array<string> = [];
     const policy = (...allowedDrivers: ReadonlyArray<string>): ManagedPolicySummary => ({
@@ -4989,7 +4982,7 @@ it.effect("preparing an ACP Registry agent follows the policy's allowed provider
       limits: {
         providers: {
           allowedDrivers: [
-            ProviderDriverKind.make("codex"),
+            ProviderDriverKind.make("copilot"),
             ...allowedDrivers.map((driver) => ProviderDriverKind.make(driver)),
           ],
           lockedInstanceFields: {},
@@ -4999,21 +4992,21 @@ it.effect("preparing an ACP Registry agent follows the policy's allowed provider
 
     const excluded = yield* makeAcpRegistryClient(calls, { managedPolicy: policy() });
     const refused = yield* excluded[WS_METHODS.serverPrepareAcpRegistryAgent]({
-      agentId: "example-agent",
+      agentId: "amp-acp",
     }).pipe(Effect.flip);
     assert.strictEqual(
       refused._tag === "AcpRegistryOperationError" ? refused.message : refused._tag,
-      "Example Corp's policy does not allow the ACP Registry provider.",
+      "Example Corp's policy does not allow the Amp provider.",
     );
     assert.deepEqual(calls, []);
 
     const included = yield* makeAcpRegistryClient(calls, {
-      managedPolicy: policy("acpRegistry"),
+      managedPolicy: policy("amp"),
     });
-    yield* included[WS_METHODS.serverPrepareAcpRegistryAgent]({ agentId: "example-agent" });
+    yield* included[WS_METHODS.serverPrepareAcpRegistryAgent]({ agentId: "amp-acp" });
     const unmanaged = yield* makeAcpRegistryClient(calls, {});
-    yield* unmanaged[WS_METHODS.serverPrepareAcpRegistryAgent]({ agentId: "example-agent" });
-    assert.deepEqual(calls, ["prepare:example-agent", "prepare:example-agent"]);
+    yield* unmanaged[WS_METHODS.serverPrepareAcpRegistryAgent]({ agentId: "amp-acp" });
+    assert.deepEqual(calls, ["prepare:amp-acp", "prepare:amp-acp"]);
   }).pipe(Effect.provide(layerWorkflowRpcTest)),
 );
 

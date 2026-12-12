@@ -20,15 +20,15 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { ClaudeProviderCapabilitiesV2 } from "./Adapters/ClaudeAdapterV2.ts";
+import { SingleThreadProviderCapabilitiesV2 } from "./testkit/TestProviderCapabilities.ts";
 import * as EffectWorker from "./EffectWorker.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProviderReplayHarness from "./testkit/ProviderReplayHarness.ts";
 
-const driver = ProviderDriverKind.make("claudeAgent");
-const instanceId = ProviderInstanceId.make("claudeAgent");
+const driver = ProviderDriverKind.make("copilot");
+const instanceId = ProviderInstanceId.make("copilot");
 const modelSelection = { instanceId, model: "claude-test" };
 const parentThreadId = ThreadId.make("thread:delegated-terminal-retry-parent");
 const stopRaceParentId = ThreadId.make("thread:delegated-stop-race-parent");
@@ -59,7 +59,7 @@ const runDelegation = (input: {
     const adapter: ProviderAdapter.ProviderAdapterV2["Service"] = {
       instanceId,
       driver,
-      getCapabilities: () => Effect.succeed(ClaudeProviderCapabilitiesV2),
+      getCapabilities: () => Effect.succeed(SingleThreadProviderCapabilitiesV2),
       planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" }),
       openSession: (session) =>
         Effect.gen(function* () {
@@ -76,7 +76,7 @@ const runDelegation = (input: {
               status: "ready",
               cwd,
               model: modelSelection.model,
-              capabilities: ClaudeProviderCapabilitiesV2,
+              capabilities: SingleThreadProviderCapabilitiesV2,
               createdAt: now,
               updatedAt: now,
               lastError: null,
@@ -345,7 +345,7 @@ it.effect("stopping a delegated child with a queued message does not report the 
     const adapter: ProviderAdapter.ProviderAdapterV2["Service"] = {
       instanceId,
       driver,
-      getCapabilities: () => Effect.succeed(ClaudeProviderCapabilitiesV2),
+      getCapabilities: () => Effect.succeed(SingleThreadProviderCapabilitiesV2),
       planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" }),
       openSession: (session) =>
         Effect.gen(function* () {
@@ -362,7 +362,7 @@ it.effect("stopping a delegated child with a queued message does not report the 
               status: "ready",
               cwd,
               model: modelSelection.model,
-              capabilities: ClaudeProviderCapabilitiesV2,
+              capabilities: SingleThreadProviderCapabilitiesV2,
               createdAt: now,
               updatedAt: now,
               lastError: null,

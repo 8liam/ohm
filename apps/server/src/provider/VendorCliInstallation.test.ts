@@ -23,7 +23,7 @@ const testLayer = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
 const isTerminal = (state: ProviderInstallState) =>
   state.phase === "succeeded" || state.phase === "failed" || state.phase === "cancelled";
 
-const claudeCli = `#!/bin/sh\nprintf '%s\\n' '2.1.400 (Claude Code)'\n`;
+const ampCli = `#!/bin/sh\nprintf '%s\\n' '2.1.400 (Amp)'\n`;
 
 /** A temp HOME and a fake vendor script; the service runs `sh <script>` in place of the vendor's. */
 const makeHarness = Effect.fn("VendorCliInstallation.test.makeHarness")(function* (script: string) {
@@ -55,14 +55,14 @@ const makeHarness = Effect.fn("VendorCliInstallation.test.makeHarness")(function
 
 // Every case runs a POSIX shell script.
 describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInstallation", () => {
-  it.live("runs the vendor script and finds the CLI it put in ~/.local/bin", () =>
+  it.live("runs the vendor script and finds the CLI it put in ~/.amp/bin", () =>
     Effect.gen(function* () {
       const { home, service, env } = yield* makeHarness(
-        `mkdir -p "$HOME/.local/bin"\ncat > "$HOME/.local/bin/claude" <<'EOF'\n${claudeCli}EOF\nchmod +x "$HOME/.local/bin/claude"\n`,
+        `mkdir -p "$HOME/.amp/bin"\ncat > "$HOME/.amp/bin/amp" <<'EOF'\n${ampCli}EOF\nchmod +x "$HOME/.amp/bin/amp"\n`,
       );
       const phases: Array<ProviderInstallState["phase"]> = [];
       const subscribed = yield* Deferred.make<void>();
-      const watching = yield* service.changes("claudeAgent").pipe(
+      const watching = yield* service.changes("amp").pipe(
         Stream.tap((state) =>
           Effect.sync(() => phases.push(state.phase)).pipe(
             Effect.andThen(Deferred.succeed(subscribed, undefined)),
@@ -74,14 +74,14 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
         Effect.forkScoped,
       );
       yield* Deferred.await(subscribed);
-      const started = yield* service.start({ driver: "claudeAgent", env });
+      const started = yield* service.start({ driver: "amp", env });
       const done = yield* Fiber.join(watching);
       assert.strictEqual(done.operationId, started.operationId);
       assert.deepInclude(done, {
-        driver: ProviderDriverKind.make("claudeAgent"),
+        driver: ProviderDriverKind.make("amp"),
         phase: "succeeded",
         source: "local",
-        executablePath: `${home}/.local/bin/claude`,
+        executablePath: `${home}/.amp/bin/amp`,
         installedVersion: "2.1.400",
       });
       assert.includeMembers(phases, ["downloading", "verifying", "succeeded"]);
@@ -93,10 +93,10 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
       const { fs, home, service, env, finished } = yield* makeHarness(
         `touch "$T3_TEST_HOME/script-ran"\n`,
       );
-      yield* fs.makeDirectory(`${home}/.local/bin`, { recursive: true });
-      yield* fs.writeFileString(`${home}/.local/bin/claude`, claudeCli, { mode: 0o755 });
-      const started = yield* service.start({ driver: "claudeAgent", env });
-      assert.strictEqual((yield* finished("claudeAgent", started.operationId)).phase, "succeeded");
+      yield* fs.makeDirectory(`${home}/.amp/bin`, { recursive: true });
+      yield* fs.writeFileString(`${home}/.amp/bin/amp`, ampCli, { mode: 0o755 });
+      const started = yield* service.start({ driver: "amp", env });
+      assert.strictEqual((yield* finished("amp", started.operationId)).phase, "succeeded");
       assert.isFalse(yield* fs.exists(`${home}/script-ran`));
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
@@ -106,11 +106,11 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
       const { service, env, finished } = yield* makeHarness(
         `echo "Downloading https://downloads.example/cli?token=hunter2"\necho "Proxy http://alice:hunter3@proxy.example:8080 refused"\necho "Unsupported platform" >&2\nexit 3\n`,
       );
-      const started = yield* service.start({ driver: "codex", env });
-      const done = yield* finished("codex", started.operationId);
+      const started = yield* service.start({ driver: "copilot", env });
+      const done = yield* finished("copilot", started.operationId);
       assert.strictEqual(done.phase, "failed");
       // Every subscriber sees this message, so it names the CLI and the exit code only.
-      assert.strictEqual(done.message, "The Codex installer failed (exit code 3).");
+      assert.strictEqual(done.message, "The GitHub Copilot CLI installer failed (exit code 3).");
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
 
@@ -122,11 +122,11 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
       );
       // A FIFO, so the test reads the pid once the script wrote it, without polling.
       yield* spawner.exitCode(ChildProcess.make("mkfifo", [`${home}/ready`]));
-      const started = yield* service.start({ driver: "antigravity", env });
+      const started = yield* service.start({ driver: "copilot", env });
       const pid = Number((yield* fs.readFileString(`${home}/ready`)).trim());
-      const cancelled = yield* service.cancel("antigravity", started.operationId!);
+      const cancelled = yield* service.cancel("copilot", started.operationId!);
       assert.strictEqual(cancelled.phase, "cancelled");
-      assert.strictEqual((yield* finished("antigravity", started.operationId)).phase, "cancelled");
+      assert.strictEqual((yield* finished("copilot", started.operationId)).phase, "cancelled");
       assert.throws(() => process.kill(pid, 0));
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
@@ -135,7 +135,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
     Effect.gen(function* () {
       const { service, env, finished } = yield* makeHarness("exit 1\n");
       const fallbackState = yield* SubscriptionRef.make<ProviderInstallState>({
-        driver: ProviderDriverKind.make("antigravity"),
+        driver: ProviderDriverKind.make("copilot"),
         operationId: null,
         phase: "idle",
         downloadedBytes: 0,
@@ -167,18 +167,18 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
         cancel: () => Effect.void,
       };
       const started = yield* service.start({
-        driver: "antigravity",
+        driver: "copilot",
         env,
         verify: Effect.fail(
           new VendorCliInstallation.VendorCliInstallationError({
-            driver: "antigravity",
+            driver: "copilot",
             operation: "verify",
             detail: "No compatible CLI.",
           }),
         ),
         fallback,
       });
-      const done = yield* finished("antigravity", started.operationId);
+      const done = yield* finished("copilot", started.operationId);
       assert.deepInclude(done, {
         phase: "succeeded",
         source: "managed",
@@ -190,8 +190,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
         operationId: string | null,
         change: (state: ProviderInstallState) => ProviderInstallState,
       ) {
-        yield* finished("antigravity", operationId);
-        const idle = yield* service.changes("antigravity").pipe(
+        yield* finished("copilot", operationId);
+        const idle = yield* service.changes("copilot").pipe(
           Stream.filter((state) => state.phase === "idle"),
           Stream.runHead,
           Effect.forkScoped({ startImmediately: true }),
@@ -215,7 +215,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
       }));
       const verify = Effect.succeed({ executablePath: "/usr/local/bin/agy", version: "1.6.0" });
       const local = yield* service.start({
-        driver: "antigravity",
+        driver: "copilot",
         env: { ...env, RUN: "local" },
         verify,
         fallback,
@@ -226,7 +226,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
         installedVersion: null,
       }));
       const checked = yield* service.start({
-        driver: "antigravity",
+        driver: "copilot",
         env: { ...env, RUN: "checked" },
         verify,
         fallback,
@@ -239,29 +239,29 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
     Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const { fs, home, service, env, finished } = yield* makeHarness(
-        `[ -e "$T3_TEST_HOME/ran" ] && exit 0\ntouch "$T3_TEST_HOME/ran"\necho ready > "$T3_TEST_HOME/ready"\nread _ < "$T3_TEST_HOME/gate"\nmkdir -p "$HOME/.local/bin"\ncat > "$HOME/.local/bin/claude" <<'EOF'\n${claudeCli}EOF\nchmod +x "$HOME/.local/bin/claude"\n`,
+        `[ -e "$T3_TEST_HOME/ran" ] && exit 0\ntouch "$T3_TEST_HOME/ran"\necho ready > "$T3_TEST_HOME/ready"\nread _ < "$T3_TEST_HOME/gate"\nmkdir -p "$HOME/.amp/bin"\ncat > "$HOME/.amp/bin/amp" <<'EOF'\n${ampCli}EOF\nchmod +x "$HOME/.amp/bin/amp"\n`,
       );
       yield* spawner.exitCode(ChildProcess.make("mkfifo", [`${home}/gate`, `${home}/ready`]));
-      const first = yield* service.start({ driver: "claudeAgent", env });
+      const first = yield* service.start({ driver: "amp", env });
       yield* fs.readFileString(`${home}/ready`);
-      const joined = yield* service.start({ driver: "claudeAgent", env });
+      const joined = yield* service.start({ driver: "amp", env });
       assert.strictEqual(joined.operationId, first.operationId);
       // Without the vendor folder on PATH, the CLI the script installs stays out of reach.
       const other = { HOME: home, PATH: `${home}/empty` };
-      const refused = yield* Effect.flip(service.start({ driver: "claudeAgent", env: other }));
+      const refused = yield* Effect.flip(service.start({ driver: "amp", env: other }));
       assert.strictEqual(
         refused.message,
-        "Another Claude Code install is running on this computer. Try again when it finishes.",
+        "Another Amp install is running on this computer. Try again when it finishes.",
       );
-      yield* Effect.flip(service.cancel("codex", first.operationId!));
-      const firstDone = yield* finished("claudeAgent", first.operationId).pipe(
+      yield* Effect.flip(service.cancel("copilot", first.operationId!));
+      const firstDone = yield* finished("amp", first.operationId).pipe(
         Effect.forkScoped({ startImmediately: true }),
       );
       yield* fs.writeFileString(`${home}/gate`, "go\n");
       assert.strictEqual((yield* Fiber.join(firstDone)).phase, "succeeded");
       // Afterwards it verifies on its own PATH; the first install's success never covers it.
-      const later = yield* service.start({ driver: "claudeAgent", env: other });
-      assert.strictEqual((yield* finished("claudeAgent", later.operationId)).phase, "failed");
+      const later = yield* service.start({ driver: "amp", env: other });
+      assert.strictEqual((yield* finished("amp", later.operationId)).phase, "failed");
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
 });

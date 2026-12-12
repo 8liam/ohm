@@ -32,6 +32,8 @@ import type * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import type * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as ServerConfig from "../config.ts";
 import type * as PortScanner from "../preview/PortScanner.ts";
+import type * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import type * as HttpClient from "effect/http/HttpClient";
 
 type ProviderInstanceRegistryHydrationEnv =
   | Exclude<
@@ -43,11 +45,14 @@ type ProviderInstanceRegistryHydrationEnv =
   | Settings.ServerSettingsService
   | BackgroundPolicy.BackgroundPolicy
   | ServerConfig.ServerConfig
+  // The ACP catalog downloads pinned agents.
+  | HttpClient.HttpClient
+  // Secret provider credentials.
+  | ServerSecretStore.ServerSecretStore
   | Path.Path
   | FileSystem.FileSystem
   // Secret provider reads.
   | SecureRandom.SecureRandom
-  // The Claude runner counts its CLIs as running agents for port discovery.
   | PortScanner.PortDiscovery
   // Adapter ids read which subagent threads predate short ids.
   | SqlClient.SqlClient;
@@ -217,9 +222,4 @@ export const layer: Layer.Layer<
       Layer.provideMerge(layerMutable),
     );
   }),
-) as Layer.Layer<
-  | ProviderInstanceRegistry.ProviderInstanceRegistry
-  | ProviderInstanceRegistryMutator.ProviderInstanceRegistryMutator,
-  never,
-  ProviderInstanceRegistryHydrationEnv
->;
+);

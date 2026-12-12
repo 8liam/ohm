@@ -23,7 +23,7 @@ export const gradePrAttribution = (
   const identities = producedBy.flatMap(({ model, harness }) =>
     harness ? [model.toLowerCase(), harness.toLowerCase()] : [model.toLowerCase()],
   );
-  const writerIdentities = [writerModel.toLowerCase(), "codex"].filter(
+  const writerIdentities = [writerModel.toLowerCase(), "amp"].filter(
     (identity) => !identities.includes(identity),
   );
   if (/implementation metadata/i.test(text)) return false;

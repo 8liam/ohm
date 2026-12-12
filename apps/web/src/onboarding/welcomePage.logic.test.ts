@@ -50,30 +50,29 @@ describe("groupWelcomeAgents", () => {
     expect(groups.readyCount).toBe(2);
   });
 
-  it("puts Claude Code, Codex, and Antigravity first in that order, whatever their state", () => {
+  it("puts Amp, then Copilot, first whatever their state", () => {
     const named = (name: string, driver: string, overrides: Partial<ServerProvider> = {}) =>
       provider(name, { driver: ProviderDriverKind.make(driver), ...overrides });
     const groups = groupWelcomeAgents(
       [
-        named("Antigravity", "antigravity", { enabled: false, status: "disabled" }),
-        // A second Codex account is listed like any other agent; the default instance leads.
-        named("Codex_Work", "codex"),
-        named("Codex", "codex", {
-          instanceId: ProviderInstanceId.make("codex"),
+        named("Copilot", "copilot", { enabled: false, status: "disabled" }),
+        // A second Amp account is listed like any other agent; the default instance leads.
+        named("Amp_Work", "amp"),
+        named("Amp", "amp", {
+          instanceId: ProviderInstanceId.make("amp"),
           installed: false,
           status: "error",
           auth: { status: "unknown" },
         }),
-        named("Claude", "claudeAgent", { instanceId: ProviderInstanceId.make("claudeAgent") }),
-        provider("Pi"),
+        provider("Replay"),
       ],
       undefined,
       nameOf,
       allowAll,
     );
 
-    expect(names(groups.firstClass)).toEqual(["Claude", "Codex", "Antigravity"]);
-    expect(names(groups.found)).toEqual(["Codex_Work", "Pi"]);
-    expect(groups.readyCount).toBe(3);
+    expect(names(groups.firstClass)).toEqual(["Amp", "Copilot"]);
+    expect(names(groups.found)).toEqual(["Amp_Work", "Replay"]);
+    expect(groups.readyCount).toBe(2);
   });
 });
