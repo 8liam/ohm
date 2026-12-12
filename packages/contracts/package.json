@@ -18,6 +18,10 @@
     "./relay": {
       "types": "./src/relay.ts",
       "import": "./src/relay.ts"
+    },
+    "./egress": {
+      "types": "./src/egress.config.ts",
+      "import": "./src/egress.config.ts"
     }
   },
   "scripts": {

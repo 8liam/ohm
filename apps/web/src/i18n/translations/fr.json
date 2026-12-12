@@ -413,19 +413,6 @@
   "008aed57fa05dfe6": "Demande terminée",
   "383ec0d25615ca90": ["Utilisez une référence 1Password comme ", ["example"], "."],
   "27fa584b3d179633": "Impossible de répondre à la demande. Réessayez.",
-  "6e0ac92f285866e9": ["Indisponible sur ce serveur : ", ["hint"]],
-  "a033a865a7861bfe": ["Authentifié en tant que ", ["account"], " · ", ["detail"]],
-  "c0012a8eed24d513": ["Authentifié en tant que ", ["account"]],
-  "2dd1b3ac133792fd": ["Authentifié · ", ["detail"]],
-  "ba513bd51a61d626": "Authentifié",
-  "c00323370f90cbca": ["Disponible. ", ["hint"]],
-  "42ea98e35c9634c1": ["Tous les hôtes ", ["provider"], " sont désactivés."],
-  "b614bcadc63db44f": [
-    "Non authentifié sur ce serveur. Connectez-vous avec l’outil ",
-    ["tool"],
-    " sur l’hôte du serveur ou enregistrez un jeton ici."
-  ],
-  "98ab3de98919a4ea": ["Impossible de vérifier ", ["provider"], ". ", ["detail"]],
   "449bdf8b5897d197": [
     [
       "count",
@@ -2912,9 +2899,6 @@
     ["provider"],
     " n’est pas authentifié. Ouvrez les paramètres Gestion de versions pour savoir comment le configurer."
   ],
-  "34edf13e0fbde802": "Saisissez le chemin d’un projet.",
-  "4959f93cc44b0b17": "Les chemins de style Windows ne sont pris en charge que dans les environnements Windows.",
-  "f1d1686e9329c118": "Les chemins relatifs nécessitent un projet actif dans cet environnement.",
   "52e0f2acd8eefc92": "Image jointe",
   "a9406cb603a18154": "Images jointes",
   "d18a37db2d462005": ["Fichier : ", ["name"]],
@@ -2999,7 +2983,6 @@
   "95690dfe04bff138": ["Le relais a rencontré une erreur interne (", ["reason"], ")."],
   "451052f59781a678": "Le relais a expiré avant de terminer la requête (HTTP 504). Réessayez dans quelques minutes. Si l’échec persiste, copiez l’ID de trace lorsque vous le signalez.",
   "cd1b7f7fe4209f60": ["Le relais a renvoyé un HTTP ", ["status"], " inattendu."],
-  "9aaa21da01497d8d": "Hors ligne depuis un moment, son tunnel T3 Connect a donc été supprimé. Lancez T3 Code sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter.",
   "2047a3b7ca77f365": "Impossible de charger la clé de preuve DPoP du relais.",
   "9516251633488486": "Délai dépassé pour l’échange du jeton d’accès DPoP du relais.",
   "1860144bdea16f13": "Délai dépassé pour la liste des environnements du relais.",
@@ -3066,8 +3049,6 @@
   "90eecee7de5a621f": "Connectez-vous à T3 Connect avant d’associer T3 Chat.",
   "165d0f587b040a74": "Connectez-vous à T3 Connect avant de dissocier T3 Chat.",
   "92ec6fee3f2afee1": "Connectez-vous à T3 Connect avant d'ajouter ou de refuser une machine.",
-  "4ab74e5b04bcbbdb": "Connectez-vous à T3 Connect avant de charger les données du relais.",
-  "f50c2c167df8c59e": "Impossible de charger les données T3 Connect.",
   "3d04fa76db44a4c8": ["Cette connexion nécessite ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " n’est pas connecté."],
   "0521142bfed308ba": [
@@ -3122,25 +3103,6 @@
     ]
   ],
   "5906e2d9c2a37c35": ["« ", ["name"], " » dépasse la limite de ", ["size"], " par pièce jointe."],
-  "2cab5cc58b8bf952": "Les versions des outils d’appareil n’ont pas été vérifiées.",
-  "faf9a54c3da0cfa0": "Hub d’appareils",
-  "dd60f32ec278b01d": "Outils de l’agent",
-  "59d37f458cb2ba37": "aucune",
-  "6953d289ea04ff15": [
-    ["name"],
-    " : installé ",
-    ["installed"],
-    " ; requis ",
-    ["required"],
-    " ; en cours ",
-    ["running"],
-    "."
-  ],
-  "ad0ab5d36745a22b": [["name"], " : installé ", ["installed"], " ; requis ", ["required"], "."],
-  "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
-  "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
-  "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "6f99299bcc321604": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "80f2e896f90df81a": "L’environnement n’est pas connecté.",
@@ -3149,9 +3111,6 @@
   "a38602a0ece3f34d": "L’environnement a rejeté l’autorisation de session renouvelée.",
   "83297c79d5753217": "Cet environnement n’est pas connecté.",
   "e97081b544864b59": "Commiter",
-  "e7b903477a595cf7": "Pousser",
-  "f6a09d428343a9b9": ["Voir ", ["shortLabel"]],
-  "2143520ca11ac13e": ["Créer ", ["shortLabel"]],
   "cdaf8495788f5c45": "Action Git en cours.",
   "0b2a63f4f56a2294": "Le statut Git est indisponible.",
   "09afcdf63ff36582": [
@@ -3172,6 +3131,8 @@
   ],
   "c8d546b7a4352f76": "Commiter et pousser",
   "8606cf0257c46069": ["Commiter, pousser et ", ["shortLabel"]],
+  "f6a09d428343a9b9": ["Voir ", ["shortLabel"]],
+  "e7b903477a595cf7": "Pousser",
   "f6aa056be674d440": [
     [
       "kind",
@@ -3193,153 +3154,8 @@
   "1c62465168172651": "Synchroniser la branche",
   "a4cec41b7334e4c0": "La branche a divergé de l’upstream. Faites d’abord un rebase ou un merge.",
   "ffc50cdf55ade72c": "Tirer",
+  "2143520ca11ac13e": ["Créer ", ["shortLabel"]],
   "773c05ddfc6e1fd3": "La branche est à jour. Aucune action nécessaire.",
-  "4ff099da295322ea": "Le worktree est propre. Apportez des modifications avant de commiter.",
-  "3185100fcff5e9b5": "Le commit est actuellement indisponible.",
-  "208b09bf47d09af2": "HEAD détachée : basculez sur une branche avant de pousser.",
-  "4c0ada2e443d6ec8": "Commitez ou mettez de côté les modifications locales avant de pousser.",
-  "967be4590b4e8cee": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de pousser.",
-  "2f6451d740159f3f": "Ajoutez un remote « origin » avant de pousser.",
-  "ab6c5c4ec7614435": "Le push est actuellement indisponible.",
-  "e0080dcb2944e8cd": ["Voir ", ["shortLabel"], " est actuellement indisponible."],
-  "c078adba3169f37a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "HEAD détachée : basculez sur une branche avant de créer une demande de modification.",
-        "mr": "HEAD détachée : basculez sur une branche avant de créer une MR.",
-        "other": [
-          "HEAD détachée : basculez sur une branche avant de créer ",
-          ["changeRequest"],
-          "."
-        ],
-        "pr": "HEAD détachée : basculez sur une branche avant de créer une PR."
-      }
-    ]
-  ],
-  "4fd533f92a56594a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Ajoutez un remote « origin » avant de créer une demande de modification.",
-        "mr": "Ajoutez un remote « origin » avant de créer une MR.",
-        "other": ["Ajoutez un remote « origin » avant de créer ", ["changeRequest"], "."],
-        "pr": "Ajoutez un remote « origin » avant de créer une PR."
-      }
-    ]
-  ],
-  "9e63c7a3ca9ae59d": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Aucun commit local à inclure dans une demande de modification.",
-        "mr": "Aucun commit local à inclure dans une MR.",
-        "other": ["Aucun commit local à inclure dans ", ["changeRequest"], "."],
-        "pr": "Aucun commit local à inclure dans une PR."
-      }
-    ]
-  ],
-  "4fcad24f8b86e331": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une demande de modification.",
-        "mr": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une MR.",
-        "other": [
-          "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer ",
-          ["changeRequest"],
-          "."
-        ],
-        "pr": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une PR."
-      }
-    ]
-  ],
-  "c81b5fc1ee2bc0e6": ["Créer ", ["shortLabel"], " est actuellement indisponible."],
-  "bc98e8d56c68de29": "Commiter et pousser sur la branche par défaut ?",
-  "7421576012c25066": [
-    "Cette action va commiter et pousser les modifications sur « ",
-    ["branch"],
-    " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-  ],
-  "cf48122cc0de72b7": ["Commiter et pousser sur ", ["branch"]],
-  "c6a62a801b7b9054": "Pousser sur la branche par défaut ?",
-  "01717a8c21b9b8f8": [
-    "Cette action va pousser les commits locaux sur « ",
-    ["branch"],
-    " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-  ],
-  "3e12875cfcd4c782": ["Pousser sur ", ["branch"]],
-  "f4f6ceda3c10578f": [
-    "Commiter, pousser et créer ",
-    ["shortLabel"],
-    " depuis la branche par défaut ?"
-  ],
-  "4680723b6d1db669": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Cette action va commiter, pousser et créer une demande de modification sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "mr": [
-          "Cette action va commiter, pousser et créer une MR sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "other": [
-          "Cette action va commiter, pousser et créer ",
-          ["changeRequest"],
-          " sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "pr": [
-          "Cette action va commiter, pousser et créer une PR sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ]
-      }
-    ]
-  ],
-  "736e4e2ee18a6b47": ["Commiter, pousser et créer ", ["shortLabel"]],
-  "5fa8f1eec56e4cc5": ["Pousser et créer ", ["shortLabel"], " depuis la branche par défaut ?"],
-  "6d3dd673a2fcb218": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Cette action va pousser les commits locaux et créer une demande de modification sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "mr": [
-          "Cette action va pousser les commits locaux et créer une MR sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "other": [
-          "Cette action va pousser les commits locaux et créer ",
-          ["changeRequest"],
-          " sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ],
-        "pr": [
-          "Cette action va pousser les commits locaux et créer une PR sur « ",
-          ["branch"],
-          " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."
-        ]
-      }
-    ]
-  ],
   "12ebc88b678d7a97": "Les tickets de cet hôte ne peuvent pas encore être consultés.",
   "bee6095ec0820dd2": "Non connecté. Ajoutez votre clé d’API personnelle pour lister ses tickets.",
   "6c9e9697e0097edd": "Non connecté. Ajoutez votre jeton d’API pour lister ses tickets.",
@@ -3628,15 +3444,6 @@
   "be0b1613de92e6ea": [["count"], " min"],
   "2623428ac6566efa": [["count"], " h"],
   "0494da6b334ce1dc": [["count"], " j"],
-  "41c31c6ea26aba37": "Organiser",
-  "cdba86ce40c29852": "Transférer",
-  "99176868269d7231": "Plus",
-  "768276567a03861e": "Clore",
-  "9d8419ae066f8832": "Réordonner",
-  "a0e3354bdf2fe7d5": "Épingler",
-  "08a29ac62ed7b44d": "Désépingler",
-  "912fa18b4e5bb780": "Rouvrir",
-  "1fd83569bffef27c": "Annuler le report",
   "0311ad49db915a1c": "Dépôts",
   "ffb70d35dc17a8fa": "Choisir les dépôts",
   "3b547051bce84063": "Aucun dépôt",
@@ -3818,9 +3625,6 @@
   "991b6ef93df44316": "Historique de sessions",
   "ffe2543835965fb9": ["Mise à jour de ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Mise à jour de ", ["count"], " fournisseurs…"],
-  "c0c720add533e30c": "Mise à jour…",
-  "8f1d27e2eb919df2": ["Mise à jour de ", ["environment"], "…"],
-  "08450a53b35a1bec": ["Mise à jour de ", ["count"], " environnements…"],
   "e47bff1f4fec4e62": [
     "L’opération de gestion de versions « ",
     ["operation"],
@@ -3846,34 +3650,6 @@
   "db435cff553147fd": "Exécution de l’action de gestion de versions",
   "958ec4f90d68fdc9": "Échec de l’action de gestion de versions.",
   "826ca2fdfddfd546": ["Exécution de ", ["hook"], "..."],
-  "710b4429b8e77959": "Vous êtes hors ligne",
-  "73ae933280f91012": "Synchronisation des fils...",
-  "4b1d10bc052bf149": "Chargement des fils...",
-  "b657e8b493467eb8": ["Reconnexion à ", ["environment"]],
-  "d4efac8239be04b7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Reconnexion de ", ["count"], " environnement"],
-        "other": ["Reconnexion de ", ["count"], " environnements"]
-      }
-    ]
-  ],
-  "db330a304b3c7a17": "Non connecté",
-  "5bd53cc3c8ecec50": "Chargement des environnements",
-  "06a6837ef2355d03": "Vérification des environnements enregistrés sur cet appareil.",
-  "476fd625ccf17b09": "Aucun environnement connecté",
-  "e5739bec88e46560": "Ajoutez un environnement pour charger des projets et démarrer des sessions de code.",
-  "b0a2aea74890dbd9": "Environnement indisponible",
-  "a1b1ad7638c27b05": "L’environnement enregistré est hors ligne. Vérifiez l’URL ou démarrez l’environnement, puis réessayez.",
-  "4232ec1946495fe2": "Chargement des fils",
-  "45309e4e87cd56db": "Connexion à l’environnement",
-  "552e6bb504844616": "Chargement des projets et des fils depuis l’environnement enregistré.",
-  "78ae0b1006dcefe8": "Aucun projet trouvé",
-  "f5fc4bc69775b43d": "L’environnement connecté n’a signalé aucun projet.",
-  "2451a27fb2dd15e8": "Aucun fil pour l’instant",
-  "7c2012f984145017": "Créez une tâche pour démarrer un nouvel environnement de code dans l’un de vos projets connectés.",
   "693b52d94887fcc3": "L’accès au micro est nécessaire pour la saisie vocale. Autorisez-le dans les paramètres de votre navigateur ou de votre système, puis réessayez.",
   "32797e6594b78e39": "La transcription vocale n’est pas encore terminée. Réessayez dans un instant.",
   "e0296e22375fb2af": "La transcription vocale n’est pas disponible pour cette langue.",
@@ -6002,48 +5778,6 @@
   "b493dfbf4be54572": "Impossible d’afficher le fichier",
   "1526b2291263031f": "Impossible d’ouvrir le lien.",
   "0e9bcadb0926d4dd": "Impossible d’ouvrir les Réglages Système.",
-  "1fa5fc7da32a345d": "Open VSX a renvoyé des détails de thème mal formés.",
-  "c2e3c3c3b63ea680": "Open VSX a mis trop de temps à répondre.",
-  "027f403ccd41459f": "La recherche Open VSX est indisponible pour le moment.",
-  "4d61476f04edf4a9": "Open VSX a renvoyé une réponse anormalement volumineuse.",
-  "2e694fc04d46f45a": "Open VSX a renvoyé une réponse illisible.",
-  "84f1da06fe6a969e": "Open VSX a renvoyé une réponse de recherche illisible.",
-  "ec69f8d97868d1c4": "Les détails du thème Open VSX sont indisponibles.",
-  "6319cbefc79efd83": "Open VSX a renvoyé des détails anormalement volumineux.",
-  "ebae9b409a1fa046": "Open VSX a renvoyé un manifeste anormalement volumineux.",
-  "2d4b659296aa63ad": "Manifeste de l’extension",
-  "f6984f01415c7949": "Open VSX a renvoyé des détails de thème illisibles.",
-  "97bc0c1adce990b6": "Les détails du thème Open VSX sont indisponibles pour le moment.",
-  "b1af34ecfb358375": [["description"], " n’est pas un JSON valide."],
-  "d7c1bbca6cd628f4": "Le chemin du thème n’est pas un chemin relatif sûr dans le paquet.",
-  "ce1beeedeb1b46a6": "Le chemin du thème sort du paquet de l’extension.",
-  "9c16b6c4dda2ddbd": "Ce paquet d’extension n’a pas de répertoire ZIP.",
-  "8960d0b3fbb841c4": "Ce paquet d’extension a un répertoire ZIP non valide.",
-  "037fb626ffb2a749": "Ce paquet d’extension contient trop de fichiers.",
-  "71a445a24349db4f": "Ce paquet d’extension contient des métadonnées ZIP64 non prises en charge.",
-  "470973131e369710": "Une fois décompressé, ce paquet d’extension dépasse la limite d’import sûre.",
-  "d433b9cbdfdd059a": "Ce paquet d’extension a un taux de compression dangereux.",
-  "1c56b4b9364b22d4": [["description"], " est absent du paquet de l’extension."],
-  "95745db4630ee73f": ["Les métadonnées de taille de ", ["description"], " sont illisibles."],
-  "9d8ceefbe758be27": [["description"], " est trop volumineux."],
-  "331d927b0401fd43": "Les inclusions du thème sont trop imbriquées.",
-  "a9fea5530c531a91": "Les inclusions du thème contiennent un cycle.",
-  "fecee82bdd64ccc9": "Cette extension référence trop de fichiers de thème.",
-  "91c6c1ad2a9d6a9c": "Impossible de télécharger ce thème Open VSX.",
-  "4af9ddcb8e34d86e": "Cette extension de thème est trop volumineuse pour être importée en toute sécurité.",
-  "a70a730797ff0829": "Cette extension Open VSX n’a pas de manifeste lisible.",
-  "1c63acc81dd47294": "Le manifeste de cette extension Open VSX est trop volumineux.",
-  "7f5db54c4b687546": "Cette extension ne contient aucun thème de couleurs.",
-  "89d828d37f0323e9": "Cette extension contient trop de thèmes de couleurs pour être importée en toute sécurité.",
-  "75c450c2fa57ab13": "Ce thème Open VSX n’a pas de somme de contrôle lisible.",
-  "0e3160abf579fbe3": "La réponse de somme de contrôle d’Open VSX n’est pas valide.",
-  "d714ff16813afa89": "Ce thème Open VSX a une somme de contrôle non valide.",
-  "5567f39cde88160b": "Ce thème Open VSX a échoué à la vérification d’intégrité.",
-  "4d514e1225a5edba": "Impossible d’ouvrir ce paquet d’extension Open VSX.",
-  "fa5e7cd6b78fa81f": "Ce paquet d’extension ne correspond pas au thème Open VSX sélectionné.",
-  "db8f903a7fe7f4bc": "Ce paquet d’extension ne correspond pas à la licence annoncée.",
-  "1e04834c2ea257b5": "Un ou plusieurs thèmes de couleurs de cette extension n’ont pas pu être importés en toute sécurité.",
-  "c6b2ce032370ce8d": "Cette extension n’a aucun thème de couleurs compatible.",
   "e6923dd37872e51a": "Gris",
   "f49d6ba6c406a5f7": "Rouge",
   "0785d19a6f4077ec": "Orange",
@@ -6615,6 +6349,7 @@
   "65c0e1f3e7dcdb5e": ["Cloner ", ["source"], " ", ["hint"]],
   "7de91e99c8908488": "Ouvrez Paramètres -> Gestion de versions et tickets pour configurer ce fournisseur.",
   "98192642bb3e48bc": "Sources",
+  "b0a2aea74890dbd9": "Environnement indisponible",
   "caa7eab3d2b45bf3": [["environment"], " n’est pas connecté."],
   "8f9283941fb0dbdb": "L’environnement sélectionné n’est pas connecté.",
   "5fc39e81d8249875": "Environnements",
@@ -6942,7 +6677,12 @@
       }
     ]
   ],
+  "4ff099da295322ea": "Le worktree est propre. Apportez des modifications avant de commiter.",
+  "3185100fcff5e9b5": "Le commit est actuellement indisponible.",
   "fc9af00a3347422a": "HEAD détachée : basculez sur une branche avant de pousser.",
+  "967be4590b4e8cee": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de pousser.",
+  "2f6451d740159f3f": "Ajoutez un remote « origin » avant de pousser.",
+  "ab6c5c4ec7614435": "Le push est actuellement indisponible.",
   "0e4a55bdfb0b9fb0": [
     "HEAD détachée : basculez sur une branche avant de créer une ",
     [
@@ -7054,12 +6794,14 @@
     ["branch"],
     " ». Vous pouvez continuer sur cette ref ou créer une ref de fonctionnalité et y lancer la même action."
   ],
+  "cf48122cc0de72b7": ["Commiter et pousser sur ", ["branch"]],
   "5f4980dd0a7a9aaf": "Pousser sur la ref par défaut ?",
   "732da04597899d56": [
     "Cette action va pousser les commits locaux sur « ",
     ["branch"],
     " ». Vous pouvez continuer sur cette ref ou créer une ref de fonctionnalité et y lancer la même action."
   ],
+  "3e12875cfcd4c782": ["Pousser sur ", ["branch"]],
   "50530ad975161ce8": [
     "Commiter, pousser et créer une ",
     [
@@ -7261,23 +7003,6 @@
   "99020a2649fd8ba8": "Donnez-nous une étoile sur GitHub pour nous le faire savoir !",
   "0bd1b8f50cb4b363": "Mettre une étoile sur GitHub",
   "a9c009ddc444e832": "Ignorer",
-  "0e79b7a6508a6286": "Puis",
-  "363b9991fa23d36b": [
-    "Ignorez l’installation si vous avez déjà ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "t3"
-    },
-    ". Si",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": "t3"
-    },
-    " est introuvable après l’installation, ajoutez à votre PATH le dossier indiqué par l’installateur."
-  ],
   "ba27e7c4e7a7e907": "Impossible d’ouvrir le fichier des raccourcis clavier",
   "36c667ef3056f8c7": "Erreur inconnue à l’ouverture du fichier.",
   "72a2da9567734e5e": [
@@ -8428,51 +8153,6 @@
   "da60b023e109ece8": ["Image jointe, ", ["name"], ", ", ["size"], ", ", ["status"]],
   "d8b012879dd4aea8": ["Image jointe, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Contexte indisponible, ", ["label"]],
-  "37f1cbba3275d771": "Cette installation utilise la bonne architecture.",
-  "0a9ab095e055f9f1": "Ce Mac est équipé d’Apple Silicon, mais T3 Code exécute encore la version Intel sous Rosetta. Téléchargez la mise à jour disponible pour passer à la version native Apple Silicon.",
-  "f7fa423b8e364a86": "Ce Mac est équipé d’Apple Silicon, mais T3 Code exécute encore la version Intel sous Rosetta. Redémarrez pour installer la version Apple Silicon téléchargée.",
-  "8f474b265b1c1c18": "Ce Mac est équipé d’Apple Silicon, mais T3 Code exécute encore la version Intel sous Rosetta. La prochaine mise à jour de l’app la remplacera par la version native Apple Silicon.",
-  "58403ab5a809153d": [
-    "La mise à jour ",
-    ["version"],
-    " ne s’est pas appliquée. Cliquez pour réessayer."
-  ],
-  "5bfbd8914c1139f8": ["Échec du téléchargement de ", ["version"], ". Cliquez pour réessayer."],
-  "2e6c772c4d4be938": "Mise à jour disponible, prête à être téléchargée",
-  "0e1c64e5095b181a": ["Mise à jour ", ["version"], " prête à être téléchargée"],
-  "c45575c537bfaa12": ["Téléchargement de la mise à jour (", ["percent"], " %)"],
-  "2a93fc6963cb16d8": "Téléchargement de la mise à jour",
-  "0290bf8141e1211f": ["Échec de l’installation de ", ["version"], ". Cliquez pour réessayer."],
-  "4028a06ca7011326": "Mise à jour téléchargée. Cliquez pour redémarrer et l’installer.",
-  "37c66d57c4c2cc2d": [
-    "Mise à jour ",
-    ["version"],
-    " téléchargée. Cliquez pour redémarrer et l’installer."
-  ],
-  "048f1619c9b7a71d": "Échec de la mise à jour",
-  "b80079f025b79057": [
-    "Cette version ",
-    ["build"],
-    " ignore les versions ",
-    ["track"],
-    ". Vérifiez le canal de mise à jour dans les Réglages pour terminer le changement."
-  ],
-  "da7dbb06eb0521bc": "À jour",
-  "1d45e88138b4a837": "Mise à jour prête à être téléchargée",
-  "f44a122983fb1952": "Mise à jour prête à être installée",
-  "3ac5c5f3a546423a": [
-    "Installer la mise à jour ",
-    ["version"],
-    " et redémarrer T3 Code ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer."
-  ],
-  "3675d866837f3ca0": "Installer la mise à jour et redémarrer T3 Code ?\n\nToutes les tâches en cours seront interrompues. Assurez-vous d’être prêt avant de continuer.",
-  "592fa6b64e637926": "Les mises à jour automatiques ne sont pas disponibles dans cette version.",
-  "21f3082feec7a4a3": "Mises à jour indisponibles",
-  "785d723afe13e35d": "Rechercher des mises à jour",
-  "f1db4339a19ab6c7": "Impossible d’ouvrir les notes de version",
-  "bb8efb117b692fd9": "Mise à jour téléchargée",
-  "cfd874b32f0c1855": "En savoir plus",
-  "9592253e7bd2bc04": "Redémarrez l’app depuis le bouton de mise à jour pour l’installer.",
   "d79fec3060cebf1f": "Lancer",
   "4bd6d5c945dae995": "Tester",
   "e31ab43e664b6759": "Lint",
@@ -8877,6 +8557,7 @@
   "a00152beb1dfb9b0": "Type d’image non pris en charge",
   "945fc37af717d8d2": "Le fichier d’origine n’est plus disponible",
   "9b2c37550a7641c3": "L’envoi n’a pas pu démarrer",
+  "db330a304b3c7a17": "Non connecté",
   "387850e113c7c8fc": [["reason"]],
   "aa7388bbde62cd14": "La pièce jointe envoyée n’a pas pu être vérifiée. Joignez à nouveau le fichier.",
   "62fa1bcd43970758": "La pièce jointe envoyée a expiré. Retirez-la et joignez-la à nouveau.",
@@ -9183,20 +8864,10 @@
   "cd762e21e23327b2": "Échec du chargement de l’état d’exposition du serveur desktop.",
   "fdc822182cb2f080": "Échec du chargement des points de terminaison desktop annoncés.",
   "ad42a5a54e037bcd": "Impossible de vérifier la configuration de capture",
-  "b7a347c64e32125e": [
-    "Échec de la lecture de l’état initial de mise à jour de l’app desktop après ",
-    ["count"],
-    " tentatives."
-  ],
   "8911e168161fd65e": "L’état WSL de l’app desktop n’est pas disponible.",
   "540fd44cfe628730": "Échec du chargement de l’état WSL.",
   "857a246a038cdef7": "Le projet n’est pas apparu dans l’app desktop.",
-  "408c27891222a45e": [["organization"], " a désactivé les données d’utilisation du produit."],
   "004b2b37fbbf025e": ["Géré par ", ["organization"], "."],
-  "32fc030f2962f0cf": "Connectez-vous à ce serveur pour vérifier les versions.",
-  "14cba9a2080ebbc9": "Ce serveur ne prend pas en charge les recherches dans le registre. Mettez-le à jour avant de changer de canal.",
-  "5d381e48fec89417": "Impossible de vérifier le registre npm de cet environnement. Vérifiez la connexion et les paramètres du registre.",
-  "86fc7cdafcf9b958": "Connectez-vous à un serveur pour vérifier les versions.",
   "b7aedb07ed89a954": "Impossible de savoir si cet environnement tourne sur cet ordinateur.",
   "6f0b47519a5e3916": "La redirection de ports nécessite l’app de bureau.",
   "e92a5ec017519378": [
@@ -11740,6 +11411,7 @@
   "97a0918368637d1a": "Le SDK Android est disponible.",
   "aa08d60db30c1d73": "Configurer les appareils",
   "66dffd5ccc368fb8": "Vérifiez ce qui s’exécute dans cet environnement avant d’utiliser des simulateurs et des émulateurs.",
+  "faf9a54c3da0cfa0": "Hub d’appareils",
   "8c17dca2ebf5a65a": "Simulateurs",
   "fe07417ad744e88c": "Accès des agents",
   "aef0117743a4cfda": "Activer le hub d’appareils",
@@ -11747,6 +11419,7 @@
   "bb13948928f4ce11": "Installation…",
   "f2a8281b4b9a0ea7": "Installation du hub d’appareils…",
   "6167b12a3a0fa3de": "Démarrage du hub d’appareils…",
+  "c0c720add533e30c": "Mise à jour…",
   "ddca2d2d63ab2f5e": "Mise à jour du hub d’appareils…",
   "c56f3a08b145b57d": "Le hub d’appareils est prêt.",
   "991c8c9cf2049469": "Installation des outils de l’agent…",
@@ -12735,26 +12408,6 @@
   ],
   "e91952ce5869d80c": "maintenant",
   "216ab7514aea1d61": "Commencer sans agent",
-  "b089e0792d542bed": [
-    "T3 Code collecte des données d’utilisation du produit pseudonymisées pour améliorer l’app. Pour vous désinscrire, consultez la",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "politique de confidentialité"
-    },
-    "."
-  ],
-  "b33f35083757b42c": [
-    "Consultez la",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "politique de confidentialité"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Activer",
   "867aad9fa51d58df": "Tout configurer",
   "d45aa3e45e1f98e3": [
@@ -15353,9 +15006,6 @@
   "cd904b1454c70227": "Ce client peut modifier les personnes autorisées à émettre des identifiants d’appairage.",
   "83415d81aad5dbb9": "Création…",
   "ec5e89ce54bc1048": "Créer un lien",
-  "d15bc134303f23f2": "Par défaut",
-  "814f90c6276141ed": "Configurer",
-  "deac3ea8d60804a3": "Désactiver",
   "568aae4a722512f5": "Portées accordées",
   "95e792b0c8b0121a": "Créez un nouveau lien à partager depuis ce client.",
   "c70997735272aa6c": "Copiez le jeton et appairez-vous depuis un autre client avec l’hôte joignable de ce backend.",
@@ -15373,9 +15023,6 @@
   "e9b142be5c4b1e9a": "Sélectionnez au moins une autorisation.",
   "3ac47fc45cfe7327": "Ce client peut créer ou révoquer l’accès d’autres appareils.",
   "d7b3a54919b1e460": "Aucun lien d’appairage ni aucune session client.",
-  "cbff27b770de81c2": "Configuration requise",
-  "1c5879d287821457": "Définir par défaut",
-  "4082cde5252183e6": "Joignable à",
   "61918b75e76d6335": "Équilibré",
   "60be730d7d5032dc": "Performance",
   "1cf82eac83527dee": "Économie de batterie",
@@ -15841,33 +15488,6 @@
   "c4e68ca143d1cb28": "Changer de compte",
   "d356add77d113720": "Déconnecter",
   "ad6392ce4488c5dc": "Utiliser la CLI existante",
-  "4de11659532e840c": "Échec",
-  "1bd6cbce8aeaade3": "Non vérifié",
-  "7c40c7c6662797ee": "L’API Presse-papiers n’est pas disponible pour copier les diagnostics de connexion.",
-  "933e1fd1e99baa07": "Impossible de copier les diagnostics de connexion dans le presse-papiers.",
-  "60c0e3f0470094ed": "nouvelle tentative",
-  "74b46fd56ceaa769": ["nouvelle tentative dans ", ["seconds"], " s"],
-  "4187799b9263e070": "Impossible de copier les diagnostics",
-  "9c298fe9d4700ca6": [
-    "tentative ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "30da3cd3e5597bc9": "À essayer",
-  "23f769dd2971059d": "Réessayer maintenant",
-  "0d67a123a8dd869d": "Copier les diagnostics",
-  "6d8afa770f773281": "Ajouter une route directe",
-  "7435b85fbb6eabfe": ["Téléchargement de la mise à jour ", ["version"]],
-  "ebe3d7c09c1fc470": ["Mise à jour ", ["version"], " téléchargée"],
-  "44493efcb69fb407": ["Mise à jour ", ["version"], " disponible"],
-  "bc180ba81f137d59": "Mise à jour disponible",
-  "9cbd84a5ede57a8d": "L’hôte ou l’alias SSH est obligatoire.",
-  "f3e39020b6a86231": "Le port SSH doit être compris entre 1 et 65535.",
-  "55db22de95835682": "Saisissez un hôte de backend.",
-  "c6acf88eaa6bb6a3": "Saisissez un code d’appairage.",
-  "52d8d9d6e2c07f51": "Échec de la connexion à l’hôte SSH.",
   "760cd2da38226a41": [
     [
       "count",
@@ -15893,8 +15513,6 @@
   "bcc6fe6a75afe4c6": "Appareils sur votre réseau privé",
   "ceeec3aac269c31b": "Joignable de partout",
   "318e47cb88f2b022": "Clients sur cette machine",
-  "4e8cd5d0917d4178": "cet appareil",
-  "3285a72e3c54dfb1": "Appareil inconnu",
   "013949ad896e32ac": "Échec de la révocation du lien d’appairage.",
   "dff23614ef9faa84": "Impossible de révoquer le lien d’appairage",
   "c0141018210d6de2": "Échec de la révocation de l’accès du client.",
@@ -15958,6 +15576,7 @@
   "20c4328b8a2ecc7e": "Aucun environnement sélectionné",
   "732f68fd72e6c3ad": "Connectez un environnement pour voir ses paramètres et ses accès.",
   "e07af20313f28479": "Cette app",
+  "a638ea15c994de6e": "Up to date",
   "493685e264877b13": "Accès affichés pour",
   "5b2287f7b10cfa2f": "Hors ligne",
   "03f150efa96ec728": "Passer à Windows",
@@ -16375,6 +15994,7 @@
   "8911e269f60273b8": "Recherche de navigateurs…",
   "31188371d185c25a": "Aucun navigateur pris en charge trouvé",
   "c34451bfdacbb0a5": "Connectez-vous à un environnement pour importer des cookies",
+  "1c5879d287821457": "Définir par défaut",
   "c7bc4b65e857c63e": "Effacer les cookies et le cache",
   "78dd698804a59bd5": "Supprimer le profil et ses données",
   "17167cfc58aefeb5": [
@@ -16552,12 +16172,6 @@
   "d3866ead082d14e5": "Ajouter un raccourci clavier",
   "d4345c90894a3220": "Ouvrir keybindings.json",
   "e56a8d51219efaa0": "Aucun raccourci clavier ne correspond à votre recherche.",
-  "30744965b7824336": "Désactivé",
-  "67b629d0f2dcabdb": "À ma demande",
-  "7649181bd2173f19": "Automatique",
-  "a0027242afc82925": "Les agents n'envoient aucun retour à l'équipe T3.",
-  "a5660eb857f3a3e2": "À votre demande, les agents vous présentent un court rapport sur T3 Code et l'envoient à l'équipe T3 si vous l'approuvez.",
-  "f3bab99c3035d8e4": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans T3 Code, comme un outil T3 qui échoue.",
   "9d32746c0e493ffb": "Bêta",
   "305873990baf4738": "Regroupe les fils de la barre latérale dans des dossiers de projet. Les fils épinglés restent en haut, les fils reportés et clos restent sous les dossiers.",
   "ccc1e5c173b087a2": "Barre latérale classique (regrouper par projet)",
@@ -16579,8 +16193,6 @@
   "a9a30551ce8c448f": "Hôtes d’appareils Simlock",
   "852caba091be79ab": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier T3 home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "eaa192350a5a77de": "Checkout rapide des worktrees",
-  "c883c4e2a030429c": "Les machines sélectionnées utilisent des modes de retour des agents différents.",
-  "81db114dcfa23e26": "Retours des agents",
   "ce6a3933a976ac7e": [
     "Permet au panneau Appareils de louer des simulateurs et des émulateurs depuis votre propre pool",
     " ",
@@ -16925,6 +16537,7 @@
   "1381f649a54865d2": "Nom",
   "82b10d50406f35b8": "Le nom commun de ce groupe de projets dans la barre latérale et les listes de fils.",
   "5c0bce378e4ca231": "Réinitialiser le nom du projet à la valeur par défaut",
+  "7649181bd2173f19": "Automatique",
   "6776ca527dd2a19f": "Réinitialiser l’icône du projet à la valeur par défaut",
   "5529e66f8d55eb10": "Choisir une icône de projet",
   "93e0eb836924340b": "Choisir un fichier d’icône de projet",
@@ -17498,13 +17111,6 @@
   ],
   "26aafec418058787": "Sur cet appareil",
   "23196cabaa71f1da": "Dans un environnement",
-  "0380a55af2abd035": [
-    "Cloud via ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "6793112a0a873441": "Gérer la clé",
   "172bd168010e1783": "Aucun modèle vocal ne correspond.",
   "15cf1e5f6faf65ee": "Aucune voix ne correspond.",
@@ -18063,35 +17669,9 @@
   "f3941fb9826ff5bc": "Statut et messages",
   "a6256e93c82bea1a": "Tout",
   "44f0287ad13c4ac1": "Jamais",
-  "2fcaef7c15ea7ab2": "Impossible de confirmer la mise à jour",
-  "a03f1edc7c67a30c": "La confirmation de la mise à jour a échoué.",
-  "d37284be709c98cf": "Impossible d’installer la mise à jour",
-  "922783a6b2755f58": "L’installation a échoué.",
-  "3ef224a6d1edb064": "Impossible de rechercher des mises à jour",
-  "3bd99f4244a51051": "La recherche de mises à jour a échoué.",
-  "a2574f8f3909bcee": "Télécharger",
-  "4785cb44c3a35f8c": "À jour",
-  "93a0de7f3ff8287b": "Rechercher des mises à jour",
-  "68898ceffcc969e0": "Mise à jour disponible.",
   "074d225fd9ccdd66": "Version actuelle de l’application.",
-  "57c78e9c8d07f649": [
-    ["policy"],
-    " Les builds Nightly ne sont pas disponibles ; passez à Stable pour continuer à recevoir les mises à jour."
-  ],
-  "ca076b96fd7c5815": [["policy"], " Les builds Nightly ne sont pas disponibles."],
-  "26ce9e63ab01b36f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " machine exécute encore ", ["track"], "."],
-        "other": [["count"], " machines exécutent encore ", ["track"], "."]
-      }
-    ]
-  ],
-  "f6e315143348a1ff": "Bascule cette app et chaque machine connectée dont la base de données est prise en charge par la version cible.",
-  "22ebda96e6e5d30b": "Canal de mise à jour",
   "8e331bd08e2e005e": "Change le canal de version de l’app hébergée.",
+  "22ebda96e6e5d30b": "Canal de mise à jour",
   "36c7621ada1896ee": "Éléments de navigation",
   "660d62a2c17be79f": "Thème",
   "0acdabe0cc54abe7": "Suivre le système",
@@ -18277,13 +17857,9 @@
   ],
   "f21837892a7c1322": "Voyez vos agents, importez des projets et configurez votre téléphone.",
   "4caaafb5bd6e5556": "Mentions légales",
-  "3f03f3e80b3c8c28": "Comment nous traitons vos données, y compris les données d’utilisation du produit pseudonymisées collectées par T3 Code.",
-  "839480a750be0623": ["Comment nous traitons vos données. ", ["telemetryOff"]],
   "54519fa37a8ba2b2": "Mentions relatives aux dépendances, ressources et outils facultatifs utilisés par T3 Code.",
-  "e39a57514be028e9": "Consulter",
-  "7c0512387c3a42ea": "Stable",
-  "3476687eaa175b32": "Nightly",
   "0dde92a0e2d0258a": "Dernière",
+  "3476687eaa175b32": "Nightly",
   "cbf6a6bbc17e75e1": "Affiche une notification quand un autre fil se termine, échoue ou attend une réponse ou une approbation pendant que l’app est active.",
   "83ca942c7163904f": "Regroupe les dépôts identiques de tous les environnements.",
   "609da998ca13521e": "Ordre des projets dans le sélecteur de la barre latérale et dans la palette de commandes.",
@@ -18307,7 +17883,6 @@
   "126a28a1ad4b2d57": "Connectez un environnement pour choisir son modèle de génération de texte.",
   "5fe5a45199fa9c07": "Aucun fournisseur de génération de texte disponible.",
   "99ceba64591c9257": "Voir les diagnostics",
-  "66647e8c8123a51f": "Voir la politique",
   "6d59e1e516e53d17": "Voir les licences",
   "717fd012104018c8": "Archivé",
   "d797fbfe831c7e34": "Ouvrir tous les environnements",
@@ -18932,6 +18507,7 @@
   "795283fe03fcfac4": "Accède aux dépôts des comptes et organisations qui ont installé l’app.",
   "834dced9a4651f60": "Installer sur une organisation",
   "d15cc7522e8d9637": "Gérer sur GitHub",
+  "ba513bd51a61d626": "Authentifié",
   "70a1cf200c5e035f": "Non authentifié",
   "4a9aafccd5a90045": "Statut inconnu",
   "00d2c8feec6306fc": ["Afficher ou masquer les détails de ", ["label"]],
@@ -19237,6 +18813,7 @@
   "a086e2c3cf2cb8b4": "Conserve les worktrees de ce projet jusqu’à ce que vous les supprimiez manuellement.",
   "aefb897336d83a00": "Utilise ces règles pour ce projet.",
   "4b79ca149209a529": "Utilise les paramètres de nettoyage des worktrees de chaque machine.",
+  "30744965b7824336": "Désactivé",
   "7d8ffe2859155d11": "Personnalisé",
   "152b32038c047f5d": "Supprimer les worktrees des fils supprimés",
   "b56e53355a6f79d5": "Supprime les worktrees inutilisés quand des fils actifs ou archivés sont supprimés. Les worktrees avec des modifications locales sont conservés.",
@@ -19274,58 +18851,6 @@
   "a899361f5deb3476": "Tous les fichiers locaux",
   "8c92f29a2b29adb5": "Modifications non commitées",
   "deb572d6e83f3818": "Fichiers suivis modifiés",
-  "d359c0e820b71a1f": "Point de terminaison des traces",
-  "e3c9ceb7fbf1f7e7": "Point de terminaison des métriques",
-  "92331a279d905231": "Point de terminaison des journaux",
-  "a6fb4a7a5e002875": "Défini par l’environnement",
-  "f0381bc9a7b934d9": "Défini par le bureau",
-  "af08214326726066": "Désactivé",
-  "c27287920a7628e6": ["Connecté · ", ["ms"], " ms"],
-  "a93110dedc086b1c": ["Refusé · HTTP ", ["status"]],
-  "1471c1a627424816": "Délai dépassé",
-  "4cc505ac3795d0e4": "Injoignable",
-  "ae8232a856c7a755": "Export OpenTelemetry",
-  "56658a30ce5e5c0a": "Choisissez un environnement pour configurer ses exports de télémétrie.",
-  "94c6908fba9b107a": "Enregistré. Redémarrez le serveur pour appliquer.",
-  "9025be40db4cc87f": [
-    "Cette connexion n’est pas autorisée à modifier les paramètres sur ",
-    ["environment"],
-    "."
-  ],
-  "cf24fc99165c6b36": "Saisissez un point de terminaison HTTP ou HTTPS, ou laissez vide pour désactiver l’export.",
-  "87fb0a5eaba4f3c3": ["En cours : ", ["url"]],
-  "e5de18ea241cee1e": "Exécution : désactivée",
-  "6d0831556a517821": "Envoie les traces, métriques et journaux à un récepteur OTLP HTTP. Redémarrez le serveur pour appliquer. Les variables d’environnement remplacent ces paramètres.",
-  "f7c3ae7a79ede728": "Tester",
-  "32714b603fb8d007": [
-    "En cours : ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " depuis",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "v": "v"
-      }
-    }
-  ],
-  "8fb3727695864f33": [
-    "Exécution : désactivée depuis",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
   "9d751177d2dfe094": "Connexion",
   "1be0173cb31a7f78": "L’utiliser",
   "55691ca2a2110600": "Titres des fils et autres textes générés",
@@ -19412,6 +18937,7 @@
     " a répondu. Ça fonctionne."
   ],
   "74718b8533319acb": "Suit le modèle de génération de texte",
+  "f7c3ae7a79ede728": "Tester",
   "726e44c1a56e4a44": "Arrière-plan",
   "89d6e86f80c8fc6b": "Arrière-plan de la barre d’outils",
   "27fa2e889df0f1ce": "Texte de la barre d’outils",
@@ -19561,7 +19087,6 @@
   "7a0519cb192a9918": "Lecture…",
   "d9faaa2e9a656592": "Déposez des fichiers .json T3 Code ou VS Code",
   "d9b33fc9ec6e71e5": "Ajouter un thème",
-  "bd980445dcea2bc1": "ou importer un fichier",
   "00980f2deaad3a4c": "JSON du thème",
   "953c4ea38392ee7f": "Déjà installé",
   "dd6d9503934ab707": "Mettre à jour l’existant",
@@ -19572,60 +19097,6 @@
   "b7d70c86cfb1f2b3": ["Utiliser ", ["label"], " en mode sombre"],
   "705547f361b619a6": "Utiliser uniquement pour le mode clair",
   "a1d31348fd8e97d0": "Utiliser uniquement pour le mode sombre",
-  "072c44b1534e2f1d": "Les plus téléchargés",
-  "dc494c6688b58d18": "Les mieux notés",
-  "c1b811c0d252c23e": "Les plus récents",
-  "905bbf0eeebb73fd": "Les plus pertinents",
-  "9762cbaa0b29aea6": "La recherche Open VSX a échoué.",
-  "693e7e95fa5c8b8a": "Impossible de lire les thèmes installés.",
-  "0dd4b1666157a2cd": "Impossible d’ajouter ce thème.",
-  "aefee9de33b20e49": "Rechercher des thèmes Open VSX",
-  "f9a96943b2430d2b": "Rechercher des thèmes...",
-  "ac8133513996336f": "Trier les thèmes",
-  "5828ed299c99b791": "Recherche de thèmes...",
-  "53efbc666d4e729a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " thème pris en charge trouvé."],
-        "other": [["count"], " thèmes pris en charge trouvés."]
-      }
-    ]
-  ],
-  "7c16da895b8f6c2a": "Mettre à jour",
-  "d2a72df6448d8909": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " téléchargement"],
-        "other": [["formatted"], " téléchargements"]
-      }
-    ]
-  ],
-  "3d5a80b3632103bb": "Un thème de couleurs communautaire pour votre éditeur.",
-  "f02a82691ebf5309": ["Voir la source de ", ["name"]],
-  "7db56829d11fb697": ["Mise à jour de ", ["name"]],
-  "1edeca56924fd717": ["Installation de ", ["name"]],
-  "ea5bf68561e439e3": "Mise à jour...",
-  "99e00c68ff416064": "Installation...",
-  "b2fa8f0ed78a0d2f": "Rechercher des thèmes communautaires",
-  "756a1dc784ba21da": "Trouvez des thèmes open source sur Open VSX.",
-  "d14f980a339f2441": "Populaires",
-  "ca2fbe7d996582c0": "Trier",
-  "6fec51ceec4ac4c9": "Recherche de thèmes...",
-  "527534aec969c018": "Aucun thème open source pris en charge trouvé",
-  "4ca87c4e87b59c95": [
-    "Mettre à jour « ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " » ?"
-  ],
-  "85aedcd69539b7b2": "Cela remplace ses variantes installées, y compris vos modifications locales. Les variantes qui ne sont plus dans l’extension seront supprimées.",
-  "0e4a746700703607": "Mettre à jour le thème",
   "ce4436e92abbcc3a": "Variantes claire et sombre du thème",
   "55ff2c88b363c8d0": [
     "Choisir la variante claire, ",
@@ -19794,32 +19265,6 @@
   "aa30e856573729b0": "Blocs de code, diffs, aperçus de fichiers et terminal.",
   "08b028810a47dcf4": "Typographie",
   "a1fdf30827883729": ["Famille ", ["title"]],
-  "f185179de4cad4e1": [
-    "Impossible de trouver la dernière version ",
-    ["label"],
-    " dans le registre npm de cet environnement."
-  ],
-  "6809d46f90948c8f": "Vérification des versions…",
-  "9009d3dd5fa62bb6": ["Impossible de passer à ", ["label"]],
-  "c92ee2b4eb62994b": ["Cette app n’a rien téléchargé, ni ", ["version"], " ni plus récent."],
-  "f33eefd0ed491c5f": [
-    "Cette app a téléchargé ",
-    ["downloaded"],
-    ", et non ",
-    ["version"],
-    " ou plus récent."
-  ],
-  "203b0c7de6b8a59b": ["Passer à ", ["label"], " ?"],
-  "b12bea69716ccd10": "Les mises à jour de cette app sont désactivées ici, réinstallez-la vous-même pour changer.",
-  "b5e89aa812a44aa8": "Si T3 Code ne se rouvre pas après le redémarrage, ouvrez-le à nouveau.",
-  "af1ffbe630449b72": ["Passer à ", ["label"]],
-  "3f2a49a89d19f97d": [
-    "Passer à ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "72c93eccca3a0af2": "Aucune source de suivi de l’utilisation configurée.",
   "2a942f0bc16dcc63": "Source de quotas HTTP",
   "d0c48c036ea14b08": [["name"], " · Désactivé"],
@@ -19958,6 +19403,13 @@
   "790951b4fc82052f": "Tester le modèle",
   "a3eda37e8d337ebb": "Dites une phrase. Le nettoyage est ignoré, vous voyez donc exactement ce que le modèle a entendu.",
   "1119a2b45988a069": "Sur ce Mac",
+  "0380a55af2abd035": [
+    "Cloud via ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "625f25278bc683ba": "Environnement choisi (indisponible)",
   "c613b9c5d54f3c91": "Actualiser les microphones",
   "e69e34d4f44d4136": "Intégrées",
@@ -20040,6 +19492,7 @@
   "ba7fdeef79575be4": "Version connue comme défectueuse",
   "2b9999cdd82a2860": ["Utilisez ", ["version"], " pour une prise en charge complète."],
   "cbd76164d9b3af6b": "Mettez à jour pour une prise en charge complète.",
+  "bc180ba81f137d59": "Mise à jour disponible",
   "de77a717df4b04a4": ["Mise à jour disponible : installez ", ["version"], "."],
   "84f8299ec3ca6406": "Mise à jour disponible : installez la dernière version du fournisseur.",
   "34eb59d0956c8bd9": "Sur webhook",
@@ -20249,11 +19702,7 @@
   "9fd00997254ee3c0": "téléphone tablette iPhone iPad iOS Android App Store Google Play QR",
   "85f5f7c3376675f8": "Page d’accueil",
   "52cc0414cbdbfbcf": "prise en main configuration premier lancement démarrer agents importer projets",
-  "c3bdc69d53bbc007": "Politique de confidentialité",
-  "0c46d104588a93ed": "télémétrie analytique données d’utilisation suivi mentions légales refuser",
-  "4a235d1b7925d25e": "OTel OTLP télémétrie export points de terminaison journaux traces métriques Grafana",
   "ed563ada609c0b4a": "journaux traces processus historique des ressources échecs spans cpu mémoire",
-  "6d39b0ef101b8992": "rapport bug problème t3 équipe envoyer retour agents outils automatique à ma demande",
   "5201b8c26ff58c79": "raccourcis clavier touches commandes associations json",
   "fd99201d73f2bd1d": "fenêtre capture capture d’écran",
   "e3a45cb8f4591ace": "Inclure le texte de l’app",
@@ -20342,27 +19791,6 @@
         ]
       }
     ]
-  ],
-  "9ca6dc8dd0127c29": "Le canal de mise à jour n’a pas changé.",
-  "62a91a077eb715c2": [
-    "Cette app a trouvé ",
-    ["found"],
-    ", plus ancien que ",
-    ["version"],
-    ". Réessayez dans quelques minutes."
-  ],
-  "0a00f9710fca6bfb": ["Cette app n’a trouvé aucun build de ", ["version"], " à installer."],
-  "041ee8b4635da2e2": ["Toutes les machines connectées sont déjà sur ", ["label"], "."],
-  "e8008eac68e87309": ["Aucune machine ne peut passer à ", ["label"], " pour l’instant."],
-  "a771da0f0109a587": [
-    "Toutes les machines connectées sont déjà sur ",
-    ["label"],
-    ". Seul le canal est enregistré."
-  ],
-  "8e37da8f57090188": [
-    "Aucune machine ne peut passer à ",
-    ["label"],
-    " pour l’instant. Seul le canal est enregistré."
   ],
   "1591611d81463719": "Cette connexion ne peut pas tester les hôtes d’appareils.",
   "abf442f5d96ccc55": "Échec de l’enregistrement des actions du projet",
@@ -20596,416 +20024,6 @@
       }
     ]
   ],
-  "74285ef9addd8e87": ["redémarre dans ", ["seconds"], " s"],
-  "c277f3ed47d88909": "redémarrage",
-  "5d4ce58a69bafd3b": "téléchargement",
-  "2aed9f73e41e16ca": ["téléchargement ", ["percent"], " %"],
-  "fe1fbe68bd6d5208": "redémarre après les serveurs",
-  "e821adbeb7085e2f": "Plus tard",
-  "d6a3ce01f1a7330f": "Cette app",
-  "013b586a2034d312": "Redémarrer pour mettre à jour",
-  "bf51e139bf7b5f36": "Impossible de télécharger la mise à jour",
-  "f2b9f0ec0a0cdd88": "Impossible de lancer le téléchargement de la mise à jour",
-  "090e7070ddac5217": "Recherche de mises à jour…",
-  "8c7ca771b5379228": "Impossible de tout mettre à jour",
-  "59872434619c8cae": [["tooltip"], " : ", ["detail"]],
-  "27800417c1db21cd": "Notes de version de la mise à jour",
-  "9dd53d8800e2c835": "Build Intel sur Apple Silicon",
-  "e5c53813e256fccc": "aujourd’hui",
-  "9775810a912ece0a": ["il y a ", ["days"], " j"],
-  "1e6116e85bb1f518": "Voir la version sur GitHub",
-  "bc16a7ddd4f105fc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " autre modification sur GitHub"],
-        "other": [["count"], " autres modifications sur GitHub"]
-      }
-    ]
-  ],
-  "384b3b4e3537cfde": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " version plus ancienne sur GitHub"],
-        "other": [["count"], " versions plus anciennes sur GitHub"]
-      }
-    ]
-  ],
-  "bf9b64067962d8fa": "Nouveautés",
-  "bfb881c6040ecffa": [
-    "Modifications dans ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "bd552766bcbbe3b3": "App de bureau",
-  "d34613bf880c6c24": "Rien à mettre à jour",
-  "9f1635a2f4fa4dad": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Mettre à jour ", ["count"], " machine ?"],
-        "other": ["Mettre à jour ", ["count"], " machines ?"]
-      }
-    ]
-  ],
-  "f1eaa39a17043034": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " mise à jour de fournisseur"],
-        "other": [["count"], " mises à jour de fournisseurs"]
-      }
-    ]
-  ],
-  "531d6135bd5925a8": "Recherche d’autres…",
-  "5f1892b54fb11d35": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ignoré"],
-        "other": [["count"], " ignorés"]
-      }
-    ]
-  ],
-  "3e1a1303f43f8f8d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          ["count"],
-          " fil en cours sera interrompu et pourra reprendre après le redémarrage."
-        ],
-        "other": [
-          ["count"],
-          " fils en cours seront interrompus et pourront reprendre après le redémarrage."
-        ]
-      }
-    ]
-  ],
-  "e28909c9679de967": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " fil en cours sera interrompu."],
-        "other": [["count"], " fils en cours seront interrompus."]
-      }
-    ]
-  ],
-  "aca4c889e5db3cb9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " peut reprendre après le redémarrage."],
-        "other": [["count"], " peuvent reprendre après le redémarrage."]
-      }
-    ]
-  ],
-  "14eb31f3eb6dda11": "Mettre à jour",
-  "c8bac68c57d8335f": [
-    "Serveurs vers",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "3d9a2f6b9c114039": "Fournisseurs",
-  "f4baf8deafbb227d": "Ignorés",
-  "f938bb483eb3d189": "redémarre en dernier",
-  "c7a96a282279387e": "mettez à jour T3 Code sur cette machine",
-  "4a537961b4c9ed6d": "non connecté",
-  "b65827a0bb2842d9": "nécessite une mise à jour manuelle",
-  "034c3b83bc55849a": ["sur le canal ", ["channel"]],
-  "9e1ce5b0b20181ef": "désactivé",
-  "f484d07028f10b3b": "chargement en cours",
-  "7ec0981306bb10d9": "pas d’autorisation",
-  "2554fd24078d8752": "déjà en cours de mise à jour",
-  "936b24e87270b744": "Nightly",
-  "e0b83984bb26f730": "Stable",
-  "7cb1ccf72da24094": [
-    "son serveur est antérieur aux vérifications de base de données ; mettez-le d’abord à jour sur ",
-    ["from"]
-  ],
-  "5bf1bff850b56ce0": [
-    ["version"],
-    " est antérieure aux vérifications de base de données ; attendez une version ",
-    ["to"],
-    " plus récente"
-  ],
-  "666705b3d02b63b1": [
-    "sa base de données contient des changements que ",
-    ["version"],
-    " ne prend pas encore en charge ; restez sur ",
-    ["from"],
-    " jusqu’à ce que ",
-    ["to"],
-    " les prenne en charge"
-  ],
-  "5481d774ff388a5c": [
-    "Cette app ne peut pas basculer : son serveur est antérieur aux vérifications de base de données ; mettez-le d’abord à jour sur ",
-    ["from"],
-    "."
-  ],
-  "60e720e394f3ad68": [
-    "Cette app ne peut pas basculer : ",
-    ["version"],
-    " est antérieure aux vérifications de base de données ; attendez une version ",
-    ["to"],
-    " plus récente."
-  ],
-  "cd28639518a583e3": [
-    "Cette app ne peut pas basculer : sa base de données contient des modifications que ",
-    ["version"],
-    " ne prend pas encore en charge ; restez sur ",
-    ["from"],
-    " jusqu’à ce que ",
-    ["to"],
-    " les prenne en charge."
-  ],
-  "95e8a42009e3e264": "Cette app ne peut pas basculer : son serveur n’est pas connecté, sa base de données ne peut donc pas être vérifiée.",
-  "87bfe43f232120be": ["lancez `", ["command"], "` sur cette machine"],
-  "57b3e781016d3dff": "exécute un build preview",
-  "c046472a4d7893f5": "changez le canal de mise à jour sur cette machine",
-  "a939bb5278f574b8": "changez l’app Mac sur ce Mac",
-  "b901380bbc18e512": "<1 min",
-  "b3ca03ce18aecae6": ["Redémarrage dans ", ["seconds"], " s"],
-  "6b03a76101be7b38": [["done"], " sur ", ["total"], " mis à jour"],
-  "ec53e7669c2028c5": ["Téléchargement ", ["percent"], " %"],
-  "ad034b5017a756fd": ["Échec sur ", ["machine"]],
-  "dc8379827614781d": "mise à jour des fournisseurs",
-  "702991d004304b1c": "en attente",
-  "ff69810de5340bfb": "terminé",
-  "165a1c9ccc2ccb64": "échec",
-  "34a97cfcb55a8a1b": ["Cette app : ", ["failure"]],
-  "ade9e9a774a9731d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["machines"], " redémarre encore."],
-        "other": [["machines"], " redémarrent encore."]
-      }
-    ]
-  ],
-  "510fc278326d3020": [
-    "Mettre à jour cette app, ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " serveur"],
-        "other": [["servers"], " serveurs"]
-      }
-    ],
-    " et ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur"],
-        "other": [["providers"], " fournisseurs"]
-      }
-    ]
-  ],
-  "1bced8645b636cf9": [
-    "Cette app, ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " serveur"],
-        "other": [["servers"], " serveurs"]
-      }
-    ],
-    " et ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur"],
-        "other": [["providers"], " fournisseurs"]
-      }
-    ],
-    " mis à jour"
-  ],
-  "5a23363fdeebac94": [
-    "Mettre à jour cette app et ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " serveur"],
-        "other": [["servers"], " serveurs"]
-      }
-    ]
-  ],
-  "5310e4732b9b10c4": [
-    "Cette app et ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " serveur"],
-        "other": [["servers"], " serveurs"]
-      }
-    ],
-    " mis à jour"
-  ],
-  "b522a0f7e58274df": [
-    "Mettre à jour cette app et ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur"],
-        "other": [["providers"], " fournisseurs"]
-      }
-    ]
-  ],
-  "bde5b19a84d2c099": [
-    "Cette app et ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur"],
-        "other": [["providers"], " fournisseurs"]
-      }
-    ],
-    " mis à jour"
-  ],
-  "169f5097f7df38bc": [
-    "Mettre à jour ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " serveur"],
-        "other": [["servers"], " serveurs"]
-      }
-    ],
-    " et ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur"],
-        "other": [["providers"], " fournisseurs"]
-      }
-    ]
-  ],
-  "50f2dbc80465fa2b": [
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " serveur"],
-        "other": [["servers"], " serveurs"]
-      }
-    ],
-    " et ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur"],
-        "other": [["providers"], " fournisseurs"]
-      }
-    ],
-    " mis à jour"
-  ],
-  "a1add452670131e4": "Mettre à jour cette app",
-  "38cbf60286c00f12": "Cette app a été mise à jour",
-  "a9349aae14b4e3be": [
-    "Mettre à jour ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " serveur"],
-        "other": [["servers"], " serveurs"]
-      }
-    ]
-  ],
-  "3f5e485e9c58c003": [
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " serveur mis à jour"],
-        "other": [["servers"], " serveurs mis à jour"]
-      }
-    ]
-  ],
-  "44f4b38d4af447bd": [
-    "Mettre à jour ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur"],
-        "other": [["providers"], " fournisseurs"]
-      }
-    ],
-    " sur ",
-    [
-      "machines",
-      "plural",
-      {
-        "one": [["machines"], " machine"],
-        "other": [["machines"], " machines"]
-      }
-    ]
-  ],
-  "e1d8d85e5aa14824": [
-    "Mettre à jour ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur"],
-        "other": [["providers"], " fournisseurs"]
-      }
-    ]
-  ],
-  "8c02abf264b9f963": [
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " fournisseur mis à jour"],
-        "other": [["providers"], " fournisseurs mis à jour"]
-      }
-    ]
-  ],
-  "98fa843b3d894abe": ["Mettre à jour ", ["items"]],
-  "e419a0d544b3220c": "Impossible de lancer la mise à jour",
-  "ef55990f7990c126": [["machine"], " : ", ["failure"]],
-  "a7be9c004ebea0fa": ["Pas revenu après ", ["minutes"], " minutes"],
-  "2d7f09fb99b5c4a9": "La mise à jour ne s’est pas appliquée",
-  "03deefc7f37055c1": [
-    "T3 Code est toujours en ",
-    ["current"],
-    ". Installez à nouveau ",
-    ["version"],
-    " depuis le bouton de mise à jour."
-  ],
-  "9e415f0ae5ad30e1": "Mise à jour du fournisseur interrompue",
   "aed147971ae54e39": "Échec de la copie",
   "6f1987ad33d55517": ["Saturation et luminosité de ", ["label"]],
   "7370efcc114209eb": ["Saturation de ", ["label"]],
@@ -21631,7 +20649,9 @@
   "f93922a9de93c2fb": "en cours",
   "27476552e042a3c1": ["réveil dans ", ["duration"]],
   "02a653303ed085cc": "réveil imminent",
+  "702991d004304b1c": "en attente",
   "5b5e1f0f58bc6344": "en cours",
+  "165a1c9ccc2ccb64": "échec",
   "67a9703a0adc15f2": ["Vous avez répondu ", ["choice"]],
   "a10e5816028d73f9": [["who"], " a répondu ", ["choice"]],
   "5d909061745095f6": "personne n’a répondu",

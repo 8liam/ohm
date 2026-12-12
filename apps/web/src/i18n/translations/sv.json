@@ -409,19 +409,6 @@
   "008aed57fa05dfe6": "Begäran avslutades",
   "383ec0d25615ca90": ["Använd en 1Password-referens som ", ["example"], "."],
   "27fa584b3d179633": "Kunde inte svara på begäran. Försök igen.",
-  "6e0ac92f285866e9": ["Inte tillgängligt på den här servern: ", ["hint"]],
-  "a033a865a7861bfe": ["Autentiserad som ", ["account"], " · ", ["detail"]],
-  "c0012a8eed24d513": ["Autentiserad som ", ["account"]],
-  "2dd1b3ac133792fd": ["Autentiserad · ", ["detail"]],
-  "ba513bd51a61d626": "Autentiserad",
-  "c00323370f90cbca": ["Tillgänglig. ", ["hint"]],
-  "42ea98e35c9634c1": ["Alla värdar för ", ["provider"], " är avstängda."],
-  "b614bcadc63db44f": [
-    "Inte autentiserad på den här servern. Logga in med verktyget ",
-    ["tool"],
-    " på servervärden eller spara en token här."
-  ],
-  "98ab3de98919a4ea": ["Kunde inte verifiera ", ["provider"], ". ", ["detail"]],
   "449bdf8b5897d197": [
     [
       "count",
@@ -2894,9 +2881,6 @@
     ["provider"],
     " är inte autentiserad. Öppna inställningarna för versionshantering för hjälp med konfigurationen."
   ],
-  "34edf13e0fbde802": "Ange en projektsökväg.",
-  "4959f93cc44b0b17": "Sökvägar i Windows-stil stöds bara i Windows-miljöer.",
-  "f1d1686e9329c118": "Relativa sökvägar kräver ett aktivt projekt i den här miljön.",
   "52e0f2acd8eefc92": "Bifogad bild",
   "a9406cb603a18154": "Bifogade bilder",
   "d18a37db2d462005": ["Fil: ", ["name"]],
@@ -2965,7 +2949,6 @@
   "95690dfe04bff138": ["Reläet råkade ut för ett internt fel (", ["reason"], ")."],
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
-  "9aaa21da01497d8d": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta T3 Code på den datorn och uppdatera till den senaste versionen för att återansluta.",
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
   "1860144bdea16f13": "Tidsgränsen nåddes vid listning av reläets miljöer.",
@@ -3032,8 +3015,6 @@
   "90eecee7de5a621f": "Logga in på T3 Connect innan du länkar T3 Chat.",
   "165d0f587b040a74": "Logga in på T3 Connect innan du tar bort länken till T3 Chat.",
   "92ec6fee3f2afee1": "Logga in på T3 Connect innan du lägger till eller avvisar en dator.",
-  "4ab74e5b04bcbbdb": "Logga in på T3 Connect innan du läser in reläets data.",
-  "f50c2c167df8c59e": "Kunde inte läsa in data från T3 Connect.",
   "3d04fa76db44a4c8": ["Den här anslutningen kräver ", ["scope"], "."],
   "849d98121b8e81c5": [["host"], " är inte ansluten."],
   "0521142bfed308ba": [
@@ -3078,25 +3059,6 @@
     ]
   ],
   "5906e2d9c2a37c35": ["”", ["name"], "” överskrider gränsen på ", ["size"], " för bilagor."],
-  "2cab5cc58b8bf952": "Versionerna av enhetsverktygen har inte kontrollerats.",
-  "faf9a54c3da0cfa0": "Enhetshubb",
-  "dd60f32ec278b01d": "Agentverktyg",
-  "59d37f458cb2ba37": "inga",
-  "6953d289ea04ff15": [
-    ["name"],
-    ": installerad ",
-    ["installed"],
-    "; krävs ",
-    ["required"],
-    "; körs ",
-    ["running"],
-    "."
-  ],
-  "ad0ab5d36745a22b": [["name"], ": installerad ", ["installed"], "; krävs ", ["required"], "."],
-  "805d4132c9755233": "Versionerna har inte kontrollerats. Återanslut värden och kontrollera versionerna.",
-  "ee8f10f9673d9aa2": "Uppdatering väntar. Nödvändiga verktyg installeras automatiskt nästa gång de används. Värden behöver nätverksåtkomst; en äldre installation används inte som reserv.",
-  "97ecf466ac79272d": "Nödvändiga verktyg installeras automatiskt när de behövs. Att kontrollera versioner installerar eller startar ingenting.",
-  "6f99299bcc321604": "Den här miljöns T3-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
   "eb6ece736b73c30b": "Ingen DPoP-signerare finns för att auktorisera miljöbegäran.",
   "1cc3606699b32265": "Kunde inte skapa auktoriseringsbeviset för miljöbegäran.",
   "80f2e896f90df81a": "Miljön är inte ansluten.",
@@ -3105,9 +3067,6 @@
   "a38602a0ece3f34d": "Miljön avvisade den förnyade sessionsauktoriseringen.",
   "83297c79d5753217": "Den här miljön är inte ansluten.",
   "e97081b544864b59": "Committa",
-  "e7b903477a595cf7": "Pusha",
-  "f6a09d428343a9b9": ["Visa ", ["shortLabel"]],
-  "2143520ca11ac13e": ["Skapa ", ["shortLabel"]],
   "cdaf8495788f5c45": "Git-åtgärd pågår.",
   "0b2a63f4f56a2294": "Git-status är inte tillgänglig.",
   "09afcdf63ff36582": [
@@ -3128,6 +3087,8 @@
   ],
   "c8d546b7a4352f76": "Committa och pusha",
   "8606cf0257c46069": ["Committa, pusha och ", ["shortLabel"]],
+  "f6a09d428343a9b9": ["Visa ", ["shortLabel"]],
+  "e7b903477a595cf7": "Pusha",
   "f6aa056be674d440": [
     [
       "kind",
@@ -3149,145 +3110,8 @@
   "1c62465168172651": "Synka gren",
   "a4cec41b7334e4c0": "Grenen har divergerat från upstream. Rebasa/merga först.",
   "ffc50cdf55ade72c": "Pulla",
+  "2143520ca11ac13e": ["Skapa ", ["shortLabel"]],
   "773c05ddfc6e1fd3": "Grenen är uppdaterad. Ingen åtgärd behövs.",
-  "4ff099da295322ea": "Worktree är ren. Gör ändringar innan du committar.",
-  "3185100fcff5e9b5": "Commit är inte tillgängligt just nu.",
-  "208b09bf47d09af2": "Frånkopplat HEAD: checka ut en gren innan du pushar.",
-  "4c0ada2e443d6ec8": "Committa eller stasha lokala ändringar innan du pushar.",
-  "967be4590b4e8cee": "Grenen ligger efter upstream. Pulla/rebasa innan du pushar.",
-  "2f6451d740159f3f": "Lägg till en ”origin”-remote innan du pushar.",
-  "ab6c5c4ec7614435": "Push är inte tillgängligt just nu.",
-  "e0080dcb2944e8cd": ["Visa ", ["shortLabel"], " är inte tillgängligt just nu."],
-  "c078adba3169f37a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Frånkopplat HEAD: checka ut en gren innan du skapar en ändringsbegäran.",
-        "mr": "Frånkopplat HEAD: checka ut en gren innan du skapar en MR.",
-        "other": ["Frånkopplat HEAD: checka ut en gren innan du skapar ", ["changeRequest"], "."],
-        "pr": "Frånkopplat HEAD: checka ut en gren innan du skapar en PR."
-      }
-    ]
-  ],
-  "4fd533f92a56594a": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Lägg till en fjärr som heter ”origin” innan du skapar en ändringsbegäran.",
-        "mr": "Lägg till en fjärr som heter ”origin” innan du skapar en MR.",
-        "other": ["Lägg till en fjärr som heter ”origin” innan du skapar ", ["changeRequest"], "."],
-        "pr": "Lägg till en fjärr som heter ”origin” innan du skapar en PR."
-      }
-    ]
-  ],
-  "9e63c7a3ca9ae59d": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Inga lokala commits att ta med i en ändringsbegäran.",
-        "mr": "Inga lokala commits att ta med i en MR.",
-        "other": ["Inga lokala commits att ta med i ", ["changeRequest"], "."],
-        "pr": "Inga lokala commits att ta med i en PR."
-      }
-    ]
-  ],
-  "4fcad24f8b86e331": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en ändringsbegäran.",
-        "mr": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en MR.",
-        "other": [
-          "Grenen ligger efter upstream. Gör pull/rebase innan du skapar ",
-          ["changeRequest"],
-          "."
-        ],
-        "pr": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en PR."
-      }
-    ]
-  ],
-  "c81b5fc1ee2bc0e6": ["Skapa ", ["shortLabel"], " är inte tillgängligt just nu."],
-  "bc98e8d56c68de29": "Committa och pusha till standardgrenen?",
-  "7421576012c25066": [
-    "Den här åtgärden committar och pushar ändringar på ”",
-    ["branch"],
-    "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-  ],
-  "cf48122cc0de72b7": ["Committa och pusha till ", ["branch"]],
-  "c6a62a801b7b9054": "Pusha till standardgrenen?",
-  "01717a8c21b9b8f8": [
-    "Den här åtgärden pushar lokala commits på ”",
-    ["branch"],
-    "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-  ],
-  "3e12875cfcd4c782": ["Pusha till ", ["branch"]],
-  "f4f6ceda3c10578f": ["Committa, pusha och skapa ", ["shortLabel"], " från standardgrenen?"],
-  "4680723b6d1db669": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Den här åtgärden committar, pushar och skapar en ändringsbegäran på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "mr": [
-          "Den här åtgärden committar, pushar och skapar en MR på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "other": [
-          "Den här åtgärden committar, pushar och skapar ",
-          ["changeRequest"],
-          " på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "pr": [
-          "Den här åtgärden committar, pushar och skapar en PR på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ]
-      }
-    ]
-  ],
-  "736e4e2ee18a6b47": ["Committa, pusha och skapa ", ["shortLabel"]],
-  "5fa8f1eec56e4cc5": ["Pusha och skapa ", ["shortLabel"], " från standardgrenen?"],
-  "6d3dd673a2fcb218": [
-    [
-      "kind",
-      "select",
-      {
-        "generic": [
-          "Den här åtgärden pushar lokala commits och skapar en ändringsbegäran på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "mr": [
-          "Den här åtgärden pushar lokala commits och skapar en MR på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "other": [
-          "Den här åtgärden pushar lokala commits och skapar ",
-          ["changeRequest"],
-          " på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ],
-        "pr": [
-          "Den här åtgärden pushar lokala commits och skapar en PR på ”",
-          ["branch"],
-          "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."
-        ]
-      }
-    ]
-  ],
   "12ebc88b678d7a97": "Det går inte att bläddra bland ärenden för den här värden än.",
   "bee6095ec0820dd2": "Inte ansluten. Lägg till din personliga API-nyckel för att lista dess ärenden.",
   "6c9e9697e0097edd": "Inte ansluten. Lägg till din API-token för att lista dess ärenden.",
@@ -3576,15 +3400,6 @@
   "be0b1613de92e6ea": [["count"], " min"],
   "2623428ac6566efa": [["count"], " h"],
   "0494da6b334ce1dc": [["count"], " d"],
-  "41c31c6ea26aba37": "Organisera",
-  "cdba86ce40c29852": "Lämna över",
-  "99176868269d7231": "Mer",
-  "768276567a03861e": "Markera som klar",
-  "9d8419ae066f8832": "Ändra ordning",
-  "a0e3354bdf2fe7d5": "Fäst",
-  "08a29ac62ed7b44d": "Lossa",
-  "912fa18b4e5bb780": "Markera som ej klar",
-  "1fd83569bffef27c": "Avsluta snooze",
   "0311ad49db915a1c": "Repon",
   "ffb70d35dc17a8fa": "Välj repon",
   "3b547051bce84063": "Inga repon",
@@ -3766,9 +3581,6 @@
   "991b6ef93df44316": "Sessionshistorik",
   "ffe2543835965fb9": ["Uppdaterar ", ["provider"], "…"],
   "5bf4e4a7d3901fc7": ["Uppdaterar ", ["count"], " leverantörer…"],
-  "c0c720add533e30c": "Uppdaterar…",
-  "8f1d27e2eb919df2": ["Uppdaterar ", ["environment"], "…"],
-  "08450a53b35a1bec": ["Uppdaterar ", ["count"], " miljöer…"],
   "e47bff1f4fec4e62": ["Versionshanteringsåtgärden ”", ["operation"], "” är inte tillgänglig."],
   "a901983e4e48c1a4": [
     "Versionshanteringsåtgärden ”",
@@ -3790,34 +3602,6 @@
   "db435cff553147fd": "Kör versionshanteringsåtgärd",
   "958ec4f90d68fdc9": "Versionshanteringsåtgärden misslyckades.",
   "826ca2fdfddfd546": ["Kör ", ["hook"], "..."],
-  "710b4429b8e77959": "Du är offline",
-  "73ae933280f91012": "Synkroniserar trådar...",
-  "4b1d10bc052bf149": "Läser in trådar...",
-  "b657e8b493467eb8": ["Återansluter till ", ["environment"]],
-  "d4efac8239be04b7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Återansluter ", ["count"], " miljö"],
-        "other": ["Återansluter ", ["count"], " miljöer"]
-      }
-    ]
-  ],
-  "db330a304b3c7a17": "Inte ansluten",
-  "5bd53cc3c8ecec50": "Läser in miljöer",
-  "06a6837ef2355d03": "Kontrollerar sparade miljöer på den här enheten.",
-  "476fd625ccf17b09": "Inga miljöer anslutna",
-  "e5739bec88e46560": "Lägg till en miljö för att läsa in projekt och starta kodsessioner.",
-  "b0a2aea74890dbd9": "Miljön är inte tillgänglig",
-  "a1b1ad7638c27b05": "Den sparade miljön är offline. Kontrollera URL:en eller starta miljön och försök sedan igen.",
-  "4232ec1946495fe2": "Läser in trådar",
-  "45309e4e87cd56db": "Ansluter till miljön",
-  "552e6bb504844616": "Läser in projekt och trådar från den sparade miljön.",
-  "78ae0b1006dcefe8": "Inga projekt hittades",
-  "f5fc4bc69775b43d": "Den anslutna miljön rapporterade inga projekt.",
-  "2451a27fb2dd15e8": "Inga trådar än",
-  "7c2012f984145017": "Skapa en uppgift för att starta en ny kodkörning i ett av dina anslutna projekt.",
   "693b52d94887fcc3": "Mikrofonåtkomst krävs för röstinmatning. Tillåt åtkomst i webbläsarens eller systemets inställningar och försök igen.",
   "32797e6594b78e39": "Rösttranskriberingen håller fortfarande på att slutföras. Försök igen snart.",
   "e0296e22375fb2af": "Rösttranskribering är inte tillgänglig för det här språket.",
@@ -5934,48 +5718,6 @@
   "b493dfbf4be54572": "Det gick inte att visa filen",
   "1526b2291263031f": "Det gick inte att öppna länken.",
   "0e9bcadb0926d4dd": "Det gick inte att öppna Systeminställningar.",
-  "1fa5fc7da32a345d": "Open VSX returnerade felformaterad temainformation.",
-  "c2e3c3c3b63ea680": "Open VSX tog för lång tid att svara.",
-  "027f403ccd41459f": "Sökning i Open VSX är inte tillgänglig just nu.",
-  "4d61476f04edf4a9": "Open VSX returnerade ett oväntat stort svar.",
-  "2e694fc04d46f45a": "Open VSX returnerade ett oläsbart svar.",
-  "84f1da06fe6a969e": "Open VSX returnerade ett oläsbart söksvar.",
-  "ec69f8d97868d1c4": "Temainformation från Open VSX är inte tillgänglig.",
-  "6319cbefc79efd83": "Open VSX returnerade ett oväntat stort informationssvar.",
-  "ebae9b409a1fa046": "Open VSX returnerade ett oväntat stort manifest.",
-  "2d4b659296aa63ad": "Tilläggsmanifest",
-  "f6984f01415c7949": "Open VSX returnerade oläsbar temainformation.",
-  "97bc0c1adce990b6": "Temainformation från Open VSX är inte tillgänglig just nu.",
-  "b1af34ecfb358375": [["description"], " är inte giltig JSON."],
-  "d7c1bbca6cd628f4": "Temasökvägen är inte en säker relativ paketsökväg.",
-  "ce1beeedeb1b46a6": "Temasökvägen går utanför tilläggspaketet.",
-  "9c16b6c4dda2ddbd": "Tilläggspaketet har ingen ZIP-katalog.",
-  "8960d0b3fbb841c4": "Tilläggspaketet har en ogiltig ZIP-katalog.",
-  "037fb626ffb2a749": "Tilläggspaketet har för många filer.",
-  "71a445a24349db4f": "Tilläggspaketet har ZIP64-metadata som inte stöds.",
-  "470973131e369710": "Tilläggspaketet packas upp till mer än den säkra importgränsen.",
-  "d433b9cbdfdd059a": "Tilläggspaketet har ett osäkert komprimeringsförhållande.",
-  "1c56b4b9364b22d4": [["description"], " saknas i tilläggspaketet."],
-  "95745db4630ee73f": [["description"], " har oläsbar storleksmetadata."],
-  "9d8ceefbe758be27": [["description"], " är för stor."],
-  "331d927b0401fd43": "Temainkluderingarna är för djupt nästlade.",
-  "a9fea5530c531a91": "Temainkluderingarna innehåller en cykel.",
-  "fecee82bdd64ccc9": "Tillägget refererar till för många temafiler.",
-  "91c6c1ad2a9d6a9c": "Open VSX-temat kunde inte laddas ned.",
-  "4af9ddcb8e34d86e": "Tematillägget är för stort för att importeras säkert.",
-  "a70a730797ff0829": "Open VSX-tillägget har inget läsbart manifest.",
-  "1c63acc81dd47294": "Manifestet för Open VSX-tillägget är för stort.",
-  "7f5db54c4b687546": "Tillägget innehåller inga färgteman.",
-  "89d828d37f0323e9": "Tillägget innehåller för många färgteman för att importeras säkert.",
-  "75c450c2fa57ab13": "Open VSX-temat har ingen läsbar kontrollsumma.",
-  "0e3160abf579fbe3": "Kontrollsummesvaret från Open VSX är ogiltigt.",
-  "d714ff16813afa89": "Open VSX-temat har en ogiltig kontrollsumma.",
-  "5567f39cde88160b": "Open VSX-temat klarade inte integritetskontrollen.",
-  "4d514e1225a5edba": "Open VSX-tilläggspaketet kunde inte öppnas.",
-  "fa5e7cd6b78fa81f": "Tilläggspaketet matchar inte det valda Open VSX-temat.",
-  "db8f903a7fe7f4bc": "Tilläggspaketet matchar inte sin angivna licens.",
-  "1e04834c2ea257b5": "Ett eller flera färgteman i tillägget kunde inte importeras säkert.",
-  "c6b2ce032370ce8d": "Tillägget har inga kompatibla färgteman.",
   "e6923dd37872e51a": "Grå",
   "f49d6ba6c406a5f7": "Röd",
   "0785d19a6f4077ec": "Orange",
@@ -6525,6 +6267,7 @@
   "65c0e1f3e7dcdb5e": ["Klona ", ["source"], " ", ["hint"]],
   "7de91e99c8908488": "Öppna Inställningar -> Versionshantering och ärenden för att konfigurera den här leverantören.",
   "98192642bb3e48bc": "Källor",
+  "b0a2aea74890dbd9": "Miljön är inte tillgänglig",
   "caa7eab3d2b45bf3": [["environment"], " är inte ansluten."],
   "8f9283941fb0dbdb": "Den valda miljön är inte ansluten.",
   "5fc39e81d8249875": "Miljöer",
@@ -6852,7 +6595,12 @@
       }
     ]
   ],
+  "4ff099da295322ea": "Worktree är ren. Gör ändringar innan du committar.",
+  "3185100fcff5e9b5": "Commit är inte tillgängligt just nu.",
   "fc9af00a3347422a": "Frånkopplat HEAD: checka ut en gren innan du pushar.",
+  "967be4590b4e8cee": "Grenen ligger efter upstream. Pulla/rebasa innan du pushar.",
+  "2f6451d740159f3f": "Lägg till en ”origin”-remote innan du pushar.",
+  "ab6c5c4ec7614435": "Push är inte tillgängligt just nu.",
   "0e4a55bdfb0b9fb0": [
     "Frånkopplat HEAD: checka ut en gren innan du skapar en ",
     [
@@ -6964,12 +6712,14 @@
     ["branch"],
     "”. Du kan fortsätta på den här ref:en eller skapa en funktions-ref och köra samma åtgärd där."
   ],
+  "cf48122cc0de72b7": ["Committa och pusha till ", ["branch"]],
   "5f4980dd0a7a9aaf": "Pusha till standard-ref?",
   "732da04597899d56": [
     "Den här åtgärden pushar lokala commits på ”",
     ["branch"],
     "”. Du kan fortsätta på den här ref:en eller skapa en funktions-ref och köra samma åtgärd där."
   ],
+  "3e12875cfcd4c782": ["Pusha till ", ["branch"]],
   "50530ad975161ce8": [
     "Committa, pusha och skapa ",
     [
@@ -7172,23 +6922,6 @@
   "99020a2649fd8ba8": "Ge oss en stjärna på GitHub och berätta det!",
   "0bd1b8f50cb4b363": "Stjärnmärk på GitHub",
   "a9c009ddc444e832": "Stäng",
-  "0e79b7a6508a6286": "Sedan",
-  "363b9991fa23d36b": [
-    "Hoppa över installationen om du redan har ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "t3"
-    },
-    ". Om",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": "t3"
-    },
-    " inte hittas efter installationen, lägg till mappen som installationsprogrammet anger i din PATH."
-  ],
   "ba27e7c4e7a7e907": "Det gick inte att öppna filen med kortkommandon",
   "36c667ef3056f8c7": "Okänt fel när filen öppnades.",
   "72a2da9567734e5e": [
@@ -8338,59 +8071,6 @@
   "da60b023e109ece8": ["Bildbilaga, ", ["name"], ", ", ["size"], ", ", ["status"]],
   "d8b012879dd4aea8": ["Bildbilaga, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Otillgänglig kontext, ", ["label"]],
-  "37f1cbba3275d771": "Den här installationen använder rätt arkitektur.",
-  "0a9ab095e055f9f1": "Den här Macen har Apple Silicon, men T3 Code kör fortfarande Intel-versionen under Rosetta. Ladda ned den tillgängliga uppdateringen för att byta till den inbyggda Apple Silicon-versionen.",
-  "f7fa423b8e364a86": "Den här Macen har Apple Silicon, men T3 Code kör fortfarande Intel-versionen under Rosetta. Starta om för att installera den nedladdade Apple Silicon-versionen.",
-  "8f474b265b1c1c18": "Den här Macen har Apple Silicon, men T3 Code kör fortfarande Intel-versionen under Rosetta. Nästa appuppdatering ersätter den med den inbyggda Apple Silicon-versionen.",
-  "58403ab5a809153d": [
-    "Uppdateringen ",
-    ["version"],
-    " tillämpades inte. Klicka för att försöka igen."
-  ],
-  "5bfbd8914c1139f8": [
-    "Nedladdningen av ",
-    ["version"],
-    " misslyckades. Klicka för att försöka igen."
-  ],
-  "2e6c772c4d4be938": "En uppdatering är redo att laddas ned",
-  "0e1c64e5095b181a": ["Uppdateringen ", ["version"], " är redo att laddas ned"],
-  "c45575c537bfaa12": ["Laddar ned uppdatering (", ["percent"], " %)"],
-  "2a93fc6963cb16d8": "Laddar ned uppdatering",
-  "0290bf8141e1211f": [
-    "Installationen av ",
-    ["version"],
-    " misslyckades. Klicka för att försöka igen."
-  ],
-  "4028a06ca7011326": "Uppdateringen har laddats ned. Klicka för att starta om och installera.",
-  "37c66d57c4c2cc2d": [
-    "Uppdateringen ",
-    ["version"],
-    " har laddats ned. Klicka för att starta om och installera."
-  ],
-  "048f1619c9b7a71d": "Uppdateringen misslyckades",
-  "b80079f025b79057": [
-    "Den här ",
-    ["build"],
-    "-versionen ignorerar ",
-    ["track"],
-    "-versioner. Granska uppdateringsspåret i Inställningar för att slutföra bytet."
-  ],
-  "da7dbb06eb0521bc": "Uppdaterad",
-  "1d45e88138b4a837": "Uppdatering redo att laddas ned",
-  "f44a122983fb1952": "Uppdatering redo att installeras",
-  "3ac5c5f3a546423a": [
-    "Installera uppdateringen ",
-    ["version"],
-    " och starta om T3 Code?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter."
-  ],
-  "3675d866837f3ca0": "Installera uppdateringen och starta om T3 Code?\n\nPågående uppgifter avbryts. Se till att du är redo innan du fortsätter.",
-  "592fa6b64e637926": "Automatiska uppdateringar är inte tillgängliga i den här versionen.",
-  "21f3082feec7a4a3": "Uppdateringar är inte tillgängliga",
-  "785d723afe13e35d": "Sök efter uppdateringar",
-  "f1db4339a19ab6c7": "Det gick inte att öppna versionsinformationen",
-  "bb8efb117b692fd9": "Uppdateringen har laddats ned",
-  "cfd874b32f0c1855": "Läs mer",
-  "9592253e7bd2bc04": "Starta om appen från uppdateringsknappen för att installera den.",
   "d79fec3060cebf1f": "Spela",
   "4bd6d5c945dae995": "Testa",
   "e31ab43e664b6759": "Linta",
@@ -8793,6 +8473,7 @@
   "a00152beb1dfb9b0": "Bildtypen stöds inte",
   "945fc37af717d8d2": "Originalfilen är inte längre tillgänglig",
   "9b2c37550a7641c3": "Uppladdningen kunde inte starta",
+  "db330a304b3c7a17": "Inte ansluten",
   "387850e113c7c8fc": [["reason"]],
   "aa7388bbde62cd14": "Den uppladdade bilagan kunde inte verifieras. Bifoga filen igen.",
   "62fa1bcd43970758": "Den uppladdade bilagan har gått ut. Ta bort den och bifoga den igen.",
@@ -9096,20 +8777,10 @@
   "cd762e21e23327b2": "Det gick inte att läsa in skrivbordsserverns exponeringsstatus.",
   "fdc822182cb2f080": "Det gick inte att läsa in skrivbordsappens annonserade slutpunkter.",
   "ad42a5a54e037bcd": "Kunde inte kontrollera inspelningskonfigurationen",
-  "b7a347c64e32125e": [
-    "Det gick inte att läsa skrivbordsappens första uppdateringsstatus efter ",
-    ["count"],
-    " försök."
-  ],
   "8911e168161fd65e": "Skrivbordsappens WSL-status är inte tillgänglig.",
   "540fd44cfe628730": "Det gick inte att läsa in WSL-statusen.",
   "857a246a038cdef7": "Projektet visades inte i skrivbordsappen.",
-  "408c27891222a45e": [["organization"], " har stängt av produktanvändningsdata."],
   "004b2b37fbbf025e": ["Hanteras av ", ["organization"], "."],
-  "32fc030f2962f0cf": "Anslut till den här servern för att söka efter versioner.",
-  "14cba9a2080ebbc9": "Den här servern stöder inte registeruppslag. Uppdatera den innan du byter spår.",
-  "5d381e48fec89417": "Kunde inte kontrollera den här miljöns npm-register. Kontrollera anslutningen och registerinställningarna.",
-  "86fc7cdafcf9b958": "Anslut till en server för att söka efter versioner.",
   "b7aedb07ed89a954": "Det gick inte att avgöra om den här miljön körs på den här datorn.",
   "6f0b47519a5e3916": "Portvidarebefordring kräver skrivbordsappen.",
   "e92a5ec017519378": [
@@ -11621,6 +11292,7 @@
   "97a0918368637d1a": "Android SDK är tillgängligt.",
   "aa08d60db30c1d73": "Konfigurera enheter",
   "66dffd5ccc368fb8": "Granska vad som körs i den här miljön innan du använder simulatorer och emulatorer.",
+  "faf9a54c3da0cfa0": "Enhetshubb",
   "8c17dca2ebf5a65a": "Simulatorer",
   "fe07417ad744e88c": "Agentåtkomst",
   "aef0117743a4cfda": "Aktivera enhetshubben",
@@ -11628,6 +11300,7 @@
   "bb13948928f4ce11": "Installerar…",
   "f2a8281b4b9a0ea7": "Installerar enhetshubben…",
   "6167b12a3a0fa3de": "Startar enhetshubben…",
+  "c0c720add533e30c": "Uppdaterar…",
   "ddca2d2d63ab2f5e": "Uppdaterar enhetshubben…",
   "c56f3a08b145b57d": "Enhetshubben är redo.",
   "991c8c9cf2049469": "Installerar agentverktyg…",
@@ -12620,26 +12293,6 @@
   ],
   "e91952ce5869d80c": "nu",
   "216ab7514aea1d61": "Starta utan agent",
-  "b089e0792d542bed": [
-    "T3 Code samlar in pseudonyma produktanvändningsdata för att förbättra appen. Se",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "integritetspolicyn"
-    },
-    " för att välja bort det."
-  ],
-  "b33f35083757b42c": [
-    "Se",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "integritetspolicyn"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Aktivera",
   "867aad9fa51d58df": "Konfigurera alla",
   "d45aa3e45e1f98e3": [
@@ -15224,9 +14877,6 @@
   "cd904b1454c70227": "Den här klienten kan ändra vem som får utfärda parkopplingsuppgifter.",
   "83415d81aad5dbb9": "Skapar…",
   "ec5e89ce54bc1048": "Skapa länk",
-  "d15bc134303f23f2": "Standard",
-  "814f90c6276141ed": "Konfigurera",
-  "deac3ea8d60804a3": "Inaktivera",
   "568aae4a722512f5": "Beviljade omfång",
   "95e792b0c8b0121a": "Skapa en ny länk att dela från den här klienten.",
   "c70997735272aa6c": "Kopiera token och parkoppla från en annan klient med den här backendens nåbara värd.",
@@ -15244,9 +14894,6 @@
   "e9b142be5c4b1e9a": "Välj minst en behörighet.",
   "3ac47fc45cfe7327": "Den här klienten kan skapa eller återkalla åtkomst för andra enheter.",
   "d7b3a54919b1e460": "Inga parkopplingslänkar eller klientsessioner.",
-  "cbff27b770de81c2": "Konfiguration krävs",
-  "1c5879d287821457": "Ange som standard",
-  "4082cde5252183e6": "Nås på",
   "61918b75e76d6335": "Balanserad",
   "60be730d7d5032dc": "Prestanda",
   "1cf82eac83527dee": "Batterisparläge",
@@ -15704,33 +15351,6 @@
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
   "ad6392ce4488c5dc": "Använd befintligt CLI",
-  "4de11659532e840c": "Misslyckades",
-  "1bd6cbce8aeaade3": "Inte kontrollerad",
-  "7c40c7c6662797ee": "Urklipps-API:t är inte tillgängligt vid kopiering av anslutningsdiagnostiken.",
-  "933e1fd1e99baa07": "Kunde inte kopiera anslutningsdiagnostiken till urklipp.",
-  "60c0e3f0470094ed": "försöker igen",
-  "74b46fd56ceaa769": ["försöker igen om ", ["seconds"], " s"],
-  "4187799b9263e070": "Kunde inte kopiera diagnostiken",
-  "9c298fe9d4700ca6": [
-    "försök ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "30da3cd3e5597bc9": "Vad du kan prova",
-  "23f769dd2971059d": "Försök igen nu",
-  "0d67a123a8dd869d": "Kopiera diagnostik",
-  "6d8afa770f773281": "Lägg till direkt rutt",
-  "7435b85fbb6eabfe": ["Laddar ned uppdateringen ", ["version"]],
-  "ebe3d7c09c1fc470": ["Uppdateringen ", ["version"], " har laddats ned"],
-  "44493efcb69fb407": ["Uppdateringen ", ["version"], " är tillgänglig"],
-  "bc180ba81f137d59": "Uppdatering tillgänglig",
-  "9cbd84a5ede57a8d": "SSH-värd eller alias krävs.",
-  "f3e39020b6a86231": "SSH-porten måste vara mellan 1 och 65535.",
-  "55db22de95835682": "Ange en backend-värd.",
-  "c6acf88eaa6bb6a3": "Ange en parkopplingskod.",
-  "52d8d9d6e2c07f51": "Det gick inte att ansluta SSH-värden.",
   "760cd2da38226a41": [
     [
       "count",
@@ -15756,8 +15376,6 @@
   "bcc6fe6a75afe4c6": "Enheter på ditt privata nätverk",
   "ceeec3aac269c31b": "Kan nås från var som helst",
   "318e47cb88f2b022": "Klienter på den här datorn",
-  "4e8cd5d0917d4178": "den här enheten",
-  "3285a72e3c54dfb1": "Okänd enhet",
   "013949ad896e32ac": "Det gick inte att återkalla parkopplingslänken.",
   "dff23614ef9faa84": "Kunde inte återkalla parkopplingslänken",
   "c0141018210d6de2": "Det gick inte att återkalla klientåtkomsten.",
@@ -15821,6 +15439,7 @@
   "20c4328b8a2ecc7e": "Ingen miljö vald",
   "732f68fd72e6c3ad": "Anslut en miljö för att visa dess inställningar och åtkomst.",
   "e07af20313f28479": "Den här appen",
+  "a638ea15c994de6e": "Up to date",
   "493685e264877b13": "Visar åtkomst för",
   "5b2287f7b10cfa2f": "Offline",
   "03f150efa96ec728": "Byt till Windows",
@@ -16232,6 +15851,7 @@
   "8911e269f60273b8": "Letar efter webbläsare…",
   "31188371d185c25a": "Inga webbläsare som stöds hittades",
   "c34451bfdacbb0a5": "Anslut till en miljö för att importera cookies",
+  "1c5879d287821457": "Ange som standard",
   "c7bc4b65e857c63e": "Rensa cookies och cache",
   "78dd698804a59bd5": "Ta bort profil och data",
   "17167cfc58aefeb5": [
@@ -16409,12 +16029,6 @@
   "d3866ead082d14e5": "Lägg till kortkommando",
   "d4345c90894a3220": "Öppna keybindings.json",
   "e56a8d51219efaa0": "Inga kortkommandon matchar sökningen.",
-  "30744965b7824336": "Av",
-  "67b629d0f2dcabdb": "När jag ber om det",
-  "7649181bd2173f19": "Automatisk",
-  "a0027242afc82925": "Agenter skickar ingen återkoppling till T3-teamet.",
-  "a5660eb857f3a3e2": "När du ber om det visar agenter en kort rapport om T3 Code och skickar den till T3-teamet om du godkänner den.",
-  "f3bab99c3035d8e4": "Agenter rapporterar även problem med T3 Code som de själva stöter på, till exempel ett T3-verktyg som misslyckats.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Gruppera trådar i sidofältet i projektmappar. Fästa trådar ligger överst, och Snoozade och Klara ligger under mapparna.",
   "ccc1e5c173b087a2": "Enkelt sidofält (gruppera per projekt)",
@@ -16436,8 +16050,6 @@
   "a9a30551ce8c448f": "Simlock-enhetsvärdar",
   "852caba091be79ab": "På en Mac klonas nya worktrees från en utcheckning som cachas i T3-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
   "eaa192350a5a77de": "Snabb utcheckning av worktree",
-  "c883c4e2a030429c": "De valda datorerna använder olika lägen för återkoppling från agenter.",
-  "81db114dcfa23e26": "Återkoppling från agenter",
   "ce6a3933a976ac7e": [
     "Låt enhetspanelen hyra simulatorer och emulatorer från din egen",
     " ",
@@ -16774,6 +16386,7 @@
   "1381f649a54865d2": "Namn",
   "82b10d50406f35b8": "Det gemensamma namnet för projektgruppen i sidofältet och trådlistorna.",
   "5c0bce378e4ca231": "Återställ projektnamn till standard",
+  "7649181bd2173f19": "Automatisk",
   "6776ca527dd2a19f": "Återställ projektikon till standard",
   "5529e66f8d55eb10": "Välj en projektikon",
   "93e0eb836924340b": "Välj en fil för projektikonen",
@@ -17335,13 +16948,6 @@
   ],
   "26aafec418058787": "På den här enheten",
   "23196cabaa71f1da": "I en miljö",
-  "0380a55af2abd035": [
-    "Moln via ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "6793112a0a873441": "Hantera nyckel",
   "172bd168010e1783": "Ingen talmodell matchar.",
   "15cf1e5f6faf65ee": "Ingen röst matchar.",
@@ -17896,35 +17502,9 @@
   "f3941fb9826ff5bc": "Status och meddelanden",
   "a6256e93c82bea1a": "Allt",
   "44f0287ad13c4ac1": "Aldrig",
-  "2fcaef7c15ea7ab2": "Kunde inte bekräfta uppdateringen",
-  "a03f1edc7c67a30c": "Bekräftelsen av uppdateringen misslyckades.",
-  "d37284be709c98cf": "Kunde inte installera uppdateringen",
-  "922783a6b2755f58": "Installationen misslyckades.",
-  "3ef224a6d1edb064": "Kunde inte söka efter uppdateringar",
-  "3bd99f4244a51051": "Sökningen efter uppdateringar misslyckades.",
-  "a2574f8f3909bcee": "Ladda ned",
-  "4785cb44c3a35f8c": "Uppdaterad",
-  "93a0de7f3ff8287b": "Sök efter uppdateringar",
-  "68898ceffcc969e0": "Uppdatering tillgänglig.",
   "074d225fd9ccdd66": "Programmets aktuella version.",
-  "57c78e9c8d07f649": [
-    ["policy"],
-    " Nightly-versioner är inte tillgängliga; byt till Stable för att fortsätta få uppdateringar."
-  ],
-  "ca076b96fd7c5815": [["policy"], " Nightly-versioner är inte tillgängliga."],
-  "26ce9e63ab01b36f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " dator kör fortfarande ", ["track"], "."],
-        "other": [["count"], " datorer kör fortfarande ", ["track"], "."]
-      }
-    ]
-  ],
-  "f6e315143348a1ff": "Byter den här appen och varje ansluten dator vars databas målversionen stöder.",
-  "22ebda96e6e5d30b": "Uppdateringsspår",
   "8e331bd08e2e005e": "Byter releasekanal för den webbaserade appen.",
+  "22ebda96e6e5d30b": "Uppdateringsspår",
   "36c7621ada1896ee": "Navigeringsposter",
   "660d62a2c17be79f": "Tema",
   "0acdabe0cc54abe7": "Följ systemet",
@@ -18110,13 +17690,9 @@
   ],
   "f21837892a7c1322": "Se dina agenter, importera projekt och konfigurera din telefon.",
   "4caaafb5bd6e5556": "Juridiskt",
-  "3f03f3e80b3c8c28": "Hur vi hanterar dina data, inklusive de pseudonyma produktanvändningsdata som T3 Code samlar in.",
-  "839480a750be0623": ["Hur vi hanterar dina data. ", ["telemetryOff"]],
   "54519fa37a8ba2b2": "Meddelanden för beroenden, resurser och valfria verktyg som T3 Code använder.",
-  "e39a57514be028e9": "Granska",
-  "7c0512387c3a42ea": "Stable",
-  "3476687eaa175b32": "Nightly",
   "0dde92a0e2d0258a": "Senaste",
+  "3476687eaa175b32": "Nightly",
   "cbf6a6bbc17e75e1": "Visa ett popup-meddelande när en annan tråd blir klar, misslyckas eller behöver indata eller godkännande medan appen har fokus.",
   "83ca942c7163904f": "Slå ihop matchande repon från olika miljöer.",
   "609da998ca13521e": "Ordningen på projekt i sidofältets projektväljare och kommandopaletten.",
@@ -18140,7 +17716,6 @@
   "126a28a1ad4b2d57": "Anslut en miljö för att välja dess modell för textgenerering.",
   "5fe5a45199fa9c07": "Inga leverantörer för textgenerering tillgängliga.",
   "99ceba64591c9257": "Visa diagnostik",
-  "66647e8c8123a51f": "Visa policy",
   "6d59e1e516e53d17": "Visa licenser",
   "717fd012104018c8": "Arkiverat",
   "d797fbfe831c7e34": "Öppna alla miljöer",
@@ -18765,6 +18340,7 @@
   "795283fe03fcfac4": "Når repon i konton och organisationer som har installerat appen.",
   "834dced9a4651f60": "Installera i en organisation",
   "d15cc7522e8d9637": "Hantera på GitHub",
+  "ba513bd51a61d626": "Autentiserad",
   "70a1cf200c5e035f": "Inte autentiserad",
   "4a9aafccd5a90045": "Status okänd",
   "00d2c8feec6306fc": ["Växla detaljer för ", ["label"]],
@@ -19070,6 +18646,7 @@
   "a086e2c3cf2cb8b4": "Behåll projektets worktrees tills du tar bort dem manuellt.",
   "aefb897336d83a00": "Använd de här reglerna för projektet.",
   "4b79ca149209a529": "Använd varje dators inställningar för rensning av worktrees.",
+  "30744965b7824336": "Av",
   "7d8ffe2859155d11": "Anpassat",
   "152b32038c047f5d": "Ta bort worktrees med borttagna trådar",
   "b56e53355a6f79d5": "Ta bort oanvända worktrees när aktiva eller arkiverade trådar tas bort. Worktrees med lokala ändringar behålls.",
@@ -19107,58 +18684,6 @@
   "a899361f5deb3476": "Alla lokala filer",
   "8c92f29a2b29adb5": "Ej committade ändringar",
   "deb572d6e83f3818": "Redigerade spårade filer",
-  "d359c0e820b71a1f": "Slutpunkt för spårningar",
-  "e3c9ceb7fbf1f7e7": "Slutpunkt för mätvärden",
-  "92331a279d905231": "Slutpunkt för loggar",
-  "a6fb4a7a5e002875": "Angiven av miljön",
-  "f0381bc9a7b934d9": "Angiven av skrivbordsappen",
-  "af08214326726066": "Av",
-  "c27287920a7628e6": ["Ansluten · ", ["ms"], " ms"],
-  "a93110dedc086b1c": ["Avvisad · HTTP ", ["status"]],
-  "1471c1a627424816": "Tidsgränsen överskreds",
-  "4cc505ac3795d0e4": "Inte nåbar",
-  "ae8232a856c7a755": "OpenTelemetry-export",
-  "56658a30ce5e5c0a": "Välj en miljö för att konfigurera dess telemetriexport.",
-  "94c6908fba9b107a": "Sparat. Starta om servern för att tillämpa.",
-  "9025be40db4cc87f": [
-    "Den här anslutningen saknar behörighet att ändra inställningar på ",
-    ["environment"],
-    "."
-  ],
-  "cf24fc99165c6b36": "Ange en HTTP- eller HTTPS-slutpunkt, eller lämna tomt för att inaktivera export.",
-  "87fb0a5eaba4f3c3": ["Körs: ", ["url"]],
-  "e5de18ea241cee1e": "Körning: inaktiverad",
-  "6d0831556a517821": "Skicka spårningar, mätvärden och loggar till en OTLP HTTP-mottagare. Starta om servern för att tillämpa. Miljövariabler åsidosätter de här inställningarna.",
-  "f7c3ae7a79ede728": "Testa",
-  "32714b603fb8d007": [
-    "Körs: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " från",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "v": "v"
-      }
-    }
-  ],
-  "8fb3727695864f33": [
-    "Körning: inaktiverad från",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
   "9d751177d2dfe094": "Anslut",
   "1be0173cb31a7f78": "Använd den",
   "55691ca2a2110600": "Trådtitlar och annan genererad text",
@@ -19242,6 +18767,7 @@
     " svarade. Det fungerar."
   ],
   "74718b8533319acb": "Följer modellen för textgenerering",
+  "f7c3ae7a79ede728": "Testa",
   "726e44c1a56e4a44": "Bakgrund",
   "89d6e86f80c8fc6b": "Verktygsfältets bakgrund",
   "27fa2e889df0f1ce": "Verktygsfältets text",
@@ -19391,7 +18917,6 @@
   "7a0519cb192a9918": "Läser…",
   "d9faaa2e9a656592": "Släpp .json-filer från T3 Code eller VS Code",
   "d9b33fc9ec6e71e5": "Lägg till ett tema",
-  "bd980445dcea2bc1": "eller importera en fil",
   "00980f2deaad3a4c": "Tema-JSON",
   "953c4ea38392ee7f": "Redan installerat",
   "dd6d9503934ab707": "Uppdatera befintligt",
@@ -19402,60 +18927,6 @@
   "b7d70c86cfb1f2b3": ["Använd ", ["label"], " i mörkt läge"],
   "705547f361b619a6": "Använd endast i ljust läge",
   "a1d31348fd8e97d0": "Använd endast i mörkt läge",
-  "072c44b1534e2f1d": "Mest nedladdade",
-  "dc494c6688b58d18": "Högst betyg",
-  "c1b811c0d252c23e": "Nyaste",
-  "905bbf0eeebb73fd": "Mest relevanta",
-  "9762cbaa0b29aea6": "Sökningen i Open VSX misslyckades.",
-  "693e7e95fa5c8b8a": "Installerade teman kunde inte läsas.",
-  "0dd4b1666157a2cd": "Temat kunde inte läggas till.",
-  "aefee9de33b20e49": "Sök teman i Open VSX",
-  "f9a96943b2430d2b": "Sök teman...",
-  "ac8133513996336f": "Sortera teman",
-  "5828ed299c99b791": "Söker teman...",
-  "53efbc666d4e729a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " tema som stöds hittades."],
-        "other": [["count"], " teman som stöds hittades."]
-      }
-    ]
-  ],
-  "7c16da895b8f6c2a": "Uppdatera",
-  "d2a72df6448d8909": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " nedladdning"],
-        "other": [["formatted"], " nedladdningar"]
-      }
-    ]
-  ],
-  "3d5a80b3632103bb": "Ett färgtema från communityn för din redigerare.",
-  "f02a82691ebf5309": ["Visa källa för ", ["name"]],
-  "7db56829d11fb697": ["Uppdaterar ", ["name"]],
-  "1edeca56924fd717": ["Installerar ", ["name"]],
-  "ea5bf68561e439e3": "Uppdaterar...",
-  "99e00c68ff416064": "Installerar...",
-  "b2fa8f0ed78a0d2f": "Sök teman från communityn",
-  "756a1dc784ba21da": "Hitta teman med öppen källkod från Open VSX.",
-  "d14f980a339f2441": "Populära",
-  "ca2fbe7d996582c0": "Sortera",
-  "6fec51ceec4ac4c9": "Söker teman...",
-  "527534aec969c018": "Inga teman med öppen källkod som stöds hittades",
-  "4ca87c4e87b59c95": [
-    "Uppdatera ”",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”?"
-  ],
-  "85aedcd69539b7b2": "Detta ersätter dess installerade varianter, inklusive lokala ändringar. Varianter som inte längre finns i tillägget tas bort.",
-  "0e4a746700703607": "Uppdatera tema",
   "ce4436e92abbcc3a": "Ljusa och mörka temavarianter",
   "55ff2c88b363c8d0": [
     "Välj ljus variant, ",
@@ -19618,32 +19089,6 @@
   "aa30e856573729b0": "Kodblock, diffar, förhandsvisningar av filer och terminalen.",
   "08b028810a47dcf4": "Typografi",
   "a1fdf30827883729": ["Teckensnittsfamilj för ", ["title"]],
-  "f185179de4cad4e1": [
-    "Kunde inte hitta den senaste versionen av ",
-    ["label"],
-    " i miljöns npm-register."
-  ],
-  "6809d46f90948c8f": "Kontrollerar versioner…",
-  "9009d3dd5fa62bb6": ["Kunde inte byta till ", ["label"]],
-  "c92ee2b4eb62994b": ["Appen laddade inte ned något, varken ", ["version"], " eller nyare."],
-  "f33eefd0ed491c5f": [
-    "Appen laddade ned ",
-    ["downloaded"],
-    ", inte ",
-    ["version"],
-    " eller nyare."
-  ],
-  "203b0c7de6b8a59b": ["Byta till ", ["label"], "?"],
-  "b12bea69716ccd10": "Appens uppdateringar är avstängda här, så installera om den själv för att byta.",
-  "b5e89aa812a44aa8": "Om T3 Code inte öppnas igen efter omstarten öppnar du det igen.",
-  "af1ffbe630449b72": ["Byt till ", ["label"]],
-  "3f2a49a89d19f97d": [
-    "Byt till ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "72c93eccca3a0af2": "Inga användningskällor har konfigurerats.",
   "2a942f0bc16dcc63": "HTTP-källa för kvoter",
   "d0c48c036ea14b08": [["name"], " · Inaktiverad"],
@@ -19779,6 +19224,13 @@
   "790951b4fc82052f": "Testa modell",
   "a3eda37e8d337ebb": "Säg en mening. Rensningen hoppas över, så du ser exakt vad modellen hörde.",
   "1119a2b45988a069": "På den här Macen",
+  "0380a55af2abd035": [
+    "Moln via ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "625f25278bc683ba": "Vald miljö (inte tillgänglig)",
   "c613b9c5d54f3c91": "Uppdatera mikrofoner",
   "e69e34d4f44d4136": "Inbyggd",
@@ -19861,6 +19313,7 @@
   "ba7fdeef79575be4": "Känd trasig version",
   "2b9999cdd82a2860": ["Använd ", ["version"], " för fullt stöd."],
   "cbd76164d9b3af6b": "Uppdatera för fullt stöd.",
+  "bc180ba81f137d59": "Uppdatering tillgänglig",
   "de77a717df4b04a4": ["Uppdatering tillgänglig: installera ", ["version"], "."],
   "84f8299ec3ca6406": "Uppdatering tillgänglig: installera den senaste leverantörsversionen.",
   "34eb59d0956c8bd9": "Vid webhook",
@@ -20066,11 +19519,7 @@
   "9fd00997254ee3c0": "telefon surfplatta iPhone iPad iOS Android App Store Google Play QR",
   "85f5f7c3376675f8": "Välkomstsida",
   "52cc0414cbdbfbcf": "introduktion konfiguration första start kom igång agenter importera projekt",
-  "c3bdc69d53bbc007": "Integritetspolicy",
-  "0c46d104588a93ed": "telemetri analys användningsdata spårning juridiskt avböj",
-  "4a235d1b7925d25e": "OTel OTLP telemetri export slutpunkter loggar spår mätvärden Grafana",
   "ed563ada609c0b4a": "loggar spår processer resurshistorik fel spans cpu minne",
-  "6d39b0ef101b8992": "rapport bugg problem t3 team skicka återkoppling agenter verktyg automatiskt när jag ber om det",
   "5201b8c26ff58c79": "kortkommandon snabbtangenter kommandon tangentbindningar json",
   "fd99201d73f2bd1d": "fönster fånga skärmbild",
   "e3a45cb8f4591ace": "Ta med apptext",
@@ -20166,23 +19615,6 @@
       }
     ]
   ],
-  "9ca6dc8dd0127c29": "Uppdateringsspåret ändrades inte.",
-  "62a91a077eb715c2": [
-    "Appen hittade ",
-    ["found"],
-    ", som är äldre än ",
-    ["version"],
-    ". Försök igen om några minuter."
-  ],
-  "0a00f9710fca6bfb": ["Appen hittade ingen version av ", ["version"], " att installera."],
-  "041ee8b4635da2e2": ["Alla anslutna datorer har redan ", ["label"], "."],
-  "e8008eac68e87309": ["Ingen dator kan byta till ", ["label"], " nu."],
-  "a771da0f0109a587": [
-    "Alla anslutna datorer har redan ",
-    ["label"],
-    ". Detta sparar bara spåret."
-  ],
-  "8e37da8f57090188": ["Ingen dator kan byta till ", ["label"], " nu. Detta sparar bara spåret."],
   "1591611d81463719": "Den här anslutningen kan inte testa enhetsvärdar.",
   "abf442f5d96ccc55": "Kunde inte spara projektåtgärder",
   "6e3ed65e6d847101": "Ingen tillgänglig dator, eller en annan åtgärdsändring håller på att sparas.",
@@ -20414,410 +19846,6 @@
       }
     ]
   ],
-  "74285ef9addd8e87": ["startar om om ", ["seconds"], " s"],
-  "c277f3ed47d88909": "startar om",
-  "5d4ce58a69bafd3b": "laddar ned",
-  "2aed9f73e41e16ca": ["laddar ned ", ["percent"], " %"],
-  "fe1fbe68bd6d5208": "startar om efter servrarna",
-  "e821adbeb7085e2f": "Senare",
-  "d6a3ce01f1a7330f": "Den här appen",
-  "013b586a2034d312": "Starta om för att uppdatera",
-  "bf51e139bf7b5f36": "Kunde inte ladda ned uppdateringen",
-  "f2b9f0ec0a0cdd88": "Kunde inte starta nedladdningen av uppdateringen",
-  "090e7070ddac5217": "Söker efter uppdateringar…",
-  "8c7ca771b5379228": "Kunde inte uppdatera allt",
-  "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
-  "27800417c1db21cd": "Versionsinformation för uppdateringen",
-  "9dd53d8800e2c835": "Intel-version på Apple Silicon",
-  "e5c53813e256fccc": "i dag",
-  "9775810a912ece0a": ["för ", ["days"], " d sedan"],
-  "1e6116e85bb1f518": "Visa versionen på GitHub",
-  "bc16a7ddd4f105fc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ändring till på GitHub"],
-        "other": [["count"], " ändringar till på GitHub"]
-      }
-    ]
-  ],
-  "384b3b4e3537cfde": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " äldre version på GitHub"],
-        "other": [["count"], " äldre versioner på GitHub"]
-      }
-    ]
-  ],
-  "bf9b64067962d8fa": "Vad har ändrats",
-  "bfb881c6040ecffa": [
-    "Ändringar i ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "bd552766bcbbe3b3": "Skrivbordsapp",
-  "d34613bf880c6c24": "Inget att uppdatera",
-  "9f1635a2f4fa4dad": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Uppdatera ", ["count"], " dator?"],
-        "other": ["Uppdatera ", ["count"], " datorer?"]
-      }
-    ]
-  ],
-  "f1eaa39a17043034": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " leverantörsuppdatering"],
-        "other": [["count"], " leverantörsuppdateringar"]
-      }
-    ]
-  ],
-  "531d6135bd5925a8": "Söker efter fler…",
-  "5f1892b54fb11d35": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " hoppades över"],
-        "other": [["count"], " hoppades över"]
-      }
-    ]
-  ],
-  "3e1a1303f43f8f8d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " pågående tråd avbryts och kan återupptas efter omstarten."],
-        "other": [["count"], " pågående trådar avbryts och kan återupptas efter omstarten."]
-      }
-    ]
-  ],
-  "e28909c9679de967": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " pågående tråd avbryts."],
-        "other": [["count"], " pågående trådar avbryts."]
-      }
-    ]
-  ],
-  "aca4c889e5db3cb9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " kan återupptas efter omstarten."],
-        "other": [["count"], " kan återupptas efter omstarten."]
-      }
-    ]
-  ],
-  "14eb31f3eb6dda11": "Uppdatera",
-  "c8bac68c57d8335f": [
-    "Servrar till",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "3d9a2f6b9c114039": "Leverantörer",
-  "f4baf8deafbb227d": "Överhoppad",
-  "f938bb483eb3d189": "startar om sist",
-  "c7a96a282279387e": "uppdatera T3 Code på den datorn",
-  "4a537961b4c9ed6d": "inte ansluten",
-  "b65827a0bb2842d9": "behöver uppdateras manuellt",
-  "034c3b83bc55849a": ["på kanalen ", ["channel"]],
-  "9e1ce5b0b20181ef": "avstängd",
-  "f484d07028f10b3b": "läses fortfarande in",
-  "7ec0981306bb10d9": "ingen behörighet",
-  "2554fd24078d8752": "uppdateras redan",
-  "936b24e87270b744": "Nightly",
-  "e0b83984bb26f730": "Stable",
-  "7cb1ccf72da24094": [
-    "dess server är äldre än databaskontrollerna; uppdatera den på ",
-    ["from"],
-    " först"
-  ],
-  "5bf1bff850b56ce0": [
-    ["version"],
-    " är äldre än databaskontrollerna; vänta på en nyare ",
-    ["to"],
-    "-version"
-  ],
-  "666705b3d02b63b1": [
-    "dess databas har ändringar som ",
-    ["version"],
-    " inte stöder än; stanna på ",
-    ["from"],
-    " tills ",
-    ["to"],
-    " har dem"
-  ],
-  "5481d774ff388a5c": [
-    "Den här appen kan inte byta: dess server är äldre än databaskontrollerna; uppdatera den på ",
-    ["from"],
-    " först."
-  ],
-  "60e720e394f3ad68": [
-    "Den här appen kan inte byta: ",
-    ["version"],
-    " är äldre än databaskontrollerna; vänta på en nyare version av ",
-    ["to"],
-    "."
-  ],
-  "cd28639518a583e3": [
-    "Den här appen kan inte byta: dess databas har ändringar som ",
-    ["version"],
-    " inte stöder än; stanna på ",
-    ["from"],
-    " tills ",
-    ["to"],
-    " har dem."
-  ],
-  "95e8a42009e3e264": "Den här appen kan inte byta: dess server är inte ansluten, så dess databas kan inte kontrolleras.",
-  "87bfe43f232120be": ["kör `", ["command"], "` där"],
-  "57b3e781016d3dff": "kör en förhandsversion",
-  "c046472a4d7893f5": "byt uppdateringsspår på den datorn",
-  "a939bb5278f574b8": "byt Mac-appen på den Macen",
-  "b901380bbc18e512": "<1 min",
-  "b3ca03ce18aecae6": ["Startar om om ", ["seconds"], " s"],
-  "6b03a76101be7b38": [["done"], " av ", ["total"], " uppdaterade"],
-  "ec53e7669c2028c5": ["Laddar ned ", ["percent"], " %"],
-  "ad034b5017a756fd": [["machine"], " misslyckades"],
-  "dc8379827614781d": "uppdaterar leverantörer",
-  "702991d004304b1c": "väntar",
-  "ff69810de5340bfb": "klar",
-  "165a1c9ccc2ccb64": "misslyckades",
-  "34a97cfcb55a8a1b": ["Den här appen: ", ["failure"]],
-  "ade9e9a774a9731d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["machines"], " startar fortfarande om."],
-        "other": [["machines"], " startar fortfarande om."]
-      }
-    ]
-  ],
-  "510fc278326d3020": [
-    "Uppdatera den här appen, ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servrar"]
-      }
-    ],
-    " och ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ]
-  ],
-  "1bced8645b636cf9": [
-    "Uppdaterade den här appen, ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servrar"]
-      }
-    ],
-    " och ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ]
-  ],
-  "5a23363fdeebac94": [
-    "Uppdatera den här appen och ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servrar"]
-      }
-    ]
-  ],
-  "5310e4732b9b10c4": [
-    "Uppdaterade den här appen och ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servrar"]
-      }
-    ]
-  ],
-  "b522a0f7e58274df": [
-    "Uppdatera den här appen och ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ]
-  ],
-  "bde5b19a84d2c099": [
-    "Uppdaterade den här appen och ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ]
-  ],
-  "169f5097f7df38bc": [
-    "Uppdatera ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servrar"]
-      }
-    ],
-    " och ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ]
-  ],
-  "50f2dbc80465fa2b": [
-    "Uppdaterade ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servrar"]
-      }
-    ],
-    " och ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ]
-  ],
-  "a1add452670131e4": "Uppdatera den här appen",
-  "38cbf60286c00f12": "Uppdaterade den här appen",
-  "a9349aae14b4e3be": [
-    "Uppdatera ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servrar"]
-      }
-    ]
-  ],
-  "3f5e485e9c58c003": [
-    "Uppdaterade ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servrar"]
-      }
-    ]
-  ],
-  "44f4b38d4af447bd": [
-    "Uppdatera ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ],
-    " på ",
-    [
-      "machines",
-      "plural",
-      {
-        "one": [["machines"], " dator"],
-        "other": [["machines"], " datorer"]
-      }
-    ]
-  ],
-  "e1d8d85e5aa14824": [
-    "Uppdatera ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ]
-  ],
-  "8c02abf264b9f963": [
-    "Uppdaterade ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " leverantör"],
-        "other": [["providers"], " leverantörer"]
-      }
-    ]
-  ],
-  "98fa843b3d894abe": ["Uppdatera ", ["items"]],
-  "e419a0d544b3220c": "Kunde inte starta uppdateringen",
-  "ef55990f7990c126": [["machine"], ": ", ["failure"]],
-  "a7be9c004ebea0fa": ["Inte tillbaka efter ", ["minutes"], " minuter"],
-  "2d7f09fb99b5c4a9": "Uppdateringen tillämpades inte",
-  "03deefc7f37055c1": [
-    "T3 Code har fortfarande ",
-    ["current"],
-    ". Installera ",
-    ["version"],
-    " igen med uppdateringsknappen."
-  ],
-  "9e415f0ae5ad30e1": "Leverantörsuppdateringen avbröts",
   "aed147971ae54e39": "Kunde inte kopiera",
   "6f1987ad33d55517": ["Mättnad och ljusstyrka för ", ["label"]],
   "7370efcc114209eb": ["Mättnad för ", ["label"]],
@@ -21412,7 +20440,9 @@
   "f93922a9de93c2fb": "arbetar",
   "27476552e042a3c1": ["vaknar om ", ["duration"]],
   "02a653303ed085cc": "vaknar strax",
+  "702991d004304b1c": "väntar",
   "5b5e1f0f58bc6344": "körs",
+  "165a1c9ccc2ccb64": "misslyckades",
   "67a9703a0adc15f2": ["Du svarade ", ["choice"]],
   "a10e5816028d73f9": [["who"], " svarade ", ["choice"]],
   "5d909061745095f6": "ingen svarade",

@@ -30,11 +30,7 @@ import {
 import * as Cause from "effect/Cause";
 
 import { isLocalEnvironmentDisabled } from "../../localEnvironment";
-import {
-  applyWslEnableSelection,
-  isWslSettingsRowVisible,
-  resolveLocalVersionStatusLabel,
-} from "./ConnectionsSettings.logic";
+import { applyWslEnableSelection, isWslSettingsRowVisible } from "./ConnectionsSettings.logic";
 import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";
 import { useAccessEnvironment } from "./useAccessEnvironment";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
@@ -80,7 +76,6 @@ import {
 import { useEnvironmentQuery } from "~/state/query";
 import { desktopNetworkAccessStateAtom } from "~/state/desktopNetworkAccess";
 import { desktopWslAccessStateAtom, refreshDesktopWslState } from "~/state/desktopWslState";
-import { useDesktopUpdateState } from "~/state/desktopUpdate";
 import { useEnvironment, useEnvironments, usePrimaryEnvironment } from "~/state/environments";
 import { useSetEnvironmentPinned } from "~/hooks/useEnvironmentPin";
 import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
@@ -110,13 +105,10 @@ const EMPTY_ADVERTISED_ENDPOINTS: ReadonlyArray<AdvertisedEndpoint> = [];
 const BACKEND_VALUE_DEFAULT_WSL = "backend:default-wsl";
 const BACKEND_VALUE_WSL_OFF = "backend:wsl-off";
 
-// Subscribes on its own so desktop download progress does not re-render the page.
 function LocalVersionStatusLabel() {
-  const m = useMessages();
-  const updateState = useDesktopUpdateState();
   return (
     <span className="text-xs text-muted-foreground">
-      {resolveLocalVersionStatusLabel(updateState, m)}
+      <T>Up to date</T>
     </span>
   );
 }

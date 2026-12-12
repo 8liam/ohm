@@ -1,7 +1,16 @@
 import * as NodeModule from "node:module";
 import * as NodeNet from "node:net";
 
+import type { EgressSettings } from "@t3tools/contracts";
+import { DEFAULT_EGRESS_URLS } from "@t3tools/contracts/egress";
+import * as Schema from "effect/Schema";
 import type * as Undici from "undici";
+
+import {
+  COMPANION_API_HOSTS,
+  IPV4_LOOPBACK_PREFIX,
+  LOOPBACK_HOSTNAMES,
+} from "./outboundHttp.config.ts";
 
 // undici is external to the CLI bundle; Node single-executables can load it from disk only with require.
 const requireUndici = NodeModule.createRequire(import.meta.url);
@@ -80,4 +89,115 @@ export function extendConnectionAttemptTimeout(): void {
   NodeNet.setDefaultAutoSelectFamilyAttemptTimeout(
     Math.max(NodeNet.getDefaultAutoSelectFamilyAttemptTimeout(), 1_000),
   );
+}
+
+export class OutboundHostRefusedError extends Schema.TaggedError<OutboundHostRefusedError>()(
+  "OutboundHostRefusedError",
+  { host: Schema.String },
+) {
+  override get message(): string {
+    return `Enclave refused a request to ${this.host}: the host is not on the egress allowlist. An administrator can add it under the egress settings.`;
+  }
+}
+
+/** Lowercase, without brackets or a trailing dot, so `[::1]` and `GitHub.com.` compare equal. */
+const normalizeHost = (host: string): string =>
+  host
+    .trim()
+    .toLowerCase()
+    .replace(/^\[(.*)\]$/, "$1")
+    .replace(/\.$/, "");
+
+export const isLoopbackHost = (host: string): boolean => {
+  const normalized = normalizeHost(host);
+  return (
+    LOOPBACK_HOSTNAMES.has(normalized) ||
+    (NodeNet.isIPv4(normalized) && normalized.startsWith(IPV4_LOOPBACK_PREFIX))
+  );
+};
+
+const hostOf = (value: string): string | undefined => {
+  if (value === "") return undefined;
+  const url = URL.parse(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`);
+  return url === null || url.hostname === "" ? undefined : normalizeHost(url.hostname);
+};
+
+/** Every host the egress settings name, plus the API hosts a known site needs. */
+export function allowedHostsFromSettings(egress: EgressSettings): ReadonlySet<string> {
+  const hosts = new Set<string>();
+  const sites = [
+    egress.githubUrl,
+    egress.bitbucketUrl,
+    egress.jiraUrl,
+    egress.ampUrl,
+    egress.npmRegistryUrl,
+    ...egress.additionalHosts,
+  ];
+  for (const site of sites) {
+    const host = hostOf(site);
+    if (host === undefined) continue;
+    hosts.add(host);
+    for (const companion of COMPANION_API_HOSTS[host] ?? []) hosts.add(companion);
+  }
+  return hosts;
+}
+
+export const isHostAllowed = (host: string, allowed: ReadonlySet<string>): boolean =>
+  isLoopbackHost(host) || allowed.has(normalizeHost(host));
+
+const noop = () => {};
+
+/** The request never started, so there is nothing to pause or abort. */
+const refusedController = (reason: Error): Undici.Dispatcher.DispatchController => ({
+  aborted: true,
+  paused: false,
+  reason,
+  abort: noop,
+  pause: noop,
+  resume: noop,
+});
+
+/**
+ * Refuses a request to a host outside the allowlist before it connects. fetch dispatches each
+ * redirect hop again, so a redirect to an unlisted host is refused too.
+ */
+export function makeAllowlistDispatcher(
+  inner: Undici.Dispatcher,
+  readAllowed: () => ReadonlySet<string>,
+): Undici.Dispatcher {
+  return inner.compose((dispatch) => (options, handler) => {
+    const origin = typeof options.origin === "string" ? options.origin : options.origin?.toString();
+    const host = origin === undefined ? undefined : URL.parse(origin)?.hostname;
+    if (host !== undefined && isHostAllowed(host, readAllowed())) {
+      return dispatch(options, handler);
+    }
+    const error = new OutboundHostRefusedError({ host: host ?? String(origin) });
+    handler.onResponseError?.(refusedController(error), error);
+    return true;
+  });
+}
+
+let allowedHosts: ReadonlySet<string> = allowedHostsFromSettings({
+  ...DEFAULT_EGRESS_URLS,
+  additionalHosts: [],
+});
+
+/** Replaces the hosts the server may contact; loopback is always allowed. */
+export function setAllowedOutboundHosts(hosts: ReadonlySet<string>): void {
+  allowedHosts = hosts;
+}
+
+const allowlistDispatchers = new WeakSet<Undici.Dispatcher>();
+
+/**
+ * Wraps the global fetch dispatcher, so every server request passes the egress allowlist.
+ * Run it again after anything replaces the global dispatcher; a wrapped one is left alone.
+ */
+export function installOutboundAllowlist(): void {
+  const undici = loadUndici();
+  const current = undici.getGlobalDispatcher();
+  if (allowlistDispatchers.has(current)) return;
+  const wrapped = makeAllowlistDispatcher(current, () => allowedHosts);
+  allowlistDispatchers.add(wrapped);
+  undici.setGlobalDispatcher(wrapped);
 }

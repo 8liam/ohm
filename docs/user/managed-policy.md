@@ -61,7 +61,6 @@ Run `t3 policy settings` to list every manageable path from `settings.json` and 
 Key constraints:
 
 - Lock `worktreeCleanup` together with `storageCleanup` worktree rules.
-- `observability` (OTLP endpoints) cannot be managed by policy.
 - Manage `idleCompaction` (not legacy `compactIdleThreads`).
 - Lock `providerInstances.<id>` as a whole, or pin per-driver fields under [`limits.providers.instances`](#providers).
 
@@ -113,7 +112,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 - `browserCookieImport: false`: Disables importing cookies from other browsers.
 - `previewTunnel: false`: Disables remote `localhost` tunneling and port forwarding (streams tabs instead).
 - `worktreeLayoutCommands: false`: Disables `t3.json` `worktreeLayout` `create`/`remove` commands.
-- `telemetry: false`: Disables product usage data and relay tracing for the server, desktop app, and server-opened browsers (does not control `app.t3.codes` or mobile).
+- `telemetry: false`: Kept so existing policies still load. Enclave sends no usage data or traces either way. See [Data egress](./data-egress.md).
 
 ### Providers
 

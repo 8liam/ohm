@@ -22,7 +22,6 @@
   "src/device/AgentDeviceTarget.test.ts": 1.9,
   "src/device/DeviceService.test.ts": 0.5,
   "src/entrypoint.test.ts": 3.1,
-  "src/feedback/FeedbackService.test.ts": 3.1,
   "src/git/GitManager.test.ts": 135,
   "src/mcp/McpClientOAuth.test.ts": 0.7,
   "src/mcp/McpHttpServer.test.ts": 1.2,

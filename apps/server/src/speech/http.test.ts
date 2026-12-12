@@ -7,24 +7,19 @@ import { expect, vi } from "vite-plus/test";
 import {
   AuthSessionId,
   AuthOrchestrationOperateScope,
-  AuthProvidersManageScope,
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
-  CloudSpeechError,
   SpeechSynthesisError,
   EMPTY_SPEECH_SYNTHESIS_CATALOG,
-  type SpeechSynthesisCatalog,
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   SPEECH_SYNTHESIS_MAX_TEXT,
   DEFAULT_SERVER_SETTINGS,
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
-  type EnvironmentSpeechModel,
   EnvironmentVoiceHttpApi,
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServer from "effect/http/HttpServer";
@@ -32,7 +27,6 @@ import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import type * as NetAddress from "effect/net/NetAddress";
 import * as SpeechService from "./SpeechService.ts";
-import * as CloudSpeech from "./CloudSpeech.ts";
 import * as LocalSpeechSynthesis from "./LocalSpeechSynthesis.ts";
 import * as SpeechSynthesisStreams from "./synthesisStreams.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -40,7 +34,6 @@ import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import { speechHttpApiLayer } from "./http.ts";
 import * as MathSpeech from "./MathSpeech.ts";
-import * as OpenRouterSignIn from "./OpenRouterSignIn.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 
 const decodeSessionId = Schema.decodeUnknownSync(AuthSessionId);
@@ -59,7 +52,6 @@ const principalWith = (scopes: ReadonlySet<AuthEnvironmentScope>) =>
 const principal = (...scopes: AuthEnvironmentScope[]) => principalWith(new Set(scopes));
 
 const dependencies = Layer.mergeAll(
-  Layer.mock(CloudSpeech.CloudSpeech)({}),
   Layer.mock(SpeechSynthesisStreams.SpeechSynthesisStreams)({}),
   Layer.mock(ProviderRegistry.ProviderRegistry)({ getProviders: Effect.succeed([]) }),
   Layer.mock(ServerSettings.ServerSettingsService)({
@@ -85,7 +77,6 @@ effectIt.effect.each([false, true])(
       const start = vi.fn<SpeechSynthesisStreams.SpeechSynthesisStreams["Service"]["start"]>(() =>
         Effect.succeed("stream-token"),
       );
-      const synthesisModels = vi.fn(() => Effect.succeed(EMPTY_SPEECH_SYNTHESIS_CATALOG));
       const local = {
         download: vi.fn(() => Effect.succeed(EMPTY_SPEECH_SYNTHESIS_CATALOG)),
         wordTiming: Effect.succeed({ state: "downloadable" as const, size: 205 }),
@@ -93,14 +84,12 @@ effectIt.effect.each([false, true])(
       const { handler, dispose } = HttpRouter.toWebHandler(
         HttpApiBuilder.layer(HttpApi.make("environment").add(EnvironmentVoiceHttpApi)).pipe(
           Layer.provide(speechHttpApiLayer),
-          Layer.provide(Layer.mock(OpenRouterSignIn.OpenRouterSignIn)({})),
           Layer.provide(Layer.mock(MathSpeech.MathSpeech)({})),
           Layer.provide(Layer.mock(ServerEnvironment.ServerEnvironment)({})),
           Layer.provide(Layer.mock(LocalSpeechSynthesis.LocalSpeechSynthesis)(local)),
           Layer.provide(
             principal(allowed ? AuthOrchestrationOperateScope : AuthSettingsWriteScope),
           ),
-          Layer.provide(Layer.mock(CloudSpeech.CloudSpeech)({ synthesisModels })),
           Layer.provide(Layer.mock(SpeechSynthesisStreams.SpeechSynthesisStreams)({ start })),
           Layer.provide(Layer.mock(SpeechService.SpeechService)({})),
           Layer.provide(dependencies),
@@ -134,16 +123,8 @@ effectIt.effect.each([false, true])(
         handler(new Request("http://localhost/api/voice/synthesis/xai/models"), context),
       );
       expect(response.status).toBe(allowed ? 200 : 403);
-      expect(catalog.status).toBe(allowed ? 200 : 403);
-      // A provider without word timings offers the model that times them.
-      if (allowed)
-        expect(
-          (yield* Effect.promise(() => catalog.json() as Promise<SpeechSynthesisCatalog>))
-            .wordTimingModel,
-        ).toEqual({
-          state: "downloadable",
-          size: 205,
-        });
+      // Enclave has no cloud voices, so a cloud catalog is refused once the scope check passes.
+      expect(catalog.status).toBe(allowed ? 422 : 403);
       // Installing a local model downloads hundreds of megabytes, so it needs settings access.
       const install = yield* Effect.promise(() =>
         handler(
@@ -180,8 +161,6 @@ effectIt.effect.each([false, true])(
         expect(body).toMatchObject({ provider: "xai", reason: "unavailable" });
         expect(body).not.toHaveProperty("cause");
         expect(JSON.stringify(body)).not.toContain("private provider diagnostic");
-      } else {
-        expect(synthesisModels).not.toHaveBeenCalled();
       }
     }).pipe(Effect.scoped),
 );
@@ -193,7 +172,6 @@ effectIt.live("transcribes chunked audio longer than five minutes", () =>
       HttpApi.make("environment").add(EnvironmentVoiceHttpApi),
     ).pipe(
       Layer.provide(speechHttpApiLayer),
-      Layer.provide(Layer.mock(OpenRouterSignIn.OpenRouterSignIn)({})),
       Layer.provide(Layer.mock(MathSpeech.MathSpeech)({})),
       Layer.provide(Layer.mock(ServerEnvironment.ServerEnvironment)({})),
       Layer.provide(Layer.mock(LocalSpeechSynthesis.LocalSpeechSynthesis)({})),
@@ -265,214 +243,6 @@ effectIt.live("transcribes chunked audio longer than five minutes", () =>
   }),
 );
 
-effectIt.effect(
-  "keeps keys write-only and returns provider failures without an auth challenge",
-  () =>
-    Effect.gen(function* () {
-      let stored = false;
-      const reference = { provider: "work", reference: "op://Work/Voice/key" };
-      const scopes = new Set<AuthEnvironmentScope>([
-        AuthOrchestrationOperateScope,
-        AuthSettingsWriteScope,
-      ]);
-      const save = vi.fn();
-      const transcribe = vi.fn();
-      const cloud = Layer.mock(CloudSpeech.CloudSpeech)({
-        configured: Effect.sync(() => ({ openai: stored, xai: false })),
-        models: Effect.succeed([{ id: "acme/transcribe-1", name: "Acme Transcribe" }]),
-        setKey: (provider, key) =>
-          Effect.sync(() => {
-            save(provider, key);
-            stored =
-              provider === "openai" &&
-              Redacted.isRedacted(key) &&
-              Redacted.value(key) === "fixture";
-          }),
-        transcribe: (provider, _pcm, _options, model) => {
-          transcribe(provider, model);
-          return Effect.fail(
-            new CloudSpeechError({
-              provider,
-              reason: "rejected-key",
-              cause: new Error("Provider diagnostic containing a fixture credential"),
-            }),
-          );
-        },
-      });
-      const linkSynthesis = vi.fn();
-      const local = Layer.mock(LocalSpeechSynthesis.LocalSpeechSynthesis)({
-        catalog: Effect.succeed({
-          ...EMPTY_SPEECH_SYNTHESIS_CATALOG,
-          models: [
-            {
-              id: "fixture-voice",
-              name: "Fixture voice",
-              voices: [],
-              install: {
-                state: "installed",
-                size: 1,
-                linkedFrom: "/home/someone/models/voice.gguf",
-              },
-            },
-          ],
-        }),
-        link: (source) => {
-          linkSynthesis(source);
-          return Effect.succeed(EMPTY_SPEECH_SYNTHESIS_CATALOG);
-        },
-      });
-      const linkedModel: EnvironmentSpeechModel = {
-        id: "fixture/model",
-        name: "Fixture",
-        description: "",
-        size: 1,
-        languages: ["en"],
-        accuracy: 0,
-        speed: 0,
-        recommended: false,
-        supportsStreaming: false,
-        supportsLanguageDetection: false,
-        supportsTranslation: false,
-        active: true,
-        state: "installed",
-        linkedFrom: "/home/someone/models/fixture.gguf",
-      };
-      const { handler, dispose } = HttpRouter.toWebHandler(
-        HttpApiBuilder.layer(HttpApi.make("environment").add(EnvironmentVoiceHttpApi)).pipe(
-          Layer.provide(speechHttpApiLayer),
-          Layer.provide(Layer.mock(OpenRouterSignIn.OpenRouterSignIn)({})),
-          Layer.provide(Layer.mock(MathSpeech.MathSpeech)({})),
-          Layer.provide(Layer.mock(ServerEnvironment.ServerEnvironment)({})),
-          Layer.provide(local),
-          Layer.provide(principalWith(scopes)),
-          Layer.provide(
-            Layer.mock(SpeechService.SpeechService)({
-              models: () => Effect.succeed({ models: [linkedModel] }),
-              downloadModel: () => Effect.succeed({ models: [linkedModel], cancelled: true }),
-            }),
-          ),
-          Layer.provide(cloud),
-          Layer.provide(dependencies),
-          Layer.provide(HttpServer.layerServices),
-          Layer.provide(NodeServices.layer),
-        ),
-        { disableLogger: true },
-      );
-      yield* Effect.addFinalizer(() => Effect.promise(dispose));
-      const context = yield* Layer.build(NodeServices.layer);
-      const call = (path: string, init?: RequestInit) =>
-        Effect.promise(() =>
-          handler(new Request(`http://localhost/api/voice/cloud/${path}`, init), context),
-        );
-      const saved = yield* call("openai/key", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ key: "fixture" }),
-      });
-      expect(saved.status).toBe(204);
-      expect(yield* Effect.promise(() => saved.text())).toBe("");
-      const keys = yield* call("keys");
-      expect(yield* Effect.promise(() => keys.json())).toEqual({
-        openai: true,
-        xai: false,
-      });
-      const setReference = (key: unknown) =>
-        call("xai/key", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ key }),
-        });
-      // A reference needs the scope that saving it through settings would.
-      const refused = yield* setReference(reference);
-      expect(refused.status).toBe(403);
-      expect(yield* Effect.promise(() => refused.json())).toMatchObject({
-        requiredPermission: AuthProvidersManageScope,
-      });
-      expect(save).toHaveBeenCalledTimes(1);
-      scopes.add(AuthProvidersManageScope);
-      expect((yield* setReference(reference)).status).toBe(204);
-      expect(save).toHaveBeenLastCalledWith("xai", reference);
-      expect((yield* setReference(reference.reference)).status).toBe(400);
-      expect(save).toHaveBeenCalledTimes(2);
-      const failed = yield* call("openai/transcribe", {
-        method: "POST",
-        headers: { "content-type": "application/octet-stream" },
-        body: encodeSpeechPcmRequest(new Uint8Array(4), DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS),
-      });
-      expect(failed.status).toBe(422);
-      expect(yield* Effect.promise(() => failed.json())).toEqual({
-        _tag: "CloudSpeechError",
-        provider: "openai",
-        reason: "rejected-key",
-      });
-      expect(transcribe).toHaveBeenLastCalledWith("openai", undefined);
-      const catalog = yield* call("openrouter/models");
-      expect(yield* Effect.promise(() => catalog.json())).toEqual({
-        models: [{ id: "acme/transcribe-1", name: "Acme Transcribe" }],
-      });
-      const audio = {
-        method: "POST",
-        headers: { "content-type": "application/octet-stream" },
-        body: encodeSpeechPcmRequest(new Uint8Array(4), DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS),
-      };
-      expect((yield* call("openrouter/transcribe?model=openrouter%2Fauto", audio)).status).toBe(
-        400,
-      );
-      expect((yield* call("openrouter/transcribe?model=acme%2Ftranscribe-1", audio)).status).toBe(
-        422,
-      );
-      expect(transcribe).toHaveBeenLastCalledWith("openrouter", "acme/transcribe-1");
-      // Naming a path on the environment needs filesystem access, not only settings access.
-      const linkSynthesisModel = yield* Effect.promise(() =>
-        handler(
-          new Request("http://localhost/api/voice/synthesis/local/models/link", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ path: "/models" }),
-          }),
-          context,
-        ),
-      );
-      expect(linkSynthesisModel.status).toBe(403);
-      expect(linkSynthesis).not.toHaveBeenCalled();
-      const synthesisModels = yield* Effect.promise(() =>
-        handler(new Request("http://localhost/api/voice/synthesis/local/models"), context),
-      );
-      expect(yield* Effect.promise(() => synthesisModels.text())).not.toContain("/home/someone");
-      const link = yield* Effect.promise(() =>
-        handler(
-          new Request("http://localhost/api/voice/models/link", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ path: "/models" }),
-          }),
-          context,
-        ),
-      );
-      expect(link.status).toBe(403);
-      const listed = yield* Effect.promise(() =>
-        handler(new Request("http://localhost/api/voice/models"), context),
-      );
-      expect(yield* Effect.promise(() => listed.text())).not.toContain("/home/someone");
-      const downloaded = yield* Effect.promise(() =>
-        handler(
-          new Request("http://localhost/api/voice/models/download", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ modelId: linkedModel.id }),
-          }),
-          context,
-        ),
-      );
-      expect(downloaded.status).toBe(200);
-      const { linkedFrom: _, ...publicModel } = linkedModel;
-      expect(yield* Effect.promise(() => downloaded.json())).toEqual({
-        models: [publicModel],
-        cancelled: true,
-      });
-    }),
-);
-
 effectIt.effect.each([
   {
     error: new SpeechService.SpeechInvalidAudioError({ byteLength: 3, message: "invalid PCM" }),
@@ -507,7 +277,6 @@ effectIt.effect.each([
       const { handler, dispose } = HttpRouter.toWebHandler(
         HttpApiBuilder.layer(api).pipe(
           Layer.provide(speechHttpApiLayer),
-          Layer.provide(Layer.mock(OpenRouterSignIn.OpenRouterSignIn)({})),
           Layer.provide(Layer.mock(MathSpeech.MathSpeech)({})),
           Layer.provide(Layer.mock(ServerEnvironment.ServerEnvironment)({})),
           Layer.provide(Layer.mock(LocalSpeechSynthesis.LocalSpeechSynthesis)({})),
