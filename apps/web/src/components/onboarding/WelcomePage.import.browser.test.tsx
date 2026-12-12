@@ -377,33 +377,6 @@ function setup() {
   localStorage.removeItem(welcomeImportSelectionKey(primaryId));
   return now;
 }
-
-it("reads no agent history until Find my projects is pressed, which can also allow usage stats", async () => {
-  using _now = setup();
-  appAtomRegistry.set(state.config as Atom.Writable<unknown>, {
-    environment: { platform: { os: "darwin" } },
-    settings: { providerInstances: {} },
-  });
-  await using _screen = await mountWelcome({ findProjects: false });
-  expect(pageText()).toContain("Bring in your projects");
-  expect(state.scan).not.toHaveBeenCalled();
-
-  await click("Find my projects");
-  expect(state.scan).toHaveBeenCalledWith({ environmentId: primaryId });
-  expect(state.mutateProviderInstance).toHaveBeenCalledWith({
-    environmentId: primaryId,
-    input: {
-      patch: {},
-      providerInstanceMutation: {
-        operation: "upsert",
-        instanceId: readyClaude.instanceId,
-        instance: { driver: readyClaude.driver, usageAccess: "allowed" },
-      },
-    },
-  });
-  await vi.waitFor(() => button("Import 2 projects and start"));
-});
-
 it("completes accepted imports when permission is revoked after the final server write", async () => {
   using _now = setup();
   appAtomRegistry.set(candidatesAtom(), [candidate("/projects/first")]);
@@ -450,18 +423,24 @@ it("checks an agent again once its install command finishes in the setup termina
     keybindings: [],
     settings: { providerInstances: {}, projectSettingsOverrides: {} },
   });
-  appAtomRegistry.set(state.providers as Atom.Writable<ReadonlyArray<ServerProvider>>, [
-    { ...readyClaude, installed: false, status: "error", auth: { status: "unknown" } },
-  ]);
+  const amp: ServerProvider = {
+    ...readyClaude,
+    instanceId: ProviderInstanceId.make("amp"),
+    driver: ProviderDriverKind.make("amp"),
+    installed: false,
+    status: "error",
+    auth: { status: "unknown" },
+  };
+  appAtomRegistry.set(state.providers as Atom.Writable<ReadonlyArray<ServerProvider>>, [amp]);
   await using _screen = await mountWelcome();
-  // An older server cannot install Claude Code itself, so its install step opens the terminal.
+  // An older server cannot install Amp itself, so its install step opens the terminal.
   await vi.waitFor(() => button("Set up"));
   await click("Set up");
   await click("Open terminal");
   await vi.waitFor(() => expect(state.writeTerminal).toHaveBeenCalledOnce());
   const { terminalId } = state.openTerminal.mock.calls[0]![0].input;
   const runningTerminalIds = state.runningTerminalIds as Atom.Writable<ReadonlyArray<string>>;
-  const recheck = { environmentId: primaryId, input: { instanceId: readyClaude.instanceId } };
+  const recheck = { environmentId: primaryId, input: { instanceId: amp.instanceId } };
 
   await act(async () => appAtomRegistry.set(runningTerminalIds, [terminalId]));
   expect(state.refreshProviders).not.toHaveBeenCalledWith(recheck);

@@ -52,7 +52,7 @@ import { RpcSchema } from "effect/rpc";
 
 export const ENVIRONMENT_ID = EnvironmentId.make("environment-render");
 export const PROJECT_ID = ProjectId.make("project-render");
-const CODEX = ProviderInstanceId.make("codex");
+const CODEX = ProviderInstanceId.make("amp");
 const MODEL = { instanceId: CODEX, model: "gpt-5.4" };
 const AT = DateTime.makeUnsafe("2026-03-17T19:12:28.000Z");
 // After the last visit, so the wake is unseen.
@@ -94,14 +94,12 @@ const readyProvider = (
   checkedAt: "2026-03-17T19:12:28.000Z",
   models: models.map((model) => ({ ...model, isCustom: false, capabilities: null })),
 });
-export const CODEX_PROVIDER = readyProvider(CODEX, "codex", [
+export const CODEX_PROVIDER = readyProvider(CODEX, "amp", [
   { slug: "gpt-5.4", name: "GPT-5.4" },
   { slug: "gpt-5.5", name: "GPT-5.5" },
 ]);
 export const CLAUDE_PROVIDER = {
-  ...readyProvider("claudeAgent", "claudeAgent", [
-    { slug: "claude-opus-4-6", name: "Claude Opus 4.6" },
-  ]),
+  ...readyProvider("copilot", "copilot", [{ slug: "claude-opus-4-6", name: "Claude Opus 4.6" }]),
   slashCommands: [{ name: "compact" }],
 };
 

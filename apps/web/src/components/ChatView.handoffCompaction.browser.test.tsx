@@ -43,8 +43,8 @@ vi.mock(import("~/rpc/requestLatencyState"), async (original) => ({
   trackRpcRequestSent: () => {},
 }));
 
-const CLAUDE = ProviderInstanceId.make("claudeAgent");
-const CLAUDE_DRIVER = ProviderDriverKind.make("claudeAgent");
+const CLAUDE = ProviderInstanceId.make("copilot");
+const CLAUDE_DRIVER = ProviderDriverKind.make("copilot");
 
 /** A Claude thread whose 250k-token context went cold long ago, with its native thread kept for handoff. */
 function coldClaudeThread(threadId = "thread-claude") {
