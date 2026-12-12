@@ -840,7 +840,7 @@ export const PullRequestSummaryTab = memo(function PullRequestSummaryTab({
     <PullRequestReactionBar
       className="ml-auto justify-end"
       reactions={comment.reactions ?? []}
-      canReact={canReactPullRequestComment(detail, comment)}
+      canReact={canReactPullRequestComment(detail)}
       subjectId={comment.id}
       environmentId={environmentId}
       reference={reference}

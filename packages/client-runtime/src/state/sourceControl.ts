@@ -38,6 +38,10 @@ export function createSourceControlEnvironmentAtoms<R, E>(
       label: "environment-data:source-control:star",
       tag: WS_METHODS.sourceControlStar,
     }),
+    testConnection: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:source-control:test-connection",
+      tag: WS_METHODS.sourceControlTestConnection,
+    }),
     repository: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:source-control:repository",
       tag: WS_METHODS.sourceControlLookupRepository,

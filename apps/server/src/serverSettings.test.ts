@@ -605,8 +605,11 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           },
           sourceControlHosts: {
             github: { tokens: { "github.com": "github-secret" } },
-            bitbucket: { email: "me@example.test", accessToken: "bitbucket-secret" },
-            gitcafe: { token: "gitcafe-secret" },
+            bitbucket: {
+              email: "me@example.test",
+              accessToken: "bitbucket-secret",
+              apiToken: "bitbucket-api-secret",
+            },
           },
           usageLimitSources: {
             [UsageLimitSourceId.make("hub")]: {
@@ -633,7 +636,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           "env-secret",
           "github-secret",
           "bitbucket-secret",
-          "gitcafe-secret",
+          "bitbucket-api-secret",
           "quota-secret",
           "expo-secret",
         ];
@@ -702,7 +705,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
             field: "accessToken",
             serverHost: null,
           }),
-          sourceControlHostSecretName({ kind: "gitcafe", field: "token", serverHost: null }),
+          sourceControlHostSecretName({ kind: "bitbucket", field: "apiToken", serverHost: null }),
           "usage-limit-source-aHVi",
         ];
         for (const name of secretNames) {
@@ -732,8 +735,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           providerInstances: {},
           sourceControlHosts: {
             github: { tokens: {} },
-            bitbucket: { accessToken: "" },
-            gitcafe: { token: "" },
+            bitbucket: { accessToken: "", apiToken: "" },
           },
           usageLimitSources: { [UsageLimitSourceId.make("hub")]: null },
         });

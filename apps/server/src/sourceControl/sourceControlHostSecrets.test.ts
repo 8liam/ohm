@@ -24,7 +24,6 @@ const perHostHosts = {
 
 const hosts = {
   bitbucket: { email: "me@example.test", accessToken: source("bitbucket#token") },
-  gitcafe: { token: source("missing#token") },
   github: { tokens: { "github.com": "ghp_literal" } },
 };
 
@@ -61,8 +60,12 @@ it.effect(
 it.effect("keeps a reference the provider cannot read, so it never passes for an unset one", () =>
   Effect.gen(function* () {
     const { reads, resolver } = countingResolver();
-    const resolved = yield* resolveSourceControlHostSecrets(resolver, hosts, "gitcafe");
-    assert.deepEqual(resolved.gitcafe, { token: source("missing#token") });
+    const resolved = yield* resolveSourceControlHostSecrets(
+      resolver,
+      { bitbucket: { accessToken: source("missing#token") } },
+      "bitbucket",
+    );
+    assert.deepEqual(resolved.bitbucket, { accessToken: source("missing#token") });
     assert.deepEqual(reads, ["missing#token"]);
   }),
 );
