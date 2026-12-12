@@ -36,7 +36,7 @@ function RemoteSubagentOpenButton(props: {
   readonly title: string;
   readonly onOpened: () => void;
 }) {
-  const opener = useLinkedThreadOpener(props.parentRef, props.remoteChild, props.title);
+  const opener = useLinkedThreadOpener(props.parentRef, props.remoteChild);
   const trigger = useSideThreadTrigger();
   if (!opener) return null;
   return (
@@ -48,7 +48,7 @@ function RemoteSubagentOpenButton(props: {
           props.onOpened();
           opener.open(intent);
         },
-        { panel: opener.mode === "linked" },
+        { panel: false },
       )}
     >
       <T>Open subagent</T>

@@ -362,7 +362,7 @@ function RemoteSubagentRow(props: {
       nonEmptyTitle(subagent.title) ??
       gt`Subagent`,
   );
-  const opener = useLinkedThreadOpener(ctx.threadRef, remoteChild, title);
+  const opener = useLinkedThreadOpener(ctx.threadRef, remoteChild);
   const provider = ctx.providersByEnvironment
     .get(remoteChild.environmentId)
     ?.find((entry) => entry.instanceId === subagent.providerInstanceId);
@@ -410,14 +410,12 @@ function RemoteSubagentRow(props: {
           ) : null
         }
         updatedAt={!row.active && row.updatedAt ? DateTime.formatIso(row.updatedAt) : null}
-        triggerProps={opener ? trigger(opener.open, { panel: opener.mode === "linked" }) : null}
+        triggerProps={opener ? trigger(opener.open, { panel: false }) : null}
         tooltip={
           <TooltipPopup side="left">
             <span className="block font-medium">{title}</span>
             <span className="block text-muted-foreground">
-              {opener?.mode === "linked"
-                ? gt`Read the thread on ${{ label: remoteChild.label }}`
-                : gt`Open on ${{ label: remoteChild.label }}`}
+              {gt`Open on ${{ label: remoteChild.label }}`}
             </span>
           </TooltipPopup>
         }
