@@ -26,6 +26,7 @@ import {
   TrimmedString,
 } from "./baseSchemas.ts";
 import { canonicalJsonDigest } from "./canonicalDigest.ts";
+import { DEFAULT_EGRESS_URLS } from "./egress.config.ts";
 import { UsageLimitSourceId } from "./usageLimitSourceId.ts";
 import { UsageModelFilter } from "./usage.ts";
 import { SecretProviderId, SecretProviderSlug } from "./secretReference.ts";
@@ -1423,6 +1424,23 @@ export const StorageCleanupSettings = Schema.Struct({
 });
 export type StorageCleanupSettings = typeof StorageCleanupSettings.Type;
 
+const EgressUrl = (fallback: string) =>
+  TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed(fallback)));
+
+/**
+ * Where the server may send requests besides loopback. Each URL's host joins the outbound
+ * allowlist, and an organisation sets them through managed policy. Agent CLIs are not covered.
+ */
+export const EgressSettings = Schema.Struct({
+  githubUrl: EgressUrl(DEFAULT_EGRESS_URLS.githubUrl),
+  bitbucketUrl: EgressUrl(DEFAULT_EGRESS_URLS.bitbucketUrl),
+  jiraUrl: EgressUrl(DEFAULT_EGRESS_URLS.jiraUrl),
+  ampUrl: EgressUrl(DEFAULT_EGRESS_URLS.ampUrl),
+  npmRegistryUrl: EgressUrl(DEFAULT_EGRESS_URLS.npmRegistryUrl),
+  additionalHosts: Schema.Array(TrimmedString).pipe(Schema.withDecodingDefault(Effect.succeed([]))),
+});
+export type EgressSettings = typeof EgressSettings.Type;
+
 export const DEFAULT_WORKFLOW_SKIPPED_RUNS_KEPT = 500;
 export const MAX_WORKFLOW_SKIPPED_RUNS_KEPT = 10_000;
 const WorkflowSkippedRunsKept = Schema.Int.check(
@@ -1453,6 +1471,9 @@ export const ServerSettings = Schema.Struct({
   worktreeCleanup: WorktreeCleanup.pipe(Schema.withDecodingDefault(Effect.succeed(null))),
   storageCleanup: StorageCleanupSettings.pipe(
     Schema.withDecodingDefault(Effect.succeed(Schema.decodeSync(StorageCleanupSettings)({}))),
+  ),
+  egress: EgressSettings.pipe(
+    Schema.withDecodingDefault(Effect.succeed(Schema.decodeSync(EgressSettings)({}))),
   ),
 
   worktreesDirectory: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
@@ -1753,6 +1774,7 @@ const ENCODED_DEFAULT_SERVER_SETTINGS = encodeServerSettingsJson(
 
 const SPARSE_NESTED_SETTINGS_KEYS: ReadonlySet<string> = new Set([
   "storageCleanup",
+  "egress",
   "agentFeedback",
   "cloudSpeechCredentials",
   "sourceControlWritingStyle",
@@ -2218,6 +2240,16 @@ export const ServerSettingsPatch = Schema.Struct({
       worktreeUnchanged: Schema.optionalKey(Schema.Boolean),
       browserArtifactsAfterDays: Schema.optionalKey(StorageRetentionDays),
       logsAfterDays: Schema.optionalKey(StorageRetentionDays),
+    }),
+  ),
+  egress: Schema.optionalKey(
+    Schema.Struct({
+      githubUrl: Schema.optionalKey(TrimmedString),
+      bitbucketUrl: Schema.optionalKey(TrimmedString),
+      jiraUrl: Schema.optionalKey(TrimmedString),
+      ampUrl: Schema.optionalKey(TrimmedString),
+      npmRegistryUrl: Schema.optionalKey(TrimmedString),
+      additionalHosts: Schema.optionalKey(Schema.Array(TrimmedString)),
     }),
   ),
   worktreesDirectory: Schema.optionalKey(TrimmedString),
