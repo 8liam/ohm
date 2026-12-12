@@ -19,6 +19,13 @@ export const APP_IDENTITY = {
   directMcpServerName: "enclave-direct",
 } as const;
 
+/** The command a user types. Runtime executables inside `runtime/versions` keep the `t3` name. */
+export const CLI_LAUNCHER = {
+  posix: APP_IDENTITY.cliName,
+  windowsShim: `${APP_IDENTITY.cliName}.cmd`,
+  windowsExe: `${APP_IDENTITY.cliName}.exe`,
+} as const;
+
 export const APP_ENV = {
   home: "ENCLAVE_HOME",
   port: "ENCLAVE_PORT",

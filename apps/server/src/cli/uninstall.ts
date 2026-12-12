@@ -1,5 +1,6 @@
 // oxlint-disable effecttsgo/node-builtin-import -- the Windows cleanup child must outlive this process, and scoped ChildProcess kills children on exit
 // Windows cleanup must outlive this executable to delete its directory; scoped ChildProcess kills children on exit.
+import { CLI_LAUNCHER } from "@t3tools/shared/appIdentity";
 import * as NodeChildProcess from "node:child_process";
 import * as NodePath from "node:path";
 
@@ -146,7 +147,9 @@ const findUnrecordedLaunchers = Effect.fn("cli.uninstall.find_unrecorded_launche
       .split(platform === "win32" ? ";" : ":")
       .filter((directory) => path.isAbsolute(directory)),
   ]
-    .map((directory) => path.join(directory, platform === "win32" ? "t3.cmd" : "t3"))
+    .map((directory) =>
+      path.join(directory, platform === "win32" ? CLI_LAUNCHER.windowsShim : CLI_LAUNCHER.posix),
+    )
     // A version's own entry on PATH goes with the runtime directory.
     .filter((candidate) => !launcherOwnsVersionsDir(path, versionsDir, candidate));
   const owned: Array<string> = [];
