@@ -107,8 +107,6 @@ import * as DeviceService from "../src/device/DeviceService.ts";
 import * as ProcessDiagnostics from "../src/diagnostics/ProcessDiagnostics.ts";
 import * as ProcessResourceMonitor from "../src/diagnostics/ProcessResourceMonitor.ts";
 import * as TraceDiagnostics from "../src/diagnostics/TraceDiagnostics.ts";
-import * as DirectEndpoints from "../src/environment/DirectEndpoints.ts";
-import * as RemoteOpenTargets from "../src/environment/RemoteOpenTargets.ts";
 import * as ServerEnvironment from "../src/environment/ServerEnvironment.ts";
 import * as EnvironmentTheme from "../src/environmentTheme.ts";
 import { eventStreamResponse } from "../src/eventStreamResponse.ts";
@@ -1002,8 +1000,6 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
       yield* fs.makeDirectory(terminalLogsDir, { recursive: true });
 
       const lateEditorsGate = yield* Deferred.make<void>();
-      const lateRemoteTargetsGate = yield* Deferred.make<void>();
-      const lateDirectEndpointsGate = yield* Deferred.make<void>();
       const providerChanges = yield* Queue.unbounded<ReadonlyArray<ServerProvider>>();
       const initialProviders = makeBenchmarkProviders(FIXED_ISO);
       let currentVcsLocalStatus = makeVcsLocalStatus(40, 0);
@@ -1453,27 +1449,6 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
           resolveFileManagerRevealKind: () => Effect.succeed("file-explorer" as const),
           resolveSettledFileManagerRevealKind: () => Effect.succeed("file-explorer" as const),
         }),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-          resolveTargets: () =>
-            Deferred.await(lateRemoteTargetsGate).pipe(
-              Effect.as([{ kind: "mdns" as const, host: "bench.local" }]),
-            ),
-          resolveSettledTargets: () =>
-            Deferred.await(lateRemoteTargetsGate).pipe(
-              Effect.as([{ kind: "mdns" as const, host: "bench.local" }]),
-            ),
-        }),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({
-          resolveAvailable: () =>
-            Effect.succeed([{ kind: "lan" as const, httpBaseUrl: "http://127.0.0.1:3773/" }]),
-          resolve: () =>
-            Deferred.await(lateDirectEndpointsGate).pipe(
-              Effect.as([
-                { kind: "lan" as const, httpBaseUrl: "http://127.0.0.1:3773/" },
-                { kind: "tailnet" as const, httpBaseUrl: "https://bench.ts.net/" },
-              ]),
-            ),
-        }),
         Layer.succeed(ServerEnvironment.ServerEnvironmentIdentity, {
           getEnvironmentId: Effect.succeed(BENCH_ENV_ID),
         }),
@@ -1739,20 +1714,6 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
           (isCompactSnapshotEvent(event) && event.config.availableEditors.includes("cursor")) ||
           (event.type === "discoveryUpdated" &&
             (event.payload.availableEditors?.includes("cursor") ?? false)),
-      );
-      yield* Deferred.succeed(lateRemoteTargetsGate, undefined);
-      yield* collectUntil(
-        configQueue,
-        (event) =>
-          (isCompactSnapshotEvent(event) && (event.config.remoteOpenTargets?.length ?? 0) > 0) ||
-          (event.type === "discoveryUpdated" && (event.payload.remoteOpenTargets?.length ?? 0) > 0),
-      );
-      yield* Deferred.succeed(lateDirectEndpointsGate, undefined);
-      yield* collectUntil(
-        configQueue,
-        (event) =>
-          (isCompactSnapshotEvent(event) && (event.config.directEndpoints?.length ?? 0) >= 2) ||
-          (event.type === "discoveryUpdated" && (event.payload.directEndpoints?.length ?? 0) >= 2),
       );
       yield* wsConfig.recorder.awaitFlushed;
       const afterLateDiscovery = wsConfig.recorder.totals();
