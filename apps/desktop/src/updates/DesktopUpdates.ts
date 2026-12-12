@@ -118,7 +118,8 @@ export const make = Effect.gen(function* () {
     const expectedDigest = asset.digest?.startsWith(UPDATE_SHA256_DIGEST_PREFIX)
       ? asset.digest.slice(UPDATE_SHA256_DIGEST_PREFIX.length)
       : null;
-    if (expectedDigest !== null && hash.digest("hex") !== expectedDigest) {
+    // An asset without a GitHub sha256 digest can't be verified, so it is never installed.
+    if (expectedDigest === null || hash.digest("hex") !== expectedDigest) {
       yield* fileSystem.remove(installerPath, { force: true });
       return yield* new DesktopUpdateDigestMismatchError({ assetName: asset.name });
     }

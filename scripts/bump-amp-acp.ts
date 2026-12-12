@@ -67,8 +67,18 @@ if (!AMP_ACP_BUMP.releaseVersionPattern.test(latest)) {
   throw new Error(`Release tag ${release.tag_name} is not a plain x.y.z version`);
 }
 
-if (latest === current) {
-  console.log(`amp-acp ${current} is already the latest release.`);
+const isNewer = (candidate: string, installed: string): boolean => {
+  const next = candidate.split(".").map(Number);
+  const pinned = installed.split(".").map(Number);
+  for (const [index, part] of next.entries()) {
+    const other = pinned[index] ?? 0;
+    if (part !== other) return part > other;
+  }
+  return false;
+};
+
+if (!isNewer(latest, current)) {
+  console.log(`amp-acp ${current} is already at or ahead of the latest release ${latest}.`);
   writeOutput("changed", "false");
 } else {
   source = source.replace(AMP_ACP_BUMP.versionPattern, `const AMP_ACP_VERSION = "${latest}";`);
