@@ -19,9 +19,6 @@ Open **Settings → Maintenance → Diagnostics** (select an environment) to ins
 - Live server logs and recent failures
 - Trace spans and CPU/memory resource history
 - Running child processes (with controls to signal or stop them)
-- **OpenTelemetry export** (OTLP HTTP endpoints; see [Export diagnostics](./telemetry.md#export-diagnostics-to-your-own-opentelemetry-receiver))
-
-On mobile, startup crashes from the last 7 days are recorded under **Settings → Diagnostics** for bug reports.
 
 ## Inspect local trace files (`t3 trace`)
 
@@ -33,4 +30,4 @@ t3 trace summary --since 30m        # Spans ended in the last 30 minutes
 t3 trace summary --since 2h --limit 50
 ```
 
-Pass `--base-dir <path>` (or set `T3CODE_HOME`) for a non-default data directory.
+Pass `--base-dir <path>` (or set `OHM_HOME`) for a non-default data directory.

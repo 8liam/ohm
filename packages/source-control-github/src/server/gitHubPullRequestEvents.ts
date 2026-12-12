@@ -10,6 +10,7 @@ import * as Stream from "effect/Stream";
 import * as Sse from "effect/encoding/Sse";
 import { HttpClient, HttpClientRequest } from "effect/http";
 
+import { GITHUB_DOT_COM, gitHubApiUrls } from "../shared/gitHubHost.ts";
 import * as GitHubRest from "./GitHubRest.ts";
 
 /** Readers fetch the pull request on every event, so check suites' conclusions go unused. */
@@ -20,7 +21,8 @@ const EVENT_TYPES = [
   "com.github.pull_request.merge_conflict.v1",
   "com.github.pull_request.check_suite.status.changed.v1",
 ];
-const API_ORIGIN = "https://api.github.com";
+/** Event streams are a github.com feature. */
+const API_ORIGIN = gitHubApiUrls(GITHUB_DOT_COM).rest;
 /** GitHub sends a keep-alive at least every 15 seconds while a stream is idle. */
 const SILENCE_LIMIT = Duration.seconds(45);
 /** A connection open this long was healthy, however it ended. */
@@ -188,7 +190,7 @@ export const make = Effect.gen(function* () {
 
   return (input: PullRequestEventsInput): Stream.Stream<void> => {
     const target = { ...input, host: normalizeHost(input.host) };
-    if (target.host !== "github.com") return Stream.empty;
+    if (target.host !== GITHUB_DOT_COM) return Stream.empty;
 
     /** Follows one subscription; sets `session.renew` when it needs replacing. */
     const follow = (

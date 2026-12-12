@@ -66,6 +66,11 @@ export type SourceControlCliDiscoverySpec = SourceControlDiscoverySpecBase & {
 export type SourceControlApiDiscoverySpec = SourceControlDiscoverySpecBase & {
   readonly type: "api";
   readonly probeAuth: Effect.Effect<SourceControlProviderAuth, never>;
+  /** Claims a remote no definition recognizes, such as a self-hosted server named in settings. */
+  readonly refineUnknownRemote?: (input: {
+    readonly cwd: string;
+    readonly context: SourceControlProvider.SourceControlProviderContext;
+  }) => Effect.Effect<SourceControlProviderInfo | null>;
 };
 
 export type SourceControlManagedCliDiscoverySpec = SourceControlDiscoverySpecBase & {
@@ -176,21 +181,6 @@ function sanitizedAuthLines(text: string): ReadonlyArray<string> {
 
 export function firstSafeAuthLine(text: string): string | undefined {
   return sanitizedAuthLines(text)[0];
-}
-
-export function parseCliHost(text: string): string | undefined {
-  return sanitizedAuthLines(text)
-    .map((line) => line.replace(/^[^a-z0-9]+/iu, ""))
-    .find((line) => /^[a-z0-9][a-z0-9.-]*(?::\d+)?$/iu.test(line));
-}
-
-export function matchFirst(text: string, patterns: ReadonlyArray<RegExp>): string | undefined {
-  for (const pattern of patterns) {
-    const match = pattern.exec(text);
-    const value = match?.[1]?.trim();
-    if (value && value.length > 0) return value;
-  }
-  return undefined;
 }
 
 function isCliRemoteRefinementSpec(
@@ -445,6 +435,9 @@ function refineWithSpec(input: {
   const { spec, context } = input;
   if (spec.type === "managed-cli") {
     return spec.refineUnknownRemote({ cwd: input.cwd, context });
+  }
+  if (spec.type === "api") {
+    return spec.refineUnknownRemote?.({ cwd: input.cwd, context }) ?? Effect.succeed(null);
   }
   if (!isCliRemoteRefinementSpec(spec)) return Effect.succeed(null);
   const args = spec.remoteRefinementArgs?.(context) ?? spec.authArgs;

@@ -67,10 +67,11 @@ export function resolveGitHubRepository(input: {
   readonly resolved: string;
   readonly hostHint: string | undefined;
   readonly defaultHost: string;
+  readonly enterpriseHost?: string | null;
 }): { readonly host: string; readonly locator: GitHubRepositoryLocator | null } {
   const fetchRemotes = parseFetchRemotes(input.remotes).map((remote) => ({
     ...remote,
-    host: gitHubApiHostForRemote(remote.url),
+    host: gitHubApiHostForRemote(remote.url, input.enterpriseHost),
   }));
   const host =
     (input.hostHint === undefined ? undefined : apiHostForHint(input.hostHint, fetchRemotes)) ??
@@ -162,8 +163,14 @@ function apiHostForSshAlias(host: string): string | null | undefined {
   return GITHUB_DOT_COM_SSH_ALIAS.test(host) ? "github.com" : undefined;
 }
 
-/** Recognized GitHub SSH aliases use github.com for API requests. */
-export function gitHubApiHostForRemote(remoteUrl: string): string | null {
+/**
+ * Recognized GitHub SSH aliases use github.com for API requests. `enterpriseHost` is the configured
+ * GitHub Enterprise host, whose name need not look like GitHub's.
+ */
+export function gitHubApiHostForRemote(
+  remoteUrl: string,
+  enterpriseHost?: string | null,
+): string | null {
   const remote = parseGitRemoteHost(remoteUrl);
   if (remote === null) return null;
   const parsed = URL.parse(`https://${remote.host}`);
@@ -173,6 +180,7 @@ export function gitHubApiHostForRemote(remoteUrl: string): string | null {
     const aliased = apiHostForSshAlias(host);
     if (aliased !== undefined) return aliased;
   }
+  if (enterpriseHost != null && host === enterpriseHost) return host;
   return definition.recognizeRemote(remote) === null ? null : host;
 }
 

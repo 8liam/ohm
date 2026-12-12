@@ -185,15 +185,6 @@ export interface SourceControlIconPath {
   readonly strokeWidth?: number;
 }
 
-/** Whether the mark is drawn in the text colour alone, so a client may tint it. */
-export function isMonochromeSourceControlIcon(icon: SourceControlIcon): boolean {
-  return icon.paths.every(
-    (path) =>
-      (path.fill === undefined || path.fill === "currentColor") &&
-      (path.stroke === undefined || path.stroke === "currentColor"),
-  );
-}
-
 /**
  * For a host whose server signs in per hostname, with a saved token or one of a CLI's logins.
  * Its `settings` include `hostCredentialSettingsFields`, and clients show controls for those
@@ -407,6 +398,8 @@ export interface SourceControlDefinition {
     readonly path: string;
   }) => string | null;
   readonly settings?: SourceControlHostSettingsSchema;
+  /** True when the server's driver can call a host named in these settings to check them. */
+  readonly testsConnection?: boolean;
 }
 
 export type SourceControlHostSettingsSchema = {
@@ -518,7 +511,7 @@ export function defineSourceControl<const Definition extends SourceControlDefini
   return definition;
 }
 
-export function isChangeRequestAuthorityOfProject(
+function isChangeRequestAuthorityOfProject(
   identity: ChangeRequestProjectIdentity,
   link: ChangeRequestLink | CommitLink,
 ): boolean {

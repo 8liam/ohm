@@ -207,10 +207,6 @@ const makeHarness = Effect.fn("TestRemoteAuthorization.makeHarness")(function* (
         yield* input.beforeBootstrap ?? Effect.void;
         return input.bootstrap ?? BOOTSTRAP;
       }),
-    registerDevice: unexpected,
-    unregisterDevice: unexpected,
-    registerLiveActivity: unexpected,
-    getAgentActivitySnapshot: unexpected,
     resetTokenCache: Effect.void,
   });
   const authLayer =

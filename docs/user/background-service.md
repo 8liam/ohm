@@ -22,18 +22,18 @@ Install the `t3` CLI first ([Command line](./install.md#command-line)), then run
 
 ## Local network access
 
-New services bind to localhost only. Run `t3 up --lan` (sets `T3CODE_LAN=true` in `service.env`) to listen on LAN and Tailscale addresses for direct desktop/mobile connections, or `t3 up --no-lan` to disable it. Anyone on that network can reach the port (gated by pairing). `T3CODE_HOST` overrides `T3CODE_LAN`. Hosted `app.t3.codes` always uses T3 Connect.
+New services bind to localhost only. Run `t3 up --lan` (sets `T3CODE_LAN=true` in `service.env`) to listen on LAN and Tailscale addresses for direct desktop connections, or `t3 up --no-lan` to disable it. Anyone on that network can reach the port (gated by pairing). `T3CODE_HOST` overrides `T3CODE_LAN`. Hosted `app.t3.codes` always uses T3 Connect.
 
 ## Configure the service environment
 
 Add `KEY=VALUE` entries to `service.env` in your T3 home directory (`~/.t3/service.env` by default). Values are literal (quote spaces or `#`; no shell expansion) and survive installs and updates.
 
 ```dotenv
-T3CODE_PORT=3773
+OHM_PORT=3773
 T3CODE_HOST=127.0.0.1
 ```
 
-- `PATH`, `T3CODE_HOME`, `T3_BOOT_SERVICE_UNIT`, and `T3_SERVICE_LAUNCHER_CONTEXT` cannot be overridden here.
+- `PATH`, `OHM_HOME`, `T3_BOOT_SERVICE_UNIT`, and `T3_SERVICE_LAUNCHER_CONTEXT` cannot be overridden here.
 - Run `t3 service restart` after editing (and `chmod 600 ~/.t3/service.env` if it holds secrets).
 
 ## Platform support
@@ -54,8 +54,7 @@ t3 service protect
 
 It previews system changes, asks for confirmation and `sudo`, and optionally protects Tailscale and SSH too. Run `t3 service restart` for OOM-killer protection to take effect, or `t3 service protect --undo` to remove it.
 
-When the host is in trouble, the sidebar (or a pill at the bottom of the thread
-list on mobile) says so: **Low on memory** (this can happen before
+When the host is in trouble, the sidebar says so: **Low on memory** (this can happen before
 memory runs out), **Almost out of disk space** (where T3 Code keeps its data and
 worktrees), or **Machine overloaded** (work waiting for a CPU or for the disk).
 A machine that is merely busy shows nothing. With several machines in trouble,
@@ -63,8 +62,7 @@ one notice covers them all. On Linux the warning names the agents using the most
 memory or CPU, and you can force stop one there to free the machine for the
 rest. Their threads also show a warning icon in the thread list.
 
-You can hide the notice until the problem clears, for an hour, or until tomorrow
-(on mobile, swipe the pill away to hide it until the problem clears). Hiding
+You can hide the notice until the problem clears, for an hour, or until tomorrow Hiding
 lasts only on that device, and a different problem always shows. A notice hidden
 until the problem clears also shows again if the problem comes back later, or if
 no device was connected to that machine for a while. The thread warning icons
@@ -83,8 +81,6 @@ Run `t3 service status` on the host to see the log path and health checks:
 | `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                                |
 | `service-disabled` / `service-stopped` | Check the log and `systemctl --user status t3code.service`, then run `t3 service install`.                                                      |
 | `restart-pending`                      | Run `t3 service restart` to switch to the newly installed version.                                                                              |
-
-For T3 Connect issues, see [T3 Connect troubleshooting](./t3-connect-troubleshooting.md).
 
 ## Reclaim database space
 

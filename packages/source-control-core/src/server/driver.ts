@@ -1,5 +1,6 @@
 import type {
   SourceControlAppAccess,
+  SourceControlConnectionTestResult,
   SourceControlProviderKind,
   SourceControlSignInError,
   SourceControlSignInPrompt,
@@ -69,6 +70,8 @@ export interface SourceControlDriverInstance {
     Scope.Scope
   >;
   readonly signIn?: SourceControlSignIn;
+  /** Calls the host with the saved settings, for a self-hosted server the user names. */
+  readonly testConnection?: Effect.Effect<SourceControlConnectionTestResult>;
   /** Whether the server's account on `host` starred `repository` (`owner/name`). */
   readonly isRepositoryStarred?: (host: string, repository: string) => Effect.Effect<boolean>;
   /** Stars `repository` as the server's account on `host`; false when the forge refused. */

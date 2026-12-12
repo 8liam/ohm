@@ -733,7 +733,6 @@ function useChatMarkdownState(
             resolveRemoteOpenState({
               target,
               routes: [],
-              remoteOpenTargets: undefined,
               isDesktopRenderer: window.desktopBridge !== undefined,
               hostEnvironmentId: appAtomRegistry.get(hostEnvironmentIdAtom),
             }).mode !== "local-exec"

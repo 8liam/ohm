@@ -254,7 +254,7 @@ const registerPairingConnection = Effect.fn(
 const DIRECT_PAIRING_REQUEST_TIMEOUT_MS = 8_000;
 
 /** Whether a host can bind a pairing code to this device's key and renew what it redeems. */
-export function supportsDirectPairing(
+function supportsDirectPairing(
   descriptor: Pick<ExecutionEnvironmentDescriptor, "capabilities"> | undefined,
 ): boolean {
   return (

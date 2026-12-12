@@ -23,6 +23,7 @@ import {
 } from "@t3tools/contracts";
 
 import * as GitHubClient from "../shared/definition.ts";
+import { isGitHubCloudHost, isGitHubHostname } from "../shared/gitHubHost.ts";
 import { makeGhProcess } from "./gitHubCliProcess.ts";
 
 /**
@@ -156,34 +157,29 @@ export class GitHubCredentials extends Context.Service<
   }
 >()("@t3tools/source-control-github/server/GitHubCredentials") {}
 
-const HOSTNAME =
-  /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*(?::\d{1,5})?$/;
-
 /** API URLs are built from the host text, so anything but a bare hostname could redirect a token. */
-export function isGitHubHost(host: string): boolean {
-  return HOSTNAME.test(host);
-}
-
-function isGitHubDotCom(host: string): boolean {
-  return host === "github.com" || host.endsWith(".ghe.com");
-}
+export const isGitHubHost = isGitHubHostname;
 
 /** Restrict GH_ENTERPRISE_TOKEN to GH_HOST to prevent remote URLs from leaking it. */
-export function environmentToken(
+export function environmentTokenName(
   host: string,
   env: Readonly<Record<string, string | undefined>>,
 ): string | null {
   if (!isGitHubHost(host)) return null;
-  const names = isGitHubDotCom(host)
+  const names = isGitHubCloudHost(host)
     ? ["GH_TOKEN", "GITHUB_TOKEN"]
     : env.GH_HOST?.trim().toLowerCase() === host
       ? ["GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN"]
       : [];
-  for (const name of names) {
-    const value = env[name]?.trim();
-    if (value) return value;
-  }
-  return null;
+  return names.find((name) => env[name]?.trim()) ?? null;
+}
+
+export function environmentToken(
+  host: string,
+  env: Readonly<Record<string, string | undefined>>,
+): string | null {
+  const name = environmentTokenName(host, env);
+  return name === null ? null : (env[name]?.trim() ?? null);
 }
 
 /** @public */

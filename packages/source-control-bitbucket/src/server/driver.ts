@@ -8,20 +8,22 @@ import * as Layer from "effect/Layer";
 import { definition } from "../shared/definition.ts";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
+import * as BitbucketDataCenterApi from "./BitbucketDataCenterApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";
 import * as BitbucketPullRequestProvider from "./BitbucketPullRequestProvider.ts";
 import * as BitbucketSourceControlProvider from "./BitbucketSourceControlProvider.ts";
 
 // Every setting the API reads from the environment is optional, so reading them cannot fail.
-const services = BitbucketPullRequestApi.layer.pipe(
-  Layer.provideMerge(BitbucketApi.layer),
-  Layer.orDie,
-);
+const services = Layer.mergeAll(
+  BitbucketPullRequestApi.layer.pipe(Layer.provideMerge(BitbucketApi.layer)),
+  BitbucketDataCenterApi.layer,
+).pipe(Layer.orDie);
 
 const makeInstance = Effect.all({
   sourceControl: BitbucketSourceControlProvider.make,
   discovery: BitbucketSourceControlProvider.makeDiscovery,
   pullRequests: BitbucketPullRequestProvider.make,
+  testConnection: BitbucketSourceControlProvider.makeConnectionTest,
 });
 
 export const driver = defineSourceControlDriver({

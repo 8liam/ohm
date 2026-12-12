@@ -49,7 +49,6 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { redactConfiguredUrl } from "@t3tools/shared/httpObservability";
 import { resolveSymlinkTarget } from "@t3tools/shared/symlink";
 import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
 import * as ServerConfig from "./config.ts";
@@ -197,7 +196,6 @@ export function redactServerSettingsForClient(
   return redactMcpServerSecrets({
     ...shaped,
     providerInstances: withoutRemovedDriverConfigs(shaped.providerInstances),
-    observability: mapObservabilityUrls(shaped.observability, redactConfiguredUrl),
     secretProviders: withoutUnknownSecretProviderConfigs(shaped),
     // Older clients decode only "cliproxy" sources and reject the whole settings payload otherwise.
     usageLimitSources: client.httpUsageLimitSources
@@ -223,29 +221,6 @@ const withoutRemovedDriverConfigs = (
       isAcpAgentDriverKind(instance.driver) ? instance : { ...instance, config: {} },
     ]),
   );
-
-const mapObservabilityUrls = (
-  observability: ServerSettings["observability"],
-  f: (url: string, key: keyof ServerSettings["observability"]) => string,
-): ServerSettings["observability"] => ({
-  otlpTracesUrl: f(observability.otlpTracesUrl, "otlpTracesUrl"),
-  otlpMetricsUrl: f(observability.otlpMetricsUrl, "otlpMetricsUrl"),
-  otlpLogsUrl: f(observability.otlpLogsUrl, "otlpLogsUrl"),
-});
-
-/** A client shown a saved OTLP URL redacted can send that form back; it keeps the saved URL. */
-function withEchoedObservabilityUrls(
-  current: ServerSettings,
-  next: ServerSettings,
-): ServerSettings {
-  return {
-    ...next,
-    observability: mapObservabilityUrls(next.observability, (url, key) => {
-      const saved = current.observability[key];
-      return url !== saved && url === redactConfiguredUrl(saved) ? saved : url;
-    }),
-  };
-}
 
 /** A client shown a reference as a saved secret sends that marker back; it keeps the reference. */
 function withEchoedSecretReferences(current: ServerSettings, next: ServerSettings): ServerSettings {
@@ -515,20 +490,6 @@ const PersistedServerSettings = Schema.Struct({
 const decodeSettingsFileJsonExit = Schema.decodeUnknownExit(fromLenientJson(Schema.Unknown));
 const decodePersistedServerSettingsExit = Schema.decodeUnknownExit(PersistedServerSettings);
 
-/**
- * The settings on disk with the managed policy laid over them, read without the service: no
- * database, no write, no legacy migration. A missing or unreadable file reads as the defaults.
- */
-export const readServerSettingsFromDisk = Effect.gen(function* () {
-  const { settingsPath } = yield* ServerConfig.ServerConfig;
-  const fs = yield* FileSystem.FileSystem;
-  const { settings: managed } = yield* ManagedPolicy.ManagedPolicy;
-  const raw = yield* fs.readFileString(settingsPath).pipe(Effect.option);
-  return managed.applyLocks(
-    Option.isNone(raw) ? managed.defaults : decodeSettingsFile(raw.value, managed).settings,
-  );
-}).pipe(Effect.withSpan("ServerSettings.readServerSettingsFromDisk"));
-
 /** Why the server rejects the settings file on disk and runs on defaults, if it does. */
 export const readServerSettingsFileFailure = Effect.gen(function* () {
   const { settingsPath } = yield* ServerConfig.ServerConfig;
@@ -668,7 +629,6 @@ function decodeSettingsFile(
           ...managed.defaults,
           continueThreadsAfterServerUpdate: false,
           usageHistoryRetentionDays: "unlimited",
-          requireConnectDeviceApproval: true,
           enablePreviewTunnel: false,
           enableAgentBrowserAccess: false,
           defaultRuntimeMode: "approval-required",
@@ -1540,10 +1500,7 @@ const make = Effect.gen(function* () {
         // a removed provider's reference is cleared below rather than restored by persistence.
         const updated = withoutRedirectedSecrets(
           current,
-          withEchoedObservabilityUrls(
-            current,
-            withEchoedSecretReferences(current, yield* update(current)),
-          ),
+          withEchoedSecretReferences(current, yield* update(current)),
         );
         // Vet before secrets: a variable the policy hides from clients is not one they removed.
         const vetted = managed.vetWrite(current, yield* normalizeServerSettings(updated), patch);

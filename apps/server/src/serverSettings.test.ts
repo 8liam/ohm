@@ -36,7 +36,6 @@ import { sourceControlHostSecretName } from "./sourceControl/sourceControlHostSe
 import * as ServerConfig from "./config.ts";
 import * as SqlitePersistence from "./persistence/Sqlite.ts";
 import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { redactConfiguredUrl } from "@t3tools/shared/httpObservability";
 import * as ServerSettingsModule from "./serverSettings.ts";
 import { SECRET_REDACTED } from "./settingsSecrets.ts";
 import * as ManagedPolicy from "./policy/ManagedPolicy.ts";
@@ -245,7 +244,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       const serverSettings = yield* ServerSettingsModule.ServerSettingsService;
 
       yield* serverSettings.updateSettings({
-        observability: { otlpTracesUrl: "http://localhost:4318/v1/traces" },
         textGenerationModelSelection: {
           instanceId: ProviderInstanceId.make("amp"),
           model: DEFAULT_SERVER_SETTINGS.textGenerationModelSelection.model,
@@ -261,14 +259,11 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       });
 
       const next = yield* serverSettings.updateSettings({
-        observability: { otlpMetricsUrl: "http://localhost:4318/v1/metrics" },
         textGenerationModelSelection: {
           options: [{ id: "fastMode", value: false }],
         },
       });
 
-      assert.equal(next.observability.otlpTracesUrl, "http://localhost:4318/v1/traces");
-      assert.equal(next.observability.otlpMetricsUrl, "http://localhost:4318/v1/metrics");
       assert.deepEqual(
         next.textGenerationModelSelection,
         createModelSelection(
@@ -283,39 +278,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
     }).pipe(Effect.provide(layerServerSettings())),
   );
 
-  it.effect(
-    "shows clients saved OTLP URLs redacted and keeps them when the redacted form is saved back",
-    () =>
-      Effect.gen(function* () {
-        const serverSettings = yield* ServerSettingsModule.ServerSettingsService;
-        const tracesUrl = "https://user:otlp-password@otel.example/v1/traces?api_key=otlp-key";
-        const metricsUrl = "http://localhost:4318/v1/metrics";
-        const saved = yield* serverSettings.updateSettings({
-          observability: { otlpTracesUrl: tracesUrl, otlpMetricsUrl: metricsUrl },
-        });
-
-        const client = ServerSettingsModule.redactServerSettingsForClient(saved, {
-          secretReferences: true,
-        });
-        assert.notInclude(JSON.stringify(client), "otlp-password");
-        assert.notInclude(JSON.stringify(client), "otlp-key");
-        assert.equal(client.observability.otlpMetricsUrl, metricsUrl);
-        // The same form the server config reports for a running endpoint, so Settings can compare them.
-        assert.equal(client.observability.otlpTracesUrl, redactConfiguredUrl(tracesUrl));
-
-        const echoed = yield* serverSettings.updateSettings({
-          observability: client.observability,
-        });
-        assert.equal(echoed.observability.otlpTracesUrl, tracesUrl);
-        assert.equal(echoed.observability.otlpMetricsUrl, metricsUrl);
-
-        const edited = yield* serverSettings.updateSettings({
-          observability: { otlpTracesUrl: "https://otel.example/v1/traces" },
-        });
-        assert.equal(edited.observability.otlpTracesUrl, "https://otel.example/v1/traces");
-      }).pipe(Effect.provide(layerServerSettings())),
-  );
-
   it.effect("keeps an external settings edit that the watcher has not reloaded yet", () =>
     Effect.gen(function* () {
       const config = yield* ServerConfig.ServerConfig;
@@ -327,13 +289,11 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         filePath: config.settingsPath,
         contents: `{ "responseStreamingMode": "turn" }`,
       });
-      yield* serverSettings.updateSettings({
-        observability: { otlpTracesUrl: "http://localhost:4318/v1/traces" },
-      });
+      yield* serverSettings.updateSettings({ enableProviderUpdateChecks: false });
 
       const saved = yield* decodeServerSettingsJson(yield* fs.readFileString(config.settingsPath));
       assert.equal(saved.responseStreamingMode, "turn");
-      assert.equal(saved.observability.otlpTracesUrl, "http://localhost:4318/v1/traces");
+      assert.equal(saved.enableProviderUpdateChecks, false);
 
       yield* writeFileStringAtomically({
         filePath: config.settingsPath,
@@ -368,9 +328,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       yield* fs.writeFileString(config.settingsPath, raw);
 
       const error = yield* Effect.flip(
-        serverSettings.updateSettings({
-          observability: { otlpTracesUrl: "http://localhost:4318/v1/traces" },
-        }),
+        serverSettings.updateSettings({ enableProviderUpdateChecks: false }),
       );
 
       assert.equal(error.operation, "read-file");
@@ -648,8 +606,11 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           },
           sourceControlHosts: {
             github: { tokens: { "github.com": "github-secret" } },
-            bitbucket: { email: "me@example.test", accessToken: "bitbucket-secret" },
-            gitcafe: { token: "gitcafe-secret" },
+            bitbucket: {
+              email: "me@example.test",
+              accessToken: "bitbucket-secret",
+              apiToken: "bitbucket-api-secret",
+            },
           },
           usageLimitSources: {
             [UsageLimitSourceId.make("hub")]: {
@@ -676,7 +637,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           "env-secret",
           "github-secret",
           "bitbucket-secret",
-          "gitcafe-secret",
+          "bitbucket-api-secret",
           "quota-secret",
           "expo-secret",
         ];
@@ -749,7 +710,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
             field: "accessToken",
             serverHost: null,
           }),
-          sourceControlHostSecretName({ kind: "gitcafe", field: "token", serverHost: null }),
+          sourceControlHostSecretName({ kind: "bitbucket", field: "apiToken", serverHost: null }),
           "usage-limit-source-aHVi",
         ];
         for (const name of secretNames) {
@@ -779,8 +740,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           providerInstances: {},
           sourceControlHosts: {
             github: { tokens: {} },
-            bitbucket: { accessToken: "" },
-            gitcafe: { token: "" },
+            bitbucket: { accessToken: "", apiToken: "" },
           },
           usageLimitSources: { [UsageLimitSourceId.make("hub")]: null },
         });
@@ -1849,7 +1809,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       assert.isFalse(settings.projectSettingsFolded);
       assert.isFalse(settings.continueThreadsAfterServerUpdate);
       assert.equal(settings.usageHistoryRetentionDays, "unlimited");
-      assert.isTrue(settings.requireConnectDeviceApproval);
       assert.isFalse(settings.enablePreviewTunnel);
       assert.isFalse(settings.enableAgentBrowserAccess);
       assert.isFalse(settings.promptSuggestionsEnabled);

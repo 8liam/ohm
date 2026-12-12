@@ -197,6 +197,24 @@ export class SourceControlProviderError extends Schema.TaggedError<SourceControl
   }
 }
 
+export const SourceControlConnectionTestInput = Schema.Struct({
+  provider: SourceControlProviderKind,
+});
+export type SourceControlConnectionTestInput = typeof SourceControlConnectionTestInput.Type;
+
+/** What the host said when the server called it with its saved settings. */
+export const SourceControlConnectionTestResult = Schema.Union([
+  Schema.TaggedStruct("connected", {
+    serverUrl: TrimmedNonEmptyString,
+    version: TrimmedNonEmptyString,
+    serverName: Schema.NullOr(Schema.String),
+    account: TrimmedNonEmptyString,
+  }),
+  /** `detail` is the host's own error, or why the server could not ask. */
+  Schema.TaggedStruct("failed", { detail: Schema.String }),
+]);
+export type SourceControlConnectionTestResult = typeof SourceControlConnectionTestResult.Type;
+
 export const SourceControlSignInInput = Schema.Struct({
   provider: SourceControlProviderKind,
   host: TrimmedNonEmptyString,

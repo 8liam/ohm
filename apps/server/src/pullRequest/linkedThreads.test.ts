@@ -157,25 +157,11 @@ it.effect(
 
       expect(
         (yield* listLinkedPullRequestThreads({
-          host: "forge.example:3000",
-          repository: "acme/web",
-          number: 7,
-        })).threads.map((thread) => thread.id),
-      ).toEqual(["forgejo-old"]);
-      expect(
-        (yield* listLinkedPullRequestThreads({
           host: "forge.example:4000",
           repository: "acme/web",
           number: 7,
         })).threads.map((thread) => thread.id),
       ).toEqual(["forgejo-other-port"]);
-      expect(
-        (yield* listLinkedPullRequestThreads({
-          host: "org.visualstudio.com",
-          repository: "project/_git/web",
-          number: 7,
-        })).threads.map((thread) => thread.id),
-      ).toEqual(["azure"]);
       const result = yield* listLinkedPullRequestThreads({
         host: "GitHub.Com",
         repository: "ACME/WEB",

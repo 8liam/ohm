@@ -3298,7 +3298,7 @@ describe("AcpAdapterV2", () => {
       environment: {},
       acceptsUnadvertisedHttpMcp: undefined,
       includeUnbridgedHttp: true,
-      sent: ["t3-code", "local", "notes"],
+      sent: ["ohm", "local", "notes"],
       noticed: 2,
     },
     {
@@ -3306,7 +3306,7 @@ describe("AcpAdapterV2", () => {
       environment: {},
       acceptsUnadvertisedHttpMcp: undefined,
       includeUnbridgedHttp: false,
-      sent: ["t3-code", "local", "notes"],
+      sent: ["ohm", "local", "notes"],
       noticed: 0,
     },
     {
@@ -3314,7 +3314,7 @@ describe("AcpAdapterV2", () => {
       environment: { T3_ACP_MCP_HTTP: "1" },
       acceptsUnadvertisedHttpMcp: undefined,
       includeUnbridgedHttp: true,
-      sent: ["t3-code", "linear", "local", "sentry", "notes"],
+      sent: ["ohm", "linear", "local", "sentry", "notes"],
       noticed: 0,
     },
     {
@@ -3322,7 +3322,7 @@ describe("AcpAdapterV2", () => {
       environment: {},
       acceptsUnadvertisedHttpMcp: true,
       includeUnbridgedHttp: true,
-      sent: ["t3-code", "linear", "local", "sentry", "notes"],
+      sent: ["ohm", "linear", "local", "sentry", "notes"],
       noticed: 0,
     },
   ] as const)(
@@ -4939,7 +4939,7 @@ describe("AcpAdapterV2", () => {
         mcpServers: [
           {
             type: "stdio",
-            name: "t3-code",
+            name: "ohm",
             command: process.execPath,
             args: [
               process.argv[1] === undefined ? "t3" : NodePath.resolve(process.argv[1]),
@@ -5341,7 +5341,7 @@ describe("AcpAdapterV2", () => {
         return yield* Effect.die("ACP runtime must register MCP-over-ACP handlers");
       }
       const { connectionId } = yield* mcpConnect(
-        { serverId: "t3-code" },
+        { serverId: "ohm" },
         { requestId: "stop-mcp-connect", method: "mcp/connect" },
       );
       const call = yield* mcpMessage(

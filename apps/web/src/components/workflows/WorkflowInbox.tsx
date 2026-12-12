@@ -2038,7 +2038,6 @@ function LinkedViewer({
         {"thread" in tab && runProblem === null ? (
           <WorkflowThreadPane
             key={tab.thread}
-            viaEnvironmentId={environmentId}
             threadRef={scopeThreadRef(
               tab.env === undefined ? environmentId : EnvironmentId.make(tab.env),
               ThreadId.make(tab.thread),

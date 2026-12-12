@@ -162,9 +162,6 @@ const SERVER_CONFIG: ServerConfigType = {
   observability: {
     logsDirectoryPath: "/tmp/logs",
     localTracingEnabled: false,
-    otlpTracesEnabled: false,
-    otlpMetricsEnabled: false,
-    otlpLogsEnabled: false,
   },
   settings: DEFAULT_SERVER_SETTINGS,
 };
@@ -1682,8 +1679,6 @@ describe("RpcSessionFactory", () => {
           availableEditors: ["file-manager", "zed"],
           shellRevealInFileManager: true,
           shellRevealInFileManagerKind: "finder",
-          remoteOpenTargets: [{ kind: "mdns", host: "box.local" }],
-          directEndpoints: [{ kind: "tailnet", httpBaseUrl: "https://box.ts.net/" }],
         },
       };
       yield* publishConfigEvents(socket, [delta]);
@@ -1700,8 +1695,6 @@ describe("RpcSessionFactory", () => {
             availableEditors: ["file-manager", "zed"],
             shellRevealInFileManager: true,
             shellRevealInFileManagerKind: "finder",
-            remoteOpenTargets: [{ kind: "mdns", host: "box.local" }],
-            directEndpoints: [{ kind: "tailnet", httpBaseUrl: "https://box.ts.net/" }],
           },
         },
       });
