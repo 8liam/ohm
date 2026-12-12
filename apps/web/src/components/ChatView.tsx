@@ -103,6 +103,7 @@ import {
   type MessageId,
   type ModelSelection,
   type PreviewAnnotationPayload,
+  DEFAULT_PROVIDER_DRIVER_KIND,
   ProviderInstanceId,
   type ServerProvider,
   type OrchestrationV2ProjectedTurnItem,
@@ -2977,7 +2978,7 @@ export default function ChatView(props: ChatViewProps) {
     !freshSessionPending &&
     resolveIdleCompaction(
       settings,
-      activeProviderInstanceId ?? ProviderInstanceId.make("claudeAgent"),
+      activeProviderInstanceId ?? ProviderInstanceId.make(DEFAULT_PROVIDER_DRIVER_KIND),
     ) !== "off" &&
     !resumeCompactionPermanentlyDismissed &&
     !nativeResumeCompactionDismissed &&

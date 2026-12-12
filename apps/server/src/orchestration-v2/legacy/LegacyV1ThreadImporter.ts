@@ -6,6 +6,7 @@ import {
   ChatAttachment,
   OrchestrationMessageContext,
   DEFAULT_MODEL,
+  DEFAULT_PROVIDER_DRIVER_KIND,
   EventId,
   MessageId,
   ModelSelection,
@@ -144,7 +145,7 @@ function modelSelectionFor(row: LegacyThreadRow) {
       ? Option.none()
       : decodeModelSelection(parseJson(row.model_selection_json));
   return Option.getOrElse(decoded, () => ({
-    instanceId: ProviderInstanceId.make("codex"),
+    instanceId: ProviderInstanceId.make(DEFAULT_PROVIDER_DRIVER_KIND),
     model: DEFAULT_MODEL,
   }));
 }

@@ -136,17 +136,25 @@ const MUSE_DRIVER_KIND = ProviderDriverKind.make("muse");
 const PI_DRIVER_KIND = ProviderDriverKind.make("pi");
 const ACP_REGISTRY_DRIVER_KIND = ProviderDriverKind.make("acpRegistry");
 const OPENCODE_DRIVER_KIND = ProviderDriverKind.make("opencode");
+const AMP_DRIVER_KIND = ProviderDriverKind.make("amp");
+const COPILOT_DRIVER_KIND = ProviderDriverKind.make("copilot");
 
-export const DEFAULT_MODEL = "gpt-6.3-astra";
+/** New threads and projects start on the built-in Amp instance. */
+export const DEFAULT_PROVIDER_DRIVER_KIND = AMP_DRIVER_KIND;
+/** Lets the ACP agent pick its own default model. */
+export const DEFAULT_MODEL = "default";
 
 /** First model present in model/list wins; otherwise use Codex's isDefault. */
 export const PREFERRED_DEFAULT_CODEX_MODELS: ReadonlyArray<string> = [
-  DEFAULT_MODEL,
+  "gpt-6.3-astra",
   "gpt-6-astra",
   "gpt-5.6-sol",
   "gpt-5.6-terra",
 ];
-export const DEFAULT_TEXT_GENERATION_MODEL = "gpt-6-luna";
+/** The cheapest model Amp's server accepts; titles and commit text need no more. */
+export const DEFAULT_TEXT_GENERATION_MODEL = "anthropic/claude-haiku-5-5";
+/** Copilot keeps its own default when it does not list this model. */
+export const COPILOT_TEXT_GENERATION_MODEL = "gpt-5-mini";
 /** The model an Antigravity instance advertises as its default. Never send this ID to ACP. */
 export const ANTIGRAVITY_DEFAULT_MODEL = "antigravity-default";
 export const DEFAULT_TEXT_GENERATION_REASONING_EFFORT = "low";
@@ -155,7 +163,9 @@ export const DEFAULT_TEXT_GENERATION_REASONING_EFFORT = "low";
 export const MUSE_DEFAULT_MODEL = "default";
 
 export const DEFAULT_MODEL_BY_PROVIDER: Partial<Record<ProviderDriverKind, string>> = {
-  [CODEX_DRIVER_KIND]: DEFAULT_MODEL,
+  [AMP_DRIVER_KIND]: DEFAULT_MODEL,
+  [COPILOT_DRIVER_KIND]: DEFAULT_MODEL,
+  [CODEX_DRIVER_KIND]: "gpt-6.3-astra",
   [CLAUDE_DRIVER_KIND]: "claude-opus-5-5",
   [CURSOR_DRIVER_KIND]: "auto",
   [FX_DRIVER_KIND]: "default",
@@ -172,7 +182,9 @@ export const DEFAULT_MODEL_BY_PROVIDER: Partial<Record<ProviderDriverKind, strin
 export const DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER: Partial<
   Record<ProviderDriverKind, string>
 > = {
-  [CODEX_DRIVER_KIND]: DEFAULT_TEXT_GENERATION_MODEL,
+  [AMP_DRIVER_KIND]: DEFAULT_TEXT_GENERATION_MODEL,
+  [COPILOT_DRIVER_KIND]: COPILOT_TEXT_GENERATION_MODEL,
+  [CODEX_DRIVER_KIND]: "gpt-6-luna",
   [ProviderDriverKind.make("antigravity")]: ANTIGRAVITY_DEFAULT_MODEL,
   [CLAUDE_DRIVER_KIND]: "claude-haiku-5-5",
   [CURSOR_DRIVER_KIND]: "composer-2.5",
@@ -206,6 +218,8 @@ export const MODEL_SLUG_ALIASES_BY_PROVIDER: Partial<
 };
 
 export const PROVIDER_DISPLAY_NAMES: Partial<Record<ProviderDriverKind, string>> = {
+  [AMP_DRIVER_KIND]: "Amp",
+  [COPILOT_DRIVER_KIND]: "GitHub Copilot",
   [ProviderDriverKind.make("antigravity")]: "Antigravity",
   [CODEX_DRIVER_KIND]: "Codex",
   [CLAUDE_DRIVER_KIND]: "Claude",
