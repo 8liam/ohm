@@ -11,6 +11,17 @@ Install Git and authenticate on the machine running your T3 Code server (for rem
 | **GitHub**    | 1) Save a token in **Settings → Source control & issues → GitHub**, 2) set `GH_TOKEN` (`GH_ENTERPRISE_TOKEN` + `GH_HOST` for Enterprise), or 3) sign in with [GitHub CLI](https://cli.github.com/) 2.81.0+ (`gh auth login`; use `--hostname` for Enterprise). Pick accounts or disable hosts in Settings when multiple `gh` logins exist.                                                                                |
 | **Bitbucket** | Save a repo/project/workspace **Access token** or **Atlassian email + API token** (with repo/PR read-write, `read:user:bitbucket`, `read:workspace:bitbucket`) in **Settings → Source control & issues → Bitbucket**, or set `T3CODE_BITBUCKET_ACCESS_TOKEN` / `T3CODE_BITBUCKET_EMAIL` + `T3CODE_BITBUCKET_API_TOKEN` in the server env (or [`service.env`](./background-service.md#configure-the-service-environment)). |
 
+### Bitbucket Data Center
+
+For an on-prem Bitbucket Data Center or Server, open **Settings → Source control & issues → Bitbucket** and fill in:
+
+- **Data Center server URL**: the https address you browse to, with its context path if it has one (`https://git.example.com/bitbucket`).
+- **Data Center HTTP access token**: create one under **Manage account → HTTP access tokens** with project and repository write permission.
+
+Click **Test connection** to see the server version and the account the token belongs to, or the exact error. On a headless server, set `ENCLAVE_BITBUCKET_SERVER_URL` and `ENCLAVE_BITBUCKET_SERVER_TOKEN` instead.
+
+Any remote on the configured host uses Data Center, over https (`/scm/PROJECT/repo.git`) or ssh (`ssh://git@host:7999/project/repo.git`). Other `bitbucket.org` remotes keep using Bitbucket Cloud. Data Center cannot show diffs for a single commit or add reactions to comments.
+
 > Note: Git `push` and `clone` still require Git SSH/HTTPS credentials on the server, separate from API tokens.
 
 ## Start, clone, or publish a project
