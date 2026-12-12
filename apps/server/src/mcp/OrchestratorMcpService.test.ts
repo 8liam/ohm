@@ -1763,22 +1763,22 @@ describe("OrchestratorMcpService provider resolution", () => {
           }),
           providerSnapshot({
             instanceId: ProviderInstanceId.make("pi"),
-            driver: ProviderDriverKind.make("pi"),
+            driver: ProviderDriverKind.make("copilot"),
             model: "pi-model",
           }),
           providerSnapshot({
             instanceId: ProviderInstanceId.make("acpRegistry"),
-            driver: ProviderDriverKind.make("acpRegistry"),
+            driver: ProviderDriverKind.make("copilot"),
             model: "acp-model",
           }),
           providerSnapshot({
             instanceId: antigravityInstanceId,
-            driver: ProviderDriverKind.make("antigravity"),
+            driver: ProviderDriverKind.make("copilot"),
             model: "ant-model",
           }),
           providerSnapshot({
             instanceId: disabledAntigravityInstanceId,
-            driver: ProviderDriverKind.make("antigravity"),
+            driver: ProviderDriverKind.make("copilot"),
             model: "ant-model",
             enabled: false,
           }),
@@ -1804,15 +1804,15 @@ describe("OrchestratorMcpService provider resolution", () => {
           ServerSettings.layerTest({
             providerInstances: {
               [ProviderInstanceId.make("pi")]: {
-                driver: ProviderDriverKind.make("pi"),
+                driver: ProviderDriverKind.make("copilot"),
                 enabled: true,
               },
               [ProviderInstanceId.make("acpRegistry")]: {
-                driver: ProviderDriverKind.make("acpRegistry"),
+                driver: ProviderDriverKind.make("copilot"),
                 enabled: true,
               },
               [antigravityInstanceId]: {
-                driver: ProviderDriverKind.make("antigravity"),
+                driver: ProviderDriverKind.make("copilot"),
                 enabled: true,
               },
               [projectDisabledInstanceId]: { driver: ProviderDriverKind.make("amp") },
@@ -1847,7 +1847,7 @@ describe("OrchestratorMcpService provider resolution", () => {
           const byId = new Map(
             capabilities.providers.map((provider) => [provider.providerInstanceId, provider]),
           );
-          for (const provider of providers) {
+          for (const provider of providers.filter((entry) => entry !== forkShadow)) {
             assert.deepEqual(
               byId.get(provider.instanceId)?.models.map((model) => model.id),
               provider.models.map((model) => model.slug),
@@ -1867,7 +1867,9 @@ describe("OrchestratorMcpService provider resolution", () => {
             ],
           }));
           const refreshed = yield* service.capabilities(scope);
-          for (const provider of providers) {
+          for (const provider of providers.filter(
+            (entry) => entry.instanceId !== forkOnlyInstanceId,
+          )) {
             assert.deepEqual(
               refreshed.providers
                 .find((entry) => entry.providerInstanceId === provider.instanceId)
@@ -1913,15 +1915,8 @@ describe("OrchestratorMcpService provider resolution", () => {
             "Provider instance is disabled.",
           ]);
 
-          const fork = byId.get(forkOnlyInstanceId);
-          assert.isDefined(fork);
-          assert.isFalse(fork!.canRunChildTask);
-          assert.isFalse(fork!.canRunCrossProviderChildTask);
-          assert.deepEqual(fork!.constraints, [
-            "No V2 provider adapter is registered.",
-            "Driver 'forkOnly' is not registered in this build.",
-            "Provider instance is disabled.",
-          ]);
+          // Only Amp and Copilot are offered; a removed driver's saved instance stays hidden.
+          assert.isFalse(byId.has(forkOnlyInstanceId));
         }).pipe(Effect.provide(layerOrchestratorService.pipe(Layer.provide(layerDependencies))));
       }),
   );
@@ -1982,7 +1977,7 @@ describe("OrchestratorMcpService provider resolution", () => {
       {
         ...providerSnapshot({
           instanceId: opencodeInstanceId,
-          driver: ProviderDriverKind.make("opencode"),
+          driver: ProviderDriverKind.make("copilot"),
         }),
         models: [
           ...opencodeSlugs.map((slug) =>
@@ -2153,7 +2148,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         const provider = (advertisedModel: string) =>
           providerSnapshot({
             instanceId: museInstanceId,
-            driver: ProviderDriverKind.make("muse"),
+            driver: ProviderDriverKind.make("copilot"),
             model: advertisedModel,
           });
         const commands: Array<unknown> = [];
@@ -2239,7 +2234,7 @@ describe("OrchestratorMcpService provider resolution", () => {
       const piInstanceId = ProviderInstanceId.make("pi");
       const pi = providerSnapshot({
         instanceId: piInstanceId,
-        driver: ProviderDriverKind.make("pi"),
+        driver: ProviderDriverKind.make("copilot"),
         model: "pi-model",
       });
       const codex = providerSnapshot({
@@ -2260,7 +2255,7 @@ describe("OrchestratorMcpService provider resolution", () => {
         }),
         ServerSettings.layerTest({
           providerInstances: {
-            [piInstanceId]: { driver: ProviderDriverKind.make("pi"), enabled: true },
+            [piInstanceId]: { driver: ProviderDriverKind.make("copilot"), enabled: true },
           },
         }),
         Layer.mock(ProviderRegistry.ProviderRegistry)({
@@ -3919,33 +3914,6 @@ describe("OrchestratorMcpService provider resolution", () => {
             expected: { instanceId: peerId, model: "peer-second" },
           },
           {
-            name: "Antigravity model with a thinking suffix",
-            target: { providerInstanceId: antigravityId, model: "gemini-4-neon-high" },
-            expected: {
-              instanceId: antigravityId,
-              model: "gemini-4-neon",
-              options: [{ id: "thought_level", value: "high" }],
-            },
-          },
-          {
-            name: "explicit Antigravity thinking overrides the suffix",
-            target: {
-              providerInstanceId: antigravityId,
-              model: "gemini-4-neon-high",
-              options: { thought_level: "medium" },
-            },
-            expected: {
-              instanceId: antigravityId,
-              model: "gemini-4-neon",
-              options: [{ id: "thought_level", value: "medium" }],
-            },
-          },
-          {
-            name: "clear Antigravity suffix options",
-            target: { providerInstanceId: antigravityId, model: "gemini-4-neon-high", options: {} },
-            expected: { instanceId: antigravityId, model: "gemini-4-neon", options: [] },
-          },
-          {
             name: "old Ultracode effort level",
             target: { model: "ultracode-model", options: { effort: "ultracode" } },
             expected: {
@@ -4044,7 +4012,7 @@ describe("OrchestratorMcpService provider resolution", () => {
               {
                 ...providerSnapshot({
                   instanceId: antigravityId,
-                  driver: ProviderDriverKind.make("antigravity"),
+                  driver: ProviderDriverKind.make("copilot"),
                 }),
                 models: [
                   {
@@ -4146,7 +4114,7 @@ describe("OrchestratorMcpService provider resolution", () => {
             {
               ...providerSnapshot({
                 instanceId: agentId,
-                driver: ProviderDriverKind.make("acpRegistry"),
+                driver: ProviderDriverKind.make("copilot"),
                 model: "default",
               }),
               models: [

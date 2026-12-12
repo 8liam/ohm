@@ -21,6 +21,16 @@ export const ACP_AGENT_DRIVER_KINDS: ReadonlyArray<ProviderDriverKind> = [
   ACP_REGISTRY_DRIVER_KIND,
 ];
 
+/** The agents users and delegating agents can pick. */
+export const SHIPPED_AGENT_DRIVER_KINDS: ReadonlyArray<ProviderDriverKind> = [
+  AMP_DRIVER_KIND,
+  COPILOT_DRIVER_KIND,
+];
+
+export function isShippedAgentDriverKind(driver: string | null | undefined): boolean {
+  return SHIPPED_AGENT_DRIVER_KINDS.some((kind) => kind === driver);
+}
+
 /** Whether a driver speaks ACP, so its sessions, auth methods and live options follow ACP rules. */
 export function isAcpAgentDriverKind(driver: string | null | undefined): boolean {
   return ACP_AGENT_DRIVER_KINDS.some((kind) => kind === driver);
