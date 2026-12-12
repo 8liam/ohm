@@ -1,5 +1,6 @@
 import {
   type CustomModelSetting,
+  DEFAULT_PROVIDER_DRIVER_KIND,
   MODEL_SLUG_ALIASES_BY_PROVIDER,
   ModelCapabilities,
   type ModelSelection,
@@ -11,8 +12,6 @@ import {
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { copySorted } from "./Array.ts";
-
-const DEFAULT_PROVIDER_DRIVER_KIND = ProviderDriverKind.make("codex");
 
 export function modelSelectionCommandType(
   currentInstanceId: ProviderInstanceId,
