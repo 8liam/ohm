@@ -15,9 +15,9 @@ import { SettingsRow } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
 
 const FAILURE_TITLES = {
-  install: msg("Could not install t3"),
-  uninstall: msg("Could not remove t3"),
-  addToPath: msg("Could not add t3 to PATH"),
+  install: msg("Could not install ohm"),
+  uninstall: msg("Could not remove ohm"),
+  addToPath: msg("Could not add ohm to PATH"),
 } as const;
 
 /** The desktop `t3` command's state, and its actions with a toast on failure. */
@@ -62,10 +62,10 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg`Another t3 at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use T3 Code's.`,
+        msg`Another ohm at ${{ path: state.shadowedBy }} runs first in a new terminal. Remove it to use Ohm's.`,
       )
     : !installed
-      ? resolve(msg("Run T3 Code's CLI as `t3` from any terminal."))
+      ? resolve(msg("Run Ohm's CLI as `ohm` from any terminal."))
       : state.onPath
         ? resolve(
             msg`Installed at ${{ path: state.installedPath }}. Open a new terminal to use it.`,
