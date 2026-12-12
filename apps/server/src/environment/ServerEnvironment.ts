@@ -24,6 +24,7 @@ import * as ServerConfig from "../config.ts";
 import { databaseMigrationHead } from "../persistence/databaseMigrationHead.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import { ISSUES_ENABLED } from "../issue/issue.config.ts";
 import { isSpeechPlatformSupported } from "../speech/platform.ts";
 import { resolveServerEnvironmentLabel } from "./ServerEnvironmentLabel.ts";
 import { detectServerEnvironmentMachineKind } from "./ServerEnvironmentMachine.ts";
@@ -227,10 +228,10 @@ export const make = Effect.gen(function* () {
       fileAttachments: { maxUploadBytes: PROVIDER_SEND_TURN_MAX_FILE_BYTES },
       pullRequests: true,
       pullRequestChecks: true,
-      issues: true,
+      issues: ISSUES_ENABLED,
       linkedThreadRefreshes: true,
-      issueLinkedThreads: true,
-      issueTrackerAccounts: true,
+      issueLinkedThreads: ISSUES_ENABLED,
+      issueTrackerAccounts: ISSUES_ENABLED,
       sideChats: true,
       vcsBranchStatus: true,
       inlineMessageContext: true,

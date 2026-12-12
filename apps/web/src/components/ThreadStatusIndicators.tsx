@@ -24,7 +24,7 @@ import { FolderGit2Icon, TerminalIcon } from "lucide-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { useEnvironment, usePrimaryEnvironmentId } from "../state/environments";
 import { EnvironmentMachineIcon } from "./EnvironmentMachineIcon";
-import { useProject } from "../state/entities";
+import { useProject, useServerConfigs } from "../state/entities";
 import {
   isThreadPullRequestDismissed,
   pullRequestListLines,
@@ -763,6 +763,8 @@ export function ThreadLinkedIssueBadgeControl({
   const firstIssue = issues[0];
   const issueCount = issues.length;
   const issueState = useSidebarLinkedIssueState(environmentId, liveStatus ? issues : undefined);
+  const issuesSupported =
+    useServerConfigs().get(environmentId)?.environment.capabilities.issues === true;
   const issueStatus = issueState === null ? null : issueStatePresentation(issueState);
   const issueLabel =
     issueCount === 1 && firstIssue
@@ -790,7 +792,7 @@ export function ThreadLinkedIssueBadgeControl({
       },
     },
   });
-  if (firstIssue === undefined) return null;
+  if (firstIssue === undefined || !issuesSupported) return null;
   return (
     <ThreadLinkBadge
       control={control}
