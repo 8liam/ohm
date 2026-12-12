@@ -133,7 +133,7 @@ jobs:
           fi
 
       - name: Test
-        run: vp run test:cached -- --shard ${{ matrix.shard }}/${{ strategy.job-total }} --concurrency 4 apps/server
+        run: vp run test:cached -- --shard ${{ matrix.shard }}/${{ strategy.job-total }} --concurrency 2 apps/server
 
   test_packages:
     name: Test packages
