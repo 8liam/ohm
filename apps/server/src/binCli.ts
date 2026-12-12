@@ -43,7 +43,6 @@ import { serviceCommand } from "./cli/service.ts";
 import { servicePreflightCommand } from "./cli/servicePreflight.ts";
 import { themeCommand } from "./cli/theme.ts";
 import { traceCommand } from "./cli/trace.ts";
-import { triageCommand } from "./cli/triage.ts";
 
 const layerCliRuntime = Layer.mergeAll(
   NodeServices.layer,
@@ -54,7 +53,7 @@ const layerCliRuntime = Layer.mergeAll(
 
 export const makeCli = () =>
   Command.make(CLI_LAUNCHER.posix, { ...sharedServerCommandFlags }).pipe(
-    Command.withDescription("Run T3 Code in this terminal and open it in your browser."),
+    Command.withDescription("Run Ohm in this terminal and open it in your browser."),
     Command.withHandler(runDefaultServerCommand),
     Command.withSubcommands([
       Command.make("help").pipe(
@@ -89,7 +88,6 @@ export const makeCli = () =>
       traceCommand,
       doctorCommand,
       policyCommand,
-      triageCommand,
     ]),
   );
 

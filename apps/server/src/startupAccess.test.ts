@@ -203,9 +203,9 @@ describe("headlessServeOutput", () => {
       expect(text).not.toContain("oken");
       expect(text).toBe(
         [
-          "T3 Code server is ready.",
+          "Ohm server is ready.",
           "Connection string: http://127.0.0.1:3773",
-          "Run `t3 auth pairing create` on this machine to sign in a browser.",
+          "Run `ohm auth pairing create` on this machine to sign in a browser.",
           "",
         ].join("\n"),
       );

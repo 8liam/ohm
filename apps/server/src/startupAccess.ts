@@ -231,7 +231,7 @@ const buildPairingUrl = (connectionString: string, token: string): string => {
 
 const formatHeadlessServeOutput = (accessInfo: HeadlessServeAccessInfo): string =>
   [
-    "T3 Code server is ready.",
+    "Ohm server is ready.",
     `Connection string: ${accessInfo.connectionString}`,
     `Token: ${accessInfo.token}`,
     `Pairing URL: ${accessInfo.pairingUrl}`,
@@ -280,9 +280,9 @@ export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (o
     return formatHeadlessServeOutput(yield* issueHeadlessServeAccessInfo());
   }
   return [
-    "T3 Code server is ready.",
+    "Ohm server is ready.",
     `Connection string: ${yield* resolveServeConnectionString}`,
-    "Run `t3 auth pairing create` on this machine to sign in a browser.",
+    "Run `ohm auth pairing create` on this machine to sign in a browser.",
     "",
   ].join("\n");
 });

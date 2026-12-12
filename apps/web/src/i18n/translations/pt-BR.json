@@ -14,10 +14,10 @@
   "ece7c59acc26a52f": "Resolvendo deltas",
   "72ff7998c0bc5796": "Fazendo checkout dos arquivos",
   "f999afca00c8768e": "Travado",
-  "1c0b60942485e277": [["organization"], " gerencia as atualizações do T3 Code."],
-  "3790963245580be2": [
+  "c27512bd6710c58f": [["organization"], " gerencia as atualizações do Ohm."],
+  "6d87dcac73eb3af2": [
     ["organization"],
-    " gerencia as atualizações do T3 Code. Só é possível instalar versões estáveis."
+    " gerencia as atualizações do Ohm. Só é possível instalar versões estáveis."
   ],
   "78f24f0bffc911e5": [["organization"], " limita as threads a Supervisionado."],
   "3d01047596ba4f86": [["organization"], " limita as threads a Aceitar edições automaticamente."],
@@ -61,7 +61,7 @@
   "173fdc5b4643db9d": "Não instalado nesta máquina.",
   "844111bf06abda7b": "Precisa de acesso ao Keychain para ler os cookies.",
   "5200d1e06ba2b6af": "Não há chave de criptografia no seu Keychain. Entre nesse navegador uma vez e tente novamente.",
-  "5ca851d41763ed6e": "Dê ao T3 Code Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente novamente.",
+  "83730b65803e4661": "Dê ao Ohm Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente novamente.",
   "0014fd338f658c7e": "Feche o navegador primeiro para que o banco de dados de cookies possa ser lido.",
   "a9c9b92f663fa340": "Não é possível importar deste navegador nesta plataforma.",
   "d8429a8868b599d8": "Não foi possível acessar o keyring do sistema. Verifique se o keyring da área de trabalho está em execução e desbloqueado e tente novamente.",
@@ -83,75 +83,6 @@
     ")."
   ],
   "9596ea2497ab3328": "Adicione um token do Bitbucket em Configurações → Controle de versão e issues.",
-  "a279312cbf1d834e": "Aguardando na thread original",
-  "ba8d5d38bac36bdf": "Enviado",
-  "d9fb5f81e4193e31": "Não enviada",
-  "f41c35d5ff8f3efe": "Fechado sem enviar",
-  "d71f604a01deec35": "Bug",
-  "000365af57580164": "Confuso",
-  "a76918a50ac00025": "Funcionalidade ausente",
-  "394b8854a9fa8262": "Documentação incorreta",
-  "1ba73c78066f8f9d": "Outros",
-  "9dcc6e2b130570c0": "Tipo",
-  "54fd6e1ac343fa04": "Assunto",
-  "4f7ce0311aa2eebb": "Resultado esperado",
-  "1e2bc318e2c6a87e": "O que aconteceu",
-  "5c8950f0d328c8dd": "Alternativa utilizada",
-  "e8dda92caec01b81": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["speaker"], " · ", ["count"], " caractere"],
-        "other": [["speaker"], " · ", ["count"], " caracteres"]
-      }
-    ]
-  ],
-  "aafff7419638bdb2": "Você",
-  "a0ad371da6de2f3a": "Agente",
-  "0138afc38349e6f1": ["Turno ", ["turn"], " · ", ["what"]],
-  "002e57c78faf6dad": [
-    "Resumo de ",
-    [
-      "turns",
-      "plural",
-      {
-        "one": [["turns"], " turno recente"],
-        "other": [["turns"], " turnos recentes"]
-      }
-    ],
-    ", ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "=0": "sem texto das mensagens",
-        "one": "com o texto das mensagens do último turno",
-        "other": ["com o texto das mensagens dos últimos ", ["textTurns"], " turnos"]
-      }
-    ],
-    [
-      "truncated",
-      "select",
-      {
-        "other": "",
-        "yes": ", encurtado para caber"
-      }
-    ]
-  ],
-  "3f8711cdeceda043": [
-    "Adiciona o texto das suas mensagens e das respostas do agente ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "one": "no último turno",
-        "other": ["nos últimos ", ["textTurns"], " turnos"]
-      }
-    ],
-    "."
-  ],
-  "064af21492c230de": "Não foi possível enviar sua resposta. Tente novamente.",
   "d07e2b7e8fb4477a": "Não foi possível carregar o arquivo. Reconecte e tente novamente.",
   "efae3b7c2acd13c8": "Pré-visualização cancelada.",
   "3e707505cd7d6d4c": "As pré-visualizações de arquivos por streaming não estão disponíveis neste runtime.",
@@ -2513,28 +2444,28 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "Este cliente exige um servidor mais recente. Atualize o T3 Code em ",
+  "2bf6168cae0c0333": [
+    "Este cliente exige um servidor mais recente. Atualize o Ohm em ",
     ["host"],
     " para se conectar."
   ],
   "061db4286660c980": "Este dispositivo está offline",
   "7ada273df5553bca": "Este dispositivo ainda está carregando o login do T3 Connect",
   "bc1e9f13486ec3a5": [["host"], " está aguardando alguém aprovar este dispositivo"],
-  "48914c27b7c236c1": [["host"], " usa uma versão antiga do T3 Code"],
+  "31451948a78221d0": [["host"], " usa uma versão antiga do Ohm"],
   "1264a8595d7f54c0": "O relógio deste dispositivo está errado",
   "4b3c32488aeb6888": ["A sessão deste dispositivo em ", ["host"], " expirou"],
   "4f999b756625e3c9": ["O acesso deste dispositivo a ", ["host"], " foi revogado"],
-  "2c0262f6931c8c4d": ["O T3 Code em ", ["host"], " não recebeu o login deste dispositivo"],
+  "061b3078a363c985": ["O Ohm em ", ["host"], " não recebeu o login deste dispositivo"],
   "96b19540d3b0d48b": "O T3 Connect rejeitou a prova de login deste dispositivo",
-  "133b5b6c6db541b9": ["O T3 Code em ", ["host"], " rejeitou a prova de login deste dispositivo"],
+  "5a1d1636e206c8e2": ["O Ohm em ", ["host"], " rejeitou a prova de login deste dispositivo"],
   "7f1fbbeca06af652": [["host"], " não está vinculado à sua conta do T3 Connect"],
   "a74cb03733de05dd": "O T3 Connect retornou um erro",
   "9cb566bb725d2984": ["O túnel de ", ["host"], " ainda está sendo configurado"],
   "57dea97fc7fb406f": ["O T3 Connect não está ativado em ", ["host"]],
   "ec84381209552a7a": ["O túnel de ", ["host"], " está offline"],
-  "ff7dd3aab2eb7853": ["O túnel funciona, mas o T3 Code em ", ["host"], " não respondeu"],
-  "d5e292bd317ce0f5": ["O T3 Code em ", ["host"], " enviou uma resposta inesperada"],
+  "1c3142fc80a2b268": ["O túnel funciona, mas o Ohm em ", ["host"], " não respondeu"],
+  "e9e55ffe322b2f02": ["O Ohm em ", ["host"], " enviou uma resposta inesperada"],
   "1eaee247ae41504e": ["O endereço do túnel de ", ["host"], " não foi resolvido"],
   "e10f24b8aaffb6cc": ["A conexão segura com o túnel de ", ["host"], " falhou"],
   "89afd6fd3f7e1da0": ["O túnel de ", ["host"], " recusou a conexão"],
@@ -2545,16 +2476,16 @@
   "8f820ec6dbabefd2": ["Este dispositivo não consegue acessar o túnel de ", ["host"]],
   "5ec39810fe974f5c": ["O T3 Connect não conseguiu acessar o túnel de ", ["host"]],
   "99764ff16fb386f2": ["Este dispositivo não tem permissão para acessar ", ["host"]],
-  "51ae508ed80acee6": ["O T3 Code em ", ["host"], " não aceitou este dispositivo"],
-  "0bdc021cb93821d7": ["O T3 Code em ", ["host"], " não respondeu"],
-  "bb54c41bcdcd711b": [
+  "230a498fd1490e4a": ["O Ohm em ", ["host"], " não aceitou este dispositivo"],
+  "a7e7c3d24f1be504": ["O Ohm em ", ["host"], " não respondeu"],
+  "74c252399d1cc2c8": [
     "Em ",
     ["host"],
-    ", verifique Configurações > Compartilhamento e acesso ou execute `t3 connect status`."
+    ", verifique Configurações > Compartilhamento e acesso ou execute `ohm connect status`."
   ],
-  "b3fb340aca1c3cf1": "Conecte este dispositivo à internet. O T3 Code se reconecta sozinho.",
-  "6c121f1343c70355": "Aguarde um momento. O T3 Code tenta novamente sozinho.",
-  "50aa3d832d08ed63": "Se continuar aguardando, recarregue ou reinicie o T3 Code neste dispositivo.",
+  "1837f681659cebb6": "Conecte este dispositivo à internet. O Ohm se reconecta sozinho.",
+  "bd7f45f7b1994ba3": "Aguarde um momento. O Ohm tenta novamente sozinho.",
+  "ee9578e10c795198": "Se continuar aguardando, recarregue ou reinicie o Ohm neste dispositivo.",
   "d8acbd125d2486c5": [
     "Em um dispositivo já conectado a ",
     ["host"],
@@ -2567,14 +2498,14 @@
     ["host"],
     ", abra Configurações > Compartilhamento e acesso e aprove este dispositivo."
   ],
-  "f3e316ff9ac84c8f": [
-    "Ou execute `t3 auth connect-device approve ",
+  "3789b5ef4c32236f": [
+    "Ou execute `ohm auth connect-device approve ",
     ["code"],
     "` em ",
     ["host"],
     "."
   ],
-  "2cdb53a074eaf3e2": ["Atualize o T3 Code em ", ["host"], "."],
+  "cc3d13664599520d": ["Atualize o Ohm em ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Ative data e hora automáticas neste dispositivo e em ",
     ["host"],
@@ -2625,18 +2556,18 @@
     ["host"],
     ", abra Configurações > Compartilhamento e acesso e ative o T3 Connect."
   ],
-  "5aa542d96a0586e4": "Aguarde um minuto. O T3 Code tenta novamente sozinho.",
-  "da20a85d67fc4a71": "Aguarde alguns minutos. O T3 Code tenta novamente sozinho.",
+  "308e09fbe4821902": "Aguarde um minuto. O Ohm tenta novamente sozinho.",
+  "eea459b5398417a1": "Aguarde alguns minutos. O Ohm tenta novamente sozinho.",
   "e3f82d69d5f4af68": "Se continuar falhando, copie o diagnóstico e relate o problema.",
-  "22c061bbf746d551": ["Verifique se ", ["host"], " está ativo e com o T3 Code em execução."],
+  "2b420a31a70acf85": ["Verifique se ", ["host"], " está ativo e com o Ohm em execução."],
   "39eb7a38b5f05efa": [
     "Uma VPN ou um exit node do Tailscale em ",
     ["host"],
     " pode bloquear o túnel (porta 7844). Desative-o ou libere o túnel."
   ],
-  "3819e28f9f4791d8": ["Abra ou reinicie o T3 Code em ", ["host"], "."],
+  "f14f945f10b8a953": ["Abra ou reinicie o Ohm em ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Verifique se ", ["host"], " está ativo e online."],
-  "66be29976146fa46": "Reinicie o T3 Code neste dispositivo.",
+  "a58925ea9ab0476f": "Reinicie o Ohm neste dispositivo.",
   "a06bdd94d9a766d7": [
     "Se continuar falhando, remova ",
     ["host"],
@@ -2659,8 +2590,8 @@
     ["host"],
     " que conceda as permissões necessárias."
   ],
-  "a424fe10a4cfed9d": [
-    "O T3 Code em ",
+  "02af3cedd7950191": [
+    "O Ohm em ",
     ["host"],
     " não aceitou o login deste dispositivo. Tente novamente ou saia do T3 Connect e faça login novamente."
   ],
@@ -2671,11 +2602,11 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Verifique se o T3 Code está em execução em ", ["host"], "."],
+  "751031be33f6c966": ["Verifique se o Ohm está em execução em ", ["host"], "."],
   "908211dc25baaa25": "Tente novamente. Se continuar falhando, copie o diagnóstico.",
   "d794ec1b0592d85a": "Este dispositivo",
   "febd60fc49e52e52": ["Túnel de ", ["host"]],
-  "77cf0dd437e97fc8": ["T3 Code em ", ["host"]],
+  "80d09279ef48ead5": ["Ohm em ", ["host"]],
   "19525502f7f9d83d": "Causa",
   "142615b813f083e3": "Status HTTP",
   "5097e97ca9105f0b": "Tentativas",
@@ -2689,8 +2620,8 @@
   "1a0b465bc6ae14a6": [["host"], " não respondeu em nenhuma rota salva."],
   "f5ab5f07f6647836": ["O perfil de conexão ", ["connectionId"], " não está disponível."],
   "1b71a62f4551088c": ["A credencial de conexão ", ["connectionId"], " não está disponível."],
-  "14c3786a3f156c23": [
-    "Este endereço agora executa outra instalação do T3 Code (",
+  "50cbc8ce81605cad": [
+    "Este endereço agora executa outra instalação do Ohm (",
     ["actual"],
     ", não ",
     ["expected"],
@@ -2720,7 +2651,7 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["O T3 Code em ", ["host"], " estava ocupado demais para responder."],
+  "3588142e56461252": ["O Ohm em ", ["host"], " estava ocupado demais para responder."],
   "8abbb805af80b2a5": "Os detalhes de pareamento são inválidos.",
   "f0d1a3ad1f6a872f": [
     "Esse endereço leva a ",
@@ -2730,7 +2661,7 @@
   "a00650204a67f954": "Só é possível parear diretamente um endereço encontrado pelo T3 Connect.",
   "3706b4712aa54731": "Conecte-se a este ambiente antes de parear diretamente.",
   "4d46008614db6682": "Conecte-se a este ambiente pelo T3 Connect antes de parear diretamente.",
-  "19ec7f443ee94399": "Atualize o T3 Code neste ambiente para parear diretamente.",
+  "fbf81cd4422662bc": "Atualize o Ohm neste ambiente para parear diretamente.",
   "2f27f3ecb9bf8c15": ["O ambiente não conseguiu emitir um código de pareamento: ", ["cause"]],
   "fdf05ae83a79abfe": "Este ambiente não está mais salvo.",
   "515cd49a93147b17": "Este dispositivo não conseguiu assinar a solicitação de pareamento.",
@@ -2738,12 +2669,12 @@
   "9e0bfb0117e752dd": "A URL do ambiente é inválida.",
   "78b74c9039fcde9a": "Só é possível editar ambientes bearer salvos.",
   "3aebd53b885b54da": "A credencial bearer salva não está disponível.",
-  "b621c5f18bf15dbe": [
-    "Atualize o T3 Code em ",
+  "b0d1fd76cf51eec9": [
+    "Atualize o Ohm em ",
     ["host"],
     " manualmente; ele não consegue se atualizar sozinho."
   ],
-  "eb5348123c451d7e": [["host"], " não voltou em uma versão compatível do T3 Code."],
+  "ea960a1378e0bc4c": [["host"], " não voltou em uma versão compatível do Ohm."],
   "967e098b5f1cd486": "Disponível",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Conectando...",
@@ -3122,34 +3053,34 @@
   "94e485621988ab44": ["Caminho: ", ["path"]],
   "ff56417bdb195448": ["Ambiente: ", ["environment"]],
   "d4c2ae84e841347e": ["Isto remove ", ["count"], " entradas de projeto agrupadas."],
-  "883dcb0264d65bf1": "Essas threads e as threads arquivadas são excluídas do T3 Code. As sessões do provedor são mantidas.",
-  "f8991a490732b907": "As threads arquivadas são excluídas do T3 Code. As sessões do provedor são mantidas.",
+  "48567fc6b50e8d23": "Essas threads e as threads arquivadas são excluídas do Ohm. As sessões do provedor são mantidas.",
+  "f48c690eec320da8": "As threads arquivadas são excluídas do Ohm. As sessões do provedor são mantidas.",
   "bebcd316dae945d9": "Isto remove apenas as entradas do projeto, não os arquivos no disco.",
   "35dbd4fa0d95b57e": "As outras entradas deste projeto agrupado não são afetadas.",
   "0e54bead1984a4c7": "Esta ação não pode ser desfeita.",
   "dfed99393c514126": "Esta sessão do ambiente expirou. Atualize a página ou pareie este dispositivo novamente.",
   "e86e515f1ecc08b7": "Esta sessão do ambiente foi revogada. Pareie este dispositivo novamente para restaurar o acesso.",
-  "fc2ffe5f298d89fa": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o T3 Code.",
+  "222285225a0d519a": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o Ohm.",
   "f35ed412353e4761": "O ambiente não respondeu à solicitação do PR.",
   "fbd8f6c6e68baa18": "O ambiente foi removido.",
   "d08ccb18ce9f350f": "A conexão HTTP do ambiente não está pronta.",
   "bc5b3e98befaf0e5": ["O ambiente ", ["environmentId"], " está offline."],
   "a73d2c3ed489108b": ["O ambiente ", ["environmentId"], " está bloqueado."],
   "c1600e511e771dce": ["O ambiente ", ["environmentId"], " não está conectado."],
-  "90164b8a5bf68c9f": [
-    "Não foi possível confirmar que o servidor voltou em t3@",
+  "f62d088072b501cb": [
+    "Não foi possível confirmar que o servidor voltou em Ohm ",
     ["version"],
     ". Reconecte para verificar o resultado da atualização."
   ],
-  "0c081aa150cccda2": [
-    "A atualização t3@",
+  "285a6a7e122fa50f": [
+    "A atualização Ohm ",
     ["version"],
     " terminou antes de o servidor aceitar a reinicialização."
   ],
   "a21dc78925a16ea3": "O app para desktop voltou sem instalar a atualização preparada.",
-  "a39fc2719a7760d6": ["A atualização t3@", ["version"], " foi aplicada."],
-  "94a4108f41bb9fa7": ["A atualização t3@", ["version"], " foi revertida."],
-  "b0e78051d0f50f7d": ["A atualização t3@", ["version"], " falhou."],
+  "5a8c6a453e3e6fe1": ["A atualização Ohm ", ["version"], " foi aplicada."],
+  "c9780dcd5b4157d2": ["A atualização Ohm ", ["version"], " foi revertida."],
+  "6bd239481f73c41b": ["A atualização Ohm ", ["version"], " falhou."],
   "271334d88b8554f9": "Falha ao atualizar o servidor.",
   "65a0c52354e19a48": [
     "Esta build ",
@@ -3374,7 +3305,7 @@
   "86fd5e56fce46f08": "Hook configurado",
   "983f531acc51c3c2": "Por que estou recebendo esta pergunta?",
   "2f74dfe54d8347e3": "O acesso total ignora as aprovações, mas uma regra de pergunta nas configurações do próprio agente corresponde a esta ação, então ele ainda pergunta. Remova ou restrinja essa regra para parar esses pedidos.",
-  "ec72bcb7a2beb08b": "O acesso total ignora as aprovações, mas o agente ainda para em algumas verificações de segurança próprias que nenhuma configuração ignora, como uma exclusão cujo caminho ele não consegue verificar. O T3 Code não consegue desativá-las, então confira a solicitação e aprove se for o que você espera.",
+  "c233611baeabd6cf": "O acesso total ignora as aprovações, mas o agente ainda para em algumas verificações de segurança próprias que nenhuma configuração ignora, como uma exclusão cujo caminho ele não consegue verificar. O Ohm não consegue desativá-las, então confira a solicitação e aprove se for o que você espera.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4149,7 +4080,7 @@
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "c13fdbbc89a25274": [
     [
       "status",
       "select",
@@ -4177,7 +4108,7 @@
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "c8f42bb123800feb": [
     [
       "status",
       "select",
@@ -4191,7 +4122,7 @@
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "31ef8ac55c79ace0": [
     [
       "status",
       "select",
@@ -4205,7 +4136,7 @@
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "111b7c9ed3225b6d": [
     [
       "status",
       "select",
@@ -4247,7 +4178,7 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "afd7b9a4ab8d44c8": [
     [
       "status",
       "select",
@@ -4905,7 +4836,7 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ef8745a00dd52cd6": [
     [
       "status",
       "select",
@@ -5409,15 +5340,15 @@
   "b6696b946a92478c": [["name"], " (setup, ao concluir)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
   "88cabe9d3d76aa3c": [["name"], " (ao concluir)"],
-  "1d532ae8b2574e59": [
+  "bdff49d6cd3aa8f6": [
     "Este prompt tem mais de ",
     ["maxLength"],
-    " caracteres, então o T3 Code não o abriu."
+    " caracteres, então o Ohm não o abriu."
   ],
-  "6c259b0d84925fb1": "Este prompt tinha apenas caracteres ocultos e pode ser malicioso. O T3 Code não o abriu.",
-  "5ce2e1997e265e92": "Este link aponta para um pull request que o T3 Code não consegue ler.",
+  "b032069cfd791e7f": "Este prompt tinha apenas caracteres ocultos e pode ser malicioso. O Ohm não o abriu.",
+  "95fc869f1d11ac82": "Este link aponta para um pull request que o Ohm não consegue ler.",
   "7e2a2a42f64ae9aa": "Este link não tem prompt.",
-  "a1c2c8fb58478ef7": "Este link aponta para um repositório que o T3 Code não consegue ler.",
+  "70bc50969ad8649c": "Este link aponta para um repositório que o Ohm não consegue ler.",
   "f6dd82054d2c8b75": [
     "Depois que você parar, ",
     ["environment"],
@@ -5467,14 +5398,14 @@
   "0e50139ae52e8574": "Excluir uma tarefa agendada",
   "426e688beafeafb5": "Pedir um segredo",
   "65c6ae1b8c479bd9": "Criar threads do T3",
-  "0bf893cf81f4d690": "Iniciar uma thread do T3",
+  "c04df8172c99b5da": "Iniciar uma thread do T3",
   "991645bf3b64de7e": "Listar threads do T3",
-  "fd3ad10da61be23e": "Ler uma thread do T3",
-  "a4ec28193a956093": "Enviar para uma thread do T3",
-  "aff5dac41c1f2c66": "Aguardar uma thread do T3",
+  "86f7b3f58a82b3c3": "Ler uma thread do T3",
+  "52f02a36ee084ab8": "Enviar para uma thread do T3",
+  "683346167f0e65c5": "Aguardar uma thread do T3",
   "6c0f36e93d8e8707": "Parar um workflow",
   "ad9eee7524568002": "Atualizar esperas em segundo plano",
-  "19b48fcc52328f1a": "Interromper uma thread do T3",
+  "2f79bbfbf66df906": "Interromper uma thread do T3",
   "c2df5bdda884d8bc": "Transferir a thread para um worktree do git",
   "d27ed5407327d529": "Obter o status do worktree da thread",
   "fc504215ae399b8d": "Obter o status do navegador de pré-visualização",
@@ -5521,7 +5452,7 @@
   "b8f026420851a65e": "Pesquisar o conteúdo das threads",
   "5f92fd5ae0997594": "Ler transferências de threads",
   "51dba0dc3fafe4af": "Organizar uma thread",
-  "aabc7679b1936396": "Atualizar os metadados da thread do T3",
+  "0823180fc1af305f": "Atualizar os metadados da thread do T3",
   "bfe15d7f26aa7012": "Listar os branches do workspace",
   "509b376752a0aaac": "Listar as abas de pré-visualização",
   "289a225a6b746ff3": "Fechar uma aba de pré-visualização",
@@ -6256,8 +6187,6 @@
   "abd95723403df0ca": ["Nova thread em ", ["project"]],
   "7ad1ff3a368cfe88": "Nova thread em...",
   "571ffaa4bc0b1432": "Nova thread sem projeto",
-  "9a9813c9ac981d18": "Fazer a triagem de um problema",
-  "2d775b104cbc5027": "Um agente investiga um problema do Ohm e ajuda a abrir uma issue",
   "cfbdf75fdb0c8102": "Frontend personalizado",
   "3fe91fa543770231": "Configurar…",
   "a348c948219c6dbf": "Restaurar o frontend incluído",
@@ -7337,45 +7266,23 @@
   "ec8df24926ead85a": ["Falha ao atualizar ", ["serverLabel"]],
   "29a18fcd5f9d57b0": [["serverLabel"], " atualizado"],
   "4b827101f8a6eebf": ["App para desktop reaberto na versão ", ["version"], "."],
-  "a3bb3a0a88263cca": ["Reconectado em t3@", ["version"], "."],
-  "90d7f42565532a9d": "A API da área de transferência não está disponível ao copiar o comando de atualização.",
-  "a44c52a5872e5f6a": "Falha ao copiar o comando de atualização para a área de transferência.",
-  "d301890d58e8e79d": "A API da área de transferência não está disponível ao copiar o comando de reinicialização.",
-  "2bf4d5fc40e2f0fa": "Falha ao copiar o comando de reinicialização para a área de transferência.",
+  "85e6d9cf7b400a9f": ["Reconectado em Ohm ", ["version"], "."],
   "d6aae058d36a91a2": [
     "Atualizar os apps para desktop do Ohm em ",
     ["servers"],
     "? Eles serão fechados e reabertos nessas máquinas."
   ],
   "4b615738deb70c94": "Atualizar tudo",
-  "fcd997c4fbc229c5": "Comando de atualização copiado",
-  "8b21f11b7c0996f8": "Comando de reinício copiado",
-  "9aebed060b7e8b35": [
-    "Execute `",
-    ["command"],
-    "` em ",
-    ["serverLabel"],
-    " e reinicie o t3 com as opções de sempre."
-  ],
-  "966bdcf0e0beaf09": [
-    "Pare o t3 em ",
-    ["serverLabel"],
-    " e reinicie com `",
-    ["command"],
-    "` usando o mesmo subcomando e as mesmas opções. Isso não atualiza um comando t3 instalado."
-  ],
-  "bb3c0629dd10fa7b": "Não foi possível copiar o comando de atualização",
   "5c51838e3c04c1d0": [
     "Atualizar o app para desktop do Ohm que executa ",
     ["serverLabel"],
     "? Ele será fechado e reaberto nessa máquina."
   ],
-  "791034d8f578b489": "Copiar comando de atualização",
-  "e57d9acafee56822": "Copiar comando de reinício",
   "bbcecf4812943489": "Atualizar",
   "0f653542ff9c0cae": [["action"], " para ", ["serverLabel"]],
   "f8725d62bc72896d": "Troque de canal em Sobre → Canal de atualização",
   "048a22fa4de22f96": "Atualize o app para desktop nessa máquina para atualizar este servidor.",
+  "5b14f16ac1596b12": "Update Ohm on that machine to update this server.",
   "8df5e79b235d946a": ["Gerando novamente… (", ["count"], ")"],
   "d5c00487eb087c4c": ["Gerar títulos novamente (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Desafixar (", ["count"], ")"],
@@ -8431,17 +8338,6 @@
   "80d6f348b2263cd0": "Configuração salva em alguns ambientes",
   "e75521c17d51ef09": ["Salvo em ", ["environments"], "."],
   "5ddd22b70b76ed3e": "Abrir no painel lateral",
-  "8d739f39efade9eb": ["Não foi possível copiar. Digite ", ["command"], "."],
-  "5d3ec9d6b326fe06": "Não foi possível iniciar a triagem",
-  "39c2d2c7b54388eb": [
-    ["description"],
-    " Execute ",
-    ["command"],
-    " em um terminal naquela máquina."
-  ],
-  "6b24c3736d3d8db3": "O Ohm não conseguiu abrir uma nova thread.",
-  "6e01e12de3f3f856": "Esta máquina não pode iniciar threads sem projeto.",
-  "2154e532c4f5d9e7": "Iniciando a triagem…",
   "d8110806b37e275e": "Não foi possível criar a thread",
   "47ceb9578c6420dc": "Falha ao atualizar a conclusão automática",
   "73a5d7d37a9886ae": "Ações de thread indisponíveis",
@@ -9441,12 +9337,6 @@
   "2b36dc7c5be8ad4e": "Próxima mídia",
   "49e543f73bb88d18": "Reconecte-se a este ambiente e abra a mídia novamente.",
   "d6b607cda6d4b09c": "O ambiente retornou uma URL de mídia inválida.",
-  "4e0710d19dfc2e7e": "Enviar este relatório para a equipe do T3?",
-  "87d0ae0723ba75d1": "Isto é tudo o que sai da sua máquina. Nada é enviado até você clicar em Enviar.",
-  "bf19826f81484328": "Incluir a conversa",
-  "ddb7e6f8ce99e657": "Somente quem pode executar agentes nesta máquina pode enviar ou recusar o relatório.",
-  "03c1eb603c112f47": "Não enviar",
-  "653405e4ed498d9f": "Enviar",
   "f983c86e40757526": ["Linha ", ["lineStart"]],
   "a2d36524ccd2b5fb": ["Linhas ", ["lineStart"], "–", ["lineEnd"]],
   "f63fb71a692af97e": "Conteúdo do arquivo",
@@ -10607,22 +10497,6 @@
   "72c2bd3bc227aba3": "Normal",
   "75cdbffdefbbae3a": "Modo Ultrafast ativado",
   "79c3a186139f8c86": "Modo Fast ativado",
-  "a772b49a38a3db40": "O que deu errado?",
-  "0181ebd338cedbba": "O agente lê os logs e o código-fonte do Ohm aqui e pergunta antes de aplicar uma correção ou publicar qualquer coisa.",
-  "b29e1856c4aab31f": "Esta máquina",
-  "275a97b4af3c6482": "Copiar comando para um terminal",
-  "e7588632064e0364": "Copiado",
-  "b5d49146d29126c6": [
-    "ou execute",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
   "46119b67f9a0235a": ["Retoma ", ["time"]],
   "d476966d0432c477": ["Renovado ", ["time"]],
   "48ccf4190b671dc7": ["Renova ", ["time"]],
@@ -12548,6 +12422,7 @@
   "2053d7c11214c657": "Continuar aqui",
   "97b8c9aeae05314a": "Obter o Ohm",
   "d2e48075c05360e5": "Lembrar minha escolha",
+  "6b24c3736d3d8db3": "O Ohm não conseguiu abrir uma nova thread.",
   "f3498c9e655a4498": [
     "O link pediu ",
     ["provider"],
@@ -12997,6 +12872,7 @@
   "23185f14edb9c8ae": "Descartar comentários de linha pendentes",
   "9864e63ca4ff358a": "Fechar o editor",
   "29fb3b6df867952f": "Comentário",
+  "e7588632064e0364": "Copiado",
   "3b15f9504d621ef8": "Não foi possível enviar a revisão",
   "0f6d03b1323bca27": "Algo deu errado. Tente novamente.",
   "30f9faf608c0b074": [
@@ -16502,6 +16378,7 @@
   "cefb1c0307768675": "Sem suporte",
   "bd07ccc79ad985fc": "Suporte limitado",
   "99bf362c59c64097": [["status"], ", ver detalhes"],
+  "791034d8f578b489": "Copiar comando de atualização",
   "2e8d6bb7d3ab294e": ["Selecionar ", ["provider"]],
   "18e3d04a9ccf0009": ["Atualizando · ", ["progress"]],
   "c8dd07c646952679": ["Redefinir a ativação do ", ["provider"], " para o padrão"],
@@ -20116,6 +19993,7 @@
   "28b61d66af6934a2": "Leitura de cache",
   "8a51da6d48b38844": "Gravação de cache",
   "0d0ebe731397aaf5": "Saída",
+  "1ba73c78066f8f9d": "Outros",
   "d1d1a52cef61e4ec": "Padrão",
   "713e62905a105d79": "Rápido",
   "b451c62a2d45932a": "Ultrarrápido",

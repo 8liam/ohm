@@ -14,10 +14,10 @@
   "ece7c59acc26a52f": "Deltas werden aufgelöst",
   "72ff7998c0bc5796": "Dateien werden ausgecheckt",
   "f999afca00c8768e": "Stockt",
-  "1c0b60942485e277": [["organization"], " verwaltet die Updates von T3 Code."],
-  "3790963245580be2": [
+  "c27512bd6710c58f": [["organization"], " verwaltet die Updates von Ohm."],
+  "6d87dcac73eb3af2": [
     ["organization"],
-    " verwaltet die Updates von T3 Code. Nur stabile Versionen können installiert werden."
+    " verwaltet die Updates von Ohm. Nur stabile Versionen können installiert werden."
   ],
   "78f24f0bffc911e5": [["organization"], " beschränkt Threads auf „Beaufsichtigt“."],
   "3d01047596ba4f86": [
@@ -64,7 +64,7 @@
   "173fdc5b4643db9d": "Auf diesem Rechner nicht installiert.",
   "844111bf06abda7b": "Benötigt Zugriff auf den Schlüsselbund, um die Cookies zu lesen.",
   "5200d1e06ba2b6af": "Kein Verschlüsselungsschlüssel in deinem Schlüsselbund. Melde dich einmal in diesem Browser an und versuche es dann erneut.",
-  "5ca851d41763ed6e": "Gib T3 Code in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
+  "83730b65803e4661": "Gib Ohm in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
   "0014fd338f658c7e": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann.",
   "a9c9b92f663fa340": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich.",
   "d8429a8868b599d8": "Auf den System-Schlüsselbund konnte nicht zugegriffen werden. Stelle sicher, dass der Schlüsselbund deines Desktops läuft und entsperrt ist, und versuche es dann erneut.",
@@ -86,75 +86,6 @@
     ")."
   ],
   "9596ea2497ab3328": "Füge unter Einstellungen → Versionskontrolle & Issues ein Bitbucket-Token hinzu.",
-  "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
-  "ba8d5d38bac36bdf": "Gesendet",
-  "d9fb5f81e4193e31": "Nicht gesendet",
-  "f41c35d5ff8f3efe": "Ohne Senden geschlossen",
-  "d71f604a01deec35": "Fehler",
-  "000365af57580164": "Unverständlich",
-  "a76918a50ac00025": "Fehlende Funktion",
-  "394b8854a9fa8262": "Falsche Dokumentation",
-  "1ba73c78066f8f9d": "Sonstiges",
-  "9dcc6e2b130570c0": "Art",
-  "54fd6e1ac343fa04": "Betreff",
-  "4f7ce0311aa2eebb": "Erwartet",
-  "1e2bc318e2c6a87e": "Tatsächlich passiert",
-  "5c8950f0d328c8dd": "Stattdessen getan",
-  "e8dda92caec01b81": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["speaker"], " · ", ["count"], " Zeichen"],
-        "other": [["speaker"], " · ", ["count"], " Zeichen"]
-      }
-    ]
-  ],
-  "aafff7419638bdb2": "Du",
-  "a0ad371da6de2f3a": "Agent",
-  "0138afc38349e6f1": ["Runde ", ["turn"], " · ", ["what"]],
-  "002e57c78faf6dad": [
-    "Übersicht über ",
-    [
-      "turns",
-      "plural",
-      {
-        "one": [["turns"], " letzte Runde"],
-        "other": [["turns"], " letzte Runden"]
-      }
-    ],
-    ", ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "=0": "ohne Nachrichtentext",
-        "one": "mit dem Nachrichtentext der letzten Runde",
-        "other": ["mit den Nachrichtentexten der letzten ", ["textTurns"], " Runden"]
-      }
-    ],
-    [
-      "truncated",
-      "select",
-      {
-        "other": "",
-        "yes": ", passend gekürzt"
-      }
-    ]
-  ],
-  "3f8711cdeceda043": [
-    "Fügt den Text deiner Nachrichten und der Antworten des Agenten aus ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "one": "der letzten Runde",
-        "other": ["den letzten ", ["textTurns"], " Runden"]
-      }
-    ],
-    " hinzu."
-  ],
-  "064af21492c230de": "Deine Antwort konnte nicht gesendet werden. Versuche es erneut.",
   "d07e2b7e8fb4477a": "Die Datei konnte nicht geladen werden. Verbinde dich erneut und versuch es noch einmal.",
   "efae3b7c2acd13c8": "Vorschau abgebrochen.",
   "3e707505cd7d6d4c": "Streamende Dateivorschauen sind in dieser Laufzeitumgebung nicht verfügbar.",
@@ -2529,36 +2460,32 @@
     ["host"],
     " zu verbinden."
   ],
-  "c74f5d4944999841": [
-    "Dieser Client benötigt einen neueren Server. Aktualisiere T3 Code auf ",
+  "2bf6168cae0c0333": [
+    "Dieser Client benötigt einen neueren Server. Aktualisiere Ohm auf ",
     ["host"],
     ", um dich zu verbinden."
   ],
   "061db4286660c980": "Dieses Gerät ist offline",
   "7ada273df5553bca": "Dieses Gerät lädt noch seine T3-Connect-Anmeldung",
   "bc1e9f13486ec3a5": [["host"], " wartet darauf, dass jemand dieses Gerät genehmigt"],
-  "48914c27b7c236c1": [["host"], " verwendet eine ältere T3-Code-Version"],
+  "31451948a78221d0": [["host"], " verwendet eine ältere T3-Code-Version"],
   "1264a8595d7f54c0": "Die Uhr dieses Geräts geht falsch",
   "4b3c32488aeb6888": ["Die Sitzung dieses Geräts auf ", ["host"], " ist abgelaufen"],
   "4f999b756625e3c9": ["Der Zugriff dieses Geräts auf ", ["host"], " wurde widerrufen"],
-  "2c0262f6931c8c4d": ["T3 Code auf ", ["host"], " hat die Anmeldung dieses Geräts nicht erhalten"],
+  "061b3078a363c985": ["Ohm auf ", ["host"], " hat die Anmeldung dieses Geräts nicht erhalten"],
   "96b19540d3b0d48b": "T3 Connect hat den Anmeldenachweis dieses Geräts abgelehnt",
-  "133b5b6c6db541b9": [
-    "T3 Code auf ",
-    ["host"],
-    " hat den Anmeldenachweis dieses Geräts abgelehnt"
-  ],
+  "5a1d1636e206c8e2": ["Ohm auf ", ["host"], " hat den Anmeldenachweis dieses Geräts abgelehnt"],
   "7f1fbbeca06af652": [["host"], " ist nicht mit deinem T3-Connect-Konto verknüpft"],
   "a74cb03733de05dd": "T3 Connect hat einen Fehler zurückgegeben",
   "9cb566bb725d2984": ["Der Tunnel von ", ["host"], " wird noch eingerichtet"],
   "57dea97fc7fb406f": ["T3 Connect ist für ", ["host"], " nicht aktiviert"],
   "ec84381209552a7a": ["Der Tunnel von ", ["host"], " ist offline"],
-  "ff7dd3aab2eb7853": [
-    "Der Tunnel funktioniert, aber T3 Code auf ",
+  "1c3142fc80a2b268": [
+    "Der Tunnel funktioniert, aber Ohm auf ",
     ["host"],
     " hat nicht geantwortet"
   ],
-  "d5e292bd317ce0f5": ["T3 Code auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
+  "e9e55ffe322b2f02": ["Ohm auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
   "1eaee247ae41504e": ["Die Tunneladresse von ", ["host"], " konnte nicht aufgelöst werden"],
   "e10f24b8aaffb6cc": ["Sichere Verbindung zum Tunnel von ", ["host"], " fehlgeschlagen"],
   "89afd6fd3f7e1da0": ["Der Tunnel von ", ["host"], " hat die Verbindung abgelehnt"],
@@ -2569,16 +2496,16 @@
   "8f820ec6dbabefd2": ["Dieses Gerät kann den Tunnel von ", ["host"], " nicht erreichen"],
   "5ec39810fe974f5c": ["T3 Connect konnte den Tunnel von ", ["host"], " nicht erreichen"],
   "99764ff16fb386f2": ["Dieses Gerät hat keine Berechtigung für den Zugriff auf ", ["host"]],
-  "51ae508ed80acee6": ["T3 Code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
-  "0bdc021cb93821d7": ["T3 Code auf ", ["host"], " hat nicht geantwortet"],
-  "bb54c41bcdcd711b": [
+  "230a498fd1490e4a": ["Ohm auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
+  "a7e7c3d24f1be504": ["Ohm auf ", ["host"], " hat nicht geantwortet"],
+  "74c252399d1cc2c8": [
     "Prüfe auf ",
     ["host"],
-    " Einstellungen > Freigabe & Zugriff oder führe `t3 connect status` aus."
+    " Einstellungen > Freigabe & Zugriff oder führe `ohm connect status` aus."
   ],
-  "b3fb340aca1c3cf1": "Verbinde dieses Gerät mit dem Internet. T3 Code verbindet sich von selbst neu.",
-  "6c121f1343c70355": "Warte einen Moment. T3 Code versucht es von selbst erneut.",
-  "50aa3d832d08ed63": "Wenn es weiter wartet, lade T3 Code auf diesem Gerät neu oder starte es neu.",
+  "1837f681659cebb6": "Verbinde dieses Gerät mit dem Internet. Ohm verbindet sich von selbst neu.",
+  "bd7f45f7b1994ba3": "Warte einen Moment. Ohm versucht es von selbst erneut.",
+  "ee9578e10c795198": "Wenn es weiter wartet, lade Ohm auf diesem Gerät neu oder starte es neu.",
   "d8acbd125d2486c5": [
     "Öffne auf einem Gerät, das bereits mit ",
     ["host"],
@@ -2591,14 +2518,14 @@
     ["host"],
     " verbunden ist, Einstellungen > Freigabe & Zugriff und genehmige dieses Gerät."
   ],
-  "f3e316ff9ac84c8f": [
-    "Oder führe `t3 auth connect-device approve ",
+  "3789b5ef4c32236f": [
+    "Oder führe `ohm auth connect-device approve ",
     ["code"],
     "` auf ",
     ["host"],
     " aus."
   ],
-  "2cdb53a074eaf3e2": ["Aktualisiere T3 Code auf ", ["host"], "."],
+  "cc3d13664599520d": ["Aktualisiere Ohm auf ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktiviere automatisches Datum und Uhrzeit auf diesem Gerät und auf ",
     ["host"],
@@ -2649,18 +2576,18 @@
     ["host"],
     " Einstellungen > Freigabe & Zugriff und aktiviere T3 Connect."
   ],
-  "5aa542d96a0586e4": "Warte eine Minute. T3 Code versucht es von selbst erneut.",
-  "da20a85d67fc4a71": "Warte ein paar Minuten. T3 Code versucht es von selbst erneut.",
+  "308e09fbe4821902": "Warte eine Minute. Ohm versucht es von selbst erneut.",
+  "eea459b5398417a1": "Warte ein paar Minuten. Ohm versucht es von selbst erneut.",
   "e3f82d69d5f4af68": "Wenn es weiter fehlschlägt, kopiere die Diagnosedaten und melde den Fehler.",
-  "22c061bbf746d551": ["Stelle sicher, dass ", ["host"], " wach ist und T3 Code darauf läuft."],
+  "2b420a31a70acf85": ["Stelle sicher, dass ", ["host"], " wach ist und Ohm darauf läuft."],
   "39eb7a38b5f05efa": [
     "Ein VPN oder Tailscale-Exit-Node auf ",
     ["host"],
     " kann den Tunnel blockieren (Port 7844). Deaktiviere ihn oder lass den Tunnel zu."
   ],
-  "3819e28f9f4791d8": ["Öffne T3 Code auf ", ["host"], " oder starte es neu."],
+  "f14f945f10b8a953": ["Öffne Ohm auf ", ["host"], " oder starte es neu."],
   "9bf7e48e6694d2cf": ["Stelle sicher, dass ", ["host"], " wach und online ist."],
-  "66be29976146fa46": "Starte T3 Code auf diesem Gerät neu.",
+  "a58925ea9ab0476f": "Starte Ohm auf diesem Gerät neu.",
   "a06bdd94d9a766d7": [
     "Wenn es weiter fehlschlägt, entferne ",
     ["host"],
@@ -2683,8 +2610,8 @@
     ["host"],
     ", der die benötigten Berechtigungen enthält."
   ],
-  "a424fe10a4cfed9d": [
-    "T3 Code auf ",
+  "02af3cedd7950191": [
+    "Ohm auf ",
     ["host"],
     " hat die Anmeldung dieses Geräts nicht akzeptiert. Versuche es erneut oder melde dich bei T3 Connect ab und wieder an."
   ],
@@ -2695,11 +2622,11 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Stelle sicher, dass T3 Code auf ", ["host"], " läuft."],
+  "751031be33f6c966": ["Stelle sicher, dass Ohm auf ", ["host"], " läuft."],
   "908211dc25baaa25": "Versuche es erneut. Wenn es weiter fehlschlägt, kopiere die Diagnosedaten.",
   "d794ec1b0592d85a": "Dieses Gerät",
   "febd60fc49e52e52": ["Tunnel von ", ["host"]],
-  "77cf0dd437e97fc8": ["T3 Code auf ", ["host"]],
+  "80d09279ef48ead5": ["Ohm auf ", ["host"]],
   "19525502f7f9d83d": "Ursache",
   "142615b813f083e3": "HTTP-Status",
   "5097e97ca9105f0b": "Versuche",
@@ -2713,8 +2640,8 @@
   "1a0b465bc6ae14a6": [["host"], " hat auf keiner gespeicherten Route geantwortet."],
   "f5ab5f07f6647836": ["Verbindungsprofil ", ["connectionId"], " ist nicht verfügbar."],
   "1b71a62f4551088c": ["Zugangsdaten der Verbindung ", ["connectionId"], " sind nicht verfügbar."],
-  "14c3786a3f156c23": [
-    "Unter dieser Adresse läuft jetzt eine andere T3 Code-Installation (",
+  "50cbc8ce81605cad": [
+    "Unter dieser Adresse läuft jetzt eine andere Ohm-Installation (",
     ["actual"],
     ", nicht ",
     ["expected"],
@@ -2744,7 +2671,7 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code auf ", ["host"], " war zu beschäftigt, um zu antworten."],
+  "3588142e56461252": ["Ohm auf ", ["host"], " war zu beschäftigt, um zu antworten."],
   "8abbb805af80b2a5": "Die Kopplungsdaten sind ungültig.",
   "f0d1a3ad1f6a872f": [
     "Diese Adresse führt zu ",
@@ -2754,7 +2681,7 @@
   "a00650204a67f954": "Nur eine Adresse, die T3 Connect gefunden hat, kann direkt gekoppelt werden.",
   "3706b4712aa54731": "Verbinde dich mit dieser Umgebung, bevor du direkt koppelst.",
   "4d46008614db6682": "Verbinde dich über T3 Connect mit dieser Umgebung, bevor du direkt koppelst.",
-  "19ec7f443ee94399": "Aktualisiere T3 Code in dieser Umgebung, um direkt zu koppeln.",
+  "fbf81cd4422662bc": "Aktualisiere Ohm in dieser Umgebung, um direkt zu koppeln.",
   "2f27f3ecb9bf8c15": ["Die Umgebung konnte keinen Kopplungscode ausstellen: ", ["cause"]],
   "fdf05ae83a79abfe": "Diese Umgebung ist nicht mehr gespeichert.",
   "515cd49a93147b17": "Dieses Gerät konnte die Kopplungsanfrage nicht signieren.",
@@ -2762,12 +2689,12 @@
   "9e0bfb0117e752dd": "Die URL der Umgebung ist ungültig.",
   "78b74c9039fcde9a": "Nur gespeicherte Bearer-Umgebungen können bearbeitet werden.",
   "3aebd53b885b54da": "Die gespeicherten Bearer-Zugangsdaten sind nicht verfügbar.",
-  "b621c5f18bf15dbe": [
-    "Aktualisiere T3 Code auf ",
+  "b0d1fd76cf51eec9": [
+    "Aktualisiere Ohm auf ",
     ["host"],
     " manuell; es kann sich nicht selbst aktualisieren."
   ],
-  "eb5348123c451d7e": [
+  "ea960a1378e0bc4c": [
     ["host"],
     " ist nicht mit einer kompatiblen T3-Code-Version zurückgekommen."
   ],
@@ -3149,34 +3076,34 @@
   "94e485621988ab44": ["Pfad: ", ["path"]],
   "ff56417bdb195448": ["Umgebung: ", ["environment"]],
   "d4c2ae84e841347e": ["Dadurch werden ", ["count"], " gruppierte Projekteinträge entfernt."],
-  "883dcb0264d65bf1": "Diese Threads und alle archivierten Threads werden aus T3 Code gelöscht. Anbietersitzungen bleiben erhalten.",
-  "f8991a490732b907": "Alle archivierten Threads werden aus T3 Code gelöscht. Anbietersitzungen bleiben erhalten.",
+  "48567fc6b50e8d23": "Diese Threads und alle archivierten Threads werden aus Ohm gelöscht. Anbietersitzungen bleiben erhalten.",
+  "f48c690eec320da8": "Alle archivierten Threads werden aus Ohm gelöscht. Anbietersitzungen bleiben erhalten.",
   "bebcd316dae945d9": "Dadurch werden nur die Projekteinträge entfernt, nicht die Dateien auf der Festplatte.",
   "35dbd4fa0d95b57e": "Andere Einträge in diesem gruppierten Projekt sind nicht betroffen.",
   "0e54bead1984a4c7": "Diese Aktion kann nicht rückgängig gemacht werden.",
   "dfed99393c514126": "Diese Umgebungssitzung ist abgelaufen. Lade die Seite neu oder kopple dieses Gerät erneut.",
   "e86e515f1ecc08b7": "Diese Umgebungssitzung wurde widerrufen. Kopple dieses Gerät erneut, um den Zugriff wiederherzustellen.",
-  "fc2ffe5f298d89fa": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende T3 Code und öffne es erneut.",
+  "222285225a0d519a": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende Ohm und öffne es erneut.",
   "f35ed412353e4761": "Die Umgebung hat nicht auf die PR-Anfrage geantwortet.",
   "fbd8f6c6e68baa18": "Die Umgebung wurde entfernt.",
   "d08ccb18ce9f350f": "Die HTTP-Verbindung der Umgebung ist nicht bereit.",
   "bc5b3e98befaf0e5": ["Umgebung ", ["environmentId"], " ist offline."],
   "a73d2c3ed489108b": ["Umgebung ", ["environmentId"], " ist blockiert."],
   "c1600e511e771dce": ["Umgebung ", ["environmentId"], " ist nicht verbunden."],
-  "90164b8a5bf68c9f": [
-    "Es konnte nicht bestätigt werden, dass der Server mit t3@",
+  "f62d088072b501cb": [
+    "Es konnte nicht bestätigt werden, dass der Server mit Ohm ",
     ["version"],
     " weiterläuft. Verbinde dich erneut, um das Ergebnis des Updates zu prüfen."
   ],
-  "0c081aa150cccda2": [
-    "Das Update auf t3@",
+  "285a6a7e122fa50f": [
+    "Das Update auf Ohm ",
     ["version"],
     " wurde beendet, bevor der Server den Neustart angenommen hat."
   ],
   "a21dc78925a16ea3": "Die Desktop-App wurde fortgesetzt, ohne das vorbereitete Update zu installieren.",
-  "a39fc2719a7760d6": ["Das Update auf t3@", ["version"], " wurde übernommen."],
-  "94a4108f41bb9fa7": ["Das Update auf t3@", ["version"], " wurde zurückgerollt."],
-  "b0e78051d0f50f7d": ["Das Update auf t3@", ["version"], " ist fehlgeschlagen."],
+  "5a8c6a453e3e6fe1": ["Das Update auf Ohm ", ["version"], " wurde übernommen."],
+  "c9780dcd5b4157d2": ["Das Update auf Ohm ", ["version"], " wurde zurückgerollt."],
+  "6bd239481f73c41b": ["Das Update auf Ohm ", ["version"], " ist fehlgeschlagen."],
   "271334d88b8554f9": "Server-Update fehlgeschlagen.",
   "65a0c52354e19a48": [
     "Dieser ",
@@ -3401,7 +3328,7 @@
   "86fd5e56fce46f08": "Konfigurierter Hook",
   "983f531acc51c3c2": "Warum werde ich das gefragt?",
   "2f74dfe54d8347e3": "Vollzugriff überspringt Genehmigungen, aber eine Nachfrageregel in den Einstellungen des Agenten trifft auf diese Aktion zu, daher fragt er trotzdem. Entferne diese Regel oder schränke sie ein, um diese Nachfragen zu beenden.",
-  "ec72bcb7a2beb08b": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. T3 Code kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
+  "c233611baeabd6cf": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. Ohm kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4196,7 +4123,7 @@
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "c13fdbbc89a25274": [
     [
       "status",
       "select",
@@ -4224,7 +4151,7 @@
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "c8f42bb123800feb": [
     [
       "status",
       "select",
@@ -4238,7 +4165,7 @@
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "31ef8ac55c79ace0": [
     [
       "status",
       "select",
@@ -4252,7 +4179,7 @@
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "111b7c9ed3225b6d": [
     [
       "status",
       "select",
@@ -4294,7 +4221,7 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "afd7b9a4ab8d44c8": [
     [
       "status",
       "select",
@@ -4952,7 +4879,7 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ef8745a00dd52cd6": [
     [
       "status",
       "select",
@@ -5456,15 +5383,15 @@
   "b6696b946a92478c": [["name"], " (Setup, beim Erledigen)"],
   "28876a1af0f91aaf": [["name"], " (Setup)"],
   "88cabe9d3d76aa3c": [["name"], " (beim Erledigen)"],
-  "1d532ae8b2574e59": [
+  "bdff49d6cd3aa8f6": [
     "Dieser Prompt ist länger als ",
     ["maxLength"],
-    " Zeichen, daher hat T3 Code ihn nicht geöffnet."
+    " Zeichen, daher hat Ohm ihn nicht geöffnet."
   ],
-  "6c259b0d84925fb1": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. T3 Code hat ihn nicht geöffnet.",
-  "5ce2e1997e265e92": "Dieser Link verweist auf einen Pull Request, den T3 Code nicht lesen kann.",
+  "b032069cfd791e7f": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. Ohm hat ihn nicht geöffnet.",
+  "95fc869f1d11ac82": "Dieser Link verweist auf einen Pull Request, den Ohm nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
-  "a1c2c8fb58478ef7": "Dieser Link verweist auf ein Repository, das T3 Code nicht lesen kann.",
+  "70bc50969ad8649c": "Dieser Link verweist auf ein Repository, das Ohm nicht lesen kann.",
   "f6dd82054d2c8b75": [
     "Wenn du stoppst, sendet ",
     ["environment"],
@@ -5514,14 +5441,14 @@
   "0e50139ae52e8574": "Geplante Aufgabe löschen",
   "426e688beafeafb5": "Nach einem Geheimnis fragen",
   "65c6ae1b8c479bd9": "T3-Threads erstellen",
-  "0bf893cf81f4d690": "T3-Thread starten",
+  "c04df8172c99b5da": "T3-Thread starten",
   "991645bf3b64de7e": "T3-Threads auflisten",
-  "fd3ad10da61be23e": "T3-Thread lesen",
-  "a4ec28193a956093": "An einen T3-Thread senden",
-  "aff5dac41c1f2c66": "Auf einen T3-Thread warten",
+  "86f7b3f58a82b3c3": "T3-Thread lesen",
+  "52f02a36ee084ab8": "An einen T3-Thread senden",
+  "683346167f0e65c5": "Auf einen T3-Thread warten",
   "6c0f36e93d8e8707": "Workflow stoppen",
   "ad9eee7524568002": "Hintergrund-Wartevorgänge aktualisieren",
-  "19b48fcc52328f1a": "T3-Thread unterbrechen",
+  "2f79bbfbf66df906": "T3-Thread unterbrechen",
   "c2df5bdda884d8bc": "Thread an einen Git-Worktree übergeben",
   "d27ed5407327d529": "Worktree-Status des Threads abrufen",
   "fc504215ae399b8d": "Status des Vorschaubrowsers abrufen",
@@ -5568,7 +5495,7 @@
   "b8f026420851a65e": "Thread-Inhalte durchsuchen",
   "5f92fd5ae0997594": "Thread-Übertragungen lesen",
   "51dba0dc3fafe4af": "Thread organisieren",
-  "aabc7679b1936396": "Metadaten des T3-Threads aktualisieren",
+  "0823180fc1af305f": "Metadaten des T3-Threads aktualisieren",
   "bfe15d7f26aa7012": "Branches des Arbeitsbereichs auflisten",
   "509b376752a0aaac": "Vorschau-Tabs auflisten",
   "289a225a6b746ff3": "Vorschau-Tab schließen",
@@ -6309,8 +6236,6 @@
   "abd95723403df0ca": ["Neuer Thread in ", ["project"]],
   "7ad1ff3a368cfe88": "Neuer Thread in...",
   "571ffaa4bc0b1432": "Neuer Thread ohne Projekt",
-  "9a9813c9ac981d18": "Ein Issue einordnen",
-  "2d775b104cbc5027": "Ein Agent untersucht ein Problem mit Ohm und hilft beim Erstellen eines Issues",
   "cfbdf75fdb0c8102": "Eigenes Frontend",
   "3fe91fa543770231": "Konfigurieren…",
   "a348c948219c6dbf": "Mitgeliefertes Frontend wiederherstellen",
@@ -7379,45 +7304,23 @@
   "ec8df24926ead85a": ["Update von ", ["serverLabel"], " fehlgeschlagen"],
   "29a18fcd5f9d57b0": [["serverLabel"], " aktualisiert"],
   "4b827101f8a6eebf": ["Desktop-App mit ", ["version"], " neu gestartet."],
-  "a3bb3a0a88263cca": ["Mit t3@", ["version"], " neu verbunden."],
-  "90d7f42565532a9d": "Die Zwischenablage-API ist beim Kopieren des Update-Befehls nicht verfügbar.",
-  "a44c52a5872e5f6a": "Der Update-Befehl konnte nicht in die Zwischenablage kopiert werden.",
-  "d301890d58e8e79d": "Die Zwischenablage-API ist beim Kopieren des Neustart-Befehls nicht verfügbar.",
-  "2bf4d5fc40e2f0fa": "Der Neustart-Befehl konnte nicht in die Zwischenablage kopiert werden.",
+  "85e6d9cf7b400a9f": ["Mit Ohm ", ["version"], " neu verbunden."],
   "d6aae058d36a91a2": [
     "Die Ohm-Desktop-Apps auf ",
     ["servers"],
     " aktualisieren? Sie werden auf diesen Rechnern geschlossen und neu gestartet."
   ],
   "4b615738deb70c94": "Alle aktualisieren",
-  "fcd997c4fbc229c5": "Update-Befehl kopiert",
-  "8b21f11b7c0996f8": "Neustart-Befehl kopiert",
-  "9aebed060b7e8b35": [
-    "Führe `",
-    ["command"],
-    "` auf ",
-    ["serverLabel"],
-    " aus und starte t3 dann mit deinen üblichen Optionen neu."
-  ],
-  "966bdcf0e0beaf09": [
-    "Stoppe t3 auf ",
-    ["serverLabel"],
-    " und starte es dann mit `",
-    ["command"],
-    "` und demselben Unterbefehl und denselben Optionen neu. Ein installierter t3-Befehl wird dadurch nicht aktualisiert."
-  ],
-  "bb3c0629dd10fa7b": "Update-Befehl konnte nicht kopiert werden",
   "5c51838e3c04c1d0": [
     "Die Ohm-Desktop-App aktualisieren, auf der ",
     ["serverLabel"],
     " läuft? Sie wird auf diesem Rechner geschlossen und neu gestartet."
   ],
-  "791034d8f578b489": "Update-Befehl kopieren",
-  "e57d9acafee56822": "Neustart-Befehl kopieren",
   "bbcecf4812943489": "Aktualisieren",
   "0f653542ff9c0cae": [["action"], " für ", ["serverLabel"]],
   "f8725d62bc72896d": "Wechsle den Kanal unter Info → Update-Kanal",
   "048a22fa4de22f96": "Aktualisiere die Desktop-App auf diesem Rechner, um diesen Server zu aktualisieren.",
+  "5b14f16ac1596b12": "Update Ohm on that machine to update this server.",
   "8df5e79b235d946a": ["Wird neu erzeugt… (", ["count"], ")"],
   "d5c00487eb087c4c": ["Titel neu erzeugen (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Loslösen (", ["count"], ")"],
@@ -8450,17 +8353,6 @@
   "80d6f348b2263cd0": "Einstellung in einigen Umgebungen gespeichert",
   "e75521c17d51ef09": ["Gespeichert auf ", ["environments"], "."],
   "5ddd22b70b76ed3e": "In Seitenleiste öffnen",
-  "8d739f39efade9eb": ["Kopieren fehlgeschlagen. Gib stattdessen ", ["command"], " ein."],
-  "5d3ec9d6b326fe06": "Einordnung konnte nicht gestartet werden",
-  "39c2d2c7b54388eb": [
-    ["description"],
-    " Führe stattdessen ",
-    ["command"],
-    " in einem Terminal auf diesem Rechner aus."
-  ],
-  "6b24c3736d3d8db3": "Ohm konnte keinen neuen Thread öffnen.",
-  "6e01e12de3f3f856": "Dieser Rechner kann keine Threads ohne Projekt starten.",
-  "2154e532c4f5d9e7": "Einordnung wird gestartet…",
   "d8110806b37e275e": "Thread konnte nicht erstellt werden",
   "47ceb9578c6420dc": "Automatisches Erledigen konnte nicht aktualisiert werden",
   "73a5d7d37a9886ae": "Thread-Aktionen nicht verfügbar",
@@ -9458,12 +9350,6 @@
   "2b36dc7c5be8ad4e": "Nächstes Medium",
   "49e543f73bb88d18": "Verbinde dich erneut mit dieser Umgebung und öffne das Medium noch einmal.",
   "d6b607cda6d4b09c": "Die Umgebung hat eine ungültige Medien-URL zurückgegeben.",
-  "4e0710d19dfc2e7e": "Diesen Bericht an das T3-Team senden?",
-  "87d0ae0723ba75d1": "Das ist alles, was deinen Rechner verlässt. Erst wenn du auf Senden klickst, wird etwas gesendet.",
-  "bf19826f81484328": "Unterhaltung mitsenden",
-  "ddb7e6f8ce99e657": "Nur wer auf diesem Rechner Agenten ausführen kann, kann den Bericht senden oder ablehnen.",
-  "03c1eb603c112f47": "Nicht senden",
-  "653405e4ed498d9f": "Senden",
   "f983c86e40757526": ["Zeile ", ["lineStart"]],
   "a2d36524ccd2b5fb": ["Zeilen ", ["lineStart"], "–", ["lineEnd"]],
   "f63fb71a692af97e": "Dateiinhalt",
@@ -10664,22 +10550,6 @@
   "72c2bd3bc227aba3": "Normal",
   "75cdbffdefbbae3a": "Ultrafast-Modus an",
   "79c3a186139f8c86": "Fast-Modus an",
-  "a772b49a38a3db40": "Was ist schiefgelaufen?",
-  "0181ebd338cedbba": "Der Agent liest hier die Logs und den Quellcode von Ohm und fragt nach, bevor er eine Korrektur anwendet oder etwas veröffentlicht.",
-  "b29e1856c4aab31f": "Dieser Rechner",
-  "275a97b4af3c6482": "Befehl für ein Terminal kopieren",
-  "e7588632064e0364": "Kopiert",
-  "b5d49146d29126c6": [
-    "oder führe aus:",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
   "46119b67f9a0235a": ["Wird ", ["time"], " fortgesetzt"],
   "d476966d0432c477": ["Wurde ", ["time"], " zurückgesetzt"],
   "48ccf4190b671dc7": ["Wird ", ["time"], " zurückgesetzt"],
@@ -12618,6 +12488,7 @@
   "2053d7c11214c657": "Hier fortfahren",
   "97b8c9aeae05314a": "Ohm holen",
   "d2e48075c05360e5": "Meine Auswahl merken",
+  "6b24c3736d3d8db3": "Ohm konnte keinen neuen Thread öffnen.",
   "f3498c9e655a4498": [
     "Der Link verlangte ",
     ["provider"],
@@ -13049,6 +12920,7 @@
   "23185f14edb9c8ae": "Ausstehende Zeilenkommentare verwerfen",
   "9864e63ca4ff358a": "Eingabefeld schließen",
   "29fb3b6df867952f": "Kommentar",
+  "e7588632064e0364": "Kopiert",
   "3b15f9504d621ef8": "Das Review konnte nicht abgeschickt werden",
   "0f6d03b1323bca27": "Etwas ist schiefgelaufen. Versuche es erneut.",
   "30f9faf608c0b074": [
@@ -16522,6 +16394,7 @@
   "cefb1c0307768675": "Nicht unterstützt",
   "bd07ccc79ad985fc": "Eingeschränkt unterstützt",
   "99bf362c59c64097": [["status"], ", Details anzeigen"],
+  "791034d8f578b489": "Update-Befehl kopieren",
   "2e8d6bb7d3ab294e": [["provider"], " auswählen"],
   "18e3d04a9ccf0009": ["Wird aktualisiert · ", ["progress"]],
   "c8dd07c646952679": ["Aktivierung von ", ["provider"], " auf Standard zurücksetzen"],
@@ -20139,6 +20012,7 @@
   "28b61d66af6934a2": "Cache-Lesen",
   "8a51da6d48b38844": "Cache-Schreiben",
   "0d0ebe731397aaf5": "Ausgabe",
+  "1ba73c78066f8f9d": "Sonstiges",
   "d1d1a52cef61e4ec": "Standard",
   "713e62905a105d79": "Schnell",
   "b451c62a2d45932a": "Ultraschnell",

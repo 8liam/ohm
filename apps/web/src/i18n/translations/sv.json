@@ -14,10 +14,10 @@
   "ece7c59acc26a52f": "Löser deltan",
   "72ff7998c0bc5796": "Checkar ut filer",
   "f999afca00c8768e": "Har stannat",
-  "1c0b60942485e277": [["organization"], " hanterar uppdateringar av T3 Code."],
-  "3790963245580be2": [
+  "c27512bd6710c58f": [["organization"], " hanterar uppdateringar av Ohm."],
+  "6d87dcac73eb3af2": [
     ["organization"],
-    " hanterar uppdateringar av T3 Code. Bara stabila versioner kan installeras."
+    " hanterar uppdateringar av Ohm. Bara stabila versioner kan installeras."
   ],
   "78f24f0bffc911e5": [["organization"], " begränsar trådar till Övervakat."],
   "3d01047596ba4f86": [["organization"], " begränsar trådar till Godkänn ändringar automatiskt."],
@@ -60,7 +60,7 @@
   "173fdc5b4643db9d": "Inte installerad på den här datorn.",
   "844111bf06abda7b": "Behöver åtkomst till nyckelringen för att läsa sina cookies.",
   "5200d1e06ba2b6af": "Ingen krypteringsnyckel i nyckelringen. Logga in i webbläsaren en gång och försök sedan igen.",
-  "5ca851d41763ed6e": "Ge T3 Code Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
+  "83730b65803e4661": "Ge Ohm Full skivåtkomst i Systeminställningar → Integritet och säkerhet och försök sedan igen.",
   "0014fd338f658c7e": "Avsluta webbläsaren först så att dess cookie-databas kan läsas.",
   "a9c9b92f663fa340": "Import från den här webbläsaren går inte på den här plattformen.",
   "d8429a8868b599d8": "Systemets nyckelring kunde inte nås. Kontrollera att skrivbordets nyckelring körs och är upplåst och försök sedan igen.",
@@ -82,75 +82,6 @@
     ")."
   ],
   "9596ea2497ab3328": "Lägg till en Bitbucket-token i Inställningar → Versionshantering och ärenden.",
-  "a279312cbf1d834e": "Väntar i den ursprungliga tråden",
-  "ba8d5d38bac36bdf": "Skickat",
-  "d9fb5f81e4193e31": "Inte skickat",
-  "f41c35d5ff8f3efe": "Stängd utan att skickas",
-  "d71f604a01deec35": "Bugg",
-  "000365af57580164": "Otydligt",
-  "a76918a50ac00025": "Funktion saknas",
-  "394b8854a9fa8262": "Fel i dokumentationen",
-  "1ba73c78066f8f9d": "Övrigt",
-  "9dcc6e2b130570c0": "Typ",
-  "54fd6e1ac343fa04": "Ämne",
-  "4f7ce0311aa2eebb": "Förväntat",
-  "1e2bc318e2c6a87e": "Vad som hände",
-  "5c8950f0d328c8dd": "Gjorde i stället",
-  "e8dda92caec01b81": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["speaker"], " · ", ["count"], " tecken"],
-        "other": [["speaker"], " · ", ["count"], " tecken"]
-      }
-    ]
-  ],
-  "aafff7419638bdb2": "Du",
-  "a0ad371da6de2f3a": "Agent",
-  "0138afc38349e6f1": ["Omgång ", ["turn"], " · ", ["what"]],
-  "002e57c78faf6dad": [
-    "Översikt över ",
-    [
-      "turns",
-      "plural",
-      {
-        "one": [["turns"], " senaste omgång"],
-        "other": [["turns"], " senaste omgångar"]
-      }
-    ],
-    ", ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "=0": "ingen meddelandetext",
-        "one": "meddelandetext från den senaste omgången",
-        "other": ["meddelandetext från de senaste ", ["textTurns"], " omgångarna"]
-      }
-    ],
-    [
-      "truncated",
-      "select",
-      {
-        "other": "",
-        "yes": ", förkortad för att få plats"
-      }
-    ]
-  ],
-  "3f8711cdeceda043": [
-    "Lägger till texten i dina meddelanden och agentens svar under ",
-    [
-      "textTurns",
-      "plural",
-      {
-        "one": "den senaste omgången",
-        "other": ["de senaste ", ["textTurns"], " omgångarna"]
-      }
-    ],
-    "."
-  ],
-  "064af21492c230de": "Det gick inte att skicka ditt svar. Försök igen.",
   "d07e2b7e8fb4477a": "Filen kunde inte läsas in. Återanslut och försök igen.",
   "efae3b7c2acd13c8": "Förhandsvisningen avbröts.",
   "3e707505cd7d6d4c": "Strömmande förhandsvisning av filer är inte tillgänglig i den här körmiljön.",
@@ -2521,28 +2452,28 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "Den här klienten kräver en nyare server. Uppdatera T3 Code på ",
+  "2bf6168cae0c0333": [
+    "Den här klienten kräver en nyare server. Uppdatera Ohm på ",
     ["host"],
     " för att ansluta."
   ],
   "061db4286660c980": "Den här enheten är offline",
   "7ada273df5553bca": "Den här enheten läser fortfarande in sin T3 Connect-inloggning",
   "bc1e9f13486ec3a5": [["host"], " väntar på att någon ska godkänna den här enheten"],
-  "48914c27b7c236c1": [["host"], " kör en äldre T3 Code"],
+  "31451948a78221d0": [["host"], " kör en äldre Ohm"],
   "1264a8595d7f54c0": "Den här enhetens klocka går fel",
   "4b3c32488aeb6888": ["Den här enhetens session på ", ["host"], " har gått ut"],
   "4f999b756625e3c9": ["Den här enhetens åtkomst till ", ["host"], " har återkallats"],
-  "2c0262f6931c8c4d": ["T3 Code på ", ["host"], " tog inte emot den här enhetens inloggning"],
+  "061b3078a363c985": ["Ohm på ", ["host"], " tog inte emot den här enhetens inloggning"],
   "96b19540d3b0d48b": "T3 Connect avvisade den här enhetens inloggningsbevis",
-  "133b5b6c6db541b9": ["T3 Code på ", ["host"], " avvisade den här enhetens inloggningsbevis"],
+  "5a1d1636e206c8e2": ["Ohm på ", ["host"], " avvisade den här enhetens inloggningsbevis"],
   "7f1fbbeca06af652": [["host"], " är inte länkad till ditt T3 Connect-konto"],
   "a74cb03733de05dd": "T3 Connect returnerade ett fel",
   "9cb566bb725d2984": ["Tunneln för ", ["host"], " håller fortfarande på att konfigureras"],
   "57dea97fc7fb406f": ["T3 Connect är inte aktiverat för ", ["host"]],
   "ec84381209552a7a": ["Tunneln för ", ["host"], " är offline"],
-  "ff7dd3aab2eb7853": ["Tunneln fungerar, men T3 Code på ", ["host"], " svarade inte"],
-  "d5e292bd317ce0f5": ["T3 Code på ", ["host"], " skickade ett oväntat svar"],
+  "1c3142fc80a2b268": ["Tunneln fungerar, men Ohm på ", ["host"], " svarade inte"],
+  "e9e55ffe322b2f02": ["Ohm på ", ["host"], " skickade ett oväntat svar"],
   "1eaee247ae41504e": ["Tunneladressen för ", ["host"], " kunde inte slås upp"],
   "e10f24b8aaffb6cc": ["Den säkra anslutningen till tunneln för ", ["host"], " misslyckades"],
   "89afd6fd3f7e1da0": ["Tunneln för ", ["host"], " nekade anslutningen"],
@@ -2553,16 +2484,16 @@
   "8f820ec6dbabefd2": ["Den här enheten når inte tunneln för ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect kunde inte nå tunneln för ", ["host"]],
   "99764ff16fb386f2": ["Den här enheten har inte behörighet att komma åt ", ["host"]],
-  "51ae508ed80acee6": ["T3 Code på ", ["host"], " godtog inte den här enheten"],
-  "0bdc021cb93821d7": ["T3 Code på ", ["host"], " svarade inte"],
-  "bb54c41bcdcd711b": [
+  "230a498fd1490e4a": ["Ohm på ", ["host"], " godtog inte den här enheten"],
+  "a7e7c3d24f1be504": ["Ohm på ", ["host"], " svarade inte"],
+  "74c252399d1cc2c8": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
-    " eller kör `t3 connect status`."
+    " eller kör `ohm connect status`."
   ],
-  "b3fb340aca1c3cf1": "Anslut den här enheten till internet. T3 Code återansluter av sig själv.",
-  "6c121f1343c70355": "Vänta en stund. T3 Code försöker igen av sig själv.",
-  "50aa3d832d08ed63": "Om den fortsätter att vänta, läs in igen eller starta om T3 Code på den här enheten.",
+  "1837f681659cebb6": "Anslut den här enheten till internet. Ohm återansluter av sig själv.",
+  "bd7f45f7b1994ba3": "Vänta en stund. Ohm försöker igen av sig själv.",
+  "ee9578e10c795198": "Om den fortsätter att vänta, läs in igen eller starta om Ohm på den här enheten.",
   "d8acbd125d2486c5": [
     "Öppna Inställningar > Delning och åtkomst på en enhet som redan är ansluten till ",
     ["host"],
@@ -2575,14 +2506,14 @@
     ["host"],
     " och godkänn den här enheten."
   ],
-  "f3e316ff9ac84c8f": [
-    "Eller kör `t3 auth connect-device approve ",
+  "3789b5ef4c32236f": [
+    "Eller kör `ohm auth connect-device approve ",
     ["code"],
     "` på ",
     ["host"],
     "."
   ],
-  "2cdb53a074eaf3e2": ["Uppdatera T3 Code på ", ["host"], "."],
+  "cc3d13664599520d": ["Uppdatera Ohm på ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktivera automatiskt datum och tid på den här enheten och på ",
     ["host"],
@@ -2633,18 +2564,18 @@
     ["host"],
     " och aktivera T3 Connect."
   ],
-  "5aa542d96a0586e4": "Vänta en minut. T3 Code försöker igen av sig själv.",
-  "da20a85d67fc4a71": "Vänta några minuter. T3 Code försöker igen av sig själv.",
+  "308e09fbe4821902": "Vänta en minut. Ohm försöker igen av sig själv.",
+  "eea459b5398417a1": "Vänta några minuter. Ohm försöker igen av sig själv.",
   "e3f82d69d5f4af68": "Om det fortsätter att misslyckas, kopiera diagnostiken och rapportera det.",
-  "22c061bbf746d551": ["Se till att ", ["host"], " är vaken och att T3 Code körs på den."],
+  "2b420a31a70acf85": ["Se till att ", ["host"], " är vaken och att Ohm körs på den."],
   "39eb7a38b5f05efa": [
     "Ett VPN eller en Tailscale-exitnod på ",
     ["host"],
     " kan blockera tunneln (port 7844). Stäng av det eller tillåt tunneln."
   ],
-  "3819e28f9f4791d8": ["Öppna eller starta om T3 Code på ", ["host"], "."],
+  "f14f945f10b8a953": ["Öppna eller starta om Ohm på ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Se till att ", ["host"], " är vaken och online."],
-  "66be29976146fa46": "Starta om T3 Code på den här enheten.",
+  "a58925ea9ab0476f": "Starta om Ohm på den här enheten.",
   "a06bdd94d9a766d7": [
     "Om det fortsätter att misslyckas, ta bort ",
     ["host"],
@@ -2667,8 +2598,8 @@
     ["host"],
     " som ger de behörigheter som behövs."
   ],
-  "a424fe10a4cfed9d": [
-    "T3 Code på ",
+  "02af3cedd7950191": [
+    "Ohm på ",
     ["host"],
     " godtog inte den här enhetens inloggning. Försök igen, eller logga ut från T3 Connect och logga in igen."
   ],
@@ -2679,11 +2610,11 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Se till att T3 Code körs på ", ["host"], "."],
+  "751031be33f6c966": ["Se till att Ohm körs på ", ["host"], "."],
   "908211dc25baaa25": "Försök igen. Om det fortsätter att misslyckas, kopiera diagnostiken.",
   "d794ec1b0592d85a": "Den här enheten",
   "febd60fc49e52e52": ["Tunnel för ", ["host"]],
-  "77cf0dd437e97fc8": ["T3 Code på ", ["host"]],
+  "80d09279ef48ead5": ["Ohm på ", ["host"]],
   "19525502f7f9d83d": "Orsak",
   "142615b813f083e3": "HTTP-status",
   "5097e97ca9105f0b": "Försök",
@@ -2701,8 +2632,8 @@
     ["connectionId"],
     " är inte tillgänglig."
   ],
-  "14c3786a3f156c23": [
-    "Den här adressen kör nu en annan T3 Code-installation (",
+  "50cbc8ce81605cad": [
+    "Den här adressen kör nu en annan Ohm-installation (",
     ["actual"],
     ", inte ",
     ["expected"],
@@ -2732,7 +2663,7 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code på ", ["host"], " var för upptagen för att svara."],
+  "3588142e56461252": ["Ohm på ", ["host"], " var för upptagen för att svara."],
   "8abbb805af80b2a5": "Uppgifterna för parkopplingen är ogiltiga.",
   "f0d1a3ad1f6a872f": [
     "Den adressen leder till ",
@@ -2742,7 +2673,7 @@
   "a00650204a67f954": "Bara en adress som T3 Connect hittat kan parkopplas direkt.",
   "3706b4712aa54731": "Anslut till den här miljön innan du parkopplar direkt.",
   "4d46008614db6682": "Anslut till den här miljön via T3 Connect innan du parkopplar direkt.",
-  "19ec7f443ee94399": "Uppdatera T3 Code i den här miljön för att parkoppla direkt.",
+  "fbf81cd4422662bc": "Uppdatera Ohm i den här miljön för att parkoppla direkt.",
   "2f27f3ecb9bf8c15": ["Miljön kunde inte utfärda en parkopplingskod: ", ["cause"]],
   "fdf05ae83a79abfe": "Den här miljön är inte längre sparad.",
   "515cd49a93147b17": "Den här enheten kunde inte signera parkopplingsbegäran.",
@@ -2750,12 +2681,12 @@
   "9e0bfb0117e752dd": "Miljöns URL är ogiltig.",
   "78b74c9039fcde9a": "Bara sparade bearer-miljöer kan redigeras.",
   "3aebd53b885b54da": "Den sparade bearer-uppgiften är inte tillgänglig.",
-  "b621c5f18bf15dbe": [
-    "Uppdatera T3 Code på ",
+  "b0d1fd76cf51eec9": [
+    "Uppdatera Ohm på ",
     ["host"],
     " manuellt; det kan inte uppdatera sig självt."
   ],
-  "eb5348123c451d7e": [["host"], " kom inte tillbaka med en kompatibel version av T3 Code."],
+  "ea960a1378e0bc4c": [["host"], " kom inte tillbaka med en kompatibel version av Ohm."],
   "967e098b5f1cd486": "Tillgänglig",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Ansluter...",
@@ -3100,34 +3031,34 @@
   "94e485621988ab44": ["Sökväg: ", ["path"]],
   "ff56417bdb195448": ["Miljö: ", ["environment"]],
   "d4c2ae84e841347e": ["Det här tar bort ", ["count"], " grupperade projektposter."],
-  "883dcb0264d65bf1": "De trådarna och eventuella arkiverade trådar tas bort från T3 Code. Leverantörssessioner behålls.",
-  "f8991a490732b907": "Eventuella arkiverade trådar tas bort från T3 Code. Leverantörssessioner behålls.",
+  "48567fc6b50e8d23": "De trådarna och eventuella arkiverade trådar tas bort från Ohm. Leverantörssessioner behålls.",
+  "f48c690eec320da8": "Eventuella arkiverade trådar tas bort från Ohm. Leverantörssessioner behålls.",
   "bebcd316dae945d9": "Det här tar bara bort projektposterna, inte filerna på disken.",
   "35dbd4fa0d95b57e": "Andra poster i det här grupperade projektet påverkas inte.",
   "0e54bead1984a4c7": "Den här åtgärden kan inte ångras.",
   "dfed99393c514126": "Den här miljösessionen har gått ut. Uppdatera sidan eller parkoppla den här enheten igen.",
   "e86e515f1ecc08b7": "Den här miljösessionen har återkallats. Parkoppla den här enheten igen för att återställa åtkomsten.",
-  "fc2ffe5f298d89fa": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna T3 Code igen.",
+  "222285225a0d519a": "Den här miljösessionen är inte längre giltig (invalid_credential). Uppdatera sidan eller avsluta och öppna Ohm igen.",
   "f35ed412353e4761": "Miljön svarade inte på PR-begäran.",
   "fbd8f6c6e68baa18": "Miljön togs bort.",
   "d08ccb18ce9f350f": "Miljöns HTTP-anslutning är inte klar.",
   "bc5b3e98befaf0e5": ["Miljön ", ["environmentId"], " är offline."],
   "a73d2c3ed489108b": ["Miljön ", ["environmentId"], " är blockerad."],
   "c1600e511e771dce": ["Miljön ", ["environmentId"], " är inte ansluten."],
-  "90164b8a5bf68c9f": [
-    "Kunde inte bekräfta att servern startade igen på t3@",
+  "f62d088072b501cb": [
+    "Kunde inte bekräfta att servern startade igen på Ohm ",
     ["version"],
     ". Anslut igen för att kontrollera resultatet av uppdateringen."
   ],
-  "0c081aa150cccda2": [
-    "Uppdateringen till t3@",
+  "285a6a7e122fa50f": [
+    "Uppdateringen till Ohm ",
     ["version"],
     " avslutades innan servern godkände omstarten."
   ],
   "a21dc78925a16ea3": "Skrivbordsappen startade igen utan att installera den förberedda uppdateringen.",
-  "a39fc2719a7760d6": ["Uppdateringen till t3@", ["version"], " genomfördes."],
-  "94a4108f41bb9fa7": ["Uppdateringen till t3@", ["version"], " återställdes."],
-  "b0e78051d0f50f7d": ["Uppdateringen till t3@", ["version"], " misslyckades."],
+  "5a8c6a453e3e6fe1": ["Uppdateringen till Ohm ", ["version"], " genomfördes."],
+  "c9780dcd5b4157d2": ["Uppdateringen till Ohm ", ["version"], " återställdes."],
+  "6bd239481f73c41b": ["Uppdateringen till Ohm ", ["version"], " misslyckades."],
   "271334d88b8554f9": "Serveruppdateringen misslyckades.",
   "65a0c52354e19a48": [
     "Den här ",
@@ -3352,7 +3283,7 @@
   "86fd5e56fce46f08": "Konfigurerad hook",
   "983f531acc51c3c2": "Varför får jag den här frågan?",
   "2f74dfe54d8347e3": "Full åtkomst hoppar över godkännanden, men en fråga-regel i agentens egna inställningar matchar den här åtgärden, så den frågar ändå. Ta bort eller begränsa regeln för att slippa de här frågorna.",
-  "ec72bcb7a2beb08b": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. T3 Code kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
+  "c233611baeabd6cf": "Full åtkomst hoppar över godkännanden, men agenten stannar ändå för några egna säkerhetskontroller som ingen inställning kan hoppa över, till exempel en radering vars sökväg den inte kan verifiera. Ohm kan inte stänga av dem, så kontrollera begäran och godkänn den om den är vad du väntar dig.",
   "1c7d050a23500052": [
     [
       "count",
@@ -4123,7 +4054,7 @@
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "c13fdbbc89a25274": [
     [
       "status",
       "select",
@@ -4151,7 +4082,7 @@
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "c8f42bb123800feb": [
     [
       "status",
       "select",
@@ -4165,7 +4096,7 @@
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "31ef8ac55c79ace0": [
     [
       "status",
       "select",
@@ -4179,7 +4110,7 @@
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "111b7c9ed3225b6d": [
     [
       "status",
       "select",
@@ -4221,7 +4152,7 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "afd7b9a4ab8d44c8": [
     [
       "status",
       "select",
@@ -4879,7 +4810,7 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ef8745a00dd52cd6": [
     [
       "status",
       "select",
@@ -5383,15 +5314,15 @@
   "b6696b946a92478c": [["name"], " (installation, när klar)"],
   "28876a1af0f91aaf": [["name"], " (installation)"],
   "88cabe9d3d76aa3c": [["name"], " (när klar)"],
-  "1d532ae8b2574e59": [
+  "bdff49d6cd3aa8f6": [
     "Den här prompten är längre än ",
     ["maxLength"],
-    " tecken, så T3 Code öppnade den inte."
+    " tecken, så Ohm öppnade den inte."
   ],
-  "6c259b0d84925fb1": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. T3 Code öppnade den inte.",
-  "5ce2e1997e265e92": "Den här länken pekar på en pull request som T3 Code inte kan läsa.",
+  "b032069cfd791e7f": "Den här prompten innehöll bara dolda tecken, så den kan vara skadlig. Ohm öppnade den inte.",
+  "95fc869f1d11ac82": "Den här länken pekar på en pull request som Ohm inte kan läsa.",
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
-  "a1c2c8fb58478ef7": "Den här länken pekar på ett repo som T3 Code inte kan läsa.",
+  "70bc50969ad8649c": "Den här länken pekar på ett repo som Ohm inte kan läsa.",
   "f6dd82054d2c8b75": [
     "När du stoppar skickar ",
     ["environment"],
@@ -5441,14 +5372,14 @@
   "0e50139ae52e8574": "Ta bort en schemalagd uppgift",
   "426e688beafeafb5": "Be om en hemlighet",
   "65c6ae1b8c479bd9": "Skapa T3-trådar",
-  "0bf893cf81f4d690": "Starta en T3-tråd",
+  "c04df8172c99b5da": "Starta en T3-tråd",
   "991645bf3b64de7e": "Lista T3-trådar",
-  "fd3ad10da61be23e": "Läs en T3-tråd",
-  "a4ec28193a956093": "Skicka till en T3-tråd",
-  "aff5dac41c1f2c66": "Vänta på en T3-tråd",
+  "86f7b3f58a82b3c3": "Läs en T3-tråd",
+  "52f02a36ee084ab8": "Skicka till en T3-tråd",
+  "683346167f0e65c5": "Vänta på en T3-tråd",
   "6c0f36e93d8e8707": "Stoppa ett arbetsflöde",
   "ad9eee7524568002": "Uppdatera bakgrundsväntan",
-  "19b48fcc52328f1a": "Avbryt en T3-tråd",
+  "2f79bbfbf66df906": "Avbryt en T3-tråd",
   "c2df5bdda884d8bc": "Lämna över tråden till en git-worktree",
   "d27ed5407327d529": "Hämta trådens worktree-status",
   "fc504215ae399b8d": "Hämta förhandsvisningswebbläsarens status",
@@ -5495,7 +5426,7 @@
   "b8f026420851a65e": "Sök i trådinnehåll",
   "5f92fd5ae0997594": "Läs trådöverföringar",
   "51dba0dc3fafe4af": "Organisera en tråd",
-  "aabc7679b1936396": "Uppdatera T3-trådens metadata",
+  "0823180fc1af305f": "Uppdatera T3-trådens metadata",
   "bfe15d7f26aa7012": "Lista arbetsytans grenar",
   "509b376752a0aaac": "Lista förhandsvisningsflikar",
   "289a225a6b746ff3": "Stäng en förhandsvisningsflik",
@@ -6208,8 +6139,6 @@
   "abd95723403df0ca": ["Ny tråd i ", ["project"]],
   "7ad1ff3a368cfe88": "Ny tråd i...",
   "571ffaa4bc0b1432": "Ny tråd utan projekt",
-  "9a9813c9ac981d18": "Triagera ett ärende",
-  "2d775b104cbc5027": "En agent undersöker ett problem i Ohm och hjälper till att skapa ett ärende",
   "cfbdf75fdb0c8102": "Anpassat gränssnitt",
   "3fe91fa543770231": "Konfigurera…",
   "a348c948219c6dbf": "Återställ det medföljande gränssnittet",
@@ -7290,45 +7219,23 @@
   "ec8df24926ead85a": ["Uppdateringen av ", ["serverLabel"], " misslyckades"],
   "29a18fcd5f9d57b0": [["serverLabel"], " uppdaterad"],
   "4b827101f8a6eebf": ["Skrivbordsappen startades om med ", ["version"], "."],
-  "a3bb3a0a88263cca": ["Återansluten med t3@", ["version"], "."],
-  "90d7f42565532a9d": "Urklipps-API:t är inte tillgängligt vid kopiering av uppdateringskommandot.",
-  "a44c52a5872e5f6a": "Kunde inte kopiera uppdateringskommandot till urklipp.",
-  "d301890d58e8e79d": "Urklipps-API:t är inte tillgängligt vid kopiering av omstartskommandot.",
-  "2bf4d5fc40e2f0fa": "Kunde inte kopiera omstartskommandot till urklipp.",
+  "85e6d9cf7b400a9f": ["Återansluten med Ohm ", ["version"], "."],
   "d6aae058d36a91a2": [
     "Uppdatera Ohm-skrivbordsapparna på ",
     ["servers"],
     "? De stängs och startas om på de datorerna."
   ],
   "4b615738deb70c94": "Uppdatera alla",
-  "fcd997c4fbc229c5": "Uppdateringskommandot kopierades",
-  "8b21f11b7c0996f8": "Omstartskommandot kopierades",
-  "9aebed060b7e8b35": [
-    "Kör `",
-    ["command"],
-    "` på ",
-    ["serverLabel"],
-    " och starta sedan om t3 med dina vanliga alternativ."
-  ],
-  "966bdcf0e0beaf09": [
-    "Stoppa t3 på ",
-    ["serverLabel"],
-    " och starta sedan om med `",
-    ["command"],
-    "` med samma underkommando och alternativ. Det här uppdaterar inte ett installerat t3-kommando."
-  ],
-  "bb3c0629dd10fa7b": "Kunde inte kopiera uppdateringskommandot",
   "5c51838e3c04c1d0": [
     "Uppdatera Ohm-skrivbordsappen som kör ",
     ["serverLabel"],
     "? Den stängs och startas om på den datorn."
   ],
-  "791034d8f578b489": "Kopiera uppdateringskommando",
-  "e57d9acafee56822": "Kopiera omstartskommando",
   "bbcecf4812943489": "Uppdatera",
   "0f653542ff9c0cae": [["action"], " för ", ["serverLabel"]],
   "f8725d62bc72896d": "Byt spår under Om → Uppdateringsspår",
   "048a22fa4de22f96": "Uppdatera skrivbordsappen på den datorn för att uppdatera den här servern.",
+  "5b14f16ac1596b12": "Update Ohm on that machine to update this server.",
   "8df5e79b235d946a": ["Genererar om… (", ["count"], ")"],
   "d5c00487eb087c4c": ["Generera om titlar (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Lossa (", ["count"], ")"],
@@ -8350,17 +8257,6 @@
   "80d6f348b2263cd0": "Inställningen sparades i vissa miljöer",
   "e75521c17d51ef09": ["Sparat på ", ["environments"], "."],
   "5ddd22b70b76ed3e": "Öppna i sidopanelen",
-  "8d739f39efade9eb": ["Kunde inte kopiera. Skriv ", ["command"], " i stället."],
-  "5d3ec9d6b326fe06": "Kunde inte starta felsökningen",
-  "39c2d2c7b54388eb": [
-    ["description"],
-    " Kör ",
-    ["command"],
-    " i en terminal på den datorn i stället."
-  ],
-  "6b24c3736d3d8db3": "Ohm kunde inte öppna en ny tråd.",
-  "6e01e12de3f3f856": "Den här datorn kan inte starta trådar utan ett projekt.",
-  "2154e532c4f5d9e7": "Startar felsökning…",
   "d8110806b37e275e": "Kunde inte skapa tråd",
   "47ceb9578c6420dc": "Det gick inte att uppdatera automatisk markering som klar",
   "73a5d7d37a9886ae": "Trådåtgärder är inte tillgängliga",
@@ -9360,12 +9256,6 @@
   "2b36dc7c5be8ad4e": "Nästa media",
   "49e543f73bb88d18": "Återanslut till den här miljön och öppna mediet igen.",
   "d6b607cda6d4b09c": "Miljön returnerade en ogiltig media-URL.",
-  "4e0710d19dfc2e7e": "Skicka den här rapporten till T3-teamet?",
-  "87d0ae0723ba75d1": "Det här är allt som lämnar din dator. Inget skickas förrän du trycker på Skicka.",
-  "bf19826f81484328": "Ta med konversationen",
-  "ddb7e6f8ce99e657": "Bara den som kan köra agenter på den här datorn kan skicka eller avböja rapporten.",
-  "03c1eb603c112f47": "Skicka inte",
-  "653405e4ed498d9f": "Skicka",
   "f983c86e40757526": ["Rad ", ["lineStart"]],
   "a2d36524ccd2b5fb": ["Rader ", ["lineStart"], "–", ["lineEnd"]],
   "f63fb71a692af97e": "Filinnehåll",
@@ -10531,22 +10421,6 @@
   "72c2bd3bc227aba3": "Normal",
   "75cdbffdefbbae3a": "Ultrasnabbt läge på",
   "79c3a186139f8c86": "Snabbläge på",
-  "a772b49a38a3db40": "Vad gick fel?",
-  "0181ebd338cedbba": "Agenten läser Ohm loggar och källkod här och frågar innan den tillämpar en åtgärd eller publicerar något.",
-  "b29e1856c4aab31f": "Den här datorn",
-  "275a97b4af3c6482": "Kopiera kommando, för en terminal",
-  "e7588632064e0364": "Kopierat",
-  "b5d49146d29126c6": [
-    "eller kör",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
   "46119b67f9a0235a": ["Återupptas ", ["time"]],
   "d476966d0432c477": ["Återställdes ", ["time"]],
   "48ccf4190b671dc7": ["Återställs ", ["time"]],
@@ -12460,6 +12334,7 @@
   "2053d7c11214c657": "Fortsätt här",
   "97b8c9aeae05314a": "Skaffa Ohm",
   "d2e48075c05360e5": "Kom ihåg mitt val",
+  "6b24c3736d3d8db3": "Ohm kunde inte öppna en ny tråd.",
   "f3498c9e655a4498": [
     "Länken bad om ",
     ["provider"],
@@ -12914,6 +12789,7 @@
   "23185f14edb9c8ae": "Kasta väntande radkommentarer",
   "9864e63ca4ff358a": "Stäng inmatningsfältet",
   "29fb3b6df867952f": "Kommentar",
+  "e7588632064e0364": "Kopierat",
   "3b15f9504d621ef8": "Granskningen kunde inte skickas",
   "0f6d03b1323bca27": "Något gick fel. Försök igen.",
   "30f9faf608c0b074": [
@@ -16402,6 +16278,7 @@
   "cefb1c0307768675": "Stöds inte",
   "bd07ccc79ad985fc": "Begränsat stöd",
   "99bf362c59c64097": [["status"], ", visa detaljer"],
+  "791034d8f578b489": "Kopiera uppdateringskommando",
   "2e8d6bb7d3ab294e": ["Välj ", ["provider"]],
   "18e3d04a9ccf0009": ["Uppdaterar · ", ["progress"]],
   "c8dd07c646952679": ["Återställ aktivering av ", ["provider"], " till standard"],
@@ -19994,6 +19871,7 @@
   "28b61d66af6934a2": "Cacheläsning",
   "8a51da6d48b38844": "Cacheskrivning",
   "0d0ebe731397aaf5": "Utdata",
+  "1ba73c78066f8f9d": "Övrigt",
   "d1d1a52cef61e4ec": "Standard",
   "713e62905a105d79": "Snabb",
   "b451c62a2d45932a": "Ultrasnabb",
