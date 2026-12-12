@@ -48,7 +48,6 @@ anything.
 - [03 · Providers](./internals/03_providers.md)
 - [04 · Environment auth](./internals/04_environment-auth.md)
 - [07 · Server updates](./internals/07_server-updates.md)
-- [08 · Product analytics](./internals/08_product-analytics.md)
 - [09 · Connection runtime](./internals/09_connection-runtime.md)
 - [10 · Web UI](./internals/10_web-ui.md)
 - [14 · Translating the UI (i18n)](./internals/14_i18n.md)

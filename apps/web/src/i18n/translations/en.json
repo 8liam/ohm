@@ -5636,48 +5636,6 @@
   "b493dfbf4be54572": "Unable to reveal file",
   "1526b2291263031f": "Unable to open link.",
   "0e9bcadb0926d4dd": "Unable to open System Settings.",
-  "1fa5fc7da32a345d": "Open VSX returned malformed theme details.",
-  "c2e3c3c3b63ea680": "Open VSX took too long to respond.",
-  "027f403ccd41459f": "Open VSX search is unavailable right now.",
-  "4d61476f04edf4a9": "Open VSX returned an unexpectedly large response.",
-  "2e694fc04d46f45a": "Open VSX returned an unreadable response.",
-  "84f1da06fe6a969e": "Open VSX returned an unreadable search response.",
-  "ec69f8d97868d1c4": "Open VSX theme details are unavailable.",
-  "6319cbefc79efd83": "Open VSX returned an unexpectedly large detail response.",
-  "ebae9b409a1fa046": "Open VSX returned an unexpectedly large manifest.",
-  "2d4b659296aa63ad": "Extension manifest",
-  "f6984f01415c7949": "Open VSX returned unreadable theme details.",
-  "97bc0c1adce990b6": "Open VSX theme details are unavailable right now.",
-  "b1af34ecfb358375": [["description"], " is not valid JSON."],
-  "d7c1bbca6cd628f4": "Theme path is not a safe relative package path.",
-  "ce1beeedeb1b46a6": "Theme path escapes the extension package.",
-  "9c16b6c4dda2ddbd": "That extension package has no ZIP directory.",
-  "8960d0b3fbb841c4": "That extension package has an invalid ZIP directory.",
-  "037fb626ffb2a749": "That extension package has too many files.",
-  "71a445a24349db4f": "That extension package has unsupported ZIP64 metadata.",
-  "470973131e369710": "That extension package expands beyond the safe import limit.",
-  "d433b9cbdfdd059a": "That extension package has an unsafe compression ratio.",
-  "1c56b4b9364b22d4": [["description"], " is missing from the extension package."],
-  "95745db4630ee73f": [["description"], " has unreadable size metadata."],
-  "9d8ceefbe758be27": [["description"], " is too large."],
-  "331d927b0401fd43": "Theme includes are nested too deeply.",
-  "a9fea5530c531a91": "Theme includes contain a cycle.",
-  "fecee82bdd64ccc9": "That extension references too many theme files.",
-  "91c6c1ad2a9d6a9c": "That Open VSX theme could not be downloaded.",
-  "4af9ddcb8e34d86e": "That theme extension is too large to import safely.",
-  "a70a730797ff0829": "That Open VSX extension has no readable manifest.",
-  "1c63acc81dd47294": "That Open VSX extension manifest is too large.",
-  "7f5db54c4b687546": "That extension does not contain color themes.",
-  "89d828d37f0323e9": "That extension contains too many color themes to import safely.",
-  "75c450c2fa57ab13": "That Open VSX theme has no readable checksum.",
-  "0e3160abf579fbe3": "That Open VSX checksum response is invalid.",
-  "d714ff16813afa89": "That Open VSX theme has an invalid checksum.",
-  "5567f39cde88160b": "That Open VSX theme failed its integrity check.",
-  "4d514e1225a5edba": "That Open VSX extension package could not be opened.",
-  "fa5e7cd6b78fa81f": "That extension package does not match the selected Open VSX theme.",
-  "db8f903a7fe7f4bc": "That extension package does not match its advertised license.",
-  "1e04834c2ea257b5": "One or more color themes in that extension could not be imported safely.",
-  "c6b2ce032370ce8d": "That extension has no compatible color themes.",
   "e6923dd37872e51a": "Gray",
   "f49d6ba6c406a5f7": "Red",
   "0785d19a6f4077ec": "Orange",
@@ -8024,43 +7982,6 @@
   "da60b023e109ece8": ["Image attachment, ", ["name"], ", ", ["size"], ", ", ["status"]],
   "d8b012879dd4aea8": ["Image attachment, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Unavailable context, ", ["label"]],
-  "37f1cbba3275d771": "This install is using the correct architecture.",
-  "0a9ab095e055f9f1": "This Mac has Apple Silicon, but T3 Code is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
-  "f7fa423b8e364a86": "This Mac has Apple Silicon, but T3 Code is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
-  "8f474b265b1c1c18": "This Mac has Apple Silicon, but T3 Code is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
-  "58403ab5a809153d": ["Update ", ["version"], " did not apply. Click to retry."],
-  "5bfbd8914c1139f8": ["Download failed for ", ["version"], ". Click to retry."],
-  "2e6c772c4d4be938": "Update available ready to download",
-  "0e1c64e5095b181a": ["Update ", ["version"], " ready to download"],
-  "c45575c537bfaa12": ["Downloading update (", ["percent"], "%)"],
-  "2a93fc6963cb16d8": "Downloading update",
-  "0290bf8141e1211f": ["Install failed for ", ["version"], ". Click to retry."],
-  "4028a06ca7011326": "Update ready downloaded. Click to restart and install.",
-  "37c66d57c4c2cc2d": ["Update ", ["version"], " downloaded. Click to restart and install."],
-  "048f1619c9b7a71d": "Update failed",
-  "b80079f025b79057": [
-    "This ",
-    ["build"],
-    " build ignores ",
-    ["track"],
-    " releases. Review the update track in Settings to finish the switch."
-  ],
-  "da7dbb06eb0521bc": "Up to date",
-  "1d45e88138b4a837": "Update ready to download",
-  "f44a122983fb1952": "Update ready to install",
-  "3ac5c5f3a546423a": [
-    "Install update ",
-    ["version"],
-    " and restart T3 Code?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
-  ],
-  "3675d866837f3ca0": "Install update and restart T3 Code?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
-  "592fa6b64e637926": "Automatic updates are not available in this build.",
-  "21f3082feec7a4a3": "Updates unavailable",
-  "785d723afe13e35d": "Check for updates",
-  "f1db4339a19ab6c7": "Unable to open release notes",
-  "bb8efb117b692fd9": "Update downloaded",
-  "cfd874b32f0c1855": "Read more",
-  "9592253e7bd2bc04": "Restart the app from the update button to install it.",
   "d79fec3060cebf1f": "Play",
   "4bd6d5c945dae995": "Test",
   "e31ab43e664b6759": "Lint",
@@ -8765,20 +8686,10 @@
   "cd762e21e23327b2": "Failed to load desktop server exposure state.",
   "fdc822182cb2f080": "Failed to load advertised desktop endpoints.",
   "ad42a5a54e037bcd": "Couldn't check capture setup",
-  "b7a347c64e32125e": [
-    "Failed to read the initial desktop update state after ",
-    ["count"],
-    " attempts."
-  ],
   "8911e168161fd65e": "Desktop WSL state is unavailable.",
   "540fd44cfe628730": "Failed to load WSL state.",
   "857a246a038cdef7": "The project did not appear in the desktop app.",
-  "408c27891222a45e": [["organization"], " turned off product usage data."],
   "004b2b37fbbf025e": ["Managed by ", ["organization"], "."],
-  "32fc030f2962f0cf": "Connect to this server to check releases.",
-  "14cba9a2080ebbc9": "This server does not support registry lookups. Update it before switching tracks.",
-  "5d381e48fec89417": "Could not check this environment's npm registry. Check the connection and registry settings.",
-  "86fc7cdafcf9b958": "Connect to a server to check releases.",
   "b7aedb07ed89a954": "Could not tell whether this environment runs on this computer.",
   "6f0b47519a5e3916": "Port forwarding needs the desktop app.",
   "e92a5ec017519378": [
@@ -12247,26 +12158,6 @@
   ],
   "e91952ce5869d80c": "now",
   "216ab7514aea1d61": "Start without an agent",
-  "b089e0792d542bed": [
-    "T3 Code collects pseudonymous product usage data to improve the app. To opt out, see the",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "privacy policy"
-    },
-    "."
-  ],
-  "b33f35083757b42c": [
-    "See the",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "privacy policy"
-    },
-    "."
-  ],
   "f77d000c0710f066": "Turn on",
   "867aad9fa51d58df": "Set up all",
   "d45aa3e45e1f98e3": [
@@ -15361,10 +15252,6 @@
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
   "ad6392ce4488c5dc": "Use existing CLI",
-  "7435b85fbb6eabfe": ["Downloading update ", ["version"]],
-  "ebe3d7c09c1fc470": ["Update ", ["version"], " downloaded"],
-  "44493efcb69fb407": ["Update ", ["version"], " available"],
-  "bc180ba81f137d59": "Update available",
   "760cd2da38226a41": [
     [
       "count",
@@ -15452,6 +15339,7 @@
   "20c4328b8a2ecc7e": "No environment selected",
   "732f68fd72e6c3ad": "Connect an environment to view its settings and access.",
   "e07af20313f28479": "This app",
+  "a638ea15c994de6e": "Up to date",
   "493685e264877b13": "Showing access for",
   "5b2287f7b10cfa2f": "Offline",
   "03f150efa96ec728": "Switch to Windows",
@@ -16040,12 +15928,6 @@
   "d3866ead082d14e5": "Add keybinding",
   "d4345c90894a3220": "Open keybindings.json",
   "e56a8d51219efaa0": "No keybindings match your search.",
-  "30744965b7824336": "Off",
-  "67b629d0f2dcabdb": "When I ask",
-  "7649181bd2173f19": "Automatic",
-  "a0027242afc82925": "Agents send no feedback to the T3 team.",
-  "a5660eb857f3a3e2": "When you ask, agents show you a short report about T3 Code and send it to the T3 team if you approve.",
-  "f3bab99c3035d8e4": "Agents also report T3 Code problems they hit on their own, such as a T3 tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "ccc1e5c173b087a2": "Boring sidebar (group by project)",
@@ -16067,8 +15949,6 @@
   "a9a30551ce8c448f": "Simlock device hosts",
   "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "eaa192350a5a77de": "Fast worktree checkout",
-  "c883c4e2a030429c": "The selected machines use different agent feedback modes.",
-  "81db114dcfa23e26": "Agent feedback",
   "ce6a3933a976ac7e": [
     "Let the Device panel lease simulators and emulators from your own",
     " ",
@@ -16398,6 +16278,7 @@
   "1381f649a54865d2": "Name",
   "82b10d50406f35b8": "The shared name for this project group in the sidebar and thread lists.",
   "5c0bce378e4ca231": "Reset project name to default",
+  "7649181bd2173f19": "Automatic",
   "6776ca527dd2a19f": "Reset project icon to default",
   "5529e66f8d55eb10": "Choose a project icon",
   "93e0eb836924340b": "Choose a project icon file",
@@ -16957,13 +16838,6 @@
   ],
   "26aafec418058787": "On this device",
   "23196cabaa71f1da": "On an environment",
-  "0380a55af2abd035": [
-    "Cloud via ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "6793112a0a873441": "Manage key",
   "172bd168010e1783": "No speech model matches.",
   "15cf1e5f6faf65ee": "No voice matches.",
@@ -17524,35 +17398,9 @@
   "f3941fb9826ff5bc": "Status and messages",
   "a6256e93c82bea1a": "Everything",
   "44f0287ad13c4ac1": "Never",
-  "2fcaef7c15ea7ab2": "Could not confirm update",
-  "a03f1edc7c67a30c": "Update confirmation failed.",
-  "d37284be709c98cf": "Could not install update",
-  "922783a6b2755f58": "Install failed.",
-  "3ef224a6d1edb064": "Could not check for updates",
-  "3bd99f4244a51051": "Update check failed.",
-  "a2574f8f3909bcee": "Download",
-  "4785cb44c3a35f8c": "Up to Date",
-  "93a0de7f3ff8287b": "Check for Updates",
-  "68898ceffcc969e0": "Update available.",
   "074d225fd9ccdd66": "Current version of the application.",
-  "57c78e9c8d07f649": [
-    ["policy"],
-    " Nightly builds are not available; switch to Stable to keep getting updates."
-  ],
-  "ca076b96fd7c5815": [["policy"], " Nightly builds are not available."],
-  "26ce9e63ab01b36f": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " machine still runs ", ["track"], "."],
-        "other": [["count"], " machines still run ", ["track"], "."]
-      }
-    ]
-  ],
-  "f6e315143348a1ff": "Switches this app and every connected machine whose database the target release supports.",
-  "22ebda96e6e5d30b": "Update track",
   "8e331bd08e2e005e": "Switches the hosted app release channel.",
+  "22ebda96e6e5d30b": "Update track",
   "36c7621ada1896ee": "Navigation entries",
   "660d62a2c17be79f": "Theme",
   "0acdabe0cc54abe7": "Follow system",
@@ -17738,13 +17586,9 @@
   ],
   "797e1de9bb2deae5": "See your agents and import projects.",
   "4caaafb5bd6e5556": "Legal",
-  "3f03f3e80b3c8c28": "How we handle your data, including the pseudonymous product usage data T3 Code collects.",
-  "839480a750be0623": ["How we handle your data. ", ["telemetryOff"]],
   "54519fa37a8ba2b2": "Notices for dependencies, assets, and optional tools used by T3 Code.",
-  "e39a57514be028e9": "Review",
-  "7c0512387c3a42ea": "Stable",
-  "3476687eaa175b32": "Nightly",
   "0dde92a0e2d0258a": "Latest",
+  "3476687eaa175b32": "Nightly",
   "cbf6a6bbc17e75e1": "Show a toast when another thread finishes, fails, or needs input or approval while this app has focus.",
   "83ca942c7163904f": "Combine matching repositories across environments.",
   "609da998ca13521e": "Order of projects in the sidebar project picker and command palette.",
@@ -17768,7 +17612,6 @@
   "126a28a1ad4b2d57": "Connect an environment to choose its text generation model.",
   "5fe5a45199fa9c07": "No text generation providers available.",
   "99ceba64591c9257": "View diagnostics",
-  "66647e8c8123a51f": "View policy",
   "6d59e1e516e53d17": "View licenses",
   "717fd012104018c8": "Archived",
   "d797fbfe831c7e34": "Open all environments",
@@ -18692,6 +18535,7 @@
   "a086e2c3cf2cb8b4": "Keep this project's worktrees until you delete them manually.",
   "aefb897336d83a00": "Use these rules for this project.",
   "4b79ca149209a529": "Use each machine's worktree cleanup settings.",
+  "30744965b7824336": "Off",
   "7d8ffe2859155d11": "Custom",
   "152b32038c047f5d": "Delete worktrees with deleted threads",
   "b56e53355a6f79d5": "Remove unused worktrees when active or archived threads are deleted. Worktrees with local changes are kept.",
@@ -18729,59 +18573,6 @@
   "a899361f5deb3476": "Any local files",
   "8c92f29a2b29adb5": "Uncommitted changes",
   "deb572d6e83f3818": "Edited tracked files",
-  "d359c0e820b71a1f": "Traces endpoint",
-  "e3c9ceb7fbf1f7e7": "Metrics endpoint",
-  "92331a279d905231": "Logs endpoint",
-  "a6fb4a7a5e002875": "Set by environment",
-  "f0381bc9a7b934d9": "Set by desktop",
-  "af08214326726066": "Off",
-  "1bd6cbce8aeaade3": "Not checked",
-  "c27287920a7628e6": ["Connected · ", ["ms"], " ms"],
-  "a93110dedc086b1c": ["Rejected · HTTP ", ["status"]],
-  "1471c1a627424816": "Timed out",
-  "4cc505ac3795d0e4": "Unreachable",
-  "ae8232a856c7a755": "OpenTelemetry export",
-  "56658a30ce5e5c0a": "Choose one environment to configure its telemetry exports.",
-  "94c6908fba9b107a": "Saved. Restart the server to apply.",
-  "9025be40db4cc87f": [
-    "This connection lacks permission to change settings on ",
-    ["environment"],
-    "."
-  ],
-  "cf24fc99165c6b36": "Enter an HTTP or HTTPS endpoint, or leave empty to disable export.",
-  "87fb0a5eaba4f3c3": ["Running: ", ["url"]],
-  "e5de18ea241cee1e": "Running: Disabled",
-  "6d0831556a517821": "Send traces, metrics, and logs to an OTLP HTTP receiver. Restart the server to apply. Environment variables override these settings.",
-  "f7c3ae7a79ede728": "Test",
-  "32714b603fb8d007": [
-    "Running: ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " from",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "v": "v"
-      }
-    }
-  ],
-  "8fb3727695864f33": [
-    "Running: Disabled from",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
   "9d751177d2dfe094": "Connect",
   "1be0173cb31a7f78": "Use it",
   "55691ca2a2110600": "Thread titles and other generated text",
@@ -18862,6 +18653,7 @@
     " answered. It works."
   ],
   "74718b8533319acb": "Follows the text generation model",
+  "f7c3ae7a79ede728": "Test",
   "726e44c1a56e4a44": "Background",
   "89d6e86f80c8fc6b": "Toolbar background",
   "27fa2e889df0f1ce": "Toolbar text",
@@ -19007,7 +18799,6 @@
   "7a0519cb192a9918": "Reading…",
   "d9faaa2e9a656592": "Drop T3 Code or VS Code .json files",
   "d9b33fc9ec6e71e5": "Add a theme",
-  "bd980445dcea2bc1": "or import a file",
   "00980f2deaad3a4c": "Theme JSON",
   "953c4ea38392ee7f": "Already installed",
   "dd6d9503934ab707": "Update existing",
@@ -19018,60 +18809,6 @@
   "b7d70c86cfb1f2b3": ["Use ", ["label"], " dark mode"],
   "705547f361b619a6": "Use for light mode only",
   "a1d31348fd8e97d0": "Use for dark mode only",
-  "072c44b1534e2f1d": "Most downloaded",
-  "dc494c6688b58d18": "Best rated",
-  "c1b811c0d252c23e": "Newest",
-  "905bbf0eeebb73fd": "Most relevant",
-  "9762cbaa0b29aea6": "Open VSX search failed.",
-  "693e7e95fa5c8b8a": "Installed themes could not be read.",
-  "0dd4b1666157a2cd": "That theme could not be added.",
-  "aefee9de33b20e49": "Search Open VSX themes",
-  "f9a96943b2430d2b": "Search themes...",
-  "ac8133513996336f": "Sort themes",
-  "5828ed299c99b791": "Searching themes...",
-  "53efbc666d4e729a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " supported theme found."],
-        "other": [["count"], " supported themes found."]
-      }
-    ]
-  ],
-  "7c16da895b8f6c2a": "Update",
-  "d2a72df6448d8909": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " download"],
-        "other": [["formatted"], " downloads"]
-      }
-    ]
-  ],
-  "3d5a80b3632103bb": "A community color theme for your editor.",
-  "f02a82691ebf5309": ["View source for ", ["name"]],
-  "7db56829d11fb697": ["Updating ", ["name"]],
-  "1edeca56924fd717": ["Installing ", ["name"]],
-  "ea5bf68561e439e3": "Updating...",
-  "99e00c68ff416064": "Installing...",
-  "b2fa8f0ed78a0d2f": "Search community themes",
-  "756a1dc784ba21da": "Find open-source themes from Open VSX.",
-  "d14f980a339f2441": "Popular",
-  "ca2fbe7d996582c0": "Sort",
-  "6fec51ceec4ac4c9": "Searching themes...",
-  "527534aec969c018": "No supported open-source themes found",
-  "4ca87c4e87b59c95": [
-    "Update “",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”?"
-  ],
-  "85aedcd69539b7b2": "This replaces its installed variants, including any local edits. Variants no longer in the extension will be removed.",
-  "0e4a746700703607": "Update theme",
   "ce4436e92abbcc3a": "Light and dark theme variants",
   "55ff2c88b363c8d0": ["Choose light variant, ", ["length"], " options, currently ", ["label"]],
   "c9d63f1e7c7749c0": ["Choose dark variant, ", ["length"], " options, currently ", ["label"]],
@@ -19224,26 +18961,6 @@
   "aa30e856573729b0": "Code blocks, diffs, file previews, and the terminal.",
   "08b028810a47dcf4": "Typography",
   "a1fdf30827883729": [["title"], " family"],
-  "f185179de4cad4e1": [
-    "Could not find the latest ",
-    ["label"],
-    " release in this environment's npm registry."
-  ],
-  "6809d46f90948c8f": "Checking releases…",
-  "9009d3dd5fa62bb6": ["Could not switch to ", ["label"]],
-  "c92ee2b4eb62994b": ["This app downloaded nothing, not ", ["version"], " or newer."],
-  "f33eefd0ed491c5f": ["This app downloaded ", ["downloaded"], ", not ", ["version"], " or newer."],
-  "203b0c7de6b8a59b": ["Switch to ", ["label"], "?"],
-  "b12bea69716ccd10": "This app's updates are off here, so reinstall it yourself to switch.",
-  "b5e89aa812a44aa8": "If T3 Code does not reopen after it restarts, open it again.",
-  "af1ffbe630449b72": ["Switch to ", ["label"]],
-  "3f2a49a89d19f97d": [
-    "Switch to ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "72c93eccca3a0af2": "No usage sources configured.",
   "2a942f0bc16dcc63": "HTTP quota source",
   "d0c48c036ea14b08": [["name"], " · Disabled"],
@@ -19379,6 +19096,13 @@
   "790951b4fc82052f": "Test model",
   "a3eda37e8d337ebb": "Say a sentence. Cleanup is skipped, so you see exactly what the model heard.",
   "1119a2b45988a069": "On this Mac",
+  "0380a55af2abd035": [
+    "Cloud via ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "625f25278bc683ba": "Chosen environment (unavailable)",
   "c613b9c5d54f3c91": "Refresh microphones",
   "e69e34d4f44d4136": "Built-in",
@@ -19455,6 +19179,7 @@
   "ba7fdeef79575be4": "Known broken version",
   "2b9999cdd82a2860": ["Use ", ["version"], " for full support."],
   "cbd76164d9b3af6b": "Update for full support.",
+  "bc180ba81f137d59": "Update available",
   "de77a717df4b04a4": ["Update available: install ", ["version"], "."],
   "84f8299ec3ca6406": "Update available: install the latest provider version.",
   "34eb59d0956c8bd9": "On webhook",
@@ -19658,11 +19383,7 @@
   "53950e7deed2d40e": "cli terminal shell path install command line",
   "85f5f7c3376675f8": "Welcome page",
   "52cc0414cbdbfbcf": "onboarding setup first run getting started agents import projects",
-  "c3bdc69d53bbc007": "Privacy policy",
-  "0c46d104588a93ed": "telemetry analytics usage data tracking legal opt out",
-  "4a235d1b7925d25e": "OTel OTLP telemetry export endpoints logs traces metrics Grafana",
   "ed563ada609c0b4a": "logs traces processes resource history failures spans cpu memory",
-  "6d39b0ef101b8992": "report bug problem t3 team send feedback agents tools automatic when i ask",
   "5201b8c26ff58c79": "keyboard shortcuts hotkeys commands bindings json",
   "fd99201d73f2bd1d": "window capture screenshot",
   "e3a45cb8f4591ace": "Include app text",
@@ -19752,23 +19473,6 @@
       }
     ]
   ],
-  "9ca6dc8dd0127c29": "The update track did not change.",
-  "62a91a077eb715c2": [
-    "This app found ",
-    ["found"],
-    ", which is older than ",
-    ["version"],
-    ". Try again in a few minutes."
-  ],
-  "0a00f9710fca6bfb": ["This app found no build of ", ["version"], " to install."],
-  "041ee8b4635da2e2": ["Every connected machine is already on ", ["label"], "."],
-  "e8008eac68e87309": ["No machine can switch to ", ["label"], " now."],
-  "a771da0f0109a587": [
-    "Every connected machine is already on ",
-    ["label"],
-    ". This only saves the track."
-  ],
-  "8e37da8f57090188": ["No machine can switch to ", ["label"], " now. This only saves the track."],
   "1591611d81463719": "This connection cannot test device hosts.",
   "abf442f5d96ccc55": "Failed to save project actions",
   "6e3ed65e6d847101": "No available machine, or another action change is saving.",
@@ -20000,409 +19704,6 @@
       }
     ]
   ],
-  "74285ef9addd8e87": ["restarts in ", ["seconds"], "s"],
-  "c277f3ed47d88909": "restarting",
-  "5d4ce58a69bafd3b": "downloading",
-  "2aed9f73e41e16ca": ["downloading ", ["percent"], "%"],
-  "fe1fbe68bd6d5208": "restarts after the servers",
-  "e821adbeb7085e2f": "Later",
-  "d6a3ce01f1a7330f": "This app",
-  "013b586a2034d312": "Restart to update",
-  "bf51e139bf7b5f36": "Could not download update",
-  "f2b9f0ec0a0cdd88": "Could not start update download",
-  "090e7070ddac5217": "Checking for updates…",
-  "8c7ca771b5379228": "Could not update everything",
-  "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
-  "27800417c1db21cd": "Update release notes",
-  "9dd53d8800e2c835": "Intel build on Apple Silicon",
-  "e5c53813e256fccc": "today",
-  "9775810a912ece0a": [["days"], "d ago"],
-  "1e6116e85bb1f518": "View release on GitHub",
-  "bc16a7ddd4f105fc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " more change on GitHub"],
-        "other": [["count"], " more changes on GitHub"]
-      }
-    ]
-  ],
-  "384b3b4e3537cfde": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " older release on GitHub"],
-        "other": [["count"], " older releases on GitHub"]
-      }
-    ]
-  ],
-  "bf9b64067962d8fa": "What's changed",
-  "bfb881c6040ecffa": [
-    "Changes in ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "bd552766bcbbe3b3": "Desktop app",
-  "d34613bf880c6c24": "Nothing to update",
-  "9f1635a2f4fa4dad": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Update ", ["count"], " machine?"],
-        "other": ["Update ", ["count"], " machines?"]
-      }
-    ]
-  ],
-  "f1eaa39a17043034": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " provider update"],
-        "other": [["count"], " provider updates"]
-      }
-    ]
-  ],
-  "531d6135bd5925a8": "Checking for more…",
-  "5f1892b54fb11d35": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " skipped"],
-        "other": [["count"], " skipped"]
-      }
-    ]
-  ],
-  "3e1a1303f43f8f8d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " running thread will be interrupted and can resume after the restart."],
-        "other": [
-          ["count"],
-          " running threads will be interrupted and can resume after the restart."
-        ]
-      }
-    ]
-  ],
-  "e28909c9679de967": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " running thread will be interrupted."],
-        "other": [["count"], " running threads will be interrupted."]
-      }
-    ]
-  ],
-  "aca4c889e5db3cb9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " can resume after the restart."],
-        "other": [["count"], " can resume after the restart."]
-      }
-    ]
-  ],
-  "14eb31f3eb6dda11": "Update",
-  "c8bac68c57d8335f": [
-    "Servers to",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "3d9a2f6b9c114039": "Providers",
-  "f4baf8deafbb227d": "Skipped",
-  "f938bb483eb3d189": "restarts last",
-  "c7a96a282279387e": "update T3 Code on that machine",
-  "4a537961b4c9ed6d": "not connected",
-  "b65827a0bb2842d9": "needs a manual update",
-  "034c3b83bc55849a": ["on the ", ["channel"], " channel"],
-  "9e1ce5b0b20181ef": "turned off",
-  "f484d07028f10b3b": "still loading",
-  "7ec0981306bb10d9": "no permission",
-  "2554fd24078d8752": "already updating",
-  "936b24e87270b744": "Nightly",
-  "e0b83984bb26f730": "Stable",
-  "7cb1ccf72da24094": ["its server predates database checks; update it on ", ["from"], " first"],
-  "5bf1bff850b56ce0": [
-    ["version"],
-    " predates database checks; wait for a newer ",
-    ["to"],
-    " release"
-  ],
-  "666705b3d02b63b1": [
-    "its database has changes ",
-    ["version"],
-    " does not support yet; stay on ",
-    ["from"],
-    " until ",
-    ["to"],
-    " has them"
-  ],
-  "5481d774ff388a5c": [
-    "This app cannot switch: its server predates database checks; update it on ",
-    ["from"],
-    " first."
-  ],
-  "60e720e394f3ad68": [
-    "This app cannot switch: ",
-    ["version"],
-    " predates database checks; wait for a newer ",
-    ["to"],
-    " release."
-  ],
-  "cd28639518a583e3": [
-    "This app cannot switch: its database has changes ",
-    ["version"],
-    " does not support yet; stay on ",
-    ["from"],
-    " until ",
-    ["to"],
-    " has them."
-  ],
-  "95e8a42009e3e264": "This app cannot switch: its server is not connected, so its database cannot be checked.",
-  "87bfe43f232120be": ["run `", ["command"], "` there"],
-  "57b3e781016d3dff": "runs a preview build",
-  "c046472a4d7893f5": "change the update track on that machine",
-  "a939bb5278f574b8": "switch the Mac app on that Mac",
-  "b901380bbc18e512": "<1m",
-  "b3ca03ce18aecae6": ["Restart in ", ["seconds"], "s"],
-  "6b03a76101be7b38": [["done"], " of ", ["total"], " updated"],
-  "ec53e7669c2028c5": ["Downloading ", ["percent"], "%"],
-  "ad034b5017a756fd": [["machine"], " failed"],
-  "dc8379827614781d": "updating providers",
-  "702991d004304b1c": "waiting",
-  "ff69810de5340bfb": "done",
-  "165a1c9ccc2ccb64": "failed",
-  "34a97cfcb55a8a1b": ["This app: ", ["failure"]],
-  "ade9e9a774a9731d": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["machines"], " is still restarting."],
-        "other": [["machines"], " are still restarting."]
-      }
-    ]
-  ],
-  "510fc278326d3020": [
-    "Update this app, ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servers"]
-      }
-    ],
-    ", and ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ]
-  ],
-  "1bced8645b636cf9": [
-    "Updated this app, ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servers"]
-      }
-    ],
-    ", and ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ]
-  ],
-  "5a23363fdeebac94": [
-    "Update this app and ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servers"]
-      }
-    ]
-  ],
-  "5310e4732b9b10c4": [
-    "Updated this app and ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servers"]
-      }
-    ]
-  ],
-  "b522a0f7e58274df": [
-    "Update this app and ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ]
-  ],
-  "bde5b19a84d2c099": [
-    "Updated this app and ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ]
-  ],
-  "169f5097f7df38bc": [
-    "Update ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servers"]
-      }
-    ],
-    " and ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ]
-  ],
-  "50f2dbc80465fa2b": [
-    "Updated ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servers"]
-      }
-    ],
-    " and ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ]
-  ],
-  "a1add452670131e4": "Update this app",
-  "38cbf60286c00f12": "Updated this app",
-  "a9349aae14b4e3be": [
-    "Update ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servers"]
-      }
-    ]
-  ],
-  "3f5e485e9c58c003": [
-    "Updated ",
-    [
-      "servers",
-      "plural",
-      {
-        "one": [["servers"], " server"],
-        "other": [["servers"], " servers"]
-      }
-    ]
-  ],
-  "44f4b38d4af447bd": [
-    "Update ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ],
-    " on ",
-    [
-      "machines",
-      "plural",
-      {
-        "one": [["machines"], " machine"],
-        "other": [["machines"], " machines"]
-      }
-    ]
-  ],
-  "e1d8d85e5aa14824": [
-    "Update ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ]
-  ],
-  "8c02abf264b9f963": [
-    "Updated ",
-    [
-      "providers",
-      "plural",
-      {
-        "one": [["providers"], " provider"],
-        "other": [["providers"], " providers"]
-      }
-    ]
-  ],
-  "98fa843b3d894abe": ["Update ", ["items"]],
-  "e419a0d544b3220c": "Could not start the update",
-  "ef55990f7990c126": [["machine"], ": ", ["failure"]],
-  "a7be9c004ebea0fa": ["Not back after ", ["minutes"], " minutes"],
-  "2d7f09fb99b5c4a9": "Update did not apply",
-  "03deefc7f37055c1": [
-    "T3 Code is still on ",
-    ["current"],
-    ". Install ",
-    ["version"],
-    " again from the update button."
-  ],
-  "9e415f0ae5ad30e1": "Provider update interrupted",
   "aed147971ae54e39": "Failed to copy",
   "6f1987ad33d55517": [["label"], " saturation and brightness"],
   "7370efcc114209eb": [["label"], " saturation"],
@@ -21007,7 +20308,9 @@
   "f93922a9de93c2fb": "working",
   "27476552e042a3c1": ["wakes in ", ["duration"]],
   "02a653303ed085cc": "about to wake",
+  "702991d004304b1c": "waiting",
   "5b5e1f0f58bc6344": "running",
+  "165a1c9ccc2ccb64": "failed",
   "67a9703a0adc15f2": ["You said ", ["choice"]],
   "a10e5816028d73f9": [["who"], " said ", ["choice"]],
   "5d909061745095f6": "nobody answered",

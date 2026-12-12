@@ -217,66 +217,6 @@ it("finishes an OpenRouter sign-in with a pasted code", async () => {
   );
 });
 
-it("confirms a read-aloud provider in its key dialog, after the key lookup", async () => {
-  let finishLookup: () => void = () => {};
-  const lookup = new Promise<void>((resolve) => {
-    finishLookup = resolve;
-  });
-  const writes: unknown[] = [];
-  const previous = getClientSettings().readAloud;
-  await updateClientSettings({ readAloud: DEFAULT_READ_ALOUD_SETTINGS });
-  try {
-    await withVoicePanel(
-      (url, request, init) => {
-        if (url.pathname === "/api/voice/cloud/keys")
-          return lookup.then(() => Response.json({ openai: false, xai: false, openrouter: false }));
-        if (url.pathname === "/api/voice/cloud/xai/key")
-          return new Request(request, init).json().then((body) => {
-            writes.push(body);
-            return new Response(null, { status: 204 });
-          });
-        if (url.pathname === "/api/voice/synthesis/xai/models")
-          return Promise.resolve(
-            Response.json({
-              ...EMPTY_SPEECH_SYNTHESIS_CATALOG,
-              apiKeyProvider: "xai",
-              defaultModel: "server-default",
-              supportsModelSelection: true,
-              models: [{ id: "server-default", name: "Server default", voices: [] }],
-            }),
-          );
-        return null;
-      },
-      async (screen) => {
-        const provider = screen.getByRole("combobox", { name: "Read-aloud provider" });
-        const dialog = page.getByRole("dialog");
-        await provider.click();
-        await page.getByRole("option", { name: "Grok TTS via Laptop" }).click();
-        await dialog.getByRole("button", { name: "Cancel" }).click();
-        await expect.element(dialog).not.toBeInTheDocument();
-        await expect.element(provider).toHaveTextContent("Off");
-        await provider.click();
-        await page.getByRole("option", { name: "Grok TTS via Laptop" }).click();
-        await expect.element(dialog.getByText(/Checking for an API key/)).toBeVisible();
-        await expect
-          .element(dialog.getByLabelText("xAI API key", { exact: true }))
-          .not.toBeInTheDocument();
-        finishLookup();
-        await dialog.getByLabelText("xAI API key", { exact: true }).fill("test-speech-key");
-        await dialog.getByRole("button", { name: "Save and enable" }).click();
-        await expect.element(dialog).not.toBeInTheDocument();
-        expect(writes).toEqual([{ key: "test-speech-key" }]);
-        await expect.element(provider).toHaveTextContent("Grok TTS via Laptop");
-        await expect
-          .element(screen.getByRole("combobox", { name: "Read-aloud model" }))
-          .toHaveValue("Server default");
-      },
-    );
-  } finally {
-    await updateClientSettings({ readAloud: previous });
-  }
-});
-
 it("shows a catalog transport failure instead of empty model controls", async () => {
   const previous = getClientSettings().readAloud;
   await updateClientSettings({

@@ -13,10 +13,15 @@ export async function runCliCommand() {
   }
   // Install the socket guards before importing code that can open outbound connections.
   // Fast paths such as the Cursor SDK worker never reach runCli, so they need these here too.
-  const { extendConnectionAttemptTimeout, ignoreMacosTypeOfServiceEinval } =
-    await import("./outboundHttp.ts");
+  const {
+    extendConnectionAttemptTimeout,
+    ignoreMacosTypeOfServiceEinval,
+    installOutboundAllowlist,
+  } = await import("./outboundHttp.ts");
   ignoreMacosTypeOfServiceEinval();
   extendConnectionAttemptTimeout();
+  // Worker fast paths never load settings, so they keep the default egress allowlist.
+  installOutboundAllowlist();
   if (command === "__remove-worktree-contents") {
     const { removeWorktreeContents } = await import("./vcs/worktreeContentsWorker.ts");
     removeWorktreeContents(process.argv[3]!);

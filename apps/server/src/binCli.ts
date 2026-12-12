@@ -1,3 +1,4 @@
+import { CLI_LAUNCHER } from "@t3tools/shared/appIdentity";
 import { doctorCommand } from "./cli/doctor.ts";
 import { policyCommand } from "./cli/policy.ts";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
@@ -18,10 +19,13 @@ import { acpMcpBridgeCommand, acpMcpCallCommand } from "./cli/acpMcpBridge.ts";
 import { authCommand } from "./cli/auth.ts";
 import { appCommand } from "./cli/app.ts";
 import { browserCommand } from "./cli/browser.ts";
-import { extendConnectionAttemptTimeout, keepOutboundFetchOnHttp1 } from "./outboundHttp.ts";
+import {
+  extendConnectionAttemptTimeout,
+  installOutboundAllowlist,
+  keepOutboundFetchOnHttp1,
+} from "./outboundHttp.ts";
 import { sharedServerCommandFlags } from "./cli/config.ts";
 import { projectCommand } from "./cli/project.ts";
-import { feedbackCommand } from "./cli/feedback.ts";
 import { threadCommand } from "./cli/thread.ts";
 import { workflowCommand } from "./cli/workflow.ts";
 import { runDefaultServerCommand, serveCommand, startCommand } from "./cli/server.ts";
@@ -50,14 +54,14 @@ const layerCliRuntime = Layer.mergeAll(
 );
 
 export const makeCli = () =>
-  Command.make("t3", { ...sharedServerCommandFlags }).pipe(
+  Command.make(CLI_LAUNCHER.posix, { ...sharedServerCommandFlags }).pipe(
     Command.withDescription("Run T3 Code in this terminal and open it in your browser."),
     Command.withHandler(runDefaultServerCommand),
     Command.withSubcommands([
       Command.make("help").pipe(
         Command.withDescription("Show command help."),
         Command.withHandler(() =>
-          Effect.fail(new CliError.ShowHelp({ commandPath: ["t3"], errors: [] })),
+          Effect.fail(new CliError.ShowHelp({ commandPath: [CLI_LAUNCHER.posix], errors: [] })),
         ),
       ),
       acpMcpBridgeCommand,
@@ -69,7 +73,6 @@ export const makeCli = () =>
       browserCommand,
       projectCommand,
       threadCommand,
-      feedbackCommand,
       workflowCommand,
       serviceCommand,
       updateCommand,
@@ -97,6 +100,8 @@ export const cli = makeCli();
 export function runCli() {
   extendConnectionAttemptTimeout();
   keepOutboundFetchOnHttp1();
+  // After the HTTP/1.1 dispatcher, so the allowlist wraps it rather than being replaced.
+  installOutboundAllowlist();
   offerCliInstall({
     args: process.argv.slice(2),
     // A child started over IPC (a service launcher) has no one to answer.

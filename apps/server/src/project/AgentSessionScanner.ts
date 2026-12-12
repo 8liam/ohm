@@ -1,3 +1,4 @@
+import { APP_IDENTITY } from "@t3tools/shared/appIdentity";
 import * as NodeOS from "node:os";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeZlib from "node:zlib";
@@ -931,7 +932,7 @@ function isT3ManagedWorktree(
   const normalized = normalizeForWorktreeMatch(candidatePath, caseFold);
   return (
     normalized.startsWith(normalizeForWorktreeMatch(worktreesDir, caseFold)) ||
-    normalized.includes("/.t3/worktrees/")
+    normalized.includes(`/${APP_IDENTITY.baseDirName}/worktrees/`)
   );
 }
 
