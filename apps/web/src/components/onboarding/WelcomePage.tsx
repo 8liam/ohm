@@ -493,7 +493,7 @@ function terminalCommandFor(provider: ServerProvider, serverConfig: ServerConfig
   if (serverConfig === null) return null;
   const os = serverConfig.environment.platform.os;
   if (provider.installed) {
-    return resolveOnboardingProviderLoginCommand(provider, serverConfig.settings, os);
+    return resolveOnboardingProviderLoginCommand(provider);
   }
   return isFirstClassAgentDriver(provider.driver)
     ? vendorCliInstallCommand(provider.driver, os)

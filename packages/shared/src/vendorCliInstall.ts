@@ -5,11 +5,14 @@
 const VENDOR_CLI_INSTALL_COMMANDS = {
   amp: {
     binary: "amp",
+    signIn: "amp login",
     posix: "curl -fsSL https://ampcode.com/install.sh | bash",
     windows: "irm https://ampcode.com/install.ps1 | iex",
   },
   copilot: {
     binary: "copilot",
+    // Copilot has no sign-in subcommand: its CLI starts, then the user runs /login.
+    signIn: "copilot",
     posix: "curl -fsSL https://gh.io/copilot-install | bash",
     windows: "winget install --id GitHub.Copilot --exact --silent",
   },
@@ -19,6 +22,11 @@ export type VendorCliInstallDriver = keyof typeof VENDOR_CLI_INSTALL_COMMANDS;
 
 export function isVendorCliInstallDriver(driver: string): driver is VendorCliInstallDriver {
   return Object.hasOwn(VENDOR_CLI_INSTALL_COMMANDS, driver);
+}
+
+/** What a terminal types to sign in to an installed CLI. */
+export function vendorCliSignInCommand(driver: VendorCliInstallDriver): string {
+  return VENDOR_CLI_INSTALL_COMMANDS[driver].signIn;
 }
 
 export function vendorCliInstallCommand(
