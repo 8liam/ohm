@@ -26,7 +26,6 @@ Set `T3CODE_CHANNEL=nightly` for nightly builds or `T3CODE_VERSION=<ver>` to pin
 | ----------------------------- | ----------------------------------------------------------------------- |
 | Start server and open web app | `t3` (or `t3 ./my-project`)                                             |
 | Start server without browser  | `t3 serve`                                                              |
-| Set up remote access          | `t3 up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `t3 service install` ([Background service](./background-service.md))    |
 | Update                        | `t3 update`                                                             |
 | Reclaim database space        | `t3 doctor` ([Details](./background-service.md#reclaim-database-space)) |
@@ -70,13 +69,6 @@ The desktop app bundles `t3` and sets it up on first launch (manage anytime unde
 ### Windows Subsystem for Linux
 
 Select a WSL distro in **Settings → Sharing & access** to run agents and projects inside WSL (install provider CLIs inside that distro). T3 Code manages its own server runtime inside WSL automatically.
-
-## Mobile app
-
-Install from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
-
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/pingdotgg/t3code/releases?q=android-beta-).
-- If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
 
 ## Providers
 
@@ -125,5 +117,4 @@ T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serv
 - [User guide index](./README.md): overview of how T3 Code works.
 - [Working with threads](./thread-sidebar.md): start tasks and organize parallel work.
 - [Permission modes](./permission-modes.md): control when agents ask before acting.
-- [Remote access](./remote-access.md): connect from another device.
 - [Updating T3 Code](./updating.md): keep apps, servers, and providers up to date.

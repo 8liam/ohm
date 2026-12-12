@@ -14,7 +14,6 @@ import * as ServiceLauncherClient from "./cloud/serviceLauncherClient.ts";
 import { SERVICE_LAUNCHER_PROTOCOL } from "./cloud/serviceProtocol.ts";
 import * as BackgroundPolicy from "./background/BackgroundPolicy.ts";
 import * as ServerConfig from "./config.ts";
-import * as DirectEndpoints from "./environment/DirectEndpoints.ts";
 import * as ServerEnvironment from "./environment/ServerEnvironment.ts";
 import * as GitWorkflowService from "./git/GitWorkflowService.ts";
 import * as Keybindings from "./keybindings.ts";
@@ -28,7 +27,6 @@ import * as ThreadLaunch from "./orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadManagement from "./orchestration-v2/ThreadManagementService.ts";
 import * as ExternalLauncher from "./process/externalLauncher.ts";
 import * as ProjectService from "./project/ProjectService.ts";
-import * as AgentAwarenessRelay from "./relay/AgentAwarenessRelay.ts";
 import { ServerActivation } from "./serverActivation.ts";
 import * as ServerLifecycleEvents from "./serverLifecycleEvents.ts";
 import * as ServerRuntimeStartup from "./serverRuntimeStartup.ts";
@@ -85,8 +83,6 @@ it.effect("parks automatic pull until activation without delaying command readin
         devAllowedOrigins: [],
         desktopBootstrapToken: undefined,
         logWebSocketEvents: false,
-        tailscaleServeEnabled: false,
-        tailscaleServePort: 443,
         mode: "desktop",
         cwd,
         host: "localhost",
@@ -97,7 +93,6 @@ it.effect("parks automatic pull until activation without delaying command readin
         autoBootstrapProjectFromCwd: false,
       }),
       Layer.mock(Keybindings.Keybindings)({ start: Effect.void }),
-      Layer.mock(DirectEndpoints.DirectEndpoints)({}),
       Layer.mock(LegacyV1ThreadImporter.LegacyV1ThreadImporter)({
         pendingThreadCount: Effect.succeed(0),
         reconcileShells: Effect.succeed(importSummary),
@@ -110,7 +105,6 @@ it.effect("parks automatic pull until activation without delaying command readin
       }),
       Layer.mock(Orchestrator.OrchestratorV2)({ recoverDelegatedTasks: Effect.void }),
       Layer.mock(ProviderSessionManager.ProviderSessionManagerV2)({ shutdown: Effect.void }),
-      Layer.mock(AgentAwarenessRelay.AgentAwarenessRelay)({ start: () => Effect.void }),
       Layer.mock(EffectWorker.OrchestrationEffectWorkerV2)({ runOnce: () => Effect.never }),
       Layer.mock(ServerLifecycleEvents.ServerLifecycleEvents)({
         publish: (event) => Effect.succeed({ ...event, sequence: 1 }),

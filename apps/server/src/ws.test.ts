@@ -133,7 +133,6 @@ import {
   applyThreadStreamItem,
   initialThreadStreamState,
 } from "../../../packages/client-runtime/src/state/threadStream.ts";
-import * as DirectEndpoints from "./environment/DirectEndpoints.ts";
 import * as EnvironmentAuth from "./auth/EnvironmentAuth.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as GitWorkflowService from "./git/GitWorkflowService.ts";
@@ -147,11 +146,6 @@ import * as ModelManifest from "./provider/ModelManifest.ts";
 import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";
 import * as PairingGrantStore from "./auth/PairingGrantStore.ts";
 import * as RpcAuthorization from "./auth/RpcAuthorization.ts";
-import * as PeerLinkRequests from "./peer/PeerLinkRequests.ts";
-import * as PeerThreadRelay from "./peer/PeerThreadRelay.ts";
-import * as PeerClientPairing from "./peer/PeerClientPairing.ts";
-import * as ThreadHandoff from "./peer/handoff/ThreadHandoff.ts";
-import * as PeerLinks from "./peer/PeerLinks.ts";
 import * as PortScanner from "./preview/PortScanner.ts";
 import * as PreviewManager from "./preview/Manager.ts";
 import * as ProcessDiagnostics from "./diagnostics/ProcessDiagnostics.ts";
@@ -171,8 +165,6 @@ import * as ThreadIssueService from "./orchestration-v2/ThreadIssueService.ts";
 import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
 import * as PullRequestService from "./pullRequest/PullRequestService.ts";
 import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReactor.ts";
-import * as RelayClient from "@t3tools/shared/relayClient";
-import * as RemoteOpenTargets from "./environment/RemoteOpenTargets.ts";
 import * as RepositoryIdentityResolver from "./project/RepositoryIdentityResolver.ts";
 import * as ResourceTelemetry from "./resourceTelemetry/ResourceTelemetry.ts";
 import * as ReviewService from "./review/ReviewService.ts";
@@ -180,7 +172,6 @@ import * as ScheduledTasks from "./scheduledTasks/ScheduledTaskService.ts";
 import * as Workflows from "./workflows/Workflows.ts";
 import * as WorkflowRuntime from "./workflows/WorkflowRuntime.ts";
 import * as SecretRequests from "./secrets/SecretRequests.ts";
-import * as GuestShareService from "./guest/GuestShareService.ts";
 import * as ServerEnvironment from "./environment/ServerEnvironment.ts";
 import * as ServerLifecycleEvents from "./serverLifecycleEvents.ts";
 import * as ServerRuntimeStartup from "./serverRuntimeStartup.ts";
@@ -1639,11 +1630,6 @@ const layerUnusedConfigRpcServices = Layer.mergeAll(
   Layer.mock(OrchestrationEventStore.OrchestrationEventStore)({}),
   Layer.mock(Orchestrator.OrchestratorV2)({}),
   Layer.mock(PairingGrantStore.PairingGrantStore)({}),
-  Layer.mock(PeerLinks.PeerLinks)({}),
-  Layer.mock(PeerLinkRequests.PeerLinkRequests)({}),
-  Layer.mock(PeerThreadRelay.PeerThreadRelay)({}),
-  Layer.mock(PeerClientPairing.PeerClientPairing)({}),
-  Layer.mock(ThreadHandoff.ThreadHandoff)({}),
   Layer.mock(PortScanner.PortDiscovery)({ trackAgent: () => () => undefined }),
   Layer.mock(PreviewManager.PreviewManager)({}),
   Layer.mock(ProcessDiagnostics.ProcessDiagnostics)({}),
@@ -1664,7 +1650,6 @@ const layerUnusedConfigRpcServices = Layer.mergeAll(
   Layer.mock(ThreadIssueService.ThreadIssueService)({}),
   Layer.mock(IssueTrackerConnections.IssueTrackerConnections)({}),
   Layer.mock(PullRequestSyncReactor.PullRequestSyncReactor)({}),
-  Layer.mock(RelayClient.RelayClient)({}),
   Layer.mock(RepositoryIdentityResolver.RepositoryIdentityResolver)({}),
   Layer.mock(ResourceTelemetry.ResourceTelemetry)({}),
   Layer.mock(ReviewService.ReviewService)({}),
@@ -1673,7 +1658,6 @@ const layerUnusedConfigRpcServices = Layer.mergeAll(
   Layer.mock(WorkflowRuntime.WorkflowDefinitions)({}),
   Layer.mock(SecretRequests.SecretRequests)({}),
   Layer.mock(SecretResolver.SecretResolver)({}),
-  Layer.mock(GuestShareService.GuestShareService)({}),
   Layer.mock(ServerLifecycleEvents.ServerLifecycleEvents)({}),
   Layer.mock(ServerRuntimeStartup.ServerRuntimeStartup)({}),
   Layer.mock(ServerSelfUpdate.ServerSelfUpdate)({}),
@@ -1753,8 +1737,6 @@ it.live.each([
         Layer.mock(ProviderRegistry.ProviderRegistry)({}),
         Layer.mock(UsageLimitSources.UsageLimitSources)({}),
         Layer.mock(ExternalLauncher.ExternalLauncher)({}),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({}),
         Layer.mock(ServerEnvironment.ServerEnvironment)({}),
         Layer.mock(VcsProcess.VcsProcess)({
           run: (input) =>
@@ -1808,20 +1790,8 @@ it.live.each([
     }).pipe(Effect.scoped),
 );
 
-it.effect.each([
-  "pending",
-  "cached",
-  "omit-keybindings",
-  "expired-editors",
-  "expired-targets",
-  "direct-pending",
-  "direct-cached",
-  "direct-settled",
-  "direct-reversed-completion",
-  "direct-failed",
-  "direct-interrupted",
-] as const)(
-  "%s endpoint discovery preserves initial config and updates through discovery and ACK",
+it.effect.each(["pending", "omit-keybindings", "expired-editors"] as const)(
+  "%s editor discovery preserves initial config and updates through discovery and ACK",
   (discovery) =>
     Effect.gen(function* () {
       const keybindings = yield* Keybindings.Keybindings;
@@ -1837,25 +1807,7 @@ it.effect.each([
       const initialKeybindings = (yield* keybindings.getSnapshot).keybindings;
       const discoveryStarted = yield* Deferred.make<void>();
       const finishDiscovery = yield* Deferred.make<void>();
-      const remoteDiscoveryStarted = yield* Deferred.make<void>();
-      const finishRemoteDiscovery = yield* Deferred.make<void>();
-      const targets = [{ kind: "mdns" as const, host: "test.local" }];
       const omitKeybindings = discovery === "omit-keybindings";
-      const direct = discovery.startsWith("direct-");
-      const bound = [{ kind: "lan" as const, httpBaseUrl: "http://192.168.1.10:3773/" }];
-      const fresherBound = [
-        ...bound,
-        { kind: "lan" as const, httpBaseUrl: "http://192.168.1.20:3773/" },
-      ];
-      const tailnet = { kind: "tailnet" as const, httpBaseUrl: "https://test.ts.net/" };
-      const endpoints = [...bound, tailnet];
-      const mergedEndpoints = [...fresherBound, tailnet];
-      const directStarted = yield* Deferred.make<void>();
-      const finishDirect = yield* Deferred.make<void>();
-      const directStopped = yield* Deferred.make<void>();
-      const availableStarted = yield* Deferred.make<void>();
-      const finishAvailable = yield* Deferred.make<void>();
-      let resolveAvailableCalls = 0;
       const responses = yield* Queue.unbounded<ServerConfigStreamEvent>();
       const configRpcServices = Layer.mergeAll(
         layerUnusedConfigRpcServices,
@@ -1878,59 +1830,6 @@ it.effect.each([
           streamChanges: Stream.never,
         }),
         Layer.mock(UsageLimitSources.UsageLimitSources)({ streamChanges: Stream.make([]) }),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-          resolveTargets: () =>
-            Deferred.succeed(remoteDiscoveryStarted, undefined).pipe(
-              Effect.andThen(
-                discovery === "cached" || direct || discovery === "expired-targets"
-                  ? Effect.void
-                  : Deferred.await(finishRemoteDiscovery),
-              ),
-              Effect.as(discovery === "expired-targets" ? [] : targets),
-            ),
-          resolveSettledTargets: () =>
-            (discovery === "cached" || direct
-              ? Effect.void
-              : Deferred.await(finishRemoteDiscovery)
-            ).pipe(Effect.as(targets)),
-        }),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({
-          resolveAvailable: () =>
-            Effect.suspend(() => {
-              resolveAvailableCalls += 1;
-              return discovery === "direct-reversed-completion"
-                ? Deferred.succeed(availableStarted, undefined).pipe(
-                    Effect.andThen(Deferred.await(finishAvailable)),
-                    Effect.as(bound),
-                  )
-                : Effect.succeed(discovery === "direct-cached" ? endpoints : bound);
-            }),
-          resolve: () =>
-            direct
-              ? Deferred.succeed(directStarted, undefined).pipe(
-                  Effect.andThen(
-                    discovery === "direct-cached" || discovery === "direct-settled"
-                      ? Effect.void
-                      : discovery === "direct-reversed-completion"
-                        ? Deferred.await(availableStarted)
-                        : Deferred.await(finishDirect),
-                  ),
-                  Effect.andThen(
-                    discovery === "direct-failed"
-                      ? Effect.die("probe failed")
-                      : Effect.succeed(
-                          discovery === "direct-reversed-completion" ? mergedEndpoints : endpoints,
-                        ),
-                  ),
-                  Effect.tap(() =>
-                    discovery === "direct-reversed-completion"
-                      ? Deferred.succeed(finishAvailable, undefined)
-                      : Effect.void,
-                  ),
-                  Effect.onExit(() => Deferred.succeed(directStopped, undefined)),
-                )
-              : Effect.succeed(bound),
-        }),
         Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
           scratchRoot: Effect.succeedNone,
           namedProjectsRoot: process.cwd(),
@@ -2003,27 +1902,11 @@ it.effect.each([
         headers: Headers.empty,
       });
       yield* Deferred.await(discoveryStarted);
-      assert.isTrue(yield* Deferred.isDone(remoteDiscoveryStarted));
 
       const snapshot = yield* Queue.take(responses);
       assert.equal(snapshot.type, "snapshot");
       if (snapshot.type !== "snapshot") return yield* Effect.die("Missing initial snapshot");
       assert.deepEqual(snapshot.config.availableEditors, []);
-      assert.deepEqual(
-        snapshot.config.remoteOpenTargets,
-        discovery === "cached" || direct ? targets : [],
-      );
-      assert.deepEqual(
-        snapshot.config.directEndpoints,
-        discovery === "direct-reversed-completion"
-          ? mergedEndpoints
-          : discovery === "direct-cached" || discovery === "direct-settled"
-            ? endpoints
-            : bound,
-      );
-      if (discovery === "direct-settled") {
-        assert.equal(resolveAvailableCalls, 0);
-      }
       assert.isFalse(snapshot.config.settings.defaultAutoPull);
       assert.deepEqual(snapshot.config.keybindings, omitKeybindings ? [] : initialKeybindings);
       const duringDiscovery = yield* settings.updateSettings({ defaultAutoPull: true });
@@ -2064,45 +1947,6 @@ it.effect.each([
       }
       assert.isEmpty(expectedSettings);
       assert.isEmpty(expectedKeybindings);
-      if (discovery === "pending" || discovery === "expired-targets") {
-        yield* Deferred.await(remoteDiscoveryStarted);
-        yield* Deferred.succeed(finishRemoteDiscovery, undefined);
-        const resolved = yield* Queue.take(responses);
-        assert.equal(resolved.type, "snapshot");
-        if (resolved.type !== "snapshot") return yield* Effect.die("Missing remote targets");
-        assert.deepEqual(resolved.config.remoteOpenTargets, targets);
-        assert.deepEqual(
-          resolved.config.settings,
-          ServerSettings.redactServerSettingsForClient(latestSettings, { secretReferences: true }),
-        );
-        assert.deepEqual(resolved.config.keybindings, latestKeybindings.keybindings);
-        yield* acknowledge;
-      }
-      if (direct) {
-        yield* Deferred.await(directStarted);
-        if (discovery === "direct-pending") {
-          yield* Deferred.succeed(finishDirect, undefined);
-          const resolved = yield* Queue.take(responses);
-          assert.equal(resolved.type, "snapshot");
-          if (resolved.type !== "snapshot") return yield* Effect.die("Missing direct endpoints");
-          assert.deepEqual(resolved.config.directEndpoints, endpoints);
-          assert.deepEqual(
-            resolved.config.settings,
-            ServerSettings.redactServerSettingsForClient(latestSettings, {
-              secretReferences: true,
-            }),
-          );
-          assert.deepEqual(resolved.config.keybindings, latestKeybindings.keybindings);
-          yield* acknowledge;
-        } else if (discovery === "direct-failed") {
-          yield* Deferred.succeed(finishDirect, undefined);
-          yield* Deferred.await(directStopped);
-          yield* settings.updateSettings({ defaultAutoPull: false });
-          const event = yield* Queue.take(responses);
-          assert.equal(event.type, "settingsUpdated");
-          yield* acknowledge;
-        }
-      }
       yield* Deferred.succeed(finishDiscovery, undefined);
       const resolvedEditors = yield* Queue.take(responses);
       assert.equal(resolvedEditors.type, "snapshot");
@@ -2115,7 +1959,6 @@ it.effect.each([
       );
       yield* acknowledge;
       yield* server.write(0, { _tag: "Interrupt", requestId, interruptors: [] });
-      if (direct) yield* Deferred.await(directStopped);
     }).pipe(
       Effect.provide(
         Layer.mergeAll(
@@ -2132,14 +1975,6 @@ it.effect(
   () =>
     Effect.gen(function* () {
       const finishEditors = yield* Deferred.make<void>();
-      const finishRemote = yield* Deferred.make<void>();
-      const finishDirect = yield* Deferred.make<void>();
-      const targets = [{ kind: "mdns" as const, host: "test.local" }];
-      const bound = [{ kind: "lan" as const, httpBaseUrl: "http://192.168.1.10:3773/" }];
-      const endpoints = [
-        ...bound,
-        { kind: "tailnet" as const, httpBaseUrl: "https://test.ts.net/" },
-      ];
       const responses = yield* Queue.unbounded<ServerConfigStreamEvent>();
       const configRpcServices = Layer.mergeAll(
         layerUnusedConfigRpcServices,
@@ -2156,14 +1991,6 @@ it.effect(
           streamChanges: Stream.never,
         }),
         Layer.mock(UsageLimitSources.UsageLimitSources)({ streamChanges: Stream.make([]) }),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-          resolveTargets: () => Deferred.await(finishRemote).pipe(Effect.as(targets)),
-          resolveSettledTargets: () => Deferred.await(finishRemote).pipe(Effect.as(targets)),
-        }),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({
-          resolveAvailable: () => Effect.succeed(bound),
-          resolve: () => Deferred.await(finishDirect).pipe(Effect.as(endpoints)),
-        }),
         Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
           scratchRoot: Effect.succeedNone,
           namedProjectsRoot: process.cwd(),
@@ -2229,24 +2056,6 @@ it.effect(
       const snapshotBytes = JSON.stringify(snapshot).length;
       yield* acknowledge;
 
-      yield* Deferred.succeed(finishRemote, undefined);
-      const remoteEvent = yield* Queue.take(responses);
-      assert.deepEqual(remoteEvent, {
-        version: 1,
-        type: "discoveryUpdated",
-        payload: { remoteOpenTargets: targets },
-      });
-      yield* acknowledge;
-
-      yield* Deferred.succeed(finishDirect, undefined);
-      const directEvent = yield* Queue.take(responses);
-      assert.deepEqual(directEvent, {
-        version: 1,
-        type: "discoveryUpdated",
-        payload: { directEndpoints: endpoints },
-      });
-      yield* acknowledge;
-
       yield* Deferred.succeed(finishEditors, undefined);
       const editorsEvent = yield* Queue.take(responses);
       assert.deepEqual(editorsEvent, {
@@ -2260,7 +2069,7 @@ it.effect(
       });
       yield* acknowledge;
 
-      const deltaBytes = JSON.stringify([remoteEvent, directEvent, editorsEvent]).length;
+      const deltaBytes = JSON.stringify([editorsEvent]).length;
       assert.isBelow(deltaBytes, snapshotBytes * 0.25);
 
       yield* server.write(0, { _tag: "Interrupt", requestId, interruptors: [] });
@@ -2292,14 +2101,6 @@ it.effect("a scratch folder whose Git check recovers after the snapshot reaches 
         streamChanges: Stream.never,
       }),
       Layer.mock(UsageLimitSources.UsageLimitSources)({ streamChanges: Stream.make([]) }),
-      Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-        resolveTargets: () => Effect.succeed([]),
-        resolveSettledTargets: () => Effect.succeed([]),
-      }),
-      Layer.mock(DirectEndpoints.DirectEndpoints)({
-        resolve: () => Effect.succeed([]),
-        resolveAvailable: () => Effect.succeed([]),
-      }),
       Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
         scratchRoot: Effect.succeedNone,
         settledScratchRoot: Deferred.await(gitAnswers).pipe(Effect.as(Option.some("/t3/scratch"))),
@@ -2425,8 +2226,6 @@ it.effect("access changes made while the snapshot loads reach the client after i
               Layer.mock(ExternalLauncher.ExternalLauncher)({}),
               Layer.mock(ProviderRegistry.ProviderRegistry)({}),
               Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-              Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-              Layer.mock(DirectEndpoints.DirectEndpoints)({}),
               Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
                 namedProjectsRoot: "/unused",
               }),
@@ -2434,7 +2233,6 @@ it.effect("access changes made while the snapshot loads reach the client after i
               Layer.mock(ServerEnvironment.ServerEnvironment)({}),
               Layer.mock(EnvironmentAuth.EnvironmentAuth)({
                 listPairingLinks: () => Effect.succeed([]),
-                listConnectDevices: () => Effect.succeed([]),
                 // Another client revokes a session after the snapshot read it.
                 listClientSessions: () =>
                   PubSub.publish(sessionChanges, {
@@ -2488,7 +2286,7 @@ it.effect("access changes made while the snapshot loads reach the client after i
       version: 1,
       revision: 4,
       type: "snapshot",
-      payload: { pairingLinks: [], clientSessions: [], connectDevices: [] },
+      payload: { pairingLinks: [], clientSessions: [] },
     });
     yield* server.write(0, { _tag: "Interrupt", requestId, interruptors: [] });
   }).pipe(
@@ -2577,14 +2375,6 @@ it.effect("on-demand clients get provider config without workspace snapshots", (
         current: Effect.succeed([]),
         streamChanges: Stream.make([]),
         refresh: Effect.void,
-      }),
-      Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-        resolveTargets: () => Effect.succeed([]),
-        resolveSettledTargets: () => Effect.succeed([]),
-      }),
-      Layer.mock(DirectEndpoints.DirectEndpoints)({
-        resolve: () => Effect.succeed([]),
-        resolveAvailable: () => Effect.succeed([]),
       }),
       Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
         scratchRoot: Effect.succeedNone,
@@ -3046,14 +2836,6 @@ it.effect(
             );
           },
         }),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-          resolveTargets: () => Effect.succeed([]),
-          resolveSettledTargets: () => Effect.succeed([]),
-        }),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({
-          resolveAvailable: () => Effect.succeed([]),
-          resolve: () => Effect.succeed([]),
-        }),
         Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
           scratchRoot: Effect.succeedNone,
           namedProjectsRoot: process.cwd(),
@@ -3277,8 +3059,6 @@ it.effect(
           Layer.mock(ExternalLauncher.ExternalLauncher)({}),
           Layer.mock(ProviderRegistry.ProviderRegistry)({}),
           Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-          Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-          Layer.mock(DirectEndpoints.DirectEndpoints)({}),
           Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
           Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
           Layer.mock(ServerEnvironment.ServerEnvironment)({}),
@@ -3367,8 +3147,6 @@ it.effect(
           Layer.mock(ExternalLauncher.ExternalLauncher)({}),
           Layer.mock(ProviderRegistry.ProviderRegistry)({}),
           Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-          Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-          Layer.mock(DirectEndpoints.DirectEndpoints)({}),
           Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
           Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
           Layer.mock(ServerEnvironment.ServerEnvironment)({}),
@@ -3451,8 +3229,6 @@ it.effect("a git action that fails partway still refreshes the repository status
       Layer.mock(ExternalLauncher.ExternalLauncher)({}),
       Layer.mock(ProviderRegistry.ProviderRegistry)({}),
       Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-      Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-      Layer.mock(DirectEndpoints.DirectEndpoints)({}),
       Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
       Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
       Layer.mock(ServerEnvironment.ServerEnvironment)({}),
@@ -4651,8 +4427,6 @@ it.effect("ACP session RPCs list a thread missing its history and repair it on i
       Layer.mock(ExternalLauncher.ExternalLauncher)({}),
       Layer.mock(ProviderRegistry.ProviderRegistry)({}),
       Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-      Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-      Layer.mock(DirectEndpoints.DirectEndpoints)({}),
       Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
       Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
       Layer.mock(ServerEnvironment.ServerEnvironment)({}),
@@ -4848,8 +4622,6 @@ const makeWorkflowClient = Effect.fn("test.makeWorkflowClient")(function* (
     Layer.mock(ExternalLauncher.ExternalLauncher)({}),
     Layer.mock(ProviderRegistry.ProviderRegistry)({}),
     Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-    Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-    Layer.mock(DirectEndpoints.DirectEndpoints)({}),
     Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
     Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
     Layer.mock(ServerEnvironment.ServerEnvironment)({}),
@@ -4917,8 +4689,6 @@ const makeAcpRegistryClient = Effect.fn("test.makeAcpRegistryClient")(function* 
     Layer.mock(ExternalLauncher.ExternalLauncher)({}),
     Layer.mock(ProviderRegistry.ProviderRegistry)({}),
     Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-    Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-    Layer.mock(DirectEndpoints.DirectEndpoints)({}),
     Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
     Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
     Layer.mock(ServerEnvironment.ServerEnvironment)({}),
@@ -5132,8 +4902,6 @@ const makeOmittableShellWireCaller = Effect.fn("test.makeOmittableShellWireCalle
     Layer.mock(ExternalLauncher.ExternalLauncher)({}),
     Layer.mock(ProviderRegistry.ProviderRegistry)({}),
     Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-    Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-    Layer.mock(DirectEndpoints.DirectEndpoints)({}),
     Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
     Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
     Layer.mock(ServerEnvironment.ServerEnvironment)({}),
@@ -5607,14 +5375,6 @@ it.effect(
           ),
         }),
         Layer.mock(UsageLimitSources.UsageLimitSources)({ streamChanges: Stream.make([]) }),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-          resolveTargets: () => Effect.succeed([]),
-          resolveSettledTargets: () => Effect.succeed([]),
-        }),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({
-          resolve: () => Effect.succeed([]),
-          resolveAvailable: () => Effect.succeed([]),
-        }),
         Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
           scratchRoot: Effect.succeedNone,
           namedProjectsRoot: process.cwd(),
@@ -5977,14 +5737,6 @@ it.effect(
           streamChanges: Stream.never,
         }),
         Layer.mock(UsageLimitSources.UsageLimitSources)({ streamChanges: Stream.make([]) }),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-          resolveTargets: () => Effect.succeed([]),
-          resolveSettledTargets: () => Effect.succeed([]),
-        }),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({
-          resolve: () => Effect.succeed([]),
-          resolveAvailable: () => Effect.succeed([]),
-        }),
         Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
           scratchRoot: Effect.succeedNone,
           namedProjectsRoot: process.cwd(),
@@ -6486,8 +6238,6 @@ it.effect(
         Layer.mock(ExternalLauncher.ExternalLauncher)({}),
         Layer.mock(ProviderRegistry.ProviderRegistry)({}),
         Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({}),
         Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
         Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
         Layer.mock(ServerEnvironment.ServerEnvironment)({}),
@@ -6761,13 +6511,6 @@ it.effect(
         Layer.mock(UsageLimitSources.UsageLimitSources)({
           current: Effect.succeed([]),
         }),
-        Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({
-          resolveTargets: () => Effect.succeed([]),
-          resolveSettledTargets: () => Effect.succeed([]),
-        }),
-        Layer.mock(DirectEndpoints.DirectEndpoints)({
-          resolve: () => Effect.succeed([]),
-        }),
         Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({
           scratchRoot: Effect.succeedNone,
           namedProjectsRoot: "/unused",
@@ -6961,8 +6704,6 @@ it.effect("vcs.refreshStatus omits the full status payload when omitResult is tr
       Layer.mock(ExternalLauncher.ExternalLauncher)({}),
       Layer.mock(ProviderRegistry.ProviderRegistry)({}),
       Layer.mock(UsageLimitSources.UsageLimitSources)({}),
-      Layer.mock(RemoteOpenTargets.RemoteOpenTargets)({}),
-      Layer.mock(DirectEndpoints.DirectEndpoints)({}),
       Layer.mock(ManagedProjectFolders.ManagedProjectFolders)({ namedProjectsRoot: "/unused" }),
       Layer.mock(ThreadWorkspaceService.ThreadWorkspaceService)({}),
       Layer.mock(ServerEnvironment.ServerEnvironment)({}),

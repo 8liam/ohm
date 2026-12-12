@@ -13,7 +13,6 @@ import type {
 } from "@t3tools/contracts";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { lazy, Suspense } from "react";
-import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";
 import { ThreadSubagentsPanel } from "./ThreadSubagentsPanel";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
@@ -104,7 +103,7 @@ export function RightPanelSurfaceContent(props: {
   readonly sideChatParentPanel: SideChatParentPanel;
   readonly onBackToSubagents?: (() => void) | undefined;
   readonly onOpenInMainView?:
-    | ((surface: Extract<RightPanelSurface, { kind: "thread" | "linked-thread" }>) => void)
+    | ((surface: Extract<RightPanelSurface, { kind: "thread" }>) => void)
     | undefined;
 }) {
   const { surface, threadRef, visible, onCloseSurface } = props;
@@ -278,20 +277,6 @@ export function RightPanelSurfaceContent(props: {
           onOpenInMainView={
             props.onOpenInMainView ? () => props.onOpenInMainView?.(surface) : undefined
           }
-        />
-      );
-    case "linked-thread":
-      return (
-        <LinkedThreadPane
-          key={surface.id}
-          panelRef={threadRef}
-          surface={surface}
-          visible={visible && props.activeSurfaceId === surface.id}
-          onBackToSubagents={props.onBackToSubagents}
-          onOpenInMainView={
-            props.onOpenInMainView ? () => props.onOpenInMainView?.(surface) : undefined
-          }
-          onClose={() => onCloseSurface(surface)}
         />
       );
     case "device":

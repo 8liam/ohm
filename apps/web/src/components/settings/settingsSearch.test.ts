@@ -20,7 +20,7 @@ const ITEMS: ReadonlyArray<SettingsSearchItem> = [
     searchTerms: ["long lines in code previews"],
   },
   {
-    id: "network-access",
+    id: "connections-environment",
     title: "Network access",
     to: "/settings/access",
     searchTerms: ["remote pairing backend"],
@@ -46,8 +46,12 @@ const ITEMS: ReadonlyArray<SettingsSearchItem> = [
 describe("searchSettings", () => {
   it("matches titles, sections, and remembered setting details", () => {
     expect(searchSettings("word", ITEMS).map((item) => item.id)).toEqual(["word-wrap"]);
-    expect(searchSettings("network", ITEMS).map((item) => item.id)).toEqual(["network-access"]);
-    expect(searchSettings("sharing", ITEMS).map((item) => item.id)).toEqual(["network-access"]);
+    expect(searchSettings("network", ITEMS).map((item) => item.id)).toEqual([
+      "connections-environment",
+    ]);
+    expect(searchSettings("sharing", ITEMS).map((item) => item.id)).toEqual([
+      "connections-environment",
+    ]);
     expect(searchSettings("claude", ITEMS).map((item) => item.id)).toEqual(["providers"]);
     expect(searchSettings("long lines", ITEMS).map((item) => item.id)).toEqual(["word-wrap"]);
     const spanish = (message: string | Msg) =>
@@ -88,7 +92,6 @@ describe("searchSettings", () => {
       const searchPaths = searchSettings(
         "mcp",
         filterAvailableSettingsSearchItems({
-          hasCloudPublicConfig: false,
           hasEnvironment: true,
           hasProviderSettingsEnvironment: true,
           canManageLocalBackend: false,
@@ -118,18 +121,13 @@ describe("searchSettings", () => {
 
   it("matches query words across fields and ranks the strongest result first", () => {
     expect(searchSettings("pairing remote", ITEMS).map((item) => item.id)).toEqual([
-      "network-access",
+      "connections-environment",
     ]);
-    expect(
-      searchSettings("remote pairing")
-        .slice(0, 2)
-        .map((item) => item.id),
-    ).toEqual(["network-access", "connections-environment"]);
+    expect(searchSettings("remote pairing")[0]?.id).toBe("connections-environment");
   });
 
   it("hides settings whose controls are unavailable", () => {
     const available = filterAvailableSettingsSearchItems({
-      hasCloudPublicConfig: false,
       hasEnvironment: false,
       hasProviderSettingsEnvironment: false,
       canManageLocalBackend: false,
@@ -140,21 +138,15 @@ describe("searchSettings", () => {
     const gatedIds = new Set<string>([
       "follow-change-request-templates",
       "git-fetch-interval",
-      "network-access",
-      "publish-agent-activity",
       "provider-health-check-interval",
       "source-control-writer-model",
       "review-guide-model",
       "review-guide-instructions",
       "source-control-writing-style",
-      "t3-connect",
-      "hold-webhooks-while-offline",
-      "tailscale-https",
       "wsl-backend",
       "auto-settle-inactive-threads",
       "auto-settle-merged-threads",
       "days-before-auto-settle",
-      "linked-environments",
     ]);
     expect(available.map((item) => item.id).filter((id) => gatedIds.has(id))).toEqual([]);
   });
@@ -171,15 +163,12 @@ describe("searchSettings", () => {
 
   it("opens Labs search results under All environments", () => {
     const labsItems = filterAvailableSettingsSearchItems({
-      hasCloudPublicConfig: true,
       hasEnvironment: true,
       hasProviderSettingsEnvironment: true,
       canManageLocalBackend: true,
       isWslSettingsRowVisible: true,
       hasThreadAutoSettlement: true,
       hasPrimaryEnvironment: true,
-      managedTunnelActive: true,
-      hasPeerLinkHost: true,
       hasFastWorktreeCheckoutEnvironment: true,
       hasTextGeneratorsEnvironment: true,
       hasSecretProvidersEnvironment: true,

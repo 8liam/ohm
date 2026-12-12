@@ -3152,7 +3152,6 @@ export const CLAUDE_READ_ONLY_T3_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
   "mcp__ohm__t3_thread_search",
   "mcp__ohm__t3_preview_list",
   "mcp__ohm__t3_environment_read",
-  "mcp__ohm__t3_environment_links",
   "mcp__ohm__t3_mcp_servers_read",
   "mcp__ohm__t3_theme_read",
   "mcp__ohm__html_preview",

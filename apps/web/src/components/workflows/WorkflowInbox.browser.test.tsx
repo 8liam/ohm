@@ -142,10 +142,6 @@ vi.mock("./WorkflowThreadPane", () => ({
   WorkflowThreadTabLabel: () => "Agent",
   useOpenThreadPage: () => vi.fn(),
 }));
-vi.mock(import("../../state/peerLinks"), async (original) => ({
-  ...(await original()),
-  useLinkedEnvironments: (() => new Map()) as never,
-}));
 vi.mock(import("../../state/environments"), async (original) => ({
   ...(await original()),
   useEnvironment: ((id: EnvironmentId | null) =>

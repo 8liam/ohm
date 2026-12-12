@@ -16,33 +16,6 @@ import { OtlpResource, OtlpTracer } from "effect/observability";
 import { makeAsyncRotatingFileSink } from "./logging.ts";
 import { keepRoutineSample, ROUTINE_ATTRIBUTE, SLOW_ROUTINE_SPAN_NANOS } from "./routineSpan.ts";
 
-/**
- * `process.runtime.*` resource attributes for a Node process, matching the
- * OpenTelemetry Node process detector. Electron embeds Node, so an Electron
- * process reports Node and names Electron in the description.
- */
-export const nodeProcessRuntimeAttributes = (): Record<string, string> => ({
-  "process.runtime.name": "nodejs",
-  "process.runtime.version": process.versions.node,
-  "process.runtime.description": process.versions.electron
-    ? `Electron ${process.versions.electron}`
-    : "Node.js",
-});
-let generatedServiceInstanceId: string | undefined;
-
-/**
- * `service.instance.id` shared by every resource this process exports. Effect lets code
- * attributes beat `OTEL_RESOURCE_ATTRIBUTES`, so callers pass the operator's in to keep it winning.
- */
-export const processServiceInstanceId = (
-  operatorAttributes: Readonly<Record<string, string>> = {},
-): string => {
-  if (operatorAttributes["service.instance.id"]) return operatorAttributes["service.instance.id"];
-  // oxlint-disable-next-line effecttsgo/crypto-random-uuid -- Resources are built synchronously, outside any Effect.
-  generatedServiceInstanceId ??= crypto.randomUUID();
-  return generatedServiceInstanceId;
-};
-
 const FLUSH_BUFFER_THRESHOLD = 256;
 
 export type TraceAttributes = Readonly<Record<string, unknown>>;

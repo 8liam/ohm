@@ -2,8 +2,6 @@ import { FetchHttpClient } from "effect/http";
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import * as PeerLinks from "../peer/PeerLinks.ts";
-import * as PeerMcpClient from "../peer/PeerMcpClient.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as ProjectCloneTracker from "../project/ProjectCloneTracker.ts";
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
@@ -4111,7 +4109,6 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
 const layerWorkflowAgentThreadsDependencies = Layer.mergeAll(
   layerThreadLaunchBase,
   ThreadIssueService.layer,
-  PeerMcpClient.layer.pipe(Layer.provideMerge(PeerLinks.layer)),
 ).pipe(
   Layer.provideMerge(
     Layer.mergeAll(

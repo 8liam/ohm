@@ -329,32 +329,7 @@ describe("applyServerConfigProjection discoveryUpdated", () => {
     expect(afterEditors.providers).toBe(providers);
     expect(afterEditors.settings).toBe(settings);
 
-    const withEndpoints = applyServerConfigProjection(withEditors, {
-      version: 1,
-      type: "discoveryUpdated",
-      payload: {
-        remoteOpenTargets: [{ kind: "mdns", host: "box.local" }],
-        directEndpoints: [{ kind: "tailnet", httpBaseUrl: "https://box.ts.net/" }],
-      },
-    });
-    const afterEndpoints = Option.getOrThrow(withEndpoints).config;
-    expect(afterEndpoints.availableEditors).toBe(afterEditors.availableEditors);
-    expect(afterEndpoints.shellRevealInFileManagerKind).toBe("file-explorer");
-    expect(afterEndpoints.remoteOpenTargets).toEqual([{ kind: "mdns", host: "box.local" }]);
-    expect(afterEndpoints.directEndpoints).toEqual([
-      { kind: "tailnet", httpBaseUrl: "https://box.ts.net/" },
-    ]);
-
-    const repeated = applyServerConfigProjection(withEndpoints, {
-      version: 1,
-      type: "discoveryUpdated",
-      payload: {
-        directEndpoints: [{ kind: "tailnet", httpBaseUrl: "https://box.ts.net/" }],
-      },
-    });
-    expect(Option.getOrThrow(repeated).config).toBe(afterEndpoints);
-
-    const withoutFileManager = applyServerConfigProjection(withEndpoints, {
+    const withoutFileManager = applyServerConfigProjection(withEditors, {
       version: 1,
       type: "discoveryUpdated",
       payload: { availableEditors: ["zed"] },
@@ -363,7 +338,6 @@ describe("applyServerConfigProjection discoveryUpdated", () => {
     expect(afterClear.availableEditors).toEqual(["zed"]);
     expect(afterClear.shellRevealInFileManager).toBeUndefined();
     expect(afterClear.shellRevealInFileManagerKind).toBeUndefined();
-    expect(afterClear.directEndpoints).toBe(afterEndpoints.directEndpoints);
   });
 });
 

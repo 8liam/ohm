@@ -1,5 +1,4 @@
 import type { ThreadPendingApproval, ThreadPendingUserInput } from "../state/threadRequests.ts";
-import { linkRequestTargetName } from "../linkRequest.ts";
 import {
   selectRetainedTurnFoldAssistantIds,
   turnItemFoldReplyEntry,
@@ -217,7 +216,7 @@ export type ThreadFeedEntry = ThreadFeedEntryContent & {
   readonly historyEndOrdinal?: number | undefined;
 };
 
-export function feedEntryHistoryEndOrdinal(entry: ThreadFeedEntry): number | undefined {
+function feedEntryHistoryEndOrdinal(entry: ThreadFeedEntry): number | undefined {
   if (entry.type === "message") return entry.message.projectedItem?.item.ordinal;
   if (entry.type === "activity-group") {
     return entry.activities.at(-1)?.projectedItem.item.ordinal;
@@ -395,7 +394,7 @@ const runFoldRowsCache = new WeakMap<
 >();
 let cachedThinkingRow: Extract<ThreadFeedEntry, { readonly type: "thinking" }> | null = null;
 
-export function isContextCompactionActivityGroup(entry: ThreadFeedActivityGroup): boolean {
+function isContextCompactionActivityGroup(entry: ThreadFeedActivityGroup): boolean {
   return (
     entry.activities.length === 1 && entry.activities[0]?.projectedItem.item.type === "compaction"
   );
@@ -447,36 +446,9 @@ function isResumeCompactionAnswerGroup(entry: ThreadFeedActivityGroup): boolean 
   });
 }
 
-export function isContextHandoffActivityGroup(entry: ThreadFeedActivityGroup): boolean {
+function isContextHandoffActivityGroup(entry: ThreadFeedActivityGroup): boolean {
   return (
     entry.activities.length === 1 && entry.activities[0]?.projectedItem.item.type === "handoff"
-  );
-}
-
-export function isSecretRequestActivityGroup(entry: ThreadFeedActivityGroup): boolean {
-  return (
-    entry.activities.length === 1 &&
-    entry.activities[0]?.projectedItem.item.type === "secret_request"
-  );
-}
-
-export function isFeedbackRequestActivityGroup(entry: ThreadFeedActivityGroup): boolean {
-  return (
-    entry.activities.length === 1 &&
-    entry.activities[0]?.projectedItem.item.type === "feedback_request"
-  );
-}
-
-export function isHandoffRequestActivityGroup(entry: ThreadFeedActivityGroup): boolean {
-  return (
-    entry.activities.length === 1 &&
-    entry.activities[0]?.projectedItem.item.type === "handoff_request"
-  );
-}
-
-export function isLinkRequestActivityGroup(entry: ThreadFeedActivityGroup): boolean {
-  return (
-    entry.activities.length === 1 && entry.activities[0]?.projectedItem.item.type === "link_request"
   );
 }
 
@@ -733,7 +705,9 @@ function itemSummary(
     case "handoff_request":
       return resolve(msg("Move this thread"));
     case "link_request":
-      return resolve(msg`Link ${{ target: linkRequestTargetName(item, resolve) }}`);
+      return resolve(
+        msg`Link ${{ target: item.url === undefined ? resolve(msg("a machine")) : item.url.trim() }}`,
+      );
     case "dynamic_tool": {
       const classified = classifyToolActivity({
         itemType: "dynamic_tool_call",
@@ -909,7 +883,7 @@ function toWorkLogEntry(
   }
 }
 
-export function formatItemFullDetail(
+function formatItemFullDetail(
   row: OrchestrationV2ProjectedTurnItem,
   item: OrchestrationV2TurnItem,
 ): string {
@@ -1302,9 +1276,7 @@ function unsettledRunId(latestRun: ThreadFeedLatestRun | null): RunId | null {
   return threadFeedRunIsUnsettled(latestRun) ? latestRun.runId : null;
 }
 
-export function threadFeedRunIsUnsettled(
-  run: ThreadFeedLatestRun | null,
-): run is ThreadFeedLatestRun {
+function threadFeedRunIsUnsettled(run: ThreadFeedLatestRun | null): run is ThreadFeedLatestRun {
   if (run === null || run.status === "queued") return false;
   return (
     run.completedAt === null ||
@@ -1337,7 +1309,7 @@ interface ThreadFeedRunFold {
   readonly label: string;
 }
 
-export function failedFeedRunIds(
+function failedFeedRunIds(
   feed: ReadonlyArray<ThreadFeedEntry>,
   latestRun: ThreadFeedLatestRun | null,
 ) {
@@ -2509,7 +2481,7 @@ function isWorkLogFeedRow(row: ThreadFeedEntry | undefined): boolean {
   );
 }
 
-export const LIVE_ACTIVITY_ROW_ID = "live-activity-row";
+const LIVE_ACTIVITY_ROW_ID = "live-activity-row";
 
 /** Reads the feed before tool visibility filters it, so hidden newer parent work still counts. */
 function runningSubagentsAtRunTail(feed: ReadonlyArray<ThreadFeedEntry>, runId: RunId): number {

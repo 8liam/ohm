@@ -42,13 +42,6 @@ export class RelayDeviceIdentity extends Context.Service<
   }
 >()("@t3tools/client-runtime/platform/capabilities/RelayDeviceIdentity") {}
 
-/** Unused: Enclave sends no analytics. Kept until the mobile clients stop providing it. */
-export class AnalyticsDevice extends Context.Reference<{
-  readonly id: Effect.Effect<Option.Option<string>>;
-}>("@t3tools/client-runtime/platform/capabilities/AnalyticsDevice", {
-  defaultValue: () => ({ id: Effect.succeedNone }),
-}) {}
-
 export class ClientPresentation extends Context.Service<
   ClientPresentation,
   {

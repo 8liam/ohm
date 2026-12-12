@@ -32,9 +32,6 @@ squashfs-root/
 dist-electron/
 .electron-runtime/
 .showcase/
-apps/mobile/.showcase/
-apps/mobile/.generated/
-apps/mobile/.android-cache/
 /.generated/
 artifacts/app-store/screenshots/
 artifacts/mobile-e2e/
@@ -51,4 +48,3 @@ node_modules/
 # pnpm content-addressable store; never belongs in the repo.
 .pnpm-store/
 
-/packages/ssh/.ssh-launcher-test-*/

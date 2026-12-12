@@ -55,12 +55,6 @@ function parseIssueLink(
   return null;
 }
 
-// Linear was the only tracker whose links name no git host. Enclave drops it, so none match.
-/** Whether `url` is a standalone tracker's issue link, which only bindings can resolve. */
-export function isStandaloneIssueLink(_url: string): boolean {
-  return false;
-}
-
 /** A cheap pre-check, so text without such a link never asks for the bindings. */
 export function mayContainStandaloneIssueLink(_text: string): boolean {
   return false;

@@ -337,11 +337,6 @@ it("opens Edit on the first destination prompt and only offers a conversation re
 describe("MessagesTimeline work rows", () => {
   it.each([
     { targetEnvironment: ENVIRONMENT_ID, href: `/${ENVIRONMENT_ID}/older-thread`, refresh: true },
-    {
-      targetEnvironment: "linked-machine",
-      href: `/linked/${ENVIRONMENT_ID}/linked-machine/older-thread`,
-      refresh: false,
-    },
   ])(
     "links a thread read using its recorded title and environment",
     async ({ targetEnvironment, href, refresh }) => {

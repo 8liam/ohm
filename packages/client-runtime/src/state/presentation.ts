@@ -265,7 +265,7 @@ export interface EnvironmentConnectionSummary {
   readonly isExpectedOffline?: boolean;
 }
 
-export function projectEnvironmentConnectionSummary(
+function projectEnvironmentConnectionSummary(
   environmentId: EnvironmentId,
   environment: EnvironmentPresentation,
 ): EnvironmentConnectionSummary {
