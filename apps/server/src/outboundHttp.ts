@@ -101,7 +101,7 @@ export class OutboundHostRefusedError extends Schema.TaggedError<OutboundHostRef
 }
 
 /** Lowercase, without brackets or a trailing dot, so `[::1]` and `GitHub.com.` compare equal. */
-export const normalizeHost = (host: string): string =>
+const normalizeHost = (host: string): string =>
   host
     .trim()
     .toLowerCase()
