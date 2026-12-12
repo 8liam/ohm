@@ -193,7 +193,7 @@ const hasLiveServer = (statePath: string) =>
     Effect.orElseSucceed(() => false),
   );
 
-export const resolveSettingsPaths = Effect.fn(function* (explicitBaseDir: Option.Option<string>) {
+const resolveSettingsPaths = Effect.fn(function* (explicitBaseDir: Option.Option<string>) {
   const envHome = Option.filter(yield* envT3Home, (value) => value.trim().length > 0);
   const configuredBaseDir = Option.orElse(explicitBaseDir, () => envHome);
   const baseDir = yield* resolveBaseDir(Option.getOrUndefined(configuredBaseDir));
@@ -217,7 +217,7 @@ export const resolveSettingsPaths = Effect.fn(function* (explicitBaseDir: Option
 });
 
 /** Propagate read errors to avoid overwriting unread settings with a sparse file. */
-export const readSettingsObject = Effect.fn(function* (settingsPath: string) {
+const readSettingsObject = Effect.fn(function* (settingsPath: string) {
   const fs = yield* FileSystem.FileSystem;
   const exists = yield* fs
     .exists(settingsPath)
@@ -239,7 +239,7 @@ export const readSettingsObject = Effect.fn(function* (settingsPath: string) {
 const CONCURRENT_WRITE_ATTEMPTS = 5;
 
 /** Rewrites only the keys `update` changes; a running server picks the file up as it is saved. */
-export const updateSettingsFile = Effect.fn(function* (
+const updateSettingsFile = Effect.fn(function* (
   settingsPath: string,
   update: (settings: Readonly<Record<string, unknown>>) => Record<string, unknown>,
 ) {

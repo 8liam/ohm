@@ -492,10 +492,6 @@
       "types": "./src/state/homeProjectScopes.ts",
       "default": "./src/state/homeProjectScopes.ts"
     },
-    "./state/thread-order-hold": {
-      "types": "./src/state/threadOrderHold.ts",
-      "default": "./src/state/threadOrderHold.ts"
-    },
     "./state/thread-provider-instance": {
       "types": "./src/state/threadProviderInstance.ts",
       "default": "./src/state/threadProviderInstance.ts"

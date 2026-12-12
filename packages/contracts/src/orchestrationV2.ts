@@ -141,7 +141,6 @@ export const linkOriginIsFenced = (origin: OrchestrationV2LinkOrigin) =>
   origin.access !== "full-access" && origin.adopted !== true;
 
 /** Whether a thread arrived here through a move from a linked environment. */
-export const isMovedThreadId = (threadId: string) => threadId.startsWith("thread:import:");
 
 /**
  * The thread in a linked environment that delegated this one, when it did:

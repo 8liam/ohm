@@ -4,10 +4,6 @@
   "type": "module",
   "exports": {
     "./read-aloud": "./src/readAloud.ts",
-    "./formatBytes": {
-      "types": "./src/formatBytes.ts",
-      "import": "./src/formatBytes.ts"
-    },
     "./messageTimestamp": {
       "types": "./src/messageTimestamp.ts",
       "import": "./src/messageTimestamp.ts"
@@ -55,10 +51,6 @@
     "./themeCss": {
       "types": "./src/themeCss.ts",
       "import": "./src/themeCss.ts"
-    },
-    "./mobileTheme": {
-      "types": "./src/mobileTheme.ts",
-      "import": "./src/mobileTheme.ts"
     },
     "./themePreview": {
       "types": "./src/themePreview.ts",

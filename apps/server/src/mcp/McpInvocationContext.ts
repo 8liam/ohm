@@ -246,11 +246,6 @@ export const linkedCallersOnly = (): boolean => {
 };
 
 /** `McpSchema.EnabledWhen` for tools that only serve links, hidden while a policy turns them off. */
-export const hiddenWhileLinksOff = (): boolean => {
-  const fiber = Fiber.getCurrent();
-  const scope = fiber && Context.getOrUndefined(fiber.context, McpInvocationContext);
-  return scope?.linkedEnvironments !== false;
-};
 
 /** `McpSchema.EnabledWhen` for thread group tools. Discovery only: the handler refuses the call too. */
 export const hiddenWhileThreadGroupsOff = (): boolean => {

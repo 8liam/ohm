@@ -272,14 +272,6 @@ export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mF
   }
 }
 
-export function connectionRouteAddress(route: ConnectionRoute): string | null {
-  if (route.target._tag === "SshConnectionTarget") {
-    const profile = Option.getOrNull(route.profile);
-    return profile?._tag === "SshConnectionProfile" ? profile.target.alias : null;
-  }
-  return routeHttpBaseUrl(route);
-}
-
 /** Learned routes alone must not make relay environments manually retryable. */
 export const hasSavedBearerRoute = (entry: ConnectionCatalogEntry) =>
   connectionRoutes(entry).some((r) => !isLearned(r) && r.target._tag === "BearerConnectionTarget");
@@ -344,7 +336,7 @@ export function credentialConnectionId(connectionId: string): string {
     : connectionId;
 }
 
-export function isLearned(route: ConnectionRoute): boolean {
+function isLearned(route: ConnectionRoute): boolean {
   const profile = Option.getOrNull(route.profile);
   return profile?._tag === "BearerConnectionProfile" && profile.learned === true;
 }
@@ -366,7 +358,7 @@ export function signsInThroughConnect(route: ConnectionRoute | undefined): boole
   );
 }
 
-export function isPairedOverConnect(route: ConnectionRoute): boolean {
+function isPairedOverConnect(route: ConnectionRoute): boolean {
   const profile = Option.getOrNull(route.profile);
   return profile?._tag === "BearerConnectionProfile" && profile.pairedOver === "t3-connect";
 }
@@ -406,41 +398,6 @@ export function routesAfterRemoving(
     }
     return credentialConnectionId(connectionRouteId(route.target)) !== removedId;
   });
-}
-
-/**
- * A route is offered for removal only when removing it leaves a route behind.
- * A learned route would be learned again, and the last route a learned route
- * borrows from would take the whole environment with it.
- */
-export function canRemoveRoute(
-  routes: ReadonlyArray<ConnectionRoute>,
-  route: ConnectionRoute,
-): boolean {
-  return (
-    !isLearned(route) && routesAfterRemoving(routes, connectionRouteId(route.target)).length > 0
-  );
-}
-
-/**
- * A dragged route order shows until the saved routes catch up with it. It is
- * stale, and returns null, once the saved order matches it or the saved routes
- * are no longer the same set: kept any longer, it would hide a route added
- * later whenever the count happened to match again.
- */
-export function pendingRouteOrder(
-  pending: ReadonlyArray<string> | null,
-  savedIds: ReadonlyArray<string>,
-): ReadonlyArray<string> | null {
-  if (pending === null || pending.length !== savedIds.length) return null;
-  const saved = new Set(savedIds);
-  if (!pending.every((id) => saved.has(id))) return null;
-  return pending.some((id, index) => id !== savedIds[index]) ? pending : null;
-}
-
-/** Whether a T3 Connect sign-out removes the whole environment. */
-export function removedWithRelay(entry: ConnectionCatalogEntry): boolean {
-  return routesAfterSignOut(connectionRoutes(entry)).length === 0;
 }
 
 export function sshTargetKey(target: DesktopSshEnvironmentTarget): string {
