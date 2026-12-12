@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { APP_PORTS } from "@t3tools/shared/appIdentity";
 import { APP_IDENTITY } from "@t3tools/shared/appIdentity";
 import * as NodeOS from "node:os";
 
@@ -28,8 +29,8 @@ import { loadRepoEnv } from "./lib/public-config.ts";
 
 Object.assign(process.env, loadRepoEnv());
 
-const BASE_SERVER_PORT = 13773;
-const BASE_WEB_PORT = 5733;
+const BASE_SERVER_PORT = APP_PORTS.devServer;
+const BASE_WEB_PORT = APP_PORTS.devWeb;
 const MAX_HASH_OFFSET = 3000;
 const MAX_PORT = 65535;
 const DESKTOP_DEV_LOOPBACK_HOST = "127.0.0.1";
