@@ -15,8 +15,6 @@ export const APP_IDENTITY = {
   devProtocolScheme: "enclave-dev",
   userDataDirName: "Enclave",
   devUserDataDirName: "Enclave (Dev)",
-  mcpServerName: "enclave",
-  directMcpServerName: "enclave-direct",
 } as const;
 
 /** The command a user types. Runtime executables inside `runtime/versions` keep the `t3` name. */

@@ -1361,7 +1361,7 @@ export function acpMcpContext(
   return {
     servers: [
       {
-        name: "t3-code",
+        name: "enclave",
         command: self.command,
         args: [...selfInvocationArgs(self, ["acp-mcp-bridge"])],
         env: [
@@ -1375,13 +1375,13 @@ export function acpMcpContext(
       },
       ...bridgedUserServers,
     ],
-    acpServers: [{ type: "acp", name: "t3-code", serverId: "t3-code" }, ...bridgedUserServers],
+    acpServers: [{ type: "acp", name: "enclave", serverId: "enclave" }, ...bridgedUserServers],
     httpServers:
       mcpOverHttp === true
         ? [
             {
               type: "http",
-              name: "t3-code",
+              name: "enclave",
               url: session.endpoint,
               headers: [
                 { name: "Authorization", value: session.authorizationHeader },
