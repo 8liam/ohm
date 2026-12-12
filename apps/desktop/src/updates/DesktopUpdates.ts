@@ -1,0 +1,198 @@
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Hashes the installer as it streams to disk.
+import * as NodeCrypto from "node:crypto";
+
+import type { DesktopUpdateState } from "@t3tools/contracts";
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
+import * as Path from "effect/Path";
+import * as Ref from "effect/Ref";
+import * as Schedule from "effect/Schedule";
+import * as Schema from "effect/Schema";
+import * as Scope from "effect/Scope";
+import * as Semaphore from "effect/Semaphore";
+import * as Stream from "effect/Stream";
+import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+
+import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
+import { makeComponentLogger } from "../app/DesktopObservability.ts";
+import * as ElectronApp from "../electron/ElectronApp.ts";
+import * as ElectronWindow from "../electron/ElectronWindow.ts";
+import * as IpcChannels from "../ipc/channels.ts";
+import {
+  UPDATE_CHECK_INTERVAL,
+  UPDATE_DOWNLOAD_DIRECTORY_NAME,
+  UPDATE_DOWNLOAD_TIMEOUT,
+  UPDATE_INSTALL_METHOD_BY_PLATFORM,
+  UPDATE_LATEST_RELEASE_URL,
+  UPDATE_REQUEST_TIMEOUT,
+  UPDATE_SHA256_DIGEST_PREFIX,
+  UPDATE_STARTUP_DELAY,
+  UPDATE_USER_AGENT,
+} from "./desktopUpdates.config.ts";
+import { openDiskImage, startWindowsInstallerOnQuit } from "./installUpdate.ts";
+import {
+  GitHubRelease,
+  isUpdatablePlatform,
+  selectUpdate,
+  type SelectedUpdate,
+} from "./releaseSelection.ts";
+
+const { logInfo, logWarning } = makeComponentLogger("desktop-updates");
+
+class DesktopUpdateDigestMismatchError extends Schema.TaggedError<DesktopUpdateDigestMismatchError>()(
+  "DesktopUpdateDigestMismatchError",
+  { assetName: Schema.String },
+) {
+  override get message(): string {
+    return `The downloaded ${this.assetName} does not match the release checksum.`;
+  }
+}
+
+export class DesktopUpdates extends Context.Service<
+  DesktopUpdates,
+  {
+    readonly getState: Effect.Effect<DesktopUpdateState>;
+    readonly check: Effect.Effect<DesktopUpdateState>;
+    readonly install: Effect.Effect<DesktopUpdateState>;
+    /** Checks after a short delay, then on an interval, for the life of the scope. */
+    readonly start: Effect.Effect<void, never, Scope.Scope>;
+  }
+>()("@t3tools/desktop/updates/DesktopUpdates") {}
+
+export const make = Effect.gen(function* () {
+  const environment = yield* DesktopEnvironment.DesktopEnvironment;
+  const electronApp = yield* ElectronApp.ElectronApp;
+  const electronWindow = yield* ElectronWindow.ElectronWindow;
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const httpClient = (yield* HttpClient.HttpClient).pipe(
+    HttpClient.mapRequest(HttpClientRequest.setHeader("User-Agent", UPDATE_USER_AGENT)),
+    HttpClient.followRedirects(),
+    HttpClient.filterStatusOk,
+  );
+
+  const currentVersion = environment.appVersion;
+  const platform =
+    environment.isPackaged && isUpdatablePlatform(environment.platform)
+      ? environment.platform
+      : null;
+  const downloadDirectory = path.join(environment.stateDir, UPDATE_DOWNLOAD_DIRECTORY_NAME);
+
+  const stateRef = yield* Ref.make<DesktopUpdateState>({
+    status: platform === null ? "disabled" : "idle",
+    currentVersion,
+  });
+  const installerPathRef = yield* Ref.make<string | null>(null);
+  const busy = yield* Semaphore.make(1);
+
+  const setState = Effect.fnUntraced(function* (state: DesktopUpdateState) {
+    yield* Ref.set(stateRef, state);
+    yield* electronWindow.sendAll(IpcChannels.UPDATE_STATE_CHANNEL, state);
+    return state;
+  });
+
+  const fetchLatestRelease = httpClient
+    .get(UPDATE_LATEST_RELEASE_URL)
+    .pipe(
+      Effect.flatMap(HttpClientResponse.schemaBodyJson(GitHubRelease)),
+      Effect.timeout(UPDATE_REQUEST_TIMEOUT),
+    );
+
+  const download = Effect.fn("DesktopUpdates.download")(function* (update: SelectedUpdate) {
+    const { asset } = update;
+    yield* fileSystem.remove(downloadDirectory, { recursive: true, force: true });
+    yield* fileSystem.makeDirectory(downloadDirectory, { recursive: true });
+    const installerPath = path.join(downloadDirectory, path.basename(asset.name));
+    const hash = NodeCrypto.createHash("sha256");
+    yield* httpClient.get(asset.browser_download_url).pipe(
+      Effect.flatMap((response) =>
+        response.stream.pipe(
+          Stream.tap((chunk) => Effect.sync(() => hash.update(chunk))),
+          Stream.run(fileSystem.sink(installerPath)),
+        ),
+      ),
+      Effect.timeout(UPDATE_DOWNLOAD_TIMEOUT),
+    );
+    const expectedDigest = asset.digest?.startsWith(UPDATE_SHA256_DIGEST_PREFIX)
+      ? asset.digest.slice(UPDATE_SHA256_DIGEST_PREFIX.length)
+      : null;
+    if (expectedDigest !== null && hash.digest("hex") !== expectedDigest) {
+      yield* fileSystem.remove(installerPath, { force: true });
+      return yield* new DesktopUpdateDigestMismatchError({ assetName: asset.name });
+    }
+    return installerPath;
+  });
+
+  const runCheck = Effect.gen(function* () {
+    const previous = yield* Ref.get(stateRef);
+    if (platform === null || previous.status === "downloaded") return previous;
+    yield* setState({ status: "checking", currentVersion });
+    const release = yield* fetchLatestRelease;
+    const update = selectUpdate({
+      release,
+      currentVersion,
+      platform,
+      arch: environment.processArch,
+    });
+    if (update === null) return yield* setState({ status: "up-to-date", currentVersion });
+    const offer = { currentVersion, version: update.version, releaseUrl: update.releaseUrl };
+    yield* logInfo("downloading update", { version: update.version, asset: update.asset.name });
+    yield* setState({ status: "downloading", ...offer });
+    yield* Ref.set(installerPathRef, yield* download(update));
+    return yield* setState({
+      status: "downloaded",
+      ...offer,
+      installMethod: UPDATE_INSTALL_METHOD_BY_PLATFORM[platform],
+    });
+  }).pipe(
+    Effect.catch((error) =>
+      logWarning("update check failed", { error: error.message }).pipe(
+        Effect.andThen(setState({ status: "error", currentVersion, message: error.message })),
+      ),
+    ),
+  );
+
+  const check = busy
+    .withPermitsIfAvailable(1)(runCheck)
+    .pipe(
+      Effect.flatMap((result) =>
+        result._tag === "Some" ? Effect.succeed(result.value) : Ref.get(stateRef),
+      ),
+      Effect.withSpan("DesktopUpdates.check"),
+    );
+
+  const install = Effect.gen(function* () {
+    const state = yield* Ref.get(stateRef);
+    const installerPath = yield* Ref.get(installerPathRef);
+    if (state.status !== "downloaded" || installerPath === null) return state;
+    yield* logInfo("installing update", { version: state.version, method: state.installMethod });
+    if (state.installMethod === "open-installer") {
+      yield* openDiskImage(installerPath);
+    } else {
+      yield* startWindowsInstallerOnQuit(installerPath);
+    }
+    yield* electronApp.quit;
+    return state;
+  }).pipe(
+    Effect.catch((error) =>
+      logWarning("update install failed", { error: error.message }).pipe(
+        Effect.andThen(setState({ status: "error", currentVersion, message: error.message })),
+      ),
+    ),
+    Effect.withSpan("DesktopUpdates.install"),
+  );
+
+  const start = Effect.gen(function* () {
+    if (platform === null) return;
+    yield* Effect.sleep(UPDATE_STARTUP_DELAY).pipe(
+      Effect.andThen(check.pipe(Effect.repeat(Schedule.spaced(UPDATE_CHECK_INTERVAL)))),
+      Effect.forkScoped,
+    );
+  });
+
+  return DesktopUpdates.of({ getState: Ref.get(stateRef), check, install, start });
+});
+
+export const layer = Layer.effect(DesktopUpdates, make);

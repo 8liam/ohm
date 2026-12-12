@@ -1080,6 +1080,13 @@ const SETTINGS_SEARCH_ITEMS = [
     releaseChannelOnly: true,
   },
   {
+    id: "desktop-update",
+    title: msg("Updates"),
+    to: "/settings/about",
+    searchTerms: [msg("check for updates download install upgrade release restart")],
+    desktopOnly: true,
+  },
+  {
     id: "cli-command",
     title: msg("t3 command"),
     to: "/settings/about",

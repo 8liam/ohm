@@ -2750,7 +2750,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     ],
   };
   const updateChannel = resolveDesktopUpdateChannel(version);
-  // Enclave ships no update feed; without null, electron-builder infers a GitHub feed from tokens.
+  // The updater reads GitHub releases directly, so no latest*.yml; null stops electron-builder publishing from tokens.
   buildConfig.publish = null;
 
   if (platform === "mac") {
