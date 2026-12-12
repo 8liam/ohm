@@ -17,6 +17,9 @@ export const APP_IDENTITY = {
   devUserDataDirName: "Enclave (Dev)",
 } as const;
 
+/** T3 Code's own home. Dev tooling must never write there when both apps share a machine. */
+export const T3_CODE_BASE_DIR_NAME = ".t3";
+
 /** The command a user types. Runtime executables inside `runtime/versions` keep the `t3` name. */
 export const CLI_LAUNCHER = {
   posix: APP_IDENTITY.cliName,

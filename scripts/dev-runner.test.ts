@@ -219,6 +219,7 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         // An explicit ~/.enclave would put state in the live userdata; leaving it implicit selects ~/.enclave/dev.
         assert.equal(yield* homeFor("~/.enclave"), undefined);
         assert.equal(yield* homeFor("/home/dev/.enclave/"), undefined);
+        assert.equal(yield* homeFor("~/.t3"), undefined);
       }),
     );
 

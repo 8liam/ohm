@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
-import { APP_PORTS } from "@t3tools/shared/appIdentity";
-import { APP_IDENTITY } from "@t3tools/shared/appIdentity";
+import { APP_IDENTITY, APP_PORTS, T3_CODE_BASE_DIR_NAME } from "@t3tools/shared/appIdentity";
 import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
@@ -340,10 +339,12 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
   };
 
   const path = yield* Path.Path;
-  // The server stores an explicit home's state in userdata, which for ~/.enclave is the live
-  // install. Left implicit, dev state goes to ~/.enclave/dev.
-  const isLiveHome =
-    resolvedBaseDir === path.join(yield* HostProcess.HomeDirectory, APP_IDENTITY.baseDirName);
+  // The server stores an explicit home's state in userdata, which for ~/.enclave (or T3 Code's
+  // ~/.t3) is a live install. Left implicit, dev state goes to ~/.enclave/dev.
+  const userHome = yield* HostProcess.HomeDirectory;
+  const isLiveHome = [APP_IDENTITY.baseDirName, T3_CODE_BASE_DIR_NAME].some(
+    (name) => resolvedBaseDir === path.join(userHome, name),
+  );
   if (configuredBaseDir !== undefined && !isLiveHome) {
     output.ENCLAVE_HOME = resolvedBaseDir;
   } else {
