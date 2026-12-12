@@ -407,6 +407,8 @@ export interface SourceControlDefinition {
     readonly path: string;
   }) => string | null;
   readonly settings?: SourceControlHostSettingsSchema;
+  /** True when the server's driver can call a host named in these settings to check them. */
+  readonly testsConnection?: boolean;
 }
 
 export type SourceControlHostSettingsSchema = {

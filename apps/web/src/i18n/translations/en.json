@@ -23074,5 +23074,10 @@
   "020d18c320e5dd3f": "Move down",
   "f706aecb14cff5d5": ["Input: ", ["tokens"], ", ", ["cached"], " cached"],
   "4dfea773d58f15a8": ["Input: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Output: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Output: ", ["tokens"]],
+  "8ac854b9e77c2e88": "Data Center server URL",
+  "abe1427b2989b320": "Data Center HTTP access token",
+  "5041722283a40ba5": "Your Bitbucket Data Center or Server address over https, with its context path if it has one. Remotes on this host use Data Center.",
+  "a1517f2274115a82": "Create it under Manage account → HTTP access tokens, with project and repository write permission.",
+  "b269aff4fddd4621": ["Connected to ", ["server"], " ", ["version"], " as ", ["account"], "."]
 }

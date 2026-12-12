@@ -217,4 +217,5 @@ export const definition = defineSourceControl({
     return isChangeRequestOnProjectHost(projectChangeRequestHost(identity, KIND), identity, link);
   },
   settings,
+  testsConnection: true,
 });

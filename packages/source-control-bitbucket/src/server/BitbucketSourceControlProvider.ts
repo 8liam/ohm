@@ -5,6 +5,7 @@ import * as Schema from "effect/Schema";
 import {
   SourceControlProviderError,
   type ChangeRequest,
+  type SourceControlConnectionTestResult,
   type SourceControlRepositoryCloneUrls,
 } from "@t3tools/contracts";
 
@@ -314,4 +315,30 @@ export const makeDiscovery = Effect.gen(function* () {
     ),
     refineUnknownRemote: ({ context }) => dataCenter.claimsRemote(context.remoteUrl),
   } satisfies SourceControlApiDiscoverySpec;
+});
+
+/** Data Center's version and the token's user, or the exact reason the server gave none. */
+export const makeConnectionTest = Effect.gen(function* () {
+  const dataCenter = yield* BitbucketDataCenterApi.BitbucketDataCenterApi;
+  return dataCenter.testConnection.pipe(
+    Effect.map((connection): SourceControlConnectionTestResult => ({
+      _tag: "connected",
+      ...connection,
+    })),
+    Effect.catch((error) =>
+      Effect.succeed<SourceControlConnectionTestResult>({
+        _tag: "failed",
+        detail: repositoryDetail(
+          error,
+          error._tag === "BitbucketResponseError"
+            ? error.detail
+            : error._tag === "SettingsSecretUnresolvedError"
+              ? error.message
+              : error._tag === "BitbucketViewerUnavailableError"
+                ? "Bitbucket Data Center answered without naming a user, so it did not accept the token."
+                : error.detail,
+        ),
+      }),
+    ),
+  );
 });

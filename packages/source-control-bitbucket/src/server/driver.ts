@@ -23,6 +23,7 @@ const makeInstance = Effect.all({
   sourceControl: BitbucketSourceControlProvider.make,
   discovery: BitbucketSourceControlProvider.makeDiscovery,
   pullRequests: BitbucketPullRequestProvider.make,
+  testConnection: BitbucketSourceControlProvider.makeConnectionTest,
 });
 
 export const driver = defineSourceControlDriver({

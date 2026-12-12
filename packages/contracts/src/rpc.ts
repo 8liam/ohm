@@ -508,6 +508,8 @@ import {
   SourceControlAppAccess,
   SourceControlAppAccessInput,
   SourceControlStarredInput,
+  SourceControlConnectionTestInput,
+  SourceControlConnectionTestResult,
   SourceControlSignInError,
   SourceControlSignInInput,
   SourceControlSignInPrompt,
@@ -768,6 +770,7 @@ export const WS_METHODS = {
   sourceControlAppAccess: "sourceControl.appAccess",
   sourceControlStarred: "sourceControl.starred",
   sourceControlStar: "sourceControl.star",
+  sourceControlTestConnection: "sourceControl.testConnection",
   projectCloneStart: "projectClone.start",
   projectCloneCancel: "projectClone.cancel",
   projectCloneRetry: "projectClone.retry",
@@ -1724,6 +1727,13 @@ const WsSourceControlStarredRpc = Rpc.make(WS_METHODS.sourceControlStarred, {
 const WsSourceControlStarRpc = Rpc.make(WS_METHODS.sourceControlStar, {
   payload: SourceControlStarredInput,
   success: Schema.Boolean,
+  error: EnvironmentAuthorizationError,
+});
+
+// Calls the host with the server's saved settings; a refusal is a `failed` result, not an error.
+const WsSourceControlTestConnectionRpc = Rpc.make(WS_METHODS.sourceControlTestConnection, {
+  payload: SourceControlConnectionTestInput,
+  success: SourceControlConnectionTestResult,
   error: EnvironmentAuthorizationError,
 });
 
@@ -2851,6 +2861,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsSourceControlAppAccessRpc,
   WsSourceControlStarredRpc,
   WsSourceControlStarRpc,
+  WsSourceControlTestConnectionRpc,
   WsProjectCloneStartRpc,
   WsProjectCloneCancelRpc,
   WsProjectCloneRetryRpc,
