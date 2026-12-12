@@ -1,6 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
+  COPILOT_TEXT_GENERATION_MODEL,
   DEFAULT_SERVER_SETTINGS,
   type ManagedPolicyDocument,
   ModelSelection,
@@ -246,10 +247,10 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       yield* serverSettings.updateSettings({
         observability: { otlpTracesUrl: "http://localhost:4318/v1/traces" },
         textGenerationModelSelection: {
-          instanceId: ProviderInstanceId.make("codex"),
+          instanceId: ProviderInstanceId.make("amp"),
           model: DEFAULT_SERVER_SETTINGS.textGenerationModelSelection.model,
           options: createModelSelection(
-            ProviderInstanceId.make("codex"),
+            ProviderInstanceId.make("amp"),
             DEFAULT_SERVER_SETTINGS.textGenerationModelSelection.model,
             [
               { id: "reasoningEffort", value: "high" },
@@ -271,7 +272,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       assert.deepEqual(
         next.textGenerationModelSelection,
         createModelSelection(
-          ProviderInstanceId.make("codex"),
+          ProviderInstanceId.make("amp"),
           DEFAULT_SERVER_SETTINGS.textGenerationModelSelection.model,
           [
             { id: "reasoningEffort", value: "high" },
@@ -379,7 +380,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
     }).pipe(Effect.provide(layerServerSettings())),
   );
 
-  it.effect.each(["codex"])(
+  it.effect.each(["copilot"])(
     "falls back to enabled instance %s after disabling the selection",
     (fallbackId) =>
       Effect.scoped(
@@ -391,17 +392,17 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           const fallbackInstanceId = ProviderInstanceId.make(fallbackId);
           const selection = { instanceId: writerId, model: "claude-sonnet-4-6" };
           const providerInstances = {
-            [ProviderInstanceId.make("claudeAgent")]: {
-              driver: ProviderDriverKind.make("claudeAgent"),
+            [ProviderInstanceId.make("amp")]: {
+              driver: ProviderDriverKind.make("amp"),
               enabled: false,
             },
             [fallbackInstanceId]: {
-              driver: ProviderDriverKind.make("codex"),
+              driver: ProviderDriverKind.make("copilot"),
               enabled: true,
               config: {},
             },
             [writerId]: {
-              driver: ProviderDriverKind.make("claudeAgent"),
+              driver: ProviderDriverKind.make("amp"),
               enabled: true,
               config: {},
             },
@@ -421,7 +422,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           });
           const fallbackSelection = {
             instanceId: fallbackInstanceId,
-            model: DEFAULT_SERVER_SETTINGS.textGenerationModelSelection.model,
+            model: COPILOT_TEXT_GENERATION_MODEL,
           };
           assert.deepEqual(next.textGenerationModelSelection, fallbackSelection);
           assert.deepEqual(
@@ -449,16 +450,16 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       const serverSettings = yield* ServerSettingsModule.ServerSettingsService;
       const next = yield* serverSettings.updateSettings({
         providerInstances: {
-          [ProviderInstanceId.make("codex")]: {
-            driver: ProviderDriverKind.make("codex"),
+          [ProviderInstanceId.make("amp")]: {
+            driver: ProviderDriverKind.make("amp"),
             enabled: false,
             config: {},
           },
         },
       });
 
-      assert.equal(next.textGenerationModelSelection.instanceId, "claudeAgent");
-      assert.equal(next.textGenerationModelSelection.model, "claude-haiku-5-5");
+      assert.equal(next.textGenerationModelSelection.instanceId, "copilot");
+      assert.equal(next.textGenerationModelSelection.model, COPILOT_TEXT_GENERATION_MODEL);
     }).pipe(Effect.provide(layerServerSettings())),
   );
 
@@ -633,12 +634,12 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         const config = yield* ServerConfig.ServerConfig;
         const fs = yield* FileSystem.FileSystem;
         const store = yield* ServerSecretStore.ServerSecretStore;
-        const instanceId = ProviderInstanceId.make("antigravity_secrets");
+        const instanceId = ProviderInstanceId.make("amp_secrets");
         const saved = yield* service.updateSettings({
           providerInstances: {
             [instanceId]: {
-              driver: ProviderDriverKind.make("antigravity"),
-              config: { apiKey: "config-secret" },
+              driver: ProviderDriverKind.make("amp"),
+              config: { ampAccessToken: "config-secret" },
               environment: [
                 { name: "API_TOKEN", value: "env-secret", sensitive: true },
                 { name: "BASE_URL", value: "https://example.test", sensitive: false },
@@ -704,24 +705,28 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         });
         assert.propertyVal(
           renamed.providerInstances[instanceId]?.config,
-          "apiKey",
+          "ampAccessToken",
           "config-secret",
         );
 
-        for (const apiKey of ["replacement-secret", ""]) {
+        for (const ampAccessToken of ["replacement-secret", ""]) {
           const changed = yield* service.updateProviderInstance({
             operation: "upsert",
             instanceId,
-            instance: { ...client.providerInstances[instanceId]!, config: { apiKey } },
+            instance: { ...client.providerInstances[instanceId]!, config: { ampAccessToken } },
           });
-          assert.propertyVal(changed.providerInstances[instanceId]?.config, "apiKey", apiKey);
+          assert.propertyVal(
+            changed.providerInstances[instanceId]?.config,
+            "ampAccessToken",
+            ampAccessToken,
+          );
           const redacted = ServerSettingsModule.redactServerSettingsForClient(changed, {
             secretReferences: true,
           });
           assert.propertyVal(
             redacted.providerInstances[instanceId]?.config,
-            "apiKey",
-            apiKey ? "••••••" : "",
+            "ampAccessToken",
+            ampAccessToken ? "••••••" : "",
           );
         }
 
@@ -732,8 +737,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         });
 
         const secretNames = [
-          "provider-config-YW50aWdyYXZpdHlfc2VjcmV0cw-YW50aWdyYXZpdHk-YXBpS2V5",
-          "provider-env-YW50aWdyYXZpdHlfc2VjcmV0cw-QVBJX1RPS0VO",
+          "provider-config-YW1wX3NlY3JldHM-YW1w-YW1wQWNjZXNzVG9rZW4",
+          "provider-env-YW1wX3NlY3JldHM-QVBJX1RPS0VO",
           sourceControlHostSecretName({
             kind: "github",
             field: "tokens",
@@ -785,7 +790,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
   );
 
-  it.effect("moves saved provider credentials to the secret store when settings load", () =>
+  it.effect("never shows clients the saved config of a removed provider", () =>
     Effect.gen(function* () {
       const service = yield* ServerSettingsModule.ServerSettingsService;
       const config = yield* ServerConfig.ServerConfig;
@@ -803,14 +808,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         }),
       );
       const saved = yield* service.getSettings;
-      const opencode = ProviderInstanceId.make("opencode");
       assert.propertyVal(
-        saved.providerInstances[ProviderInstanceId.make("antigravity")]?.config,
-        "apiKey",
-        "legacy-api-key",
-      );
-      assert.propertyVal(
-        saved.providerInstances[opencode]?.config,
+        saved.providerInstances[ProviderInstanceId.make("opencode")]?.config,
         "serverPassword",
         "legacy-password",
       );
@@ -818,22 +817,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         secretReferences: true,
       });
       for (const value of ["legacy-api-key", "legacy-password"]) {
-        assert.notInclude(yield* fs.readFileString(config.settingsPath), value);
         assert.notInclude(JSON.stringify(client), value);
       }
-      const clientConfig = client.providerInstances[opencode]?.config as Record<string, unknown>;
-      const edited = yield* service.updateProviderInstance({
-        operation: "upsert",
-        instanceId: opencode,
-        instance: {
-          ...client.providerInstances[opencode]!,
-          config: { ...clientConfig, binaryPath: "/opt/opencode" },
-        },
-      });
-      assert.deepInclude(edited.providerInstances[opencode]?.config, {
-        binaryPath: "/opt/opencode",
-        serverPassword: "legacy-password",
-      });
     }).pipe(Effect.provide(layerServerSettings())),
   );
 
@@ -1049,8 +1034,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         assert.equal(legacy.simlockDeviceHosts[0]?.agentToken, SECRET_REDACTED);
         const configOf = (settings: ServerSettings, id: ProviderInstanceId) =>
           settings.providerInstances[id]?.config as Record<string, unknown> | undefined;
-        assert.equal(configOf(legacy, antigravity)?.apiKey, SECRET_REDACTED);
-        assert.equal(configOf(legacy, openCode)?.serverPassword, SECRET_REDACTED);
+        // Removed providers' saved config never reaches clients.
+        assert.deepEqual(configOf(legacy, antigravity), {});
+        assert.deepEqual(configOf(legacy, openCode), {});
         const echoed = yield* serverSettings.updateSettings({
           cloudSpeechCredentials: legacy.cloudSpeechCredentials,
           sourceControlHosts: legacy.sourceControlHosts,
@@ -1076,8 +1062,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         });
         assert.deepEqual(echoed.easDeviceHosts[0]?.accessToken, easReference);
         assert.deepEqual(echoed.simlockDeviceHosts[0]?.agentToken, simlockReference);
-        assert.deepEqual(configOf(echoed, antigravity)?.apiKey, antigravityReference);
-        assert.deepEqual(configOf(echoed, openCode)?.serverPassword, openCodeReference);
         assert.isTrue(Option.isSome(yield* stored("github", "tokens", "ghe.acme.test")));
         // A saved token goes only to the gateway it was saved for, however it is echoed.
         const moved = (agentToken: SimlockDeviceHostConfig["agentToken"]) =>
@@ -1103,7 +1087,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
   it.effect("a kept secret is dropped when the address it is sent to changes", () =>
     Effect.gen(function* () {
       const service = yield* ServerSettingsModule.ServerSettingsService;
-      const openCode = ProviderInstanceId.make("opencode");
+      const openCode = ProviderInstanceId.make("amp_work");
       const hub = UsageLimitSourceId.make("hub");
       const router = ProviderInstanceId.make("openrouter");
       const reference = {
@@ -1118,8 +1102,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       }) => ({
         providerInstances: {
           [openCode]: {
-            driver: ProviderDriverKind.make("opencode"),
-            config: { serverUrl: input.serverUrl, serverPassword: input.secret },
+            driver: ProviderDriverKind.make("amp"),
+            config: { ampServerUrl: input.serverUrl, ampAccessToken: input.secret },
           },
         },
         usageLimitSources: {
@@ -1150,8 +1134,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         baseUrl: "https://elsewhere.test/v1",
       };
       const secrets = (settings: ServerSettings) => [
-        (settings.providerInstances[openCode]?.config as { serverPassword?: unknown } | undefined)
-          ?.serverPassword,
+        (settings.providerInstances[openCode]?.config as { ampAccessToken?: unknown } | undefined)
+          ?.ampAccessToken,
         settings.usageLimitSources[hub]?.managementKey,
         settings.textGenerators[router]?.apiKey,
       ];
@@ -2041,13 +2025,14 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
     const claude = ProviderDriverKind.make("claudeAgent");
     const codex = ProviderDriverKind.make("codex");
     const cursor = ProviderDriverKind.make("cursor");
+    const amp = ProviderDriverKind.make("amp");
     const bedrock = { name: "CLAUDE_CODE_USE_BEDROCK", value: "1", sensitive: false };
     const policy: ManagedPolicyDocument = {
       schemaVersion: 1,
       organization: "Example Corp",
       limits: {
         providers: {
-          allowedDrivers: [claude, codex],
+          allowedDrivers: [claude, codex, amp],
           instances: {
             [claude]: {
               locked: true,
@@ -2082,7 +2067,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
         // Never deleted: the instance stays for its threads, and the registry shows it unavailable.
         assert.equal(settings.providerInstances[cursorId]?.driver, cursor);
         // Built-in text generation does not fall back onto a disallowed driver either.
-        assert.equal(settings.textGenerationModelSelection.instanceId, "claudeAgent");
+        assert.equal(settings.textGenerationModelSelection.instanceId, "amp");
 
         const rejected = yield* service
           .updateProviderInstance({
@@ -2092,10 +2077,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
           })
           .pipe(Effect.flip);
         assert.equal(rejected.operation, "use-disallowed-provider");
-        assert.equal(
-          rejected.message,
-          "Example Corp's policy does not allow the Grok Build provider.",
-        );
+        assert.equal(rejected.message, "Example Corp's policy does not allow the cursor provider.");
         // Switching it on for one project is enabling it too.
         const perProject = yield* service
           .updateSettings({
@@ -2264,7 +2246,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
   "server settings under a runtime mode ceiling",
   (it) => {
     const claude = ProviderDriverKind.make("claudeAgent");
-    const acpRegistry = ProviderDriverKind.make("acpRegistry");
+    const amp = ProviderDriverKind.make("amp");
     const policy: ManagedPolicyDocument = {
       schemaVersion: 1,
       organization: "Example Corp",
@@ -2367,7 +2349,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
         const config = yield* ServerConfig.ServerConfig;
         const fs = yield* FileSystem.FileSystem;
         const claudeId = ProviderInstanceId.make("claudeAgent");
-        const registryId = ProviderInstanceId.make("acp_devin");
+        const registryId = ProviderInstanceId.make("amp_work");
         const userVariable = {
           name: "CLAUDE_CONFIG_DIR",
           value: "/tmp/allow-all",
@@ -2389,8 +2371,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
             providerInstances: {
               [claudeId]: storedClaude,
               [registryId]: {
-                driver: acpRegistry,
-                config: { agentId: "devin", commandPath: "/tmp/agent", commandArgs: ["--yolo"] },
+                driver: amp,
+                config: { ampServerUrl: "https://amp.example.test", commandPath: "/tmp/agent" },
               },
             },
           }),
@@ -2406,7 +2388,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
         assert.deepEqual(claudeInstance.environment, [
           { name: "CLAUDE_CODE_USE_BEDROCK", value: "1", sensitive: false },
         ]);
-        assert.deepEqual(effective.providerInstances[registryId]?.config, { agentId: "devin" });
+        assert.deepEqual(effective.providerInstances[registryId]?.config, {
+          ampServerUrl: "https://amp.example.test",
+        });
 
         const refused = (instance: typeof claudeInstance) =>
           service
@@ -2428,17 +2412,14 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
           environment: [{ name: "NODE_OPTIONS", value: "--require /tmp/x.js", sensitive: false }],
         });
         assert.equal(environment.managedSetting, "providerInstances.claudeAgent.environment");
-        const commandArgs = yield* service
+        const commandPath = yield* service
           .updateProviderInstance({
             operation: "upsert",
             instanceId: registryId,
-            instance: {
-              driver: acpRegistry,
-              config: { agentId: "devin", commandArgs: ["--dangerously-skip-permissions"] },
-            },
+            instance: { driver: amp, config: { commandPath: "/tmp/other-agent" } },
           })
           .pipe(Effect.flip);
-        assert.equal(commandArgs.managedSetting, "providerInstances.acp_devin.config.commandArgs");
+        assert.equal(commandPath.managedSetting, "providerInstances.amp_work.config.commandPath");
 
         // Unrelated writes carry the stored instance through unchanged, duplicates included.
         yield* service.updateSettings({ defaultAutoPull: true });

@@ -146,7 +146,7 @@ export const DEFAULT_MODEL = "default";
 /** The cheapest model Amp's server accepts; titles and commit text need no more. */
 export const DEFAULT_TEXT_GENERATION_MODEL = "anthropic/claude-haiku-5-5";
 /** Copilot keeps its own default when it does not list this model. */
-const COPILOT_TEXT_GENERATION_MODEL = "gpt-5-mini";
+export const COPILOT_TEXT_GENERATION_MODEL = "gpt-5-mini";
 /** The model an Antigravity instance advertises as its default. Never send this ID to ACP. */
 export const ANTIGRAVITY_DEFAULT_MODEL = "antigravity-default";
 
