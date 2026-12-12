@@ -31,5 +31,5 @@ export const APP_DISPLAY_NAME =
   injectedDesktopAppBranding?.displayName ??
   formatAppDisplayName({ baseName: APP_BASE_NAME, stageLabel: APP_STAGE_LABEL });
 export const APP_VERSION = import.meta.env.APP_VERSION || "0.0.0";
-export const DESKTOP_DOWNLOAD_URL = "https://t3.codes/download";
-// Redirects to the App Store or Google Play to match the phone that opens it.
+export const REPOSITORY_URL = "https://github.com/8liam/ohm";
+export const DESKTOP_DOWNLOAD_URL = `${REPOSITORY_URL}/releases/latest`;

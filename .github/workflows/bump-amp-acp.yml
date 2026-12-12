@@ -1,0 +1,62 @@
+name: Bump amp-acp
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: bump-amp-acp
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    name: Bump amp-acp pin
+    runs-on: [self-hosted, ohm-linux]
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Vite+
+        uses: ./.github/actions/setup-ci-deps
+
+      - name: Move the pin to the latest release
+        id: bump
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/bump-amp-acp.ts
+
+      # PRs opened with GITHUB_TOKEN do not trigger CI, so the checks that guard
+      # the merge run here instead.
+      - name: Check
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          vp run check packages/provider-acp-registry/src/server/pinnedAgents.config.ts
+          vp test run packages/provider-acp packages/provider-acp-registry
+
+      - name: Open and merge the PR
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          branch="bot/amp-acp-${VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "chore(amp): pin amp-acp ${VERSION}"
+          git push --force origin "$branch"
+          gh pr create --head "$branch" --title "chore(amp): pin amp-acp ${VERSION}" \
+            --body "Moves the amp-acp pin to ${VERSION}. Each sha256 was hashed from the downloaded archive and matched the digest GitHub reports. Check and the provider-acp tests passed in this run." \
+            || true
+          gh pr merge "$branch" --squash --delete-branch

@@ -32,6 +32,7 @@ import {
 import { PINNED_ACP_INDEX } from "./pinnedAgents.config.ts";
 import {
   applyAcpRegistryLiveConfiguration,
+  applyAmpSignIn,
   buildCheckedAcpRegistrySnapshot,
   isAcpRegistryCacheValid,
   updateAcpRegistryEnrichmentCache,
@@ -488,7 +489,7 @@ describe("acpRegistrySnapshotReadiness", () => {
     },
   );
 
-  it("names the install and sign-in commands for pinned agents", () => {
+  it("names the install command for a missing pinned agent, and never gates an installed one on sign-in", () => {
     const settings = decodeSettings({ agentId: "amp-acp" });
     const missing = buildCheckedAcpRegistrySnapshot({
       ...identity,
@@ -519,9 +520,43 @@ describe("acpRegistrySnapshotReadiness", () => {
         message: "Login required.",
       }),
     });
-    expect(signedOut.message).toBe(
-      "Amp is not signed in. Run `amp login` on this environment, then refresh.",
-    );
+    expect(missing.installed).toBe(false);
+    expect(missing.setup?.canInstall).toBe(true);
+    expect(signedOut.installed).toBe(true);
+    expect(signedOut.status).toBe("ready");
+    expect(signedOut.auth.status).toBe("unknown");
+    expect(signedOut.setup?.canAuthenticate).toBe(false);
+    expect(signedOut.message).toBeUndefined();
+
+    const unprepared = buildCheckedAcpRegistrySnapshot({
+      ...identity,
+      settings,
+      checkedAt: "2026-08-13T10:00:00.000Z",
+      inspection: {
+        status: "unprepared",
+        agentId: "amp-acp",
+        version: "1.0.0",
+        distribution: "binary",
+      },
+    });
+    expect(unprepared.message).toBe("Installing the Amp ACP adapter…");
+    expect(unprepared.setup?.canInstall).toBe(false);
+  });
+
+  it("applies what `amp login` reported to an installed Amp", () => {
+    const installed = buildCheckedAcpRegistrySnapshot({
+      ...identity,
+      settings: decodeSettings({ agentId: "amp-acp" }),
+      checkedAt: "2026-08-13T10:00:00.000Z",
+      inspection: { status: "ready", agentId: "amp-acp", version: "1.0.0", distribution: "binary" },
+    });
+    expect(applyAmpSignIn(installed, null)).toBe(installed);
+    expect(
+      applyAmpSignIn(installed, { status: "authenticated", email: "dev@example.com" }).auth,
+    ).toMatchObject({ status: "authenticated", label: "dev@example.com" });
+    const signedOut = applyAmpSignIn(installed, { status: "unauthenticated" });
+    expect(signedOut).toMatchObject({ status: "warning", auth: { status: "unauthenticated" } });
+    expect(signedOut.message).toContain("amp login");
   });
 
   it("keeps a richer probed catalog when a live session reports one provisional model", () => {

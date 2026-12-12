@@ -1,48 +1,40 @@
-# T3 Code
+# Ohm
 
-T3 Code is a minimal GUI for coding agents. A Node WebSocket server wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and serves web and desktop clients on one machine.
+Ohm is a desktop workspace for coding agents. A Node WebSocket server wraps Amp and GitHub Copilot over ACP and serves web and desktop clients on one machine. Nothing leaves the machine unless an egress allowlist permits it. Ohm started as a fork of T3 Code, so much of the code and many identifiers (`@t3tools/*`, `T3CODE_*`) still carry that name. Leave identifiers alone unless a task is about renaming them.
 
-You can think of T3 Code as an open source "bring-your-own-subscription" alternative to apps like Claude Desktop, Codex App, Cursor Glass and Conductor.
+## What we never compromise on
 
-## What makes T3 Code special?
+### 1. Code stays inside the organisation
 
-We have over 500,000 users who love T3 Code. It's important we maintain the things they love as we continue to iterate on the product. Here's a brief list of the things we can never compromise on.
+No telemetry, no relay, no remote access. Every outbound HTTP host goes through the allowlist in `apps/server/src/outboundHttp*.ts`. A change that adds a host must say why, and [data egress](docs/user/data-egress.md) must name it.
 
-### 1. Open at the core
+### 2. Performance
 
-T3 Code is truly open. We share our roadmap, we share how we think about things, and of course we share all our code. A large number of our users run forks (our MIT license covers source code only, not T3 Code's trademarks or branding; see [TRADEMARK.md](TRADEMARK.md)). We work in the open, and should strive to stay that way.
+Audit for regressions: too much data over websockets, CSS animations causing GPU spikes, lists that are hard to render. Make sure every change considers its performance cost.
 
-### 2. Performance without compromise
+### 3. Two surfaces
 
-Lots of apps have gotten bogged down with bad tech decisions and "slop". We have not, and we're proud of the performance of T3 Code. We regularly audit for performance regressions, often caused by sending too much data over websockets, css animations causing gpu spikes, lists being hard to render, and more. Make sure all changes are considerate of performance impact.
+**Web** is the app served locally through the `ohm` command. **Desktop** is the Electron app most users install. It bundles the server runner.
 
-### 3. Multi-surface
+## How to work
 
-T3 Code has 2 app surfaces: **web** and **desktop**.
+Prefer simple systems and software that feels obvious. Do not keep complexity because it already exists, and do not add machinery because it looks impressive. Understand the real constraint, then build the smallest model that makes the correct behavior unsurprising.
 
-**Web** is the app hosted locally through the `t3` command.
+Measure twice, cut once, and remember yagni. Fight scope creep. Honor the developer's intent in a minimal, realistic way.
 
-**Desktop** is the main surface most users install first. It's a full Electron app that bundles the server runner as well.
+The rest of this file helps you navigate the codebase. Treat it as good defaults, not hard rules. The developer's preferences override anything here.
 
-## A note from Theo
-
-I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
-
-Channel both "measure twice, cut once" and "yagni". Fight scope creep. Try to honor the dev's intent in both a minimal and realistic fashion.
-
-The rest of this document is meant to help you navigate the codebase and make changes effectively. Think of these instructions less as "hard rules", more as "good defaults". The developer's preferences should be able to override anything here.
-
-Of note: Most T3 Code contributions will come from T3 Code itself, often controlled remotely. This means you should be careful about accessing data, killing dev servers, and other things that may damage the T3 Code instance that the contributor is using.
+Many changes come from Ohm itself, often driven remotely. Be careful about accessing data, killing dev servers and anything else that could damage the Ohm instance the developer is using.
 
 ## Terminology
 
-- **you** = the agent reading this file. **we / us / maintainers** = Theo, Julius, and the people building T3 Code. **user** = person driving coding agents in T3 Code. **agent** = coding agent running inside T3 Code.
+- **you** = the agent reading this file. **we / us / maintainers** = the people building Ohm. **user** = person driving coding agents in Ohm. **agent** = coding agent running inside Ohm.
 - Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
 
 ## The three ways to hurt yourself
 
 1. **Killing by pattern.** Never `pkill -f`, `pgrep | kill`, or `kill` a PID you found by matching a name, path, or worktree string. Your own agent process has this worktree's path in its argv, and this machine runs several other dev servers at once. Kill only a PID you captured at spawn, or the owner of your port from `ss -H -ltnp` after confirming `/proc/<pid>/cwd` is your worktree.
-2. **Writing to the live install.** `~/.t3/userdata` is the developer's real T3 Code database, in use while you work. Reading or copying from it is fine. Never start a server against it, never open it read-write, never clean it up.
+2. **Writing to the live install.** `~/.ohm/userdata` is the developer's real Ohm database, in use while you work, and `~/.t3/userdata` may hold a T3 Code install on the same machine. Reading or copying from either is fine. Never start a server against them, never open them read-write, never clean them up.
 3. **Baking in origins.** Never set `VITE_HTTP_URL` or `VITE_WS_URL` for dev. Dev is single-origin and Vite proxies `/api`, `/ws`, `/oauth`, and `/.well-known`. Setting them bakes localhost into the bundle and silently breaks every remote browser.
 
 ## Hit every surface
@@ -76,7 +68,7 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 
 ## Evals
 
-`evals/` checks how real models behave with T3 Code's model-facing text: agent instructions, MCP tool descriptions and schemas, and generated titles. Before changing that text, read [evals/README.md](evals/README.md) and run the evals it names. When fixing a model behavior bug, add a case that fails before the fix.
+`evals/` checks how real models behave with Ohm's model-facing text: agent instructions, MCP tool descriptions and schemas, and generated titles. Before changing that text, read [evals/README.md](evals/README.md) and run the evals it names. When fixing a model behavior bug, add a case that fails before the fix.
 
 ## Pull requests
 
@@ -85,7 +77,7 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 - Conventional commit titles, plain language: `fix(web): new threads no longer spike CPU`.
 - Body: the problem in a sentence or two, then how you fixed it. In Verification, list your proof (including ephemeral repro output or captures); `Tests kept: none` is normal when a fix does not clear the keep bar. End with the model and harness that did the work.
 - UI changes need before/after images; motion or timing needs a short video. Upload PR evidence to GitHub—never commit PR-only screenshots or assets.
-- One request is one PR. Split only when asked. Outside contributions follow [CONTRIBUTING.md](CONTRIBUTING.md#one-problem).
+- One request is one PR. Split only when asked.
 - When babysitting: call `watch_pull_request` and end your turn. Do not poll or sleep. Verify each bot finding against the source, fix real ones, dismiss false positives with a written reason. Stay quiet when nothing is new; stop when bots are green on the latest commit.
 
 ## Documentation

@@ -5,14 +5,14 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 const DESKTOP_UPDATES_DISABLED_REASON =
-  "Enclave does not update the desktop app. Install new versions from your organisation.";
+  "Update Ohm from the desktop app: Settings, About, Check for updates.";
 
 export interface DesktopTrackSwitch {
   readonly channel: string;
   readonly targetVersion: string;
 }
 
-// Enclave removed desktop auto-update; cloud self-update still depends on this service shape.
+// The desktop app updates itself; cloud self-update still depends on this service shape.
 export class DesktopAppUpdate extends Context.Service<
   DesktopAppUpdate,
   {

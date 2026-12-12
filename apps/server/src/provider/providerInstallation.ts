@@ -135,7 +135,7 @@ const make = Effect.fn("makeProviderInstallation")(function* () {
       instanceId: input.instanceId,
       operation: "remove-install",
       detail:
-        "T3 Code did not install this CLI, so it cannot remove it. Use the vendor's uninstall steps.",
+        "Ohm did not install this CLI, so it cannot remove it. Use the vendor's uninstall steps.",
     });
   });
 

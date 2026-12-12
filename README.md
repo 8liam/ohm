@@ -9,23 +9,20 @@
 
 <p align="center">A desktop workspace for coding agents, built to keep your code inside your organisation.</p>
 
-Ohm runs Amp and GitHub Copilot on your machine and gives them one interface for threads, worktrees, diffs, terminals and pull requests. It is a private fork of [T3 Code](https://github.com/pingdotgg/t3code) with everything that sends data off the machine removed or put behind settings your organisation controls.
+Ohm runs Amp and GitHub Copilot on your machine and gives them one interface for threads, worktrees, diffs, terminals and pull requests. Nothing leaves the machine unless your organisation allows it.
 
-## How it differs from T3 Code
+## What you get
 
-- **Two agents.** Amp and GitHub Copilot, both over [ACP](./docs/user/providers-acp.md). Every other provider is removed. Amp runs a pinned `amp-acp` binary checked against its sha256, and Copilot runs the `copilot` on your PATH or a pinned npm package.
-- **No telemetry.** Analytics, crash reporting, tracing, the auto-updater and feedback reports are gone.
+- **Two agents.** Amp and GitHub Copilot, both over [ACP](./docs/user/providers-acp.md). Amp runs a pinned `amp-acp` adapter checked against its sha256, which Ohm downloads for you. Copilot runs the `copilot` on your PATH.
+- **No telemetry.** No analytics, crash reporting, tracing or feedback reports.
 - **An egress allowlist.** The server refuses outbound HTTP to any host that is not on the list, and the list holds only the hosts your source control and agents need. [Data egress](./docs/user/data-egress.md) names every host.
-- **No remote access.** T3 Connect, the relay, guest links, linked machines and the mobile apps are removed. Ohm serves the desktop app and the local web client only.
+- **Local only.** Ohm serves the desktop app and the local web client. There is no relay, no guest links and no mobile app.
 - **On-prem source control.** Bitbucket Data Center works as a full source control host, including pull requests and their checks. GitHub Enterprise hosts work too but are marked "coming soon" in the app. See [Source control](./docs/user/source-control.md).
-
-Threads, projects, worktrees, the diff view, the terminal and agent orchestration (one agent handing tasks to another) work as they do in T3 Code.
+- **Usage priced at API rates.** The Usage page counts the tokens each Amp turn reports and prices them at the model's API list price.
 
 ## Install
 
-Ohm is built from this repository. There are no public downloads.
-
-1. Get the macOS build from [Releases](https://github.com/8liam/ohm/releases). Builds are not signed yet, so the first time you open Ohm, right-click it in Applications and choose **Open**.
+1. Get the macOS build from [Releases](https://github.com/8liam/ohm/releases). Builds are not signed yet, so the first time you open Ohm, right-click it in Applications and choose **Open**. Ohm checks Releases for newer versions and offers to install them.
 2. Install and sign in to at least one agent:
    - Amp: install the CLI from [ampcode.com](https://ampcode.com), then run `amp login`.
    - GitHub Copilot: install the [Copilot CLI](https://github.com/github/copilot-cli), run `copilot`, then `/login`.
@@ -62,6 +59,4 @@ CI runs the check and test jobs on self-hosted Linux runners. Desktop builds run
 
 ## License
 
-The source code is MIT licensed, the same as T3 Code. See [LICENSE](./LICENSE).
-
-Ohm is an unofficial fork. It is not affiliated with or endorsed by T3 Tools, Inc. The T3 Code name and branding belong to T3 Tools, Inc. (see [TRADEMARK.md](./TRADEMARK.md)), and Ohm uses its own name and icons.
+MIT. See [LICENSE](./LICENSE). Ohm started as a fork of [T3 Code](https://github.com/pingdotgg/t3code), and the original copyright notice stays in LICENSE as the license requires.

@@ -1,7 +1,7 @@
 {
-  "eb8939d7f18bd058": "Échec du démarrage de T3 Code",
-  "eb7a98801da6a8d7": "Ce home T3 n’est pas disponible",
-  "64e0499bb84f2dbc": "Saisissez l’URL racine d’un serveur de développement T3 Code actif sur cet appareil, votre réseau local ou votre tailnet.",
+  "f05cce8de11fc7eb": "Échec du démarrage de Ohm",
+  "fc575337d817e441": "Ce home T3 n’est pas disponible",
+  "5c5e8d2c620cac54": "Saisissez l’URL racine d’un serveur de développement Ohm actif sur cet appareil, votre réseau local ou votre tailnet.",
   "be9c862bf6362cf6": "Saisissez le chemin complet du dossier de compilation contenant index.html.",
   "2fcf62b16083c240": "Impossible d’enregistrer le choix de l’interface",
   "e65bbe9fcd576a10": "OK",
@@ -13,69 +13,69 @@
   "518893f91e445430": ["Télécharger ", ["version"]],
   "60372d4553a730fd": "Obtenez une autre version depuis la page des versions.",
   "c53bda742e62e95f": "Ouvrir les versions",
-  "d9798df2bfdb7606": "La politique gérée de votre organisation a empêché T3 Code de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
-  "c92718b6fe31d19d": "T3 Code n’a pas pu démarrer",
+  "3b21302c0921683c": "La politique gérée de votre organisation a empêché Ohm de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
+  "f42b495cbed1c84e": "Ohm n’a pas pu démarrer",
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
-  "c7854618856ecd2f": [
+  "5783b1f7165d6c1f": [
     "Version ",
     ["version"],
-    ". T3 Code réessaie en arrière-plan. Journaux : ",
+    ". Ohm réessaie en arrière-plan. Journaux : ",
     ["logDir"]
   ],
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
-  "1f0546c43b56fda7": "T3 Code utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
+  "1f6a5ed138c7ee64": "Ohm utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
-  "c3833e8fb4e7d79b": "Retour au backend Windows pour que T3 Code puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
-  "c0163631a0afc977": "Another T3 Code server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen T3 Code. You can also set a separate OHM_HOME and pair with the running server.",
-  "18f9c5a40b2e67e8": [
-    "The T3 Code background service is using this T3 home (PID ",
+  "6d0b45f6e8b39247": "Retour au backend Windows pour que Ohm puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
+  "0a896d3b10dcd80c": "Another Ohm server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `ohm update`. If the older launcher cannot update, run `ohm service uninstall` and optionally reinstall with `ohm service install` from a current CLI. Pass `--base-dir` with the service's Ohm home to each command. Then reopen Ohm. You can also set a separate OHM_HOME and pair with the running server.",
+  "c40df1bf204945e0": [
+    "The Ohm background service is using this Ohm home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen T3 Code. You can also set a separate OHM_HOME and pair with the running server."
+    "). Stop it with `ohm service uninstall`, passing `--base-dir` with this Ohm home, and reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
   ],
-  "77b0ac28fc9c23e7": [
-    "The T3 Code background service is using this T3 home (PID ",
+  "177250bf663ce781": [
+    "The Ohm background service is using this Ohm home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen T3 Code. You can also set a separate OHM_HOME and pair with the running server."
+    "). Stop it with `ohm service uninstall`, passing `--base-dir` with this Ohm home, and reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
   ],
-  "68b9fdcadd7e1ef6": [
-    "Another T3 Code server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "651a8dd925514fae": [
+    "Another Ohm server (for example `ohm serve`, or one started over SSH) is using this Ohm home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). If a T3 Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen T3 Code. You can also set a separate OHM_HOME and pair with the running server."
+    "). If an Ohm app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
   ],
-  "9fc9db93696ad578": [
-    "Another T3 Code server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "699a2d81dc434d11": [
+    "Another Ohm server (for example `ohm serve`, or one started over SSH) is using this Ohm home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). If a T3 Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen T3 Code. You can also set a separate OHM_HOME and pair with the running server."
+    "). If an Ohm app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
   ],
   "90ccaf218f2b1927": "Configurer l’enregistrement de l’écran",
   "bec9cd92b8557fb9": "Configurer l’accessibilité",
   "b4083a48aa3b4572": "Configurer l’accès complet au disque",
   "399c67c8d01fcfa7": "Fermer l’assistant d’autorisations",
-  "66f4021184b218f3": "↑ Faites glisser T3 Code dans la liste ci-dessus",
-  "0ba0dfc92fae4ea6": "Faites glisser T3 Code vers Réglages Système, ou cliquez pour l’afficher dans le Finder",
+  "f94d2a83e3fba759": "↑ Faites glisser Ohm dans la liste ci-dessus",
+  "3c5f02f4fa62f201": "Faites glisser Ohm vers Réglages Système, ou cliquez pour l’afficher dans le Finder",
   "8930286b4c6e67d8": "Aucune autorité de confiance n’a émis ce certificat.",
   "fafa28a9a0c86ad8": "Ce certificat ne correspond pas à cette adresse.",
   "534feb3050ddeb82": "Ce certificat a expiré ou n’est pas encore valide.",
   "b5c3a0e2519a5be0": [["origin"], " veut utiliser votre caméra et votre micro"],
   "b1ae3d5ae4066f18": [["origin"], " veut utiliser votre micro"],
   "fae6dfa023d0a4a4": [["origin"], " veut utiliser votre caméra"],
-  "30a8ef3bc97aaaae": "macOS a empêché T3 Code d’utiliser votre caméra et votre micro",
-  "124158efd50f261b": "macOS a empêché T3 Code d’utiliser votre micro",
-  "f000bce73720651f": "macOS a empêché T3 Code d’utiliser votre caméra",
+  "046d05e7b16c8553": "macOS a empêché Ohm d’utiliser votre caméra et votre micro",
+  "8a49036f2a2fe4ae": "macOS a empêché Ohm d’utiliser votre micro",
+  "0e16ef07ea08deda": "macOS a empêché Ohm d’utiliser votre caméra",
   "c345d00924a92be1": "Ouvrir",
   "744985ab3a0d1e4e": "Annuler",
   "7fbe6d61df6b59b8": ["Ouvrir ce lien ", ["protocol"], " ?"],
@@ -88,7 +88,7 @@
   "b6885e2f5a4dda1a": ["Empreinte : ", ["fingerprint"]],
   "adb80c5e0028772a": "Faites-lui confiance uniquement si vous savez que ce certificat appartient au site. Effacer les cookies de ce profil de navigateur l’oublie.",
   "08b5d738539b7463": ["Impossible de faire confiance au certificat de ", ["host"]],
-  "ee00a5e4bf95c9bf": "T3 Code n’a pas pu enregistrer cette approbation, la page reste donc bloquée. Vérifiez que le disque n’est pas plein et que son dossier de données est accessible en écriture, puis réessayez.",
+  "95d341c0d4c76e17": "Ohm n’a pas pu enregistrer cette approbation, la page reste donc bloquée. Vérifiez que le disque n’est pas plein et que son dossier de données est accessible en écriture, puis réessayez.",
   "68efd8afc5acda41": "Autoriser",
   "b99b41c2bbd45a69": "Bloquer",
   "50f30c68d9047924": [["origin"], " souhaite connaître votre position"],
@@ -96,7 +96,7 @@
     ["origin"],
     " veut voir le texte et les images copiés dans le presse-papiers"
   ],
-  "3e5d36d1fd7f2bf4": "Autorisez T3 Code dans Réglages Système › Confidentialité et sécurité, puis redémarrez T3 Code.",
+  "e007c53baf89028a": "Autorisez Ohm dans Réglages Système › Confidentialité et sécurité, puis redémarrez Ohm.",
   "3dc72d36f773ee32": "Quitter",
   "21da1557b49dac2b": "Rester",
   "91e43e48467582a4": "Quitter cette page ?",
@@ -146,7 +146,7 @@
   "e70c04e71faf3b55": "Zoom",
   "212f81a832f97856": "Tout ramener au premier plan",
   "cfbdf75fdb0c8102": "Interface personnalisée",
-  "a2177e063575e325": "T3 Code chargera cette interface au démarrage. Revenez à l’originale via Affichage.",
+  "ad3afc99d84adfeb": "Ohm chargera cette interface au démarrage. Revenez à l’originale via Affichage.",
   "8186594f19285dea": "URL du serveur de développement ou dossier de compilation",
   "d0e24bc088b596e9": "Parcourir…",
   "823f1de841139edb": "N’utilisez que du code de confiance.",

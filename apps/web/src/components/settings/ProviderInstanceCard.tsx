@@ -1003,7 +1003,8 @@ export function ProviderInstanceCard({
   };
 
   const readsUsage = Object.values(PROVIDER_PRESENTATION).some(
-    (presentation) => presentation.driverKind === instance.driver,
+    (presentation) =>
+      presentation.driverKind === instance.driver && !("readsOwnHistory" in presentation),
   );
   const updateUsageAccess = (allowed: boolean) =>
     onUpdate({ ...instance, usageAccess: allowed ? "allowed" : "denied" });

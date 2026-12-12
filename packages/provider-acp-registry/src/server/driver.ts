@@ -10,6 +10,8 @@ import { AcpRegistrySettings } from "../settings.ts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { vendorCliInstallCommand } from "@t3tools/shared/vendorCliInstall";
 import { PINNED_AGENT_SETUP } from "./agents.config.ts";
+import { type AmpSignIn, probeAmpSignIn } from "./ampSignIn.ts";
+import { AMP_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
 import { createModelCapabilities } from "@t3tools/shared/model";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
@@ -31,7 +33,10 @@ import { makeAcpRegistryAdapterV2Driver, type AcpRegistryAdapterV2DriverEnv } fr
 import { makeAcpRegistryTextGeneration } from "./textGeneration.ts";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import { makeManagedServerProvider } from "@t3tools/provider-core/server/managedProvider";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
+import {
+  mergeProviderInstanceEnvironment,
+  withVendorCliInstallPath,
+} from "@t3tools/provider-core/server/instanceEnvironment";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
@@ -271,6 +276,27 @@ function setupMessage(setup: { readonly name: string; readonly driver: "amp" | "
   return `${setup.name} is not installed. Run \`${install}\` on this environment, then refresh.`;
 }
 
+/** Applies what `amp login` reported to an installed Amp snapshot. */
+export function applyAmpSignIn(provider: ServerProvider, signIn: AmpSignIn | null): ServerProvider {
+  if (signIn === null || !provider.installed) return provider;
+  if (signIn.status === "authenticated") {
+    return {
+      ...provider,
+      auth: {
+        ...provider.auth,
+        status: "authenticated",
+        ...(signIn.email === null ? {} : { label: signIn.email }),
+      },
+    };
+  }
+  return {
+    ...provider,
+    status: provider.enabled ? "warning" : provider.status,
+    auth: { ...provider.auth, status: "unauthenticated" },
+    message: "Amp is not signed in. Run `amp login` on this environment, then refresh.",
+  };
+}
+
 interface SnapshotIdentity {
   readonly driverKind: ProviderDriverKind;
   readonly instanceId: ProviderInstance["instanceId"];
@@ -291,8 +317,13 @@ function baseSnapshot(
     readonly message?: string;
     readonly probe?: AcpRegistryConfigurationProbeResult;
     readonly probeError?: AcpRegistryOperationError;
+    // The server can run the vendor's installer for a missing pinned agent CLI.
+    readonly canInstall?: boolean;
   },
 ): ServerProvider {
+  // Amp and Copilot sign in through their own CLIs, never through ACP auth methods.
+  const pinned =
+    input.settings.source === "registry" && PINNED_AGENT_SETUP.has(input.settings.agentId);
   return {
     instanceId: input.instanceId,
     driver: input.driverKind,
@@ -306,9 +337,10 @@ function baseSnapshot(
     auth: { ...input.auth, canLogout: input.auth.canLogout ?? false },
     checkedAt: input.checkedAt,
     setup: {
-      canInstall: false,
+      canInstall: input.canInstall ?? false,
       ...(input.documentationUrl ? { documentationUrl: input.documentationUrl } : {}),
       canAuthenticate:
+        !pinned &&
         input.installed &&
         (input.probe
           ? input.probe.probe.authMethods.length > 0
@@ -459,30 +491,33 @@ export function buildCheckedAcpRegistrySnapshot(
       ? PINNED_AGENT_SETUP.get(input.settings.agentId)
       : undefined;
   const checked = acpRegistrySnapshotReadiness(input.inspection);
-  const readiness =
-    setup !== undefined && input.inspection.status === "missing_runner"
-      ? { ...checked, message: setupMessage(setup) }
+  const cliMissing =
+    setup !== undefined &&
+    input.inspection.status === "missing_runner" &&
+    input.settings.commandPath.trim() === "";
+  const readiness = cliMissing
+    ? { ...checked, message: setupMessage(setup) }
+    : setup !== undefined && input.inspection.status === "unprepared"
+      ? { ...checked, message: `Installing the ${setup.name} ACP adapter…` }
       : checked;
-  const probeFailed = input.probeError !== undefined;
+  // A pinned agent is ready once its CLI is on PATH; a failed probe, sign-in included, shows on its first turn.
+  const probeError = setup === undefined ? input.probeError : undefined;
   const advertisedAuthMethod =
-    input.probeError?.reason === "authentication_failed"
-      ? (input.probeError.authMethods?.find(
-          (method) => method.id === input.settings.authMethodId,
-        ) ?? input.probeError.authMethods?.[0])
+    probeError?.reason === "authentication_failed"
+      ? (probeError.authMethods?.find((method) => method.id === input.settings.authMethodId) ??
+        probeError.authMethods?.[0])
       : undefined;
-  const authenticationMessage =
-    setup !== undefined && input.probeError?.reason === "authentication_failed"
-      ? `${setup.name} is not signed in. Run \`${setup.signIn}\` on this environment, then refresh.`
-      : advertisedAuthMethod
-        ? advertisedAuthMethod.type === "terminal" && advertisedAuthMethod.command
-          ? `Sign in in provider settings using "${advertisedAuthMethod.name}". The login terminal runs on this environment.`
-          : advertisedAuthMethod.type === "env_var" &&
-              (advertisedAuthMethod.envVarNames?.length ?? 0) > 0
-            ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. T3 Code will detect it on the next provider refresh.`
-            : `Sign in in provider settings using "${advertisedAuthMethod.name}".`
-        : undefined;
+  const authenticationMessage = advertisedAuthMethod
+    ? advertisedAuthMethod.type === "terminal" && advertisedAuthMethod.command
+      ? `Sign in in provider settings using "${advertisedAuthMethod.name}". The login terminal runs on this environment.`
+      : advertisedAuthMethod.type === "env_var" &&
+          (advertisedAuthMethod.envVarNames?.length ?? 0) > 0
+        ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. T3 Code will detect it on the next provider refresh.`
+        : `Sign in in provider settings using "${advertisedAuthMethod.name}".`
+    : undefined;
   return baseSnapshot({
     ...input,
+    canInstall: cliMissing,
     ...(input.inspection.status === "ready" && input.inspection.documentationUrl
       ? { documentationUrl: input.inspection.documentationUrl }
       : {}),
@@ -492,26 +527,24 @@ export function buildCheckedAcpRegistrySnapshot(
         ? (input.probe?.probe.agentVersion ?? readiness.version)
         : readiness.version,
     // Failed discovery is a warning: an installed agent may still run real turns.
-    status: probeFailed ? "warning" : readiness.status,
+    status: probeError !== undefined ? "warning" : readiness.status,
     auth: input.probe
       ? {
           // Discovery sessions and an empty auth-method list do not prove sign-in.
           status: "unknown",
           canLogout: input.probe.probe.sessionManagement.canLogout,
         }
-      : input.probeError?.reason === "authentication_failed"
+      : probeError?.reason === "authentication_failed"
         ? {
             status: "unauthenticated",
             ...(advertisedAuthMethod
               ? { type: advertisedAuthMethod.type, label: advertisedAuthMethod.name }
               : {}),
-            ...(input.probeError.authAction === undefined
-              ? {}
-              : { action: input.probeError.authAction }),
+            ...(probeError.authAction === undefined ? {} : { action: probeError.authAction }),
           }
         : { status: "unknown" },
-    ...(input.probeError
-      ? { message: authenticationMessage ?? input.probeError.message }
+    ...(probeError
+      ? { message: authenticationMessage ?? probeError.message }
       : readiness.message
         ? { message: readiness.message }
         : {}),
@@ -688,9 +721,9 @@ export const makeAcpAgentDriver = (
         continuationKey: continuationIdentity.continuationKey,
       };
       const effectiveConfig = { ...config, enabled } satisfies AcpRegistrySettings;
-      const processEnvironment = yield* mergeProviderInstanceEnvironment(
-        environment,
-        hostEnvironment,
+      // Same PATH the adapter launches with, so a CLI the vendor script installed counts at once.
+      const processEnvironment = yield* withVendorCliInstallPath(
+        yield* mergeProviderInstanceEnvironment(environment, hostEnvironment),
       );
       const orchestrationAdapter = yield* AcpRegistryAdapterV2Driver.create({
         instanceId,
@@ -757,7 +790,29 @@ export const makeAcpAgentDriver = (
         return builtIn.length === 0 || (builtIn.length === 1 && builtIn[0]?.slug === "default");
       };
       const clearLearnedModels = learnedModelOptions.clear;
-      const withLiveRuntimeState = Effect.fn("AcpRegistryDriver.withLiveRuntimeState")(function* (
+      // What `amp login` last reported; null for Copilot and dev agents. Periodic checks reuse it,
+      // since a signed-out login can open a browser; an explicit refresh asks again.
+      const ampSignIn = yield* Ref.make<AmpSignIn | null>(null);
+      const ampSignInPermit = yield* Semaphore.make(1);
+      const forgetAmpSignIn = Ref.set(ampSignIn, null);
+      const checksAmpSignIn =
+        effectiveConfig.source === "registry" && effectiveConfig.agentId === AMP_ACP_AGENT_ID;
+      const refreshAmpSignIn = (provider: ServerProvider) =>
+        checksAmpSignIn && provider.enabled && provider.installed
+          ? ampSignInPermit.withPermit(
+              Ref.get(ampSignIn).pipe(
+                Effect.flatMap((known) =>
+                  known !== null
+                    ? Effect.void
+                    : probeAmpSignIn(processEnvironment).pipe(
+                        Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
+                        Effect.flatMap((signIn) => Ref.set(ampSignIn, signIn)),
+                      ),
+                ),
+              ),
+            )
+          : forgetAmpSignIn;
+      const withRuntimeState = Effect.fn("AcpRegistryDriver.withRuntimeState")(function* (
         input: ServerProvider,
       ) {
         if (input.auth.status === "unauthenticated") {
@@ -809,6 +864,8 @@ export const makeAcpAgentDriver = (
           yield* coordinator.getUrlAuthAction(instanceId),
         );
       });
+      const withLiveRuntimeState = (provider: ServerProvider) =>
+        Effect.zipWith(withRuntimeState(provider), Ref.get(ampSignIn), applyAmpSignIn);
       // A local executable's version comes only from probing it, so readiness checks reuse the last report.
       const reportedLocalVersion = yield* Ref.make<string | null>(null);
       const checkProvider = checkAcpRegistryProviderReadiness(readinessInput).pipe(
@@ -818,6 +875,7 @@ export const makeAcpAgentDriver = (
             ? { ...provider, version }
             : provider,
         ),
+        Effect.tap(refreshAmpSignIn),
         Effect.flatMap(withLiveRuntimeState),
       );
       const modelsToDiscover = Effect.fn("AcpRegistryDriver.modelsToDiscover")(function* (
@@ -1032,7 +1090,7 @@ export const makeAcpAgentDriver = (
                   ? catalog.prepare({ agentId: effectiveConfig.agentId }).pipe(Effect.as(true))
                   : Effect.succeed(false),
               ),
-              Effect.orElseSucceed(() => false),
+              Effect.result,
             );
             const refreshed = yield* Option.isSome(runtimeCoordinator)
               ? runtimeCoordinator.value.runBackgroundProbe(effectiveConfig.agentId, prepare)
@@ -1040,7 +1098,17 @@ export const makeAcpAgentDriver = (
             if (Option.isNone(refreshed)) return;
             targetSnapshot = yield* checkProvider;
             if (!targetSnapshot.installed) {
-              if (refreshed.value) {
+              const outcome = refreshed.value;
+              // The next refresh tries the download again; until then the row shows why it failed.
+              if (Result.isFailure(outcome)) {
+                yield* liveSnapshotSemaphore.withPermit(
+                  publishSnapshot({
+                    ...targetSnapshot,
+                    status: "error",
+                    message: `Could not install the ACP adapter: ${outcome.failure.message}`,
+                  }),
+                );
+              } else if (outcome.success) {
                 yield* liveSnapshotSemaphore.withPermit(publishSnapshot(targetSnapshot));
               }
               return;
@@ -1255,6 +1323,7 @@ export const makeAcpAgentDriver = (
         ...controller,
         invalidate: (controller.invalidate ?? Effect.void).pipe(
           Effect.andThen(confirmedAuthentication.set(false)),
+          Effect.andThen(forgetAmpSignIn),
           Effect.andThen(clearLiveState),
           Effect.andThen(liveSnapshotSemaphore.withPermit(invalidateEnrichmentCache)),
           Effect.andThen(snapshot.refresh),
@@ -1272,7 +1341,8 @@ export const makeAcpAgentDriver = (
         auth,
         snapshot: {
           ...snapshot,
-          refresh: snapshot.refresh.pipe(
+          refresh: forgetAmpSignIn.pipe(
+            Effect.andThen(snapshot.refresh),
             Effect.tap(() => controller.refreshMethods ?? Effect.void),
           ),
         },

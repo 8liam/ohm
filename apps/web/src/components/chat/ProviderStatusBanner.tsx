@@ -10,6 +10,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { memo, useRef, useState, useSyncExternalStore } from "react";
 import { InfoIcon, XIcon } from "lucide-react";
+import { isVendorCliInstallDriver } from "@t3tools/shared/vendorCliInstall";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "../ui/alert";
 import { Button, InlineButton } from "../ui/button";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -109,11 +110,12 @@ export function hasProviderSetup(status: ServerProvider): boolean {
 
 /**
  * What the Welcome page can do for a provider the server can set up: install a CLI that was never
- * installed, or sign in a signed-out one. Null for every other state, which keeps its usual banner.
+ * installed, or sign in a signed-out Amp or Copilot from a terminal. Null for every other state,
+ * which keeps its usual banner.
  */
 export function welcomeSetupFor(status: ServerProvider): "install" | "signIn" | null {
   if (!status.installed) return status.setup?.canInstall === true ? "install" : null;
-  return status.auth.status === "unauthenticated" && status.setup?.canAuthenticate === true
+  return status.auth.status === "unauthenticated" && isVendorCliInstallDriver(status.driver)
     ? "signIn"
     : null;
 }

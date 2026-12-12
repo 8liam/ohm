@@ -1,6 +1,6 @@
 # Maintenance, power, and diagnostics
 
-Control how aggressively T3 Code runs background checks, keep your computer awake while agents work, inspect server health, and analyze local trace files.
+Control how aggressively Ohm runs background checks, keep your computer awake while agents work, inspect server health, and analyze local trace files.
 
 ## Background activity and power
 
@@ -20,14 +20,14 @@ Open **Settings → Maintenance → Diagnostics** (select an environment) to ins
 - Trace spans and CPU/memory resource history
 - Running child processes (with controls to signal or stop them)
 
-## Inspect local trace files (`t3 trace`)
+## Inspect local trace files (`ohm trace`)
 
 Summarize latency, rates, interrupts, and failures from the server's rotated trace files directly from the host terminal:
 
 ```sh
-t3 trace summary                    # Top 25 busiest spans
-t3 trace summary --since 30m        # Spans ended in the last 30 minutes
-t3 trace summary --since 2h --limit 50
+ohm trace summary                    # Top 25 busiest spans
+ohm trace summary --since 30m        # Spans ended in the last 30 minutes
+ohm trace summary --since 2h --limit 50
 ```
 
 Pass `--base-dir <path>` (or set `OHM_HOME`) for a non-default data directory.

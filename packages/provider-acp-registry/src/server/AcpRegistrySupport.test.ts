@@ -301,6 +301,45 @@ describe("AcpRegistrySupport", () => {
     );
   });
 
+  it.effect.skipIf(HostProcess.Platform.defaultValue() === "win32")(
+    "counts a pinned agent as installed only once its vendor CLI is on PATH",
+    () =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const cacheDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-acp-pinned-" });
+        const environment = { PATH: cacheDir };
+        const resolver = yield* AcpRegistrySupport.makeAcpRegistryCatalog({
+          cacheDir,
+          toolsDir: `${cacheDir}/tools`,
+        }).pipe(Effect.provideService(HostProcess.Environment, environment));
+        const amp = settings({ agentId: "amp-acp" });
+        const copilot = settings({ agentId: "github-copilot-cli" });
+
+        expect(yield* resolver.inspect(amp, environment)).toMatchObject({
+          status: "missing_runner",
+          runner: "amp",
+        });
+        expect(yield* resolver.inspect(copilot, environment)).toMatchObject({
+          status: "missing_runner",
+          runner: "copilot",
+        });
+
+        for (const command of ["amp", "copilot"]) {
+          yield* fileSystem.writeFileString(`${cacheDir}/${command}`, "#!/bin/sh\n");
+          yield* fileSystem.chmod(`${cacheDir}/${command}`, 0o755);
+        }
+        expect(yield* resolver.inspect(amp, environment)).not.toMatchObject({
+          status: "missing_runner",
+        });
+        expect(yield* resolver.inspect(copilot, environment)).toMatchObject({ status: "ready" });
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(
+          layerResolver(() => Effect.die("unexpected registry request for a pinned agent")),
+        ),
+      ),
+  );
+
   it.effect("reports missing or non-executable local commands without registry fallback", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;

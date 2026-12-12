@@ -1,3 +1,4 @@
+import { CLI_LAUNCHER } from "@t3tools/shared/appIdentity";
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
 import {
   AuthOrchestrationReadScope,
@@ -167,7 +168,7 @@ const makeHandler = Effect.fnUntraced(function* (browser: ServerBrowser.ServerBr
             PREVIEW_STREAM_UNAVAILABLE_CLOSE_CODE,
             Buffer.byteLength(attached.message) <= 123
               ? attached.message
-              : "T3's headless browser is not available.",
+              : "Ohm's headless browser is not available.",
           ),
         );
         return HttpServerResponse.empty();
@@ -340,7 +341,7 @@ const closeReason = (setup: PreviewStreamHostSetup) => {
   const reason = encodeHostSetup(setup);
   return Buffer.byteLength(reason) <= 123
     ? reason
-    : encodeHostSetup({ need: setup.need, command: "sudo npx t3 browser setup" });
+    : encodeHostSetup({ need: setup.need, command: `sudo ${CLI_LAUNCHER.posix} browser setup` });
 };
 
 // The request span already covers this download route.

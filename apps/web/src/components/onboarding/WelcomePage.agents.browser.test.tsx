@@ -8,13 +8,11 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type AuthSessionState,
-  type ProviderAuthState,
   type ProviderInstallState,
   type ServerProvider,
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { userEvent } from "vite-plus/test/browser";
 import { expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";
@@ -27,19 +25,13 @@ const state = vi.hoisted(() => ({
   providers: null as unknown,
   config: null as unknown,
   installs: new Map<string, unknown>(),
-  auths: new Map<string, unknown>(),
   refreshProviders: vi.fn(),
   mutateProviderInstance: vi.fn(),
   startProviderInstall: vi.fn(),
   cancelProviderInstall: vi.fn(),
-  startProviderAuth: vi.fn(),
-  respondProviderAuth: vi.fn(),
-  completeProviderAuth: vi.fn(),
-  cancelProviderAuth: vi.fn(),
   openTerminal: vi.fn(),
   writeTerminal: vi.fn(),
   closeTerminal: vi.fn(),
-  openExternal: vi.fn(),
 }));
 
 vi.mock(import("@t3tools/client-runtime/state/session"), async (original) => {
@@ -59,11 +51,7 @@ vi.mock(import("../../state/environments"), async (original) => ({
   })) as never,
   usePrimaryEnvironmentId: (() => "primary") as never,
 }));
-vi.mock(import("../../localApi"), async (original) => ({
-  ...(await original()),
-  ensureLocalApi: (() => ({ shell: { openExternal: state.openExternal } })) as never,
-}));
-// Each instance's install and sign-in stream, which a test drives by setting its atom.
+// Each instance's install stream, which a test drives by setting its atom.
 function liveAtom(map: Map<string, unknown>, instanceId: string) {
   let atom = map.get(instanceId);
   if (atom === undefined) {
@@ -83,16 +71,10 @@ vi.mock(import("../../state/server"), async (original) => {
       configValueAtom: (() => state.config) as never,
       providerInstallState: ((target: Target) =>
         liveAtom(state.installs, target.input.instanceId)) as never,
-      providerAuthState: ((target: Target) =>
-        liveAtom(state.auths, target.input.instanceId)) as never,
       refreshProviders: "refreshProviders" as never,
       mutateProviderInstance: "mutateProviderInstance" as never,
       startProviderInstall: "startProviderInstall" as never,
       cancelProviderInstall: "cancelProviderInstall" as never,
-      startProviderAuth: "startProviderAuth" as never,
-      respondProviderAuth: "respondProviderAuth" as never,
-      completeProviderAuth: "completeProviderAuth" as never,
-      cancelProviderAuth: "cancelProviderAuth" as never,
     },
   };
 });
@@ -120,7 +102,6 @@ vi.mock(import("../../state/use-atom-command"), async (original) => ({
       : vi.fn().mockResolvedValue(AsyncResult.success(undefined))) as never,
 }));
 
-import { createLocalApi } from "../../localApi";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { WelcomePage } from "./WelcomePage";
 
@@ -151,7 +132,7 @@ function agent(
   };
 }
 const notInstalled = { installed: false, status: "error", auth: { status: "unknown" } } as const;
-const signedOut = { status: "error", auth: { status: "unauthenticated" } } as const;
+const signedOut = { status: "warning", auth: { status: "unauthenticated" } } as const;
 
 function install(overrides: Partial<ProviderInstallState>): ProviderInstallState {
   return {
@@ -168,29 +149,9 @@ function install(overrides: Partial<ProviderInstallState>): ProviderInstallState
   };
 }
 
-function signIn(instanceId: string, overrides: Partial<ProviderAuthState>): ProviderAuthState {
-  return {
-    instanceId: ProviderInstanceId.make(instanceId),
-    phase: "waiting",
-    flowId: `${instanceId}-flow`,
-    authorizationUrl: null,
-    expiresAt: null,
-    message: null,
-    methods: [],
-    ...overrides,
-  };
-}
-
-const setProviders = (providers: ReadonlyArray<ServerProvider>) =>
-  appAtomRegistry.set(state.providers as Atom.Writable<ReadonlyArray<ServerProvider>>, providers);
 const setInstall = (instanceId: string, value: ProviderInstallState) =>
   appAtomRegistry.set(
     liveAtom(state.installs, instanceId) as Live<ProviderInstallState>,
-    AsyncResult.success(value),
-  );
-const setAuth = (instanceId: string, value: ProviderAuthState) =>
-  appAtomRegistry.set(
-    liveAtom(state.auths, instanceId) as Live<ProviderAuthState>,
     AsyncResult.success(value),
   );
 
@@ -204,12 +165,6 @@ function button(label: string) {
       element.textContent?.trim() === label || element.getAttribute("aria-label") === label,
   );
   if (!found) throw new Error(`Missing button: ${label}`);
-  return found;
-}
-
-function screenInput(label: string) {
-  const found = document.querySelector<HTMLInputElement>(`input[aria-label="${label}"]`);
-  if (!found) throw new Error(`Missing input: ${label}`);
   return found;
 }
 
@@ -246,15 +201,11 @@ function setup(providers: ReadonlyArray<ServerProvider>, providerInstances: obje
     settings: { providerInstances, projectSettingsOverrides: {} },
   }).pipe(Atom.keepAlive);
   state.installs.clear();
-  state.auths.clear();
   const ok = AsyncResult.success(undefined);
   for (const command of [
     state.refreshProviders,
     state.mutateProviderInstance,
     state.cancelProviderInstall,
-    state.respondProviderAuth,
-    state.completeProviderAuth,
-    state.cancelProviderAuth,
     state.openTerminal,
     state.writeTerminal,
     state.closeTerminal,
@@ -268,19 +219,6 @@ function setup(providers: ReadonlyArray<ServerProvider>, providerInstances: obje
       setInstall(input.instanceId, started);
       return AsyncResult.success(started);
     });
-  state.startProviderAuth.mockReset();
-  state.openExternal.mockReset().mockResolvedValue(undefined);
-}
-
-// Each sign-in starts with the interaction the test gives that agent.
-function signInsStartWith(interactions: Record<string, Partial<ProviderAuthState>>) {
-  state.startProviderAuth.mockImplementation(
-    async ({ input }: { input: { instanceId: string } }) => {
-      const started = signIn(input.instanceId, interactions[input.instanceId] ?? {});
-      setAuth(input.instanceId, started);
-      return AsyncResult.success(started);
-    },
-  );
 }
 
 async function mountWelcome() {
@@ -291,34 +229,11 @@ async function mountWelcome() {
   );
 }
 
-const claudeBrowser = (acceptsCallback: boolean): Partial<ProviderAuthState> => ({
-  methods: [
-    { id: "claudeai", name: "Claude subscription", description: null, type: "agent" },
-    { id: "console", name: "Anthropic Console", description: null, type: "agent" },
-    { id: "sso", name: "Single sign-on", description: null, type: "agent" },
-  ],
-  interaction: {
-    type: "browser",
-    id: "browser",
-    url: "https://claude.ai/oauth/authorize?code=true",
-    requiresConsent: false,
-    acceptsCallback,
-  },
-});
-const codexDeviceCode: Partial<ProviderAuthState> = {
-  interaction: {
-    type: "deviceCode",
-    id: "device",
-    url: "https://auth.openai.com/codex/device",
-    userCode: "K7QF-2MXD",
-  },
-};
-
 it("starts with two closed rows, then installs every agent at once and opens the first", async () => {
   setup([agent("copilot", "GitHub Copilot", notInstalled), agent("amp", "Amp", notInstalled)]);
   await using _screen = await mountWelcome();
 
-  expect(pageText()).toContain("Set up your agents. Install, sign in, paste a code.");
+  expect(pageText()).toContain("Set up your agents. Install and sign in to Amp or GitHub Copilot.");
   const names = [...document.querySelectorAll("span.font-medium")].map((node) => node.textContent);
   expect(names.slice(0, 2)).toEqual(["Amp", "GitHub Copilot"]);
   // Projects wait for an agent.
@@ -329,7 +244,6 @@ it("starts with two closed rows, then installs every agent at once and opens the
   await click("Set up all");
   await vi.waitFor(() => expect(state.startProviderInstall).toHaveBeenCalledTimes(2));
   expect(pageText()).toContain("Install Amp");
-  expect(pageText()).toContain("Step 1 of 2");
   await act(async () => {
     setInstall(
       "copilot",
@@ -341,116 +255,6 @@ it("starts with two closed rows, then installs every agent at once and opens the
   await click("Show command");
   expect(pageText()).toContain("curl -fsSL https://ampcode.com/install.sh | bash");
   expect(pageText()).not.toMatch(NO_CHATGPT_CONNECTION);
-});
-
-it("signs in to Amp with a pasted code, opening claude.ai only when asked", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot", notInstalled)]);
-  signInsStartWith({ amp: claudeBrowser(true) });
-  await using _screen = await mountWelcome();
-
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(state.startProviderAuth).toHaveBeenCalledOnce());
-  expect(state.startProviderAuth.mock.calls[0]![0].input).toEqual({
-    instanceId: "amp",
-    callbackMode: "client",
-  });
-  await vi.waitFor(() => expect(pageText()).toContain("Step 2 of 3"));
-  expect(pageText()).toContain("Installed · 1.0.0");
-  expect(pageText()).toContain("This opens claude.ai in a new tab.");
-  expect(state.openExternal).not.toHaveBeenCalled();
-  expect(state.startProviderInstall).not.toHaveBeenCalled();
-
-  await click("Open claude.ai");
-  expect(state.openExternal).toHaveBeenCalledWith("https://claude.ai/oauth/authorize?code=true");
-  expect(pageText()).toContain("claude.ai opened");
-  expect(pageText()).toContain("Step 3 of 3");
-  await userEvent.type(screenInput("Code from claude.ai"), "pasted-code#state");
-  await click("Finish");
-  expect(state.completeProviderAuth).toHaveBeenCalledWith({
-    environmentId: primaryId,
-    input: {
-      instanceId: "amp",
-      flowId: "amp-flow",
-      callbackUrl: "pasted-code#state",
-    },
-  });
-
-  await act(async () => {
-    setAuth("amp", signIn("amp", { phase: "succeeded" }));
-    setProviders([
-      agent("amp", "Amp", { auth: { status: "authenticated", label: "Max plan" } }),
-      agent("copilot", "GitHub Copilot", notInstalled),
-    ]);
-  });
-  expect(pageText()).toContain("You're set. 1 agent ready.");
-  expect(pageText()).toContain("Max plan");
-  expect(state.openExternal).toHaveBeenCalledOnce();
-});
-
-it("offers a copyable sign-in link when the browser blocks the pop-up", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot")]);
-  signInsStartWith({ amp: claudeBrowser(true) });
-  state.openExternal.mockImplementation(createLocalApi().shell.openExternal);
-  await using _screen = await mountWelcome();
-  using _blockedPopup = vi.spyOn(window, "open").mockReturnValue(null);
-  using writeText = vi
-    .spyOn(navigator.clipboard, "writeText")
-    .mockRejectedValueOnce(new Error("Denied."));
-  using copyFailed = vi.spyOn(console, "error").mockImplementation(() => {});
-
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(pageText()).toContain("This opens claude.ai in a new tab."));
-  await click("Open claude.ai");
-  await vi.waitFor(() => expect(pageText()).toContain("Could not open the sign-in page."));
-  await click("Copy link");
-  await vi.waitFor(() => expect(copyFailed).toHaveBeenCalled());
-  expect(document.querySelector('input[aria-label="Code from claude.ai"]')).toBeNull();
-
-  writeText.mockResolvedValue(undefined);
-  await click("Copy link");
-  await vi.waitFor(() => screenInput("Code from claude.ai"));
-  expect(writeText).toHaveBeenLastCalledWith("https://claude.ai/oauth/authorize?code=true");
-  // The row still says what to do with the copied link.
-  expect(pageText()).toContain("Copy the link and open it in your browser.");
-  expect(pageText()).not.toContain("claude.ai opened");
-});
-
-it("opens the next agent once one is ready: a device code for GitHub Copilot", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot", signedOut)]);
-  signInsStartWith({ amp: claudeBrowser(true), copilot: codexDeviceCode });
-  await using _screen = await mountWelcome();
-
-  await click("Set up all");
-  await vi.waitFor(() => expect(pageText()).toContain("Sign in at claude.ai"));
-  expect(pageText()).toContain("Installed · up next");
-  expect(state.startProviderAuth).toHaveBeenCalledOnce();
-
-  await act(async () => {
-    setAuth("amp", signIn("amp", { phase: "succeeded" }));
-    setProviders([agent("amp", "Amp"), agent("copilot", "GitHub Copilot", signedOut)]);
-  });
-  await vi.waitFor(() => expect(state.startProviderAuth).toHaveBeenCalledTimes(2));
-  await vi.waitFor(() => expect(pageText()).toContain("K7QF-2MXD"));
-  expect(pageText()).toContain("Copy your code");
-  await click("Copy code");
-  expect(pageText()).toContain("Enter it at auth.openai.com");
-  expect(state.openExternal).not.toHaveBeenCalled();
-  await click("Open auth.openai.com");
-  expect(state.openExternal).toHaveBeenCalledWith("https://auth.openai.com/codex/device");
-  expect(pageText()).toContain("This page updates when you are done.");
-  expect(pageText()).not.toMatch(NO_CHATGPT_CONNECTION);
-});
-
-it("has two steps when the sign-in page finishes the sign-in on this machine", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot")]);
-  signInsStartWith({ amp: claudeBrowser(false) });
-  await using _screen = await mountWelcome();
-
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(pageText()).toContain("Step 2 of 2"));
-  expect(pageText()).not.toContain("Paste the code");
-  await click("Open claude.ai");
-  expect(pageText()).toContain("Finish signing in at claude.ai.");
 });
 
 it("shows why an install failed and tries again on Retry", async () => {
@@ -468,61 +272,6 @@ it("shows why an install failed and tries again on Retry", async () => {
   await vi.waitFor(() => expect(pageText()).toContain("No network."));
   await click("Retry");
   await vi.waitFor(() => expect(state.startProviderInstall).toHaveBeenCalledTimes(2));
-});
-
-it("offers the server's other sign-in methods and a terminal, and restarts with the one picked", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot")]);
-  signInsStartWith({ amp: claudeBrowser(true) });
-  await using _screen = await mountWelcome();
-
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(pageText()).toContain("Sign in at claude.ai"));
-  expect(pageText()).not.toContain("Anthropic Console");
-  await click("Other ways to sign in");
-  button("Single sign-on");
-  button("Use a terminal");
-  await click("Anthropic Console");
-  await vi.waitFor(() => expect(state.startProviderAuth).toHaveBeenCalledTimes(2));
-  expect(state.cancelProviderAuth).toHaveBeenCalledOnce();
-  expect(state.startProviderAuth.mock.calls[1]![0].input.methodId).toBe("console");
-});
-
-it("stops a sign-in that was still starting when setup is cancelled", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot")]);
-  const started = Promise.withResolvers<unknown>();
-  state.startProviderAuth.mockReturnValue(started.promise);
-  await using _screen = await mountWelcome();
-
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(state.startProviderAuth).toHaveBeenCalledOnce());
-  await click("Cancel setup: Amp");
-  expect(state.cancelProviderAuth).not.toHaveBeenCalled();
-  await act(async () => started.resolve(AsyncResult.success(signIn("amp", {}))));
-  await vi.waitFor(() =>
-    expect(state.cancelProviderAuth).toHaveBeenCalledWith({
-      environmentId: primaryId,
-      input: { instanceId: "amp", flowId: "amp-flow" },
-    }),
-  );
-});
-
-it("keeps the sign-in a second Set up was given when the cancelled start answers late", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot")]);
-  const first = Promise.withResolvers<unknown>();
-  const second = Promise.withResolvers<unknown>();
-  state.startProviderAuth.mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
-  await using _screen = await mountWelcome();
-
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(state.startProviderAuth).toHaveBeenCalledOnce());
-  await click("Cancel setup: Amp");
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(state.startProviderAuth).toHaveBeenCalledTimes(2));
-  // The server gives the running flow to both starts.
-  const flow = AsyncResult.success(signIn("amp", {}));
-  await act(async () => first.resolve(flow));
-  await act(async () => second.resolve(flow));
-  expect(state.cancelProviderAuth).not.toHaveBeenCalled();
 });
 
 it("stops an install that was still starting when setup is cancelled", async () => {
@@ -566,67 +315,25 @@ it("shows why an install could not start, and never treats or stops another inst
   await act(async () => {});
   expect(state.cancelProviderInstall).not.toHaveBeenCalled();
 });
-it("keeps a sign-in handed to a terminal from starting again by itself", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot", signedOut)]);
-  // Welcome reopens while a sign-in it started earlier still runs.
-  setAuth("amp", signIn("amp", claudeBrowser(true)));
-  await using _screen = await mountWelcome();
 
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(pageText()).toContain("Sign in at claude.ai"));
-  await click("Other ways to sign in");
-  await click("Use a terminal");
-  expect(state.cancelProviderAuth).toHaveBeenCalledWith({
-    environmentId: primaryId,
-    input: { instanceId: "amp", flowId: "amp-flow" },
-  });
-  await act(async () => setAuth("amp", signIn("amp", { phase: "cancelled" })));
-  await vi.waitFor(() => expect(pageText()).toContain("Sign-in stopped."));
-  expect(state.startProviderAuth).not.toHaveBeenCalled();
-  button("Start again");
-  // Set up all queues Copilot behind it; Amp's sign-in still waits for a click.
-  await click("Set up all");
-  expect(pageText()).toContain("Sign-in stopped.");
-  expect(state.startProviderAuth).not.toHaveBeenCalled();
-});
-
-it("offers Set up again for a finished agent whose status changes, keeping the open one", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot", signedOut)]);
-  signInsStartWith({ amp: claudeBrowser(true), copilot: codexDeviceCode });
-  await using _screen = await mountWelcome();
-
-  await click("Set up all");
-  await vi.waitFor(() => expect(pageText()).toContain("Sign in at claude.ai"));
-  await act(async () =>
-    setProviders([agent("amp", "Amp"), agent("copilot", "GitHub Copilot", signedOut)]),
-  );
-  await vi.waitFor(() => expect(pageText()).toContain("K7QF-2MXD"));
-  await act(async () =>
-    setProviders([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot", signedOut)]),
-  );
-  expect(pageText()).toContain("K7QF-2MXD");
-  button("Set up Amp");
-});
-
-it("does not restart a sign-in with another method once setup is cancelled", async () => {
-  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot")]);
-  signInsStartWith({ amp: claudeBrowser(true) });
-  await using _screen = await mountWelcome();
-
-  await click("Set up Amp");
-  await vi.waitFor(() => expect(pageText()).toContain("Sign in at claude.ai"));
-  const stopped = Promise.withResolvers<unknown>();
-  state.cancelProviderAuth.mockReturnValue(stopped.promise);
-  await click("Other ways to sign in");
-  await click("Anthropic Console");
-  await click("Cancel setup: Amp");
-  await act(async () => stopped.resolve(AsyncResult.success(undefined)));
-  expect(state.startProviderAuth).toHaveBeenCalledOnce();
-});
-
-it("signs in through the terminal on a server that cannot sign in for the user", async () => {
+it("shows an installed agent as ready when its sign-in is not known to be missing", async () => {
   setup([
-    agent("amp", "Amp", { ...signedOut, setup: undefined }),
+    agent("amp", "Amp", { auth: { status: "authenticated", label: "dev@example.com" } }),
+    agent("copilot", "GitHub Copilot", { auth: { status: "unknown" } }),
+  ]);
+  await using _screen = await mountWelcome();
+
+  expect(pageText()).toContain("You're set. 2 agents ready.");
+  expect(pageText()).toContain("dev@example.com");
+  expect(pageText()).not.toMatch(/Sign in/i);
+  expect(pageText()).not.toContain("ACP Registry");
+  expect(pageText()).not.toContain("usage stats");
+  expect(state.startProviderInstall).not.toHaveBeenCalled();
+});
+
+it("installs a missing agent from a terminal on a server that cannot install it", async () => {
+  setup([
+    agent("amp", "Amp", { ...notInstalled, setup: undefined }),
     agent("copilot", "GitHub Copilot"),
   ]);
   await using _screen = await mountWelcome();
@@ -634,6 +341,19 @@ it("signs in through the terminal on a server that cannot sign in for the user",
   await click("Set up Amp");
   await click("Open terminal");
   await vi.waitFor(() => expect(state.writeTerminal).toHaveBeenCalledOnce());
+  expect(state.writeTerminal.mock.calls[0]![0].input.data).toBe(
+    "curl -fsSL https://ampcode.com/install.sh | bash",
+  );
+});
+
+it("signs a signed-out Amp in with `amp login` in the setup terminal", async () => {
+  setup([agent("amp", "Amp", signedOut), agent("copilot", "GitHub Copilot")]);
+  await using _screen = await mountWelcome();
+
+  await click("Set up Amp");
+  await vi.waitFor(() => expect(pageText()).toContain("Sign in to Amp"));
+  expect(state.startProviderInstall).not.toHaveBeenCalled();
+  await click("Open terminal");
+  await vi.waitFor(() => expect(state.writeTerminal).toHaveBeenCalledOnce());
   expect(state.writeTerminal.mock.calls[0]![0].input.data).toBe("amp login");
-  expect(state.startProviderAuth).not.toHaveBeenCalled();
 });

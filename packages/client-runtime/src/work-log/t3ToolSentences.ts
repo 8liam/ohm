@@ -615,18 +615,18 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\na Ohm thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Starting a T3 thread",
-            completed: "Started a T3 thread",
-            failed: "Failed to start a T3 thread",
-            declined: "Declined to start a T3 thread",
-            stopped: "Stopped starting a T3 thread",
-            other: "Starting a T3 thread",
+            inProgress: "Starting an Ohm thread",
+            completed: "Started an Ohm thread",
+            failed: "Failed to start an Ohm thread",
+            declined: "Declined to start an Ohm thread",
+            stopped: "Stopped starting an Ohm thread",
+            other: "Starting an Ohm thread",
           },
         )}`,
     },
@@ -649,52 +649,52 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\na Ohm thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Reading a T3 thread",
-            completed: "Read a T3 thread",
-            failed: "Failed to read a T3 thread",
-            declined: "Declined to read a T3 thread",
-            stopped: "Stopped reading a T3 thread",
-            other: "Reading a T3 thread",
+            inProgress: "Reading an Ohm thread",
+            completed: "Read an Ohm thread",
+            failed: "Failed to read an Ohm thread",
+            declined: "Declined to read an Ohm thread",
+            stopped: "Stopped reading an Ohm thread",
+            other: "Reading an Ohm thread",
           },
         )}`,
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto an Ohm thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Sending to a T3 thread",
-            completed: "Sent to a T3 thread",
-            failed: "Failed to send to a T3 thread",
-            declined: "Declined to send to a T3 thread",
-            stopped: "Stopped sending to a T3 thread",
-            other: "Sending to a T3 thread",
+            inProgress: "Sending to an Ohm thread",
+            completed: "Sent to an Ohm thread",
+            failed: "Failed to send to an Ohm thread",
+            declined: "Declined to send to an Ohm thread",
+            stopped: "Stopped sending to an Ohm thread",
+            other: "Sending to an Ohm thread",
           },
         )}`,
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor an Ohm thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Waiting for a T3 thread",
-            completed: "Waited for a T3 thread",
-            failed: "Failed to wait for a T3 thread",
-            declined: "Declined to wait for a T3 thread",
-            stopped: "Stopped waiting for a T3 thread",
-            other: "Waiting for a T3 thread",
+            inProgress: "Waiting for an Ohm thread",
+            completed: "Waited for an Ohm thread",
+            failed: "Failed to wait for an Ohm thread",
+            declined: "Declined to wait for an Ohm thread",
+            stopped: "Stopped waiting for an Ohm thread",
+            other: "Waiting for an Ohm thread",
           },
         )}`,
     },
@@ -734,18 +734,18 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\na Ohm thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Interrupting a T3 thread",
-            completed: "Requested an interrupt of a T3 thread",
-            failed: "Failed to interrupt a T3 thread",
-            declined: "Declined to interrupt a T3 thread",
-            stopped: "Stopped interrupting a T3 thread",
-            other: "Interrupting a T3 thread",
+            inProgress: "Interrupting an Ohm thread",
+            completed: "Requested an interrupt of an Ohm thread",
+            failed: "Failed to interrupt an Ohm thread",
+            declined: "Declined to interrupt an Ohm thread",
+            stopped: "Stopped interrupting an Ohm thread",
+            other: "Interrupting an Ohm thread",
           },
         )}`,
     },
@@ -1539,12 +1539,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Updating T3 thread metadata",
-            completed: "Updated T3 thread metadata",
-            failed: "Failed to update T3 thread metadata",
-            declined: "Declined to update T3 thread metadata",
-            stopped: "Stopped updating T3 thread metadata",
-            other: "Updating T3 thread metadata",
+            inProgress: "Updating Ohm thread metadata",
+            completed: "Updated Ohm thread metadata",
+            failed: "Failed to update Ohm thread metadata",
+            declined: "Declined to update Ohm thread metadata",
+            stopped: "Stopped updating Ohm thread metadata",
+            other: "Updating Ohm thread metadata",
           },
         )}`,
     },

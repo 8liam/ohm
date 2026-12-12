@@ -24,14 +24,23 @@ const PINNED_AGENT_DRIVERS: ReadonlyMap<string, ProviderDriverKind> = new Map([
 export const pinnedAgentDriver = (agentId: string): ProviderDriverKind | undefined =>
   PINNED_AGENT_DRIVERS.get(agentId);
 
-/** What a user runs on the host when a pinned agent is missing or signed out. */
+/** The vendor CLI a pinned agent needs on the host, named when it is missing. */
 export const PINNED_AGENT_SETUP: ReadonlyMap<
   string,
-  { readonly name: string; readonly driver: "amp" | "copilot"; readonly signIn: string }
+  { readonly name: string; readonly driver: "amp" | "copilot" }
 > = new Map([
-  [AMP_ACP_AGENT_ID, { name: "Amp", driver: "amp", signIn: "amp login" }],
-  [
-    COPILOT_ACP_AGENT_ID,
-    { name: "GitHub Copilot", driver: "copilot", signIn: "copilot, then /login" },
-  ],
+  [AMP_ACP_AGENT_ID, { name: "Amp", driver: "amp" }],
+  [COPILOT_ACP_AGENT_ID, { name: "GitHub Copilot", driver: "copilot" }],
 ]);
+
+/**
+ * The Amp sign-in check: `amp login` prints the account's email once signed in. Signed out, it can
+ * wait on a browser flow, so it runs with stdin closed and is killed after the timeout.
+ */
+export const AMP_SIGN_IN_PROBE = {
+  args: ["login"],
+  timeout: "4 seconds",
+  forceKillAfter: "1 second",
+  maxOutputBytes: 16_384,
+  emailPattern: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/u,
+} as const;

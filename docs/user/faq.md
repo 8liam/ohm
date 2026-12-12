@@ -1,54 +1,36 @@
 # FAQ
 
-## Is T3 Code a harness?
+## Is Ohm a harness?
 
-No. A harness turns an LLM into an agent (tools, execution loop, and results)—like Claude Code's Agent SDK or Codex App Server. T3 Code drives those harnesses through one fast interface; it does not work without at least one installed agent.
+No. A harness turns an LLM into an agent (tools, execution loop, and results). Ohm drives Amp and GitHub Copilot through one interface and does not work without at least one of them installed. See [Amp and GitHub Copilot](./providers-acp.md).
 
-Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Kiro, Pi, Muse Code, fx, or any [ACP agent](./providers-acp.md). See [Provider setup](./install.md#providers). (Longer read: [What is a harness?](https://t3.gg/blog/post/what-is-a-harness))
+## Is Ohm a fork?
 
-## Why use T3 Code instead of Claude Code or the Codex app?
+Yes. Ohm is a private fork of [T3 Code](https://github.com/pingdotgg/t3code). The [MIT License](https://github.com/pingdotgg/t3code/blob/main/LICENSE) covers the source code only, not T3 Code's trademarks, name, wordmark, logos, or icons. Ohm uses its own branding and is unofficial and not affiliated with T3 Tools, Inc.
 
-- **Bring your own subscription**: Use Claude, Codex, and every other agent you already have installed in one place.
-- **Remote-first**: Run `t3 up` on any box and drive it from anywhere.
-- **Open source (MIT)**: Fork the source code under your own branding if you ever want something different.
+## How much does Ohm cost?
 
-## Can I use T3 Code with my Claude Code subscription?
-
-Yes.
-
-## How much does T3 Code cost?
-
-Nothing. You pay your own model/agent providers. T3 Connect is free for up to 3 connected host machines per account (browsers don't count). You can also self-host or use LAN/Tailscale.
-
-## Can I fork or redistribute T3 Code?
-
-Yes, for the source code. The [MIT License](https://github.com/pingdotgg/t3code/blob/main/LICENSE) covers source code only—not T3 Code's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with T3 Tools, Inc. See [TRADEMARK.md](https://github.com/pingdotgg/t3code/blob/main/TRADEMARK.md).
-
-## Why is my Claude 5-hour limit draining so fast?
-
-Since v0.1.7, Claude in T3 Code drains your 5-hour limit at the same rate as Claude Code directly (an earlier Anthropic Agent SDK discrepancy has been resolved). If you still see it, [update T3 Code](./updating.md) on the machine running your agents.
+Nothing. You pay your own agent providers.
 
 ## Will I get banned for using my subscription?
 
-No. T3 Code stays within the TOS of Claude Code, Codex, Google Antigravity, Grok Build, and official ACP bindings.
+Ohm drives the official Amp and GitHub Copilot CLIs over ACP, so it stays within how those tools are meant to be used. Check each provider's terms for your plan.
 
-## Can I add a bunch of accounts for one provider?
+## Can I add a bunch of accounts for one agent?
 
-T3 Code intentionally does not include an automatic multi-account switcher to avoid risking provider TOS bans. Adding a separate work/personal account is supported ([Codex](./providers-codex.md#use-multiple-accounts), [Claude](./providers-claude.md#multiple-accounts-and-presets)). For larger pools managed externally (e.g. via [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)), T3 Code can display pooled limits under Usage ([Connect a hub](./usage.md#connect-a-cliproxyapi-hub)).
+Ohm has no automatic multi-account switcher. For larger pools managed externally (for example via [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)), Ohm can display pooled limits under Usage ([Connect a hub](./usage.md#connect-a-cliproxyapi-hub)).
 
-## Can I use an API key or OpenRouter instead of a subscription?
+## Can I use an API key instead of a subscription?
 
-Yes. Add another provider instance in **Settings → Providers** with its own environment variables and endpoint (your subscription setup stays untouched). See [OpenRouter for Claude](./providers-claude.md#openrouter-and-local-routers) and [Providers](./install.md#providers).
+Yes. Add another provider instance in **Settings → Providers** with its own environment variables and endpoint. Your existing setup stays untouched. See [Agents](./install.md#agents).
 
-## Does T3 Code support local models?
+## Does Ohm support local models?
 
-No. T3 Code focuses on frontier coding agents.
+No. Ohm focuses on the agents it ships with.
 
-## Does my code go to T3 servers?
+## Does my code go to Ohm servers?
 
-No. Code and prompts go directly from your machine to your chosen provider. With T3 Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); T3's relay coordinates the link without proxying your HTTP/WebSocket sessions.
-
-Enclave sends no product usage data. The server only contacts hosts on its egress allowlist. See [Data egress](./data-egress.md).
+No. Code and prompts go directly from your machine to your chosen provider. Ohm sends no usage data, crash reports or traces, and the server only contacts hosts on its egress allowlist. See [Data egress](./data-egress.md).
 
 ## Worktrees are eating my disk. How do I clean them up?
 
@@ -56,12 +38,12 @@ Enable automatic cleanup or run **Delete now** in **Settings → Worktrees → C
 
 ## Is there voice input?
 
-Yes—on-device speech on macOS 26+ desktop, or via a paired environment on web and desktop. See [Voice input](./voice-input.md).
+Yes. See [Voice input](./voice-input.md).
 
 ## Does it work on Windows, Mac, and Linux?
 
-Yes, all three (desktop app and CLI). Note: there is no standalone `t3` binary for Intel Macs (use the desktop app there), and Windows users can also run agents inside WSL. See [Install](./install.md).
+The macOS desktop build is the supported release. The server code is cross-platform, but only macOS builds are published. See [Install](./install.md).
 
-## Why is my provider not showing up?
+## Why is my agent not showing up?
 
-Usually the provider CLI is not installed, not signed in, or not on the `PATH` of the **server machine** (especially with version managers). Authenticate on the server machine first (e.g. `codex login` or `claude auth login`) and set **Binary path** in **Settings → Providers** if needed.
+Usually the agent CLI is not installed, not signed in, or not on the `PATH` of the **server machine** (especially with version managers). Sign in on the server machine first (`amp login`, or `copilot` then `/login`) and set **Binary path** in **Settings → Providers** if needed.
