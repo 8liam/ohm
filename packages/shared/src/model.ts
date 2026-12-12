@@ -379,10 +379,6 @@ export function isClaudeUltrathinkPrompt(text: string | null | undefined): boole
   return typeof text === "string" && /\bultrathink\b/i.test(text);
 }
 
-export function codexModelFamily(slug: string): string {
-  return slug.startsWith("openai.gpt-") ? slug.slice("openai.".length) : slug;
-}
-
 export function formatModelSlugName(slug: string): string {
   const separator = slug.lastIndexOf("/") + 1;
   const prefix = slug.slice(0, separator);

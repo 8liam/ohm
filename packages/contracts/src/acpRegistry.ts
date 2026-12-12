@@ -15,14 +15,14 @@ export const AMP_DRIVER_KIND = ProviderDriverKind.make("amp");
 export const COPILOT_DRIVER_KIND = ProviderDriverKind.make("copilot");
 /** The generic ACP kind remains only for the dev replay agent. */
 export const ACP_REGISTRY_DRIVER_KIND = ProviderDriverKind.make("acpRegistry");
-export const ACP_AGENT_DRIVER_KINDS: ReadonlyArray<ProviderDriverKind> = [
+const ACP_AGENT_DRIVER_KINDS: ReadonlyArray<ProviderDriverKind> = [
   AMP_DRIVER_KIND,
   COPILOT_DRIVER_KIND,
   ACP_REGISTRY_DRIVER_KIND,
 ];
 
 /** The agents users and delegating agents can pick. */
-export const SHIPPED_AGENT_DRIVER_KINDS: ReadonlyArray<ProviderDriverKind> = [
+const SHIPPED_AGENT_DRIVER_KINDS: ReadonlyArray<ProviderDriverKind> = [
   AMP_DRIVER_KIND,
   COPILOT_DRIVER_KIND,
 ];
@@ -38,8 +38,6 @@ export function isAcpAgentDriverKind(driver: string | null | undefined): boolean
 
 export const AcpRegistryDistribution = Schema.Literals(["binary", "npx", "uvx"]);
 export type AcpRegistryDistribution = typeof AcpRegistryDistribution.Type;
-
-export const ACP_REGISTRY_MAX_AGENTS = 512;
 
 const AcpRegistryUrl = Schema.String.check(Schema.isMaxLength(2_048));
 

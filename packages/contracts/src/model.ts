@@ -143,24 +143,15 @@ const COPILOT_DRIVER_KIND = ProviderDriverKind.make("copilot");
 export const DEFAULT_PROVIDER_DRIVER_KIND = AMP_DRIVER_KIND;
 /** Lets the ACP agent pick its own default model. */
 export const DEFAULT_MODEL = "default";
-
-/** First model present in model/list wins; otherwise use Codex's isDefault. */
-export const PREFERRED_DEFAULT_CODEX_MODELS: ReadonlyArray<string> = [
-  "gpt-6.3-astra",
-  "gpt-6-astra",
-  "gpt-5.6-sol",
-  "gpt-5.6-terra",
-];
 /** The cheapest model Amp's server accepts; titles and commit text need no more. */
 export const DEFAULT_TEXT_GENERATION_MODEL = "anthropic/claude-haiku-5-5";
 /** Copilot keeps its own default when it does not list this model. */
-export const COPILOT_TEXT_GENERATION_MODEL = "gpt-5-mini";
+const COPILOT_TEXT_GENERATION_MODEL = "gpt-5-mini";
 /** The model an Antigravity instance advertises as its default. Never send this ID to ACP. */
 export const ANTIGRAVITY_DEFAULT_MODEL = "antigravity-default";
-export const DEFAULT_TEXT_GENERATION_REASONING_EFFORT = "low";
 
 /** Let Muse pick the account's default model. Never send this ID to Muse. */
-export const MUSE_DEFAULT_MODEL = "default";
+const MUSE_DEFAULT_MODEL = "default";
 
 export const DEFAULT_MODEL_BY_PROVIDER: Partial<Record<ProviderDriverKind, string>> = {
   [AMP_DRIVER_KIND]: DEFAULT_MODEL,

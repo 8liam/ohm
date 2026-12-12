@@ -1558,7 +1558,7 @@ function titleNamesReadPath(title: string, path: string): boolean {
  * Every file path named by a permission request's tool call (locations, diff content, and standard
  * rawInput keys), deduplicated in display order while preserving exact string edges.
  */
-export function extractPermissionFilePaths(
+function extractPermissionFilePaths(
   toolCall: EffectAcpSchema.ToolCallUpdate,
 ): ReadonlyArray<string> {
   const entries: Array<string> = [];

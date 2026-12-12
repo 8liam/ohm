@@ -121,7 +121,7 @@ function manifestUpdatedAtMs(manifest: ModelManifestData): number {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
-export function resolveProviderCatalog(
+function resolveProviderCatalog(
   manifest: ModelManifestData,
   driverKind: ProviderDriverKind,
   nowMs = DateTime.toEpochMillis(DateTime.nowUnsafe()),

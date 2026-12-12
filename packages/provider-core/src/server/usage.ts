@@ -36,26 +36,6 @@ export const EMPTY_TOTALS: UsageTokenTotals = {
   reasoningTokens: 0,
 };
 
-export function totalTokens(totals: UsageTokenTotals): number {
-  // reasoningTokens is a subset of outputTokens and must not be added again.
-  return (
-    totals.uncachedInputTokens +
-    totals.cachedInputTokens +
-    totals.cacheCreationTokens +
-    totals.outputTokens
-  );
-}
-
-export function tokenCount(value: unknown): number {
-  return typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.trunc(value) : 0;
-}
-
-export function parseTimestampMs(value: unknown): number | null {
-  if (typeof value !== "string") return null;
-  const parsed = Date.parse(value);
-  return Number.isNaN(parsed) ? null : parsed;
-}
-
 export type SelectedFields = { readonly [key: string]: true | SelectedFields };
 
 export interface TranscriptUsageFormat<State> {
