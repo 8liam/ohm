@@ -1,5 +1,6 @@
 import {
   type CustomModelSetting,
+  DEFAULT_PROVIDER_DRIVER_KIND,
   MODEL_SLUG_ALIASES_BY_PROVIDER,
   ModelCapabilities,
   type ModelSelection,
@@ -11,8 +12,6 @@ import {
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { copySorted } from "./Array.ts";
-
-const DEFAULT_PROVIDER_DRIVER_KIND = ProviderDriverKind.make("codex");
 
 export function modelSelectionCommandType(
   currentInstanceId: ProviderInstanceId,
@@ -60,26 +59,11 @@ function getProviderOptionStringSelectionValue(
   return typeof value === "string" ? value : undefined;
 }
 
-function getProviderOptionBooleanSelectionValue(
-  selections: ReadonlyArray<ProviderOptionSelection> | null | undefined,
-  id: string,
-): boolean | undefined {
-  const value = getProviderOptionSelectionValue(selections, id);
-  return typeof value === "boolean" ? value : undefined;
-}
-
 export function getModelSelectionStringOptionValue(
   modelSelection: ModelSelection | null | undefined,
   id: string,
 ): string | undefined {
   return getProviderOptionStringSelectionValue(modelSelection?.options, id);
-}
-
-export function getModelSelectionBooleanOptionValue(
-  modelSelection: ModelSelection | null | undefined,
-  id: string,
-): boolean | undefined {
-  return getProviderOptionBooleanSelectionValue(modelSelection?.options, id);
 }
 
 function canonicalModelSelectionOptions(
@@ -378,10 +362,6 @@ export function buildExplicitProviderOptionSelectionsFromDescriptors(
 
 export function isClaudeUltrathinkPrompt(text: string | null | undefined): boolean {
   return typeof text === "string" && /\bultrathink\b/i.test(text);
-}
-
-export function codexModelFamily(slug: string): string {
-  return slug.startsWith("openai.gpt-") ? slug.slice("openai.".length) : slug;
 }
 
 export function formatModelSlugName(slug: string): string {

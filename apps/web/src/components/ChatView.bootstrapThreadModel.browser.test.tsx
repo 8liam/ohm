@@ -56,15 +56,15 @@ async function openBootstrapThread(codex: Record<string, unknown>) {
   };
 }
 
-// `t3` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
-it("the empty thread the server made on Codex uses the agent that is set up", async () => {
+// `t3` in a folder makes one empty thread there on Amp, whether or not Amp is installed.
+it("the empty thread the server made on Amp uses the agent that is set up", async () => {
   await using _app = await openBootstrapThread({
     ...CODEX_PROVIDER,
     installed: false,
     version: null,
     status: "error",
     auth: { status: "unknown" },
-    message: "Codex CLI (`codex`) is not installed or not on PATH.",
+    message: "Amp is not installed.",
     setup: { canAuthenticate: true, canInstall: true },
   });
 
@@ -72,7 +72,7 @@ it("the empty thread the server made on Codex uses the agent that is set up", as
   await expect
     .element(page.getByRole("button", { name: "GPT-5.4", exact: true }))
     .not.toBeInTheDocument();
-  await expect.element(page.getByText(/Codex is not set up/)).not.toBeInTheDocument();
+  await expect.element(page.getByText(/Amp is not set up/)).not.toBeInTheDocument();
 
   // The first message goes to the agent the composer shows.
   const editor = page.getByTestId("composer-editor");
@@ -90,7 +90,7 @@ it("the empty thread the server made on Codex uses the agent that is set up", as
   );
 });
 
-it("keeps Codex while it is still being checked", async () => {
+it("keeps Amp while it is still being checked", async () => {
   // The first status before a check reads as not installed, but is not known yet.
   await using _app = await openBootstrapThread({
     ...CODEX_PROVIDER,

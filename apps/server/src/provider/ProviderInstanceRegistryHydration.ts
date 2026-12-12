@@ -22,7 +22,7 @@ import * as Stream from "effect/Stream";
 import * as ManagedProviders from "../policy/managedProviders.ts";
 import * as Settings from "../serverSettings.ts";
 import * as SecretResolver from "../secrets/SecretResolver.ts";
-import { BUILT_IN_DRIVERS, type BuiltInDriversEnv } from "./builtInDrivers.ts";
+import { BUILT_IN_DRIVERS, type BuiltInDriversEnv, DEV_ONLY_DRIVERS } from "./builtInDrivers.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import * as ProviderInstanceRegistryMutator from "./ProviderInstanceRegistryMutator.ts";
 import * as ProviderOrchestrationAdapterInfrastructure from "./ProviderOrchestrationAdapterInfrastructure.ts";
@@ -32,6 +32,8 @@ import type * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import type * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as ServerConfig from "../config.ts";
 import type * as PortScanner from "../preview/PortScanner.ts";
+import type * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import type * as HttpClient from "effect/http/HttpClient";
 
 type ProviderInstanceRegistryHydrationEnv =
   | Exclude<
@@ -43,11 +45,14 @@ type ProviderInstanceRegistryHydrationEnv =
   | Settings.ServerSettingsService
   | BackgroundPolicy.BackgroundPolicy
   | ServerConfig.ServerConfig
+  // The ACP catalog downloads pinned agents.
+  | HttpClient.HttpClient
+  // Secret provider credentials.
+  | ServerSecretStore.ServerSecretStore
   | Path.Path
   | FileSystem.FileSystem
   // Secret provider reads.
   | SecureRandom.SecureRandom
-  // The Claude runner counts its CLIs as running agents for port discovery.
   | PortScanner.PortDiscovery
   // Adapter ids read which subagent threads predate short ids.
   | SqlClient.SqlClient;
@@ -199,8 +204,9 @@ export const layer: Layer.Layer<
     );
     // Instances of drivers the policy leaves out stay listed, as unavailable, so their threads
     // explain why instead of losing their provider.
+    const { devUrl } = yield* ServerConfig.ServerConfig;
     const layerMutable = ProviderInstanceRegistry.layer({
-      drivers: BUILT_IN_DRIVERS,
+      drivers: devUrl === undefined ? BUILT_IN_DRIVERS : [...BUILT_IN_DRIVERS, ...DEV_ONLY_DRIVERS],
       configMap: initialConfigMap,
       blockedReason: (driver) =>
         ManagedProviders.disallowedDriverReason(serverSettings.managedPolicy, driver),
@@ -216,9 +222,4 @@ export const layer: Layer.Layer<
       Layer.provideMerge(layerMutable),
     );
   }),
-) as Layer.Layer<
-  | ProviderInstanceRegistry.ProviderInstanceRegistry
-  | ProviderInstanceRegistryMutator.ProviderInstanceRegistryMutator,
-  never,
-  ProviderInstanceRegistryHydrationEnv
->;
+);

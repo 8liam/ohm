@@ -1,9 +1,4 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-} from "@t3tools/contracts";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -66,23 +61,13 @@ describe("getOnboardingProviderState", () => {
 });
 
 describe("resolveOnboardingProviderLoginCommand", () => {
-  it("quotes a Codex path with spaces for PowerShell", () => {
-    expect(
-      resolveOnboardingProviderLoginCommand(
-        readyCodex,
-        {
-          ...DEFAULT_SERVER_SETTINGS,
-          providerInstances: {
-            [ProviderInstanceId.make("codex")]: {
-              driver: ProviderDriverKind.make("codex"),
-              config: {
-                binaryPath: "C:\\Program Files\\Codex & Tools\\codex.exe",
-              },
-            },
-          },
-        },
-        "windows",
-      ),
-    ).toBe("& 'C:\\Program Files\\Codex & Tools\\codex.exe' login");
+  it("signs in to Amp and Copilot from a terminal, and has no command for other agents", () => {
+    const withDriver = (driver: string) => ({
+      ...readyCodex,
+      driver: ProviderDriverKind.make(driver),
+    });
+    expect(resolveOnboardingProviderLoginCommand(withDriver("amp"))).toBe("amp login");
+    expect(resolveOnboardingProviderLoginCommand(withDriver("copilot"))).toBe("copilot");
+    expect(resolveOnboardingProviderLoginCommand(withDriver("devReplay"))).toBeNull();
   });
 });

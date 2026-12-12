@@ -1,0 +1,73 @@
+import type { AcpRegistryAgent, AcpRegistryIndex } from "./AcpRegistrySupport.ts";
+
+/**
+ * The only ACP agents this build can launch, copied from the ACP Registry
+ * (registry.json version 1.0.0). Nothing is fetched at runtime: update this file to move a pin.
+ */
+export const AMP_ACP_AGENT_ID = "amp-acp";
+export const COPILOT_ACP_AGENT_ID = "github-copilot-cli";
+
+/** A command on PATH the agent may launch with instead of its pinned distribution. */
+export const PREFERRED_PATH_COMMANDS: Readonly<Record<string, string>> = {
+  [COPILOT_ACP_AGENT_ID]: "copilot",
+};
+
+const AMP_ACP_VERSION = "0.13.0";
+const AMP_ACP_RELEASE = `https://github.com/tao12345666333/amp-acp/releases/download/v${AMP_ACP_VERSION}`;
+const COPILOT_VERSION = "1.0.125";
+
+const ampAcp = {
+  id: AMP_ACP_AGENT_ID,
+  name: "Amp",
+  version: AMP_ACP_VERSION,
+  description: "ACP wrapper for Amp",
+  license: "Apache-2.0",
+  repository: "https://github.com/tao12345666333/amp-acp",
+  distribution: {
+    binary: {
+      "darwin-aarch64": {
+        archive: `${AMP_ACP_RELEASE}/amp-acp-darwin-aarch64.tar.gz`,
+        cmd: "./amp-acp",
+        sha256: "ca3315e3e54ea85c7e5db09d19a1908cd2ea149c8e83a728cefb814c7a490edf",
+      },
+      "darwin-x86_64": {
+        archive: `${AMP_ACP_RELEASE}/amp-acp-darwin-x86_64.tar.gz`,
+        cmd: "./amp-acp",
+        sha256: "75aeeb10a346276151fb38812a8aafd95d108765e794da0e1ff30b0aebfc6752",
+      },
+      "linux-aarch64": {
+        archive: `${AMP_ACP_RELEASE}/amp-acp-linux-aarch64.tar.gz`,
+        cmd: "./amp-acp",
+        sha256: "ad7e1c23ec29bf47f757d656fc4c9a957dd60533da034213a6bc7d33d1813d32",
+      },
+      "linux-x86_64": {
+        archive: `${AMP_ACP_RELEASE}/amp-acp-linux-x86_64.tar.gz`,
+        cmd: "./amp-acp",
+        sha256: "205c819383b6fd389b408120ebea9cdde5c2957530b5ce4ebc912998d4118f8b",
+      },
+      "windows-x86_64": {
+        archive: `${AMP_ACP_RELEASE}/amp-acp-windows-x86_64.zip`,
+        cmd: "amp-acp.exe",
+        sha256: "5bb7aad1f40f6a1c41a81dbb566bf550a00a627da41508b035cca8765a1422dd",
+      },
+    },
+  },
+} as const satisfies AcpRegistryAgent;
+
+const githubCopilot = {
+  id: COPILOT_ACP_AGENT_ID,
+  name: "GitHub Copilot",
+  version: COPILOT_VERSION,
+  description: "GitHub's AI pair programmer",
+  license: "proprietary",
+  repository: "https://github.com/github/copilot-cli",
+  website: "https://github.com/features/copilot/cli/",
+  distribution: {
+    npx: { package: `@github/copilot@${COPILOT_VERSION}`, args: ["--acp"] },
+  },
+} as const satisfies AcpRegistryAgent;
+
+export const PINNED_ACP_INDEX = {
+  version: "1.0.0",
+  agents: [ampAcp, githubCopilot],
+} as const satisfies AcpRegistryIndex;

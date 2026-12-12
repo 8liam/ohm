@@ -97,7 +97,7 @@ import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import { layerNoTaskFolders } from "./ProviderTurnStartService.testkit.ts";
 import * as RuntimeLayer from "./runtimeLayer.ts";
 import { shellStreamItemFromThreadShell } from "./ShellStream.ts";
-import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
+import { TestProviderCapabilitiesV2 } from "./testkit/TestProviderCapabilities.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";
 import * as ManagedProjectFolders from "../project/ManagedProjectFolders.ts";
 import * as ThreadWorkspaceService from "../project/ThreadWorkspaceService.ts";
@@ -162,7 +162,7 @@ const layerServerConfig = ServerConfig.layerTest(process.cwd(), {
 }).pipe(Layer.provide(NodeServices.layer));
 
 const modelSelection = {
-  instanceId: ProviderInstanceId.make("codex"),
+  instanceId: ProviderInstanceId.make("amp"),
   model: "gpt-5.4",
 } satisfies ModelSelection;
 const alternateInstanceId = ProviderInstanceId.make("codex_alternate");
@@ -223,11 +223,11 @@ const layerCheckpointStoreTest = CheckpointStore.layer.pipe(
   Layer.provide(layerVcsDriverRegistryTest),
 );
 
-const driver = ProviderDriverKind.make("codex");
+const driver = ProviderDriverKind.make("amp");
 const orchestrationAdapter = {
   instanceId: modelSelection.instanceId,
   driver,
-  getCapabilities: () => Effect.succeed(CodexProviderCapabilitiesV2),
+  getCapabilities: () => Effect.succeed(TestProviderCapabilitiesV2),
   planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" }),
   openSession: () => Effect.die("sessions are not used by lifecycle tests"),
 } as ProviderAdapter.ProviderAdapterV2["Service"];
@@ -258,7 +258,7 @@ const alternateProviderInstance = {
   },
 } satisfies ProviderInstance;
 const claudeInstanceId = ProviderInstanceId.make("claude_test");
-const claudeDriver = ProviderDriverKind.make("claudeAgent");
+const claudeDriver = ProviderDriverKind.make("copilot");
 const claudeProviderInstance = {
   ...providerInstance,
   instanceId: claudeInstanceId,
@@ -286,8 +286,8 @@ const antigravityProviderInstance = {
     driver: antigravityDriver,
     getCapabilities: () =>
       Effect.succeed({
-        ...CodexProviderCapabilitiesV2,
-        turns: { ...CodexProviderCapabilitiesV2.turns, supportsNativeGoals: true },
+        ...TestProviderCapabilitiesV2,
+        turns: { ...TestProviderCapabilitiesV2.turns, supportsNativeGoals: true },
       }),
   },
 } satisfies ProviderInstance;
@@ -2740,7 +2740,7 @@ it.layer(layerLegacyImportTest)("OrchestrationV2 legacy import", (it) => {
           ${projectId},
           'Legacy project',
           '/tmp/runtime-layer-legacy-project',
-          '{"instanceId":"codex","model":"gpt-5.4"}',
+          '{"instanceId":"amp","model":"gpt-5.4"}',
           '[]',
           '2026-01-01T00:00:00.000Z',
           '2026-01-04T00:00:00.000Z',
@@ -2769,7 +2769,7 @@ it.layer(layerLegacyImportTest)("OrchestrationV2 legacy import", (it) => {
             ${metadataThreadId},
             ${projectId},
             'Legacy metadata title',
-            '{"instanceId":"codex","model":"gpt-5.4"}',
+            '{"instanceId":"amp","model":"gpt-5.4"}',
             'full-access',
             'default',
             'main',
@@ -2786,7 +2786,7 @@ it.layer(layerLegacyImportTest)("OrchestrationV2 legacy import", (it) => {
             ${failureThreadId},
             ${projectId},
             'Legacy failure title',
-            '{"instanceId":"codex","model":"gpt-5.4"}',
+            '{"instanceId":"amp","model":"gpt-5.4"}',
             'full-access',
             'default',
             'main',
@@ -4835,7 +4835,7 @@ it.layer(layerScratchPromotionTest)("turning a No project thread into a project"
               status: "ready",
               cwd: missing,
               model: modelSelection.model,
-              capabilities: CodexProviderCapabilitiesV2,
+              capabilities: TestProviderCapabilitiesV2,
               createdAt: now,
               updatedAt: now,
               lastError: null,
@@ -5267,7 +5267,7 @@ const layerQueueResumeDisabledInstanceTest = Layer.mergeAll(
   Layer.provide(
     ServerSettings.layerTest({
       providerInstances: {
-        [alternateInstanceId]: { driver: "codex", enabled: true },
+        [alternateInstanceId]: { driver: "amp", enabled: true },
       },
       projectSettingsOverrides: {
         [queueResumeDisabledInstanceProjectId]: {

@@ -426,7 +426,7 @@ function terminalCommandFor(provider: ServerProvider, serverConfig: ServerConfig
   if (serverConfig === null) return null;
   const os = serverConfig.environment.platform.os;
   if (provider.installed) {
-    return resolveOnboardingProviderLoginCommand(provider, serverConfig.settings, os);
+    return resolveOnboardingProviderLoginCommand(provider);
   }
   return isFirstClassAgentDriver(provider.driver)
     ? vendorCliInstallCommand(provider.driver, os)
@@ -808,7 +808,6 @@ function AgentsSection({
               environmentLabel={label}
               showMoreProviders
               onOpenChange={setAddingProvider}
-              offerChatGptAccount={false}
               onCreated={(_instanceId, driver) => {
                 void refreshProviders({ environmentId, input: {} });
                 // A new Claude Code, Codex, or Pi instance can bring more history to import.

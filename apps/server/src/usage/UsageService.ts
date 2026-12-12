@@ -2,8 +2,6 @@
 import * as NodeCrypto from "node:crypto";
 import {
   defaultInstanceIdForDriver,
-  providerInstanceConfigEnabledFlag,
-  type ProviderInstanceConfig,
   ProviderInstanceId,
   resolveProviderInstanceEnabled,
   type UsageAccessRequest,
@@ -41,13 +39,11 @@ import * as ServerSettings from "../serverSettings.ts";
 import { BUILT_IN_USAGE_DRIVERS, type BuiltInUsageReadersEnv } from "../provider/builtInDrivers.ts";
 import type { ProviderDriver } from "@t3tools/provider-core/server/driver";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
 import type {
   ProviderUsageInstance,
   TranscriptUsageFormat,
   UsageRecord,
 } from "@t3tools/provider-core/server/usage";
-import { grokUsageFormat } from "./grokTranscriptUsage.ts";
 import {
   canonicalModelFilter,
   makeUsageDayFormatter,
@@ -63,7 +59,6 @@ import {
   parseRateTable,
   type RateTable,
 } from "./usagePricing.ts";
-import { piLaunchSessionDir } from "@t3tools/provider-pi/server/usage";
 import {
   DESKTOP_HOST_SCOPE_ENV,
   hashCacheDiscriminator,
@@ -122,7 +117,6 @@ const providerRateModels = new Map(
 const transcriptFormats = new Map(
   transcriptReaders.map(({ reader }) => [reader.provider, reader.format] as const),
 );
-transcriptFormats.set("grok", grokUsageFormat);
 
 interface TranscriptSource {
   readonly provider: UsageProviderKind;
@@ -165,18 +159,6 @@ const ScanCacheJson = Schema.fromJsonString(Schema.Unknown);
 const decodeScanCacheFile = Schema.decodeUnknownEffect(ScanCacheJson);
 const encodeUsageRecordKey = Schema.encodeSync(ScanCacheJson);
 const CachedSource = Schema.Struct({ dir: Schema.String, volumeId: Schema.String });
-
-// The retired Grok driver always resolves as disabled, so its usage follows the saved flags instead.
-function grokInstanceEnabled(
-  instance: Pick<ProviderInstanceConfig, "enabled" | "config">,
-): boolean {
-  const configEnabled = providerInstanceConfigEnabledFlag(instance.config);
-  return (
-    instance.enabled !== false &&
-    configEnabled !== false &&
-    (instance.enabled === true || configEnabled === true)
-  );
-}
 
 function isLaterRead(a: CachedFile, b: CachedFile): boolean {
   return a.mtimeMs > b.mtimeMs || (a.mtimeMs === b.mtimeMs && a.size > b.size);
@@ -306,7 +288,7 @@ export class UsageService extends Context.Service<
   }
 >()("t3/usage/UsageService") {}
 
-export const make = Effect.gen(function* () {
+const make = Effect.gen(function* () {
   const serviceScope = yield* Effect.scope;
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -765,31 +747,6 @@ export const make = Effect.gen(function* () {
         };
       }),
     );
-    // The retired ACP driver still has transcripts on disk. Honor existing usage grants.
-    const grokDirectories = yield* Effect.forEach(
-      Object.values(settings.providerInstances).filter(
-        (instance) =>
-          instance.driver === "grok" &&
-          instance.usageAccess === "allowed" &&
-          grokInstanceEnabled(instance),
-      ),
-      (instance) =>
-        Effect.gen(function* () {
-          const environment = yield* mergeProviderInstanceEnvironment(
-            instance.environment?.filter(({ name }) => name.toUpperCase() === "GROK_HOME"),
-            hostEnvironment,
-          );
-          const home = yield* HostProcess.HomeDirectory;
-          return {
-            dir: path.resolve(
-              expandHomePath(environment.GROK_HOME?.trim() || path.join(home, ".grok"), home),
-              "sessions",
-            ),
-            fileName: "updates.jsonl",
-          };
-        }),
-    );
-    sources.push({ provider: "grok", format: grokUsageFormat, directories: grokDirectories });
     for (const { provider, format, directories } of sources) {
       for (const { dir: directory, fileName, refreshing } of directories) {
         if (refreshing) {
@@ -945,36 +902,14 @@ export const make = Effect.gen(function* () {
           safeEnvMap.set(normalizedName, encodedValue);
         }
         const safeEnv = [...safeEnvMap.entries()].sort(([a], [b]) => a.localeCompare(b));
-        const piSessionDir =
-          instance.driver === "pi" && typeof instanceConfig?.["launchArgs"] === "string"
-            ? (piLaunchSessionDir(instanceConfig["launchArgs"]) ?? null)
-            : null;
-        const cursorKeyVar =
-          instance.driver === "cursor"
-            ? instance.environment?.findLast(
-                (variable) => normalizeEnvName(variable.name) === "CURSOR_API_KEY",
-              )
-            : undefined;
-        const cursorKey = typeof cursorKeyVar?.value === "string" ? cursorKeyVar.value.trim() : "";
-        // An unresolved secret unsets the name instead of inheriting it, so it needs its own key.
-        const cursorAccountDiscriminator =
-          cursorKeyVar !== undefined && typeof cursorKeyVar.value !== "string"
-            ? "unresolved"
-            : cursorKey.length > 0
-              ? `sha256:${hashCacheDiscriminator(cursorKey)}`
-              : null;
         return [
           id,
           instance.driver,
-          instance.driver === "grok"
-            ? grokInstanceEnabled(instance)
-            : resolveProviderInstanceEnabled(instance),
+          resolveProviderInstanceEnabled(instance),
           instance.usageAccess ?? null,
           typeof instanceConfig?.["setupMode"] === "string" ? instanceConfig["setupMode"] : null,
           typeof instanceConfig?.["homePath"] === "string" ? instanceConfig["homePath"] : null,
           typeof instanceConfig?.["binaryPath"] === "string" ? instanceConfig["binaryPath"] : null,
-          piSessionDir,
-          cursorAccountDiscriminator,
           safeEnv,
         ] as const;
       })

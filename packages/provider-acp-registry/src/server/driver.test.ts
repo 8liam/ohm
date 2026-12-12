@@ -3,6 +3,7 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   AcpRegistryOperationError,
   DEFAULT_SERVER_SETTINGS,
+  ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
 } from "@t3tools/contracts";
@@ -10,7 +11,7 @@ import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
 import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
-import { AcpRegistrySettings } from "../settings.ts";
+import { AcpRegistrySettings, AmpSettings, CopilotSettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -25,6 +26,11 @@ import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import {
   AcpRegistryDriver,
+  ampEnvironmentVariables,
+  copilotEnvironmentVariables,
+} from "./agents.ts";
+import { PINNED_ACP_INDEX } from "./pinnedAgents.config.ts";
+import {
   applyAcpRegistryLiveConfiguration,
   buildCheckedAcpRegistrySnapshot,
   isAcpRegistryCacheValid,
@@ -34,6 +40,7 @@ import { normalizeAcpRegistryLiveConfiguration } from "./probe.ts";
 
 const decodeSettings = Schema.decodeSync(AcpRegistrySettings);
 const identity = {
+  driverKind: ProviderDriverKind.make("acpRegistry"),
   instanceId: ProviderInstanceId.make("acpRegistry_test"),
   displayName: "Test ACP",
   accentColor: undefined,
@@ -52,13 +59,9 @@ function catalogWithInspection(
   inspection: AcpRegistrySupport.AcpRegistryInspection,
 ): AcpRegistrySupport.AcpRegistryCatalog["Service"] {
   return {
-    search: () => Effect.die("unused search"),
     prepare: () => Effect.die("unused prepare"),
-    refreshIndex: () => Effect.succeed(false),
-    invalidateIndex: () => Effect.void,
     inspect: () => Effect.succeed(inspection),
     resolve: () => Effect.die("unused resolve"),
-    uninstallManagedBinary: () => Effect.die("unused uninstall"),
   };
 }
 
@@ -96,6 +99,39 @@ function providerWithModels(
     },
   });
 }
+
+const decodeAmpSettings = Schema.decodeSync(AmpSettings);
+const decodeCopilotSettings = Schema.decodeSync(CopilotSettings);
+
+describe("pinned agent environment", () => {
+  it("always turns off Amp's remote-control terminal and maps its server and token", () => {
+    expect(ampEnvironmentVariables(decodeAmpSettings({}))).toEqual([
+      ["AMP_REMOTE_CONTROL_TERMINAL", "0", false],
+    ]);
+    expect(
+      ampEnvironmentVariables(
+        decodeAmpSettings({
+          ampServerUrl: "https://amp.example.test",
+          ampAccessToken: "sgamp_test",
+        }),
+      ),
+    ).toEqual([
+      ["AMP_REMOTE_CONTROL_TERMINAL", "0", false],
+      ["AMP_URL", "https://amp.example.test", false],
+      ["AMP_API_KEY", "sgamp_test", true],
+    ]);
+    expect(JSON.stringify(PINNED_ACP_INDEX)).not.toContain("--share");
+  });
+
+  it("maps Copilot's GitHub host to GH_HOST", () => {
+    expect(copilotEnvironmentVariables(decodeCopilotSettings({}))).toEqual([]);
+    expect(
+      copilotEnvironmentVariables(
+        decodeCopilotSettings({ copilotGitHubHost: "github.example.test" }),
+      ),
+    ).toEqual([["GH_HOST", "github.example.test", false]]);
+  });
+});
 
 describe("acpRegistrySnapshotReadiness", () => {
   it("keeps authentication unknown when an agent permits a discovery session before sign-in", () => {
@@ -451,6 +487,42 @@ describe("acpRegistrySnapshotReadiness", () => {
       });
     },
   );
+
+  it("names the install and sign-in commands for pinned agents", () => {
+    const settings = decodeSettings({ agentId: "amp-acp" });
+    const missing = buildCheckedAcpRegistrySnapshot({
+      ...identity,
+      settings,
+      checkedAt: "2026-08-13T10:00:00.000Z",
+      inspection: {
+        status: "missing_runner",
+        agentId: "amp-acp",
+        version: "1.0.0",
+        distribution: "binary",
+        runner: "amp",
+      },
+    });
+    expect(missing.message).toMatch(/^Amp is not installed\. Run `.+` on this environment/);
+
+    const signedOut = buildCheckedAcpRegistrySnapshot({
+      ...identity,
+      settings,
+      checkedAt: "2026-08-13T10:00:00.000Z",
+      inspection: {
+        status: "ready",
+        agentId: "amp-acp",
+        version: "1.0.0",
+        distribution: "binary",
+      },
+      probeError: new AcpRegistryOperationError({
+        reason: "authentication_failed",
+        message: "Login required.",
+      }),
+    });
+    expect(signedOut.message).toBe(
+      "Amp is not signed in. Run `amp login` on this environment, then refresh.",
+    );
+  });
 
   it("keeps a richer probed catalog when a live session reports one provisional model", () => {
     const provider = providerWithModels(
@@ -947,102 +1019,5 @@ it.layer(driverLayer, { excludeTestServices: true })("AcpRegistryDriver", (it) =
       );
       expect(Option.isSome(yield* Fiber.join(live))).toBe(true);
     }),
-  );
-
-  it.effect(
-    "refreshes stale registry indexes in the background for installed and uninstalled agents",
-    () =>
-      Effect.gen(function* () {
-        const fileSystem = yield* FileSystem.FileSystem;
-        const path = yield* Path.Path;
-        const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "acp-driver-upd-" });
-        const agentPath = path.join(directory, "agent.mjs");
-        const modelsPath = path.join(directory, "models.json");
-        yield* fileSystem.writeFileString(agentPath, fakeAgentSource);
-        yield* fileSystem.writeFileString(modelsPath, JSON.stringify(["model-v1", "other-model"]));
-
-        let inspection: AcpRegistrySupport.AcpRegistryInspection = {
-          status: "unsupported",
-          agentId: "test-agent",
-          version: "1.0.0",
-        };
-        let invalidations = 0;
-        let refreshes = 0;
-
-        const instance = yield* AcpRegistryDriver.create({
-          instanceId: ProviderInstanceId.make("acpRegistry_refresh_index"),
-          displayName: identity.displayName,
-          enabled: true,
-          environment: [],
-          config: decodeSettings({ agentId: "test-agent" }),
-        }).pipe(
-          Effect.provideService(AcpRegistrySupport.AcpRegistryCatalog, {
-            ...catalogWithInspection(inspection),
-            inspect: () => Effect.sync(() => inspection),
-            invalidateIndex: () =>
-              Effect.sync(() => {
-                invalidations += 1;
-              }),
-            refreshIndex: () =>
-              Effect.sync(() => {
-                refreshes += 1;
-                if (inspection.status === "unsupported") {
-                  inspection = {
-                    status: "ready",
-                    agentId: "test-agent",
-                    version: "1.0.0",
-                    distribution: "npx",
-                    launchIdentity: "v1",
-                  };
-                  return true;
-                }
-                if (
-                  invalidations > 0 &&
-                  inspection.status === "ready" &&
-                  inspection.version === "1.0.0"
-                ) {
-                  inspection = {
-                    status: "ready",
-                    agentId: "test-agent",
-                    version: "2.0.0",
-                    distribution: "npx",
-                    launchIdentity: "v2",
-                  };
-                  return true;
-                }
-                return false;
-              }),
-            resolve: () =>
-              Effect.succeed({
-                distribution: "npx" as const,
-                spawn: { command: process.execPath, args: [agentPath, modelsPath] },
-              }),
-          }),
-        );
-
-        const waitForVersion = (version: string) =>
-          instance.snapshot.streamChanges.pipe(
-            Stream.filter(
-              (snapshot) =>
-                snapshot.installed &&
-                snapshot.version === version &&
-                snapshot.models.some((model) => model.slug === `model-v${version[0]}`),
-            ),
-            Stream.runHead,
-            Effect.forkScoped({ startImmediately: true }),
-          );
-
-        const recovered = yield* waitForVersion("1.0.0");
-        yield* instance.snapshot.refresh;
-        expect(Option.isSome(yield* Fiber.join(recovered))).toBe(true);
-        expect(refreshes).toBeGreaterThanOrEqual(1);
-
-        yield* fileSystem.writeFileString(modelsPath, JSON.stringify(["model-v2", "other-model"]));
-        const upgraded = yield* waitForVersion("2.0.0");
-        yield* instance.invalidateCaches ?? Effect.void;
-        expect(invalidations).toBe(1);
-        yield* instance.snapshot.refresh;
-        expect(Option.isSome(yield* Fiber.join(upgraded))).toBe(true);
-      }),
   );
 });

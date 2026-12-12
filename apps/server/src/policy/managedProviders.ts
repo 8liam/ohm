@@ -15,13 +15,7 @@ import {
   type RuntimeMode,
   type ServerSettings,
 } from "@t3tools/contracts";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { fxClient } from "@t3tools/provider-fx/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+import { ampClient, copilotClient } from "@t3tools/provider-acp-registry/client";
 import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
 
 interface KnownDriver {
@@ -41,15 +35,7 @@ const known = (
     { label, configFields: new Set(Object.keys(settingsSchema.fields)), hasDefaultInstance },
   ] as const;
 
-const PACKAGED_CLIENTS: ReadonlyArray<ProviderClientDefinition> = [
-  cursorClient,
-  fxClient,
-  kiroClient,
-  museClient,
-  openCodeClient,
-  piClient,
-  acpRegistryClient,
-];
+const PACKAGED_CLIENTS: ReadonlyArray<ProviderClientDefinition> = [ampClient, copilotClient];
 
 /**
  * Fields that make an instance launch without the settings a pin sets: managed Codex runs T3's own
@@ -62,7 +48,7 @@ const PIN_BYPASS_FIELDS: ReadonlyMap<
   Readonly<Record<string, unknown>>
 > = new Map<ProviderDriverKind, Readonly<Record<string, unknown>>>([
   [ProviderDriverKind.make("codex"), { setupMode: "existing" }],
-  [ProviderDriverKind.make("opencode"), { serverUrl: "" }],
+  [ProviderDriverKind.make("amp"), { ampServerUrl: "" }],
 ]);
 
 /** Drivers this build knows, by the names users see; a policy naming any other is refused. */
@@ -147,13 +133,6 @@ export const disallowedDriverReason = (
     : disallowedProviderMessage(summary?.organization, labelFor(driver));
 };
 
-/**
- * Variables that replace a provider's launch configuration. From the environment that starts the
- * server they are ignored under any policy, which can lock launch arguments in more than one way;
- * from an instance's own variables they are ignored when the policy locks launch arguments.
- */
-const LAUNCH_OVERRIDE_VARIABLES = ["T3CODE_CODEX_LAUNCH_ARGS"] as const;
-
 /** The environment provider drivers launch from under the policy clients were told about. */
 export const providerHostEnvironment = (
   summary: ManagedPolicySummary | undefined,
@@ -161,11 +140,6 @@ export const providerHostEnvironment = (
 ): NodeJS.ProcessEnv => {
   if (summary === undefined) return environment;
   const next = { ...environment };
-  for (const name of Object.keys(next)) {
-    if (LAUNCH_OVERRIDE_VARIABLES.some((override) => override === name.toUpperCase())) {
-      delete next[name];
-    }
-  }
   // Drivers keep this object, so PATH reads through to the host for a refresh after launch to reach them.
   const pathKeys = Object.keys(next).filter((name) => name.toUpperCase() === "PATH");
   if (pathKeys.length > 0) {
@@ -270,14 +244,9 @@ const overlayInstance = (
     rule.environment === "all" ? pinnedEnvironment : [];
   if (rule.environment !== "all") {
     const seen = new Set<string>();
-    // A user's override would replace launch arguments the administrator locked.
-    const overrides = rule.config.includes("launchArgs")
-      ? new Set(LAUNCH_OVERRIDE_VARIABLES.map(variableKey))
-      : new Set<string>();
     // The last entry for a name wins at launch, so a lock replaces every entry with that name.
     for (const variable of instance.environment ?? []) {
       const key = variableKey(variable.name);
-      if (overrides.has(key)) continue;
       const pinned = rule.environment === "locked" ? pinnedByName.get(key) : undefined;
       if (pinned === undefined) environment.push(variable);
       else if (!seen.has(key)) environment.push(pinned);
@@ -480,16 +449,6 @@ export function makeManagedProviders(
           path: `providerInstances.${instanceId}.environment.${variable.name}`,
         };
       }
-    }
-    // The client never saw a launch override the lock hides, so keep the stored one.
-    if (rule.config.includes("launchArgs")) {
-      const overrides = new Set(LAUNCH_OVERRIDE_VARIABLES.map(variableKey));
-      environment = [
-        ...environment.filter((variable) => !overrides.has(variableKey(variable.name))),
-        ...(stored?.environment ?? []).filter((variable) =>
-          overrides.has(variableKey(variable.name)),
-        ),
-      ];
     }
     return { _tag: "Kept", environment };
   };

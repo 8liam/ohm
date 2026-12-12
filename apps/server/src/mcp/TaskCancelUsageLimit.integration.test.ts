@@ -23,7 +23,7 @@ import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { ClaudeProviderCapabilitiesV2 } from "../orchestration-v2/Adapters/ClaudeAdapterV2.ts";
+import { SingleThreadProviderCapabilitiesV2 } from "../orchestration-v2/testkit/TestProviderCapabilities.ts";
 import * as CommandReceiptStore from "../orchestration-v2/CommandReceiptStore.ts";
 import * as EffectWorker from "../orchestration-v2/EffectWorker.ts";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
@@ -46,8 +46,8 @@ import * as SecretRequests from "../secrets/SecretRequests.ts";
 import type { McpInvocationScope } from "./McpInvocationContext.ts";
 import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
 
-const driver = ProviderDriverKind.make("claudeAgent");
-const instanceId = ProviderInstanceId.make("claudeAgent");
+const driver = ProviderDriverKind.make("copilot");
+const instanceId = ProviderInstanceId.make("copilot");
 const modelSelection = { instanceId, model: "claude-test" };
 
 type StartedTurn = {
@@ -63,7 +63,7 @@ const makeAdapter = (
   const adapter: ProviderAdapter.ProviderAdapterV2["Service"] = {
     instanceId,
     driver,
-    getCapabilities: () => Effect.succeed(ClaudeProviderCapabilitiesV2),
+    getCapabilities: () => Effect.succeed(SingleThreadProviderCapabilitiesV2),
     planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" }),
     openSession: (input) =>
       Effect.gen(function* () {
@@ -80,7 +80,7 @@ const makeAdapter = (
             status: "ready",
             cwd,
             model: modelSelection.model,
-            capabilities: ClaudeProviderCapabilitiesV2,
+            capabilities: SingleThreadProviderCapabilitiesV2,
             createdAt: now,
             updatedAt: now,
             lastError: null,

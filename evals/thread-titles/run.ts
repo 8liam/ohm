@@ -5,7 +5,6 @@ import * as NodeCrypto from "node:crypto";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as NodePlatformCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { CodexSettings, ProviderInstanceId } from "@t3tools/contracts";
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -13,7 +12,11 @@ import * as Duration from "effect/Duration";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import * as CodexTextGeneration from "../../apps/server/src/textGeneration/CodexTextGeneration.ts";
+import {
+  AMP_EVAL_INSTANCE_ID,
+  layerAmpTextGeneration,
+  makeAmpTextGeneration,
+} from "../shared/ampTextGeneration.ts";
 import { threadTitleEvaluationCases } from "./cases.ts";
 import {
   formatThreadTitleContext,
@@ -59,7 +62,6 @@ const Results = Schema.fromJsonString(
   ),
 );
 const decodeResults = Schema.decodeUnknownEffect(Results);
-const decodeSettings = Schema.decodeUnknownEffect(CodexSettings);
 const encodeReport = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 await Effect.runPromise(
@@ -67,9 +69,7 @@ await Effect.runPromise(
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3-title-evaluation-" });
-    const generation = yield* CodexTextGeneration.makeCodexTextGeneration(
-      yield* decodeSettings({}),
-    );
+    const generation = yield* makeAmpTextGeneration;
     const baseline = values.baseline
       ? yield* fs.readFileString(values.baseline).pipe(Effect.flatMap(decodeResults))
       : [];
@@ -108,7 +108,7 @@ await Effect.runPromise(
           previousTitle: values.initial ? undefined : fixture.previousTitle,
           attachments,
           linkedContext,
-          modelSelection: { instanceId: ProviderInstanceId.make("codex"), model },
+          modelSelection: { instanceId: AMP_EVAL_INSTANCE_ID, model },
         });
         return { generated, linkedContextDigest };
       }).pipe(Effect.timed);
@@ -166,6 +166,7 @@ await Effect.runPromise(
           ServerConfig.layerTest(process.cwd(), { prefix: "t3-title-evaluation-state-" }),
         ),
         Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer)),
+        Layer.provideMerge(layerAmpTextGeneration),
       ),
     ),
     Effect.scoped,

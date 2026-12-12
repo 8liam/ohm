@@ -24,14 +24,8 @@ const workspaceFiles = [
   "packages/shared/package.json",
   "packages/provider-core/package.json",
   "packages/provider-testing/package.json",
-  "packages/provider-pi/package.json",
   "packages/provider-acp/package.json",
   "packages/provider-acp-registry/package.json",
-  "packages/provider-cursor/package.json",
-  "packages/provider-fx/package.json",
-  "packages/provider-kiro/package.json",
-  "packages/provider-muse/package.json",
-  "packages/provider-opencode/package.json",
   "packages/issue-tracker-jira/package.json",
   "packages/secret-provider-core/package.json",
   "packages/secret-provider-definitions/package.json",
@@ -42,7 +36,6 @@ const workspaceFiles = [
   "packages/source-control-github/package.json",
   "packages/source-control-testing/package.json",
   "packages/effect-acp/package.json",
-  "packages/effect-codex-app-server/package.json",
   "scripts/package.json",
 ] as const;
 

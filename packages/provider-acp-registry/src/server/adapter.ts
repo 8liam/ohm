@@ -1,15 +1,3 @@
-import { extractClaudeSubagentUpdate, isClaudeProvisionalSubagentTool } from "./claudeAcp.ts";
-import {
-  normalizeDevinSessionUpdate,
-  normalizeDevinToolCall,
-  extractDevinSubagentUpdate,
-  devinAnswerablePermissionOptions,
-  rewriteDevinSkillMentions,
-} from "./devinAcp.ts";
-import { extractDroidElicitationForm } from "./droidAcp.ts";
-import { makeKimiPromptOutcomeWatch } from "./kimiAcp.ts";
-import { extractOmpElicitationForm } from "./ompAcp.ts";
-import { extractOpenCodeElicitationForm } from "./opencodeAcp.ts";
 import { extractAcpSubagentSessionEvent } from "./subagentSessions.ts";
 import {
   copilotClientCapabilitiesMeta,
@@ -32,7 +20,6 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
@@ -60,7 +47,6 @@ import {
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
-  type AcpAdapterV2ExtensionContext,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
 } from "@t3tools/provider-acp/server/adapter";
@@ -72,6 +58,8 @@ const DEFAULT_ACP_REGISTRY_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({})
 const isAcpRequestError = Schema.is(EffectAcpErrors.AcpRequestError);
 
 export interface AcpRegistryAdapterV2Options {
+  /** Defaults to the generic ACP Registry kind, which only the dev replay agent uses. */
+  readonly driverKind?: ProviderDriverKind;
   readonly instanceId: Parameters<typeof makeAcpAdapterV2>[0]["instanceId"];
   readonly settings: AcpRegistrySettings;
   readonly environment: NodeJS.ProcessEnv;
@@ -88,50 +76,16 @@ export interface AcpRegistryAdapterV2Options {
   readonly assertComplete?: Effect.Effect<void, EffectAcpErrors.AcpError>;
 }
 
-// Mistral Vibe's application rate-limit code, outside ACP.
-const MISTRAL_VIBE_RATE_LIMITED = -31001;
-
-const MistralVibeSessionRetrying = Schema.Struct({
-  sessionId: Schema.String,
-  category: Schema.Literals(["rate_limited", "server_error", "timed_out", "connection", "unknown"]),
-  detail: Schema.String,
-});
-
-/** Mistral Vibe (v2.25.5) reports SDK backoff through this ACP extension. */
-export function registerMistralVibeAcpExtensions(context: AcpAdapterV2ExtensionContext) {
-  return context.runtime.handleExtNotification(
-    "_session/retrying",
-    MistralVibeSessionRetrying,
-    (notice) =>
-      context.reportProviderRetry({
-        sessionId: notice.sessionId,
-        failure: makeProviderFailure({
-          message: notice.detail,
-          class:
-            notice.category === "rate_limited"
-              ? "usage_limit"
-              : notice.category === "unknown"
-                ? "provider_error"
-                : "transport_error",
-          retryable: true,
-        }),
-      }),
-  );
-}
-
-export function acpRegistryPromptFailure(agentId: string, cause: unknown) {
+function acpRegistryPromptFailure(cause: unknown) {
   return makeProviderFailure({
     cause,
     ...(isAcpRequestError(cause)
       ? {
           message: cause.errorMessage,
           code: String(cause.code),
-          class:
-            agentId === "mistral-vibe" && cause.code === MISTRAL_VIBE_RATE_LIMITED
-              ? ("usage_limit" as const)
-              : ("provider_error" as const),
         }
-      : { class: "provider_error" as const }),
+      : {}),
+    class: "provider_error",
   });
 }
 
@@ -181,10 +135,6 @@ function makeAcpRegistryRuntime(
     });
 }
 
-const isHermes = (
-  initializeResult: AcpSessionRuntime.AcpSessionRuntimeStartResult["initializeResult"],
-) => initializeResult.agentInfo?.name === "hermes-agent";
-
 export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(function* (
   options: AcpRegistryAdapterV2Options,
 ) {
@@ -195,68 +145,11 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
   const registryAgentId = options.settings.source === "local" ? "" : options.settings.agentId;
   const startupKey =
     options.settings.source === "local" ? `local:${options.instanceId}` : registryAgentId;
-  const isDevin = registryAgentId === "devin";
-  const isAntigravityCli =
-    options.settings.source === "local" &&
-    /^(?:agy|antigravity)(?:\.(?:exe|cmd|bat))?$/i.test(
-      options.settings.commandPath.split(/[\\/]/).pop() ?? "",
-    );
-  const isOmp =
-    options.settings.source === "local" &&
-    /^omp(\.exe|\.cmd)?$/i.test(options.settings.commandPath.split(/[\\/]/).pop() ?? "");
-  const isOpenCode =
-    registryAgentId === "opencode" ||
-    registryAgentId === "opencode-v2" ||
-    (options.settings.source === "local" &&
-      /^opencode(?:-v2)?(\.exe|\.cmd)?$/i.test(
-        options.settings.commandPath.split(/[\\/]/).pop() ?? "",
-      ));
   // Local installs launch the `copilot` binary directly with no registry id.
   const isCopilot =
     registryAgentId === "github-copilot-cli" ||
     (options.settings.source === "local" &&
       /^copilot(\.exe|\.cmd)?$/i.test(options.settings.commandPath.split(/[\\/]/).pop() ?? ""));
-  const isKimi =
-    registryAgentId === "kimi-code" ||
-    (options.settings.source === "local" &&
-      /^kimi(\.exe|\.cmd)?$/i.test(options.settings.commandPath.split(/[\\/]/).pop() ?? ""));
-  const isClaude =
-    registryAgentId === "claude-acp" ||
-    (options.settings.source === "local" &&
-      /^claude-agent-acp(\.exe|\.cmd)?$/i.test(
-        options.settings.commandPath.split(/[\\/]/).pop() ?? "",
-      ));
-  const isDroid =
-    registryAgentId === "factory-droid" ||
-    (options.settings.source === "local" &&
-      /^(?:factory-)?droid(\.exe|\.cmd)?$/i.test(
-        options.settings.commandPath.split(/[\\/]/).pop() ?? "",
-      ));
-  const isGlm =
-    registryAgentId === "glm-acp-agent" ||
-    (options.settings.source === "local" &&
-      /^glm(?:-acp-agent)?(\.exe|\.cmd)?$/i.test(
-        options.settings.commandPath.split(/[\\/]/).pop() ?? "",
-      ));
-  const isVibe =
-    registryAgentId === "mistral-vibe" ||
-    (options.settings.source === "local" &&
-      /^(?:mistral-)?vibe(?:-acp)?(\.exe|\.cmd)?$/i.test(
-        options.settings.commandPath.split(/[\\/]/).pop() ?? "",
-      ));
-  const runtimeOptions = isClaude
-    ? {
-        ...options,
-        environment: {
-          ...options.environment,
-          CLAUDE_AGENT_ACP_EXPERIMENTAL_V2:
-            options.environment.CLAUDE_AGENT_ACP_EXPERIMENTAL_V2 ?? "1",
-        },
-      }
-    : options;
-  const watchKimiPromptOutcome = isKimi
-    ? yield* makeKimiPromptOutcomeWatch(options.environment.KIMI_CODE_HOME)
-    : undefined;
   const copilotRouting = isCopilot ? makeCopilotSubagentRouting() : undefined;
   // Copilot CLI 1.0.105 rejects stdio MCP servers from the client, and Command Code cannot
   // start the stdio bridge on Windows (it spawns MCP commands through cmd.exe, which splits
@@ -264,7 +157,7 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
   const useHttpMcpServers =
     copilotRouting !== undefined || prefersHttpMcpTransport(options.settings);
   const flavor: AcpAdapterV2Flavor = {
-    driver: ACP_REGISTRY_PROVIDER,
+    driver: options.driverKind ?? ACP_REGISTRY_PROVIDER,
     // Cancelling a Copilot prompt also kills the background agents it started.
     capabilities: isCopilot
       ? {
@@ -274,64 +167,12 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
       : AcpProviderCapabilitiesV2,
     customModels: readCustomModelEntries(options.settings.customModels).map((entry) => entry.slug),
     compactViaAdvertisedCommand: true,
-    // Claude Code has native ToolSearch; Copilot uses dynamic tools/list_changed; other ACP agents defer via tool_search/tool_call.
-    ...(isClaude ? {} : { deferMcpTools: "proxy" as const }),
-    ...(isAntigravityCli ? { wakeOnDetachedRequest: true, replyEndsWithUsageUpdate: true } : {}),
-    promptFailure: (cause) =>
-      acpRegistryPromptFailure(isVibe ? "mistral-vibe" : registryAgentId, cause),
-    ...(isDroid
-      ? { extractElicitationForm: extractDroidElicitationForm }
-      : isOmp
-        ? { extractElicitationForm: extractOmpElicitationForm }
-        : isOpenCode
-          ? { extractElicitationForm: extractOpenCodeElicitationForm }
-          : {}),
-    // glm-acp-agent is the one agent whose per-turn usage a live probe has verified.
-    ...(isGlm ? { reportsPerTurnPromptUsage: true } : {}),
-    ...(watchKimiPromptOutcome === undefined
-      ? {}
-      : {
-          watchPromptOutcome: (sessionId: string) =>
-            Effect.map(
-              watchKimiPromptOutcome(sessionId),
-              (check) => (result: EffectAcpSchema.PromptResponse) =>
-                Effect.map(check(result), (failure) =>
-                  failure === undefined
-                    ? undefined
-                    : { failure, threadDisposition: "reusable" as const },
-                ),
-            ),
-        }),
-    ...(isVibe ? { registerExtensions: registerMistralVibeAcpExtensions } : {}),
+    // Copilot uses dynamic tools/list_changed; other ACP agents defer via tool_search/tool_call.
+    deferMcpTools: "proxy" as const,
+    promptFailure: acpRegistryPromptFailure,
     // Both take effect only when the agent negotiates ACP v2.
     followAgentWorkState: true,
     extractSubagentSessionEvent: extractAcpSubagentSessionEvent,
-    ...(isClaude
-      ? {
-          extractSubagentUpdate: extractClaudeSubagentUpdate,
-          isProvisionalSubagentTool: isClaudeProvisionalSubagentTool,
-        }
-      : {}),
-    // Hermes replies on the root session when a background process it started exits; no
-    // prompt response follows, so the continuation ends on the deferred-finalize debounce.
-    // Hermes is not in the public registry and may run through a wrapper, so only its
-    // initialize reply identifies it. agy does the same and is known by its command.
-    enablePostSettleContinuation: (initializeResult) =>
-      isAntigravityCli || isHermes(initializeResult),
-    deferFinalizeForBackgroundWork: (initializeResult) =>
-      isAntigravityCli || isHermes(initializeResult),
-    ...(isDevin
-      ? {
-          clientCapabilitiesMeta: {
-            "cognition.ai/subagentSupport": true,
-            "cognition.ai/messageGrouping": true,
-          },
-          normalizeSessionUpdate: normalizeDevinSessionUpdate,
-          normalizeToolCall: normalizeDevinToolCall,
-          extractSubagentUpdate: extractDevinSubagentUpdate,
-          answerablePermissionOptions: devinAnswerablePermissionOptions,
-        }
-      : {}),
     ...(copilotRouting === undefined
       ? {}
       : {
@@ -347,7 +188,7 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
           alwaysSetModel: true,
         }),
     mcpOverHttp: useHttpMcpServers,
-    makeRuntime: options.makeRuntime ?? makeAcpRegistryRuntime(runtimeOptions, catalog),
+    makeRuntime: options.makeRuntime ?? makeAcpRegistryRuntime(options, catalog),
     ...(runtimeCoordinator === undefined
       ? {}
       : {
@@ -356,23 +197,6 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
               options.instanceId,
               normalizeAcpRegistryCommands(commands),
             ),
-          ...(isDevin
-            ? {
-                rewriteUserText: (text) =>
-                  runtimeCoordinator.getAvailableCommands(options.instanceId).pipe(
-                    Effect.map(
-                      Option.match({
-                        onNone: () => text,
-                        onSome: ({ skills }) =>
-                          rewriteDevinSkillMentions(
-                            text,
-                            new Set(skills.map((skill) => skill.name)),
-                          ),
-                      }),
-                    ),
-                  ),
-              }
-            : {}),
           // A new Copilot session starts at its own effort, not the one the composer shows.
           ...(isCopilot
             ? {
@@ -436,15 +260,6 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
     ...(options.continuationRequests === undefined
       ? {}
       : { continuationRequests: options.continuationRequests }),
-    // Devin runs commands through client terminals and has no ask mode over ACP to fall back on.
-    ...(isDevin
-      ? {
-          clientTerminals: {
-            environment: options.environment,
-            shellCommands: true,
-          },
-        }
-      : {}),
     ...(options.nativeLogging === undefined ? {} : { nativeLogging: options.nativeLogging }),
   });
 });
@@ -460,11 +275,10 @@ export type AcpRegistryAdapterV2DriverEnv =
   | ProviderEventLoggers.ProviderEventLoggers
   | ProviderHost.ProviderHost;
 
-export const AcpRegistryAdapterV2Driver: ProviderAdapterDriver<
-  AcpRegistrySettings,
-  AcpRegistryAdapterV2DriverEnv
-> = {
-  driverKind: ACP_REGISTRY_PROVIDER,
+export const makeAcpRegistryAdapterV2Driver = (
+  driverKind: ProviderDriverKind,
+): ProviderAdapterDriver<AcpRegistrySettings, AcpRegistryAdapterV2DriverEnv> => ({
+  driverKind,
   configSchema: AcpRegistrySettings,
   defaultConfig: (): AcpRegistrySettings => DEFAULT_ACP_REGISTRY_SETTINGS,
   create: Effect.fn("AcpRegistryAdapterV2Driver.create")(
@@ -474,6 +288,7 @@ export const AcpRegistryAdapterV2Driver: ProviderAdapterDriver<
       const providerEventLoggers = yield* ProviderEventLoggers.ProviderEventLoggers;
       const makeNativeLogger = yield* makeAcpNativeLoggerFactory();
       return yield* makeAcpRegistryAdapterV2({
+        driverKind,
         instanceId: input.instanceId,
         settings: { ...input.config, enabled: input.enabled },
         environment: yield* mergeProviderInstanceEnvironment(input.environment, hostEnvironment),
@@ -482,7 +297,7 @@ export const AcpRegistryAdapterV2Driver: ProviderAdapterDriver<
         nativeLogging: (threadId) =>
           makeNativeLogger({
             nativeEventLogger: providerEventLoggers.native,
-            provider: ACP_REGISTRY_PROVIDER,
+            provider: driverKind,
             threadId,
           }),
       });
@@ -492,12 +307,14 @@ export const AcpRegistryAdapterV2Driver: ProviderAdapterDriver<
         Effect.mapError(
           (cause) =>
             new ProviderAdapterDriverCreateError({
-              driver: ACP_REGISTRY_PROVIDER,
+              driver: driverKind,
               instanceId: input.instanceId,
-              detail: "Failed to create ACP Registry adapter.",
+              detail: "Failed to create ACP adapter.",
               cause,
             }),
         ),
       ),
   ),
-};
+});
+
+export const AcpRegistryAdapterV2Driver = makeAcpRegistryAdapterV2Driver(ACP_REGISTRY_PROVIDER);

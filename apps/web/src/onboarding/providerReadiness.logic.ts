@@ -1,37 +1,5 @@
-import {
-  ClaudeSettings,
-  CodexSettings,
-  type ExecutionEnvironmentPlatformOs,
-  type ServerProvider,
-  type ServerSettings,
-} from "@t3tools/contracts";
-import * as Option from "effect/Option";
-import * as Schema from "effect/Schema";
-
-const decodeClaudeSettings = Schema.decodeUnknownOption(ClaudeSettings);
-const decodeCodexSettings = Schema.decodeUnknownOption(CodexSettings);
-const SAFE_SHELL_BINARY_PATTERN = /^[A-Za-z0-9_./:\\-]+$/;
-
-function quoteProviderBinary(
-  binaryPath: string,
-  fallback: string,
-  platform: ExecutionEnvironmentPlatformOs,
-): string {
-  if (
-    SAFE_SHELL_BINARY_PATTERN.test(binaryPath) &&
-    (platform === "windows" || !binaryPath.includes("\\"))
-  ) {
-    return binaryPath;
-  }
-  if (platform === "windows") return `& '${binaryPath.replaceAll("'", "''")}'`;
-  if (platform === "darwin" || platform === "linux") {
-    if (binaryPath.startsWith("~/") || binaryPath.startsWith("~\\")) {
-      return `~/'${binaryPath.slice(2).replaceAll("'", `'"'"'`)}'`;
-    }
-    return `'${binaryPath.replaceAll("'", `'"'"'`)}'`;
-  }
-  return fallback;
-}
+import type { ServerProvider } from "@t3tools/contracts";
+import { isVendorCliInstallDriver, vendorCliSignInCommand } from "@t3tools/shared/vendorCliInstall";
 
 export function getOnboardingProviderState(provider: ServerProvider | undefined) {
   if (provider === undefined) return "checking";
@@ -44,25 +12,7 @@ export function getOnboardingProviderState(provider: ServerProvider | undefined)
   return "attention";
 }
 
-/** The terminal sign-in command for Claude Code and Codex; other agents have none. */
-export function resolveOnboardingProviderLoginCommand(
-  provider: ServerProvider,
-  settings: ServerSettings,
-  platform: ExecutionEnvironmentPlatformOs,
-): string | null {
-  const instance = settings.providerInstances[provider.instanceId];
-
-  if (provider.driver === "claudeAgent") {
-    const config = decodeClaudeSettings(instance?.config ?? {});
-    const binaryPath = Option.isSome(config) ? config.value.binaryPath : "claude";
-    return `${quoteProviderBinary(binaryPath, "claude", platform)} auth login`;
-  }
-
-  if (provider.driver === "codex") {
-    const config = decodeCodexSettings(instance?.config ?? {});
-    const binaryPath = Option.isSome(config) ? config.value.binaryPath : "codex";
-    return `${quoteProviderBinary(binaryPath, "codex", platform)} login`;
-  }
-
-  return null;
+/** The terminal sign-in command for Amp and GitHub Copilot; other agents have none. */
+export function resolveOnboardingProviderLoginCommand(provider: ServerProvider): string | null {
+  return isVendorCliInstallDriver(provider.driver) ? vendorCliSignInCommand(provider.driver) : null;
 }

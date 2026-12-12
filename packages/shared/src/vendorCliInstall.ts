@@ -3,28 +3,30 @@
  * these and the clients show them, so both read this one table. None needs Node or sudo.
  */
 const VENDOR_CLI_INSTALL_COMMANDS = {
-  claudeAgent: {
-    binary: "claude",
-    posix: "curl -fsSL https://claude.ai/install.sh | bash",
-    windows: "irm https://claude.ai/install.ps1 | iex",
+  amp: {
+    binary: "amp",
+    signIn: "amp login",
+    posix: "curl -fsSL https://ampcode.com/install.sh | bash",
+    windows: "irm https://ampcode.com/install.ps1 | iex",
   },
-  codex: {
-    binary: "codex",
-    // CODEX_NON_INTERACTIVE skips the script's "Start Codex now?" prompt.
-    posix: "curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh",
-    windows: "$env:CODEX_NON_INTERACTIVE='1'; irm https://chatgpt.com/codex/install.ps1 | iex",
-  },
-  antigravity: {
-    binary: "agy",
-    posix: "curl -fsSL https://antigravity.google/cli/install.sh | bash",
-    windows: "irm https://antigravity.google/cli/install.ps1 | iex",
+  copilot: {
+    binary: "copilot",
+    // Copilot has no sign-in subcommand: its CLI starts, then the user runs /login.
+    signIn: "copilot",
+    posix: "curl -fsSL https://gh.io/copilot-install | bash",
+    windows: "winget install --id GitHub.Copilot --exact --silent",
   },
 } as const;
 
 export type VendorCliInstallDriver = keyof typeof VENDOR_CLI_INSTALL_COMMANDS;
 
-function isVendorCliInstallDriver(driver: string): driver is VendorCliInstallDriver {
+export function isVendorCliInstallDriver(driver: string): driver is VendorCliInstallDriver {
   return Object.hasOwn(VENDOR_CLI_INSTALL_COMMANDS, driver);
+}
+
+/** What a terminal types to sign in to an installed CLI. */
+export function vendorCliSignInCommand(driver: VendorCliInstallDriver): string {
+  return VENDOR_CLI_INSTALL_COMMANDS[driver].signIn;
 }
 
 export function vendorCliInstallCommand(
@@ -58,16 +60,17 @@ function vendorCliInstallDirectory(
       ? Object.entries(input.env).findLast(([key]) => key.toUpperCase() === name)?.[1]
       : input.env[name]
     )?.trim() || undefined;
-  if (!windows) return `${read("HOME") ?? input.home}/.local/bin`;
-  const profile = read("USERPROFILE") ?? input.home;
-  const localAppData = read("LOCALAPPDATA") ?? `${profile}\\AppData\\Local`;
+  const home = read(windows ? "USERPROFILE" : "HOME") ?? input.home;
   switch (driver) {
-    case "claudeAgent":
-      return `${profile}\\.local\\bin`;
-    case "codex":
-      return `${localAppData}\\Programs\\OpenAI\\Codex\\bin`;
-    case "antigravity":
-      return `${localAppData}\\agy\\bin`;
+    case "amp": {
+      const ampHome = read("AMP_HOME") ?? (windows ? `${home}\\.amp` : `${home}/.amp`);
+      return windows ? `${ampHome}\\bin` : `${ampHome}/bin`;
+    }
+    case "copilot": {
+      if (!windows) return `${read("PREFIX") ?? `${home}/.local`}/bin`;
+      const localAppData = read("LOCALAPPDATA") ?? `${home}\\AppData\\Local`;
+      return `${localAppData}\\Microsoft\\WinGet\\Links`;
+    }
   }
 }
 

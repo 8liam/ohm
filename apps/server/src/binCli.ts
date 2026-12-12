@@ -39,7 +39,6 @@ import {
 import { uninstallCommand } from "./cli/uninstall.ts";
 import { runServiceLauncherCli } from "./cli/serviceLauncher.ts";
 import { speechWorkerCommand } from "./cli/speechWorker.ts";
-import { claudeHistoryCommand } from "./cli/claudeHistory.ts";
 import { serviceCommand } from "./cli/service.ts";
 import { servicePreflightCommand } from "./cli/servicePreflight.ts";
 import { themeCommand } from "./cli/theme.ts";
@@ -84,7 +83,6 @@ export const makeCli = () =>
         // The launcher owns shutdown until its child exits; `runMain` would interrupt that shutdown.
         Command.withHandler(() => Effect.sync(() => void runServiceLauncherCli())),
       ),
-      claudeHistoryCommand,
       speechWorkerCommand,
       servicePreflightCommand,
       themeCommand,

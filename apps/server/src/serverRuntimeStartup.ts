@@ -2,6 +2,7 @@ import {
   CommandId,
   DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL,
   DEFAULT_MODEL,
+  DEFAULT_PROVIDER_DRIVER_KIND,
   DEFAULT_PROVIDER_INTERACTION_MODE,
   DEFAULT_SERVER_SETTINGS,
   isListedThreadLineage,
@@ -145,7 +146,7 @@ export const makeCommandGate = Effect.gen(function* () {
 });
 
 const getAutoBootstrapThreadModelSelection = (): ModelSelection => ({
-  instanceId: ProviderInstanceId.make("codex"),
+  instanceId: ProviderInstanceId.make(DEFAULT_PROVIDER_DRIVER_KIND),
   model: DEFAULT_MODEL,
 });
 

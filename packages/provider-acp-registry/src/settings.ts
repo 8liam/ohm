@@ -1,4 +1,10 @@
-import { CustomModelSetting, TrimmedString, makeProviderSettingsSchema } from "@t3tools/contracts";
+import {
+  CustomModelSetting,
+  SettingsSecretValue,
+  TrimmedString,
+  makeProviderSettingsSchema,
+  secretSetting,
+} from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -28,8 +34,8 @@ export const AcpRegistrySettings = makeProviderSettingsSchema(
       Schema.withDecodingDefault(Effect.succeed("")),
       Schema.annotateKey({
         title: "Registry agent ID",
-        description: "Agent identifier from the official ACP Registry, for example 'devin'.",
-        providerSettingsForm: { placeholder: "devin", clearWhenEmpty: "persist" },
+        description: "Agent identifier from T3 Code's pinned agent list, for example 'amp-acp'.",
+        providerSettingsForm: { placeholder: "amp-acp", clearWhenEmpty: "persist" },
       }),
     ),
     commandPath: TrimmedString.pipe(
@@ -68,3 +74,77 @@ export const AcpRegistrySettings = makeProviderSettingsSchema(
   },
 );
 export type AcpRegistrySettings = typeof AcpRegistrySettings.Type;
+
+const enabledSetting = Schema.Boolean.pipe(
+  Schema.withDecodingDefault(Effect.succeed(true)),
+  Schema.annotateKey({ providerSettingsForm: { hidden: true } }),
+);
+const customModelsSetting = Schema.Array(CustomModelSetting).pipe(
+  Schema.withDecodingDefault(Effect.succeed([])),
+  Schema.annotateKey({ providerSettingsForm: { hidden: true } }),
+);
+
+export const AmpSettings = makeProviderSettingsSchema(
+  {
+    enabled: enabledSetting,
+    commandPath: TrimmedString.pipe(
+      Schema.withDecodingDefault(Effect.succeed("")),
+      Schema.annotateKey({
+        title: "ACP bridge override",
+        description:
+          "Run this amp-acp executable instead of the pinned, checksum-verified download.",
+        providerSettingsForm: { placeholder: "Pinned amp-acp", clearWhenEmpty: "omit" },
+      }),
+    ),
+    ampServerUrl: TrimmedString.pipe(
+      Schema.withDecodingDefault(Effect.succeed("")),
+      Schema.annotateKey({
+        title: "Amp server URL",
+        description: "Your organization's Amp server. Passed to Amp as AMP_URL.",
+        providerSettingsForm: { placeholder: "https://ampcode.com", clearWhenEmpty: "omit" },
+      }),
+    ),
+    ampAccessToken: SettingsSecretValue.pipe(
+      secretSetting,
+      Schema.withDecodingDefault(Effect.succeed("")),
+      Schema.annotateKey({
+        title: "Amp access token",
+        description: "Stored separately on the host. Passed to Amp as AMP_API_KEY.",
+        providerSettingsForm: {
+          control: "password",
+          placeholder: "Use amp login",
+          clearWhenEmpty: "omit",
+        },
+      }),
+    ),
+    customModels: customModelsSetting,
+  },
+  { order: ["ampServerUrl", "ampAccessToken", "commandPath"] },
+);
+export type AmpSettings = typeof AmpSettings.Type;
+
+export const CopilotSettings = makeProviderSettingsSchema(
+  {
+    enabled: enabledSetting,
+    commandPath: TrimmedString.pipe(
+      Schema.withDecodingDefault(Effect.succeed("")),
+      Schema.annotateKey({
+        title: "Copilot executable",
+        description: "Defaults to copilot on PATH, then the pinned @github/copilot package.",
+        providerSettingsForm: { placeholder: "copilot", clearWhenEmpty: "omit" },
+      }),
+    ),
+    copilotGitHubHost: TrimmedString.pipe(
+      Schema.withDecodingDefault(Effect.succeed("")),
+      Schema.annotateKey({
+        title: "GitHub Enterprise host",
+        description:
+          "Your GitHub Enterprise Server or data-residency host. Passed to Copilot as GH_HOST.",
+        providerSettingsForm: { placeholder: "github.com", clearWhenEmpty: "omit" },
+      }),
+    ),
+    customModels: customModelsSetting,
+  },
+  { order: ["copilotGitHubHost", "commandPath"] },
+);
+export type CopilotSettings = typeof CopilotSettings.Type;

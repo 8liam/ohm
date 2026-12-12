@@ -1511,5 +1511,3 @@ export const layerTestWith = (
     watchAgentCommandStops: () => Effect.void,
     hasAgentServerForThreads: overrides?.hasAgentServerForThreads ?? (() => Effect.succeed(false)),
   });
-
-export const layerTest = layerTestWith();

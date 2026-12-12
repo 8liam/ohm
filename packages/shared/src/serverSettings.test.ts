@@ -34,46 +34,34 @@ const decodeServerSettingsPatch = Schema.decodeUnknownSync(ServerSettingsPatch);
 const FOLDED_SERVER_SETTINGS = { ...DEFAULT_SERVER_SETTINGS, projectSettingsFolded: true };
 
 describe("fallbackTextGenerationModelSelection", () => {
-  it("uses Big Pickle when only OpenCode is enabled", () => {
+  // Settings saved before Codex and Claude were removed still name them.
+  const legacyInstances = {
+    [ProviderInstanceId.make("codex")]: { driver: ProviderDriverKind.make("codex"), config: {} },
+  };
+  it("moves a stale Codex selection to Amp's cheap model", () => {
     expect(
-      fallbackTextGenerationModelSelection({}, (instanceId) => instanceId === "opencode"),
-    ).toEqual({ instanceId: "opencode", model: "opencode/big-pickle" });
-    const threadDefault = {
-      instanceId: ProviderInstanceId.make("opencode"),
-      model: "opencode-go/glm-5.3",
-    };
-    const providerInstances = {
-      [threadDefault.instanceId]: {
-        driver: ProviderDriverKind.make("opencode"),
-        config: { customModels: [threadDefault.model] },
-      },
-    };
-    // An exhausted Go quota leaves the custom model unusable but Big Pickle still works.
+      fallbackTextGenerationModelSelection(legacyInstances, (instanceId) => instanceId === "amp"),
+    ).toEqual({ instanceId: "amp", model: "anthropic/claude-haiku-5-5" });
+  });
+  it("uses Copilot when Amp is not ready", () => {
     expect(
       fallbackTextGenerationModelSelection(
-        providerInstances,
-        (instanceId, _driver, model) =>
-          instanceId === "opencode" && !model.startsWith("opencode-go/"),
-        { defaultModelSelection: threadDefault },
+        legacyInstances,
+        (instanceId) => instanceId === "copilot",
       ),
-    ).toEqual({ instanceId: "opencode", model: "opencode/big-pickle" });
+    ).toEqual({ instanceId: "copilot", model: "gpt-5-mini" });
   });
-  it.each(["claude_work"])("uses the configured driver's text model for %s", (id) => {
-    const configured = ProviderInstanceId.make(id);
-    const providerInstances = {
-      [configured]: { driver: ProviderDriverKind.make("claudeAgent"), config: {} },
-    };
-    const fallback = fallbackTextGenerationModelSelection(
-      providerInstances,
-      (instanceId) => instanceId === configured,
-    );
-    expect(fallback).toEqual({ instanceId: configured, model: "claude-haiku-5-5" });
+  it("finds nothing when neither agent is ready", () => {
+    expect(fallbackTextGenerationModelSelection(legacyInstances, () => false)).toBeNull();
   });
-  // Cursor retired Composer 2; its runs now fail with "Composer 2 is retired".
-  it("uses Composer 2.5 when only Cursor is enabled", () => {
+  it("uses a configured Amp account when the default one is off", () => {
+    const work = ProviderInstanceId.make("amp_work");
     expect(
-      fallbackTextGenerationModelSelection({}, (instanceId) => instanceId === "cursor"),
-    ).toEqual({ instanceId: "cursor", model: "composer-2.5" });
+      fallbackTextGenerationModelSelection(
+        { [work]: { driver: ProviderDriverKind.make("amp"), config: {} } },
+        (instanceId) => instanceId === work,
+      ),
+    ).toEqual({ instanceId: work, model: "anthropic/claude-haiku-5-5" });
   });
 });
 
@@ -698,10 +686,11 @@ describe("synchronized model preferences", () => {
 
 describe("resolveSpeechPostProcessingModelSelection", () => {
   it("follows the text generation model until a usable cleanup model is set", () => {
-    const textGeneration = createModelSelection(ProviderInstanceId.make("codex"), "gpt-6-luna");
-    const cleanup = createModelSelection(ProviderInstanceId.make("claudeAgent"), "claude-haiku", [
-      { id: "effort", value: "low" },
-    ]);
+    const textGeneration = createModelSelection(
+      ProviderInstanceId.make("amp"),
+      "anthropic/claude-haiku-5-5",
+    );
+    const cleanup = createModelSelection(ProviderInstanceId.make("copilot"), "gpt-5-mini");
     const base = { ...DEFAULT_SERVER_SETTINGS, textGenerationModelSelection: textGeneration };
     expect(resolveSpeechPostProcessingModelSelection(base)).toBe(textGeneration);
     const pinned = applyServerSettingsPatch(base, { speechPostProcessingModelSelection: cleanup });
@@ -710,8 +699,8 @@ describe("resolveSpeechPostProcessingModelSelection", () => {
       resolveSpeechPostProcessingModelSelection({
         ...pinned,
         providerInstances: {
-          [ProviderInstanceId.make("claudeAgent")]: {
-            driver: ProviderDriverKind.make("claudeAgent"),
+          [ProviderInstanceId.make("copilot")]: {
+            driver: ProviderDriverKind.make("copilot"),
             enabled: false,
             config: {},
           },
@@ -721,7 +710,7 @@ describe("resolveSpeechPostProcessingModelSelection", () => {
     expect(
       resolveSpeechPostProcessingModelSelection(pinned, [
         {
-          instanceId: "claudeAgent",
+          instanceId: "copilot",
           enabled: true,
           installed: true,
           supportsTextGeneration: false,

@@ -48,10 +48,7 @@ import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderS
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ServerSettings from "../serverSettings.ts";
-import {
-  CodexProviderCapabilitiesV2,
-  normalizeCodexThreadLoadModelSelection,
-} from "./Adapters/CodexAdapterV2.ts";
+import { TestProviderCapabilitiesV2 } from "./testkit/TestProviderCapabilities.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
 import * as EventStore from "./EventStore.ts";
@@ -239,11 +236,11 @@ const layerBeforeUnchangedWriteEventSink = (
     }),
   ).pipe(Layer.provide(layerTestEventSink));
 
-const CodexCapabilities: OrchestrationV2ProviderCapabilities = CodexProviderCapabilitiesV2;
+const TestCapabilities: OrchestrationV2ProviderCapabilities = TestProviderCapabilitiesV2;
 const ExclusiveCapabilities: OrchestrationV2ProviderCapabilities = {
-  ...CodexCapabilities,
+  ...TestCapabilities,
   sessions: {
-    ...CodexCapabilities.sessions,
+    ...TestCapabilities.sessions,
     supportsMultipleProviderThreadsPerSession: false,
   },
 };
@@ -270,10 +267,10 @@ const emptyState: TestProviderRuntimeState = {
 };
 
 const modelSelection = {
-  instanceId: ProviderInstanceId.make("codex"),
+  instanceId: ProviderInstanceId.make("amp"),
   model: "gpt-5.4",
 } satisfies ModelSelection;
-const CODEX_DRIVER = ProviderDriverKind.make("codex");
+const TEST_DRIVER = ProviderDriverKind.make("amp");
 
 const runtimePolicy = {
   runtimeMode: "full-access",
@@ -288,12 +285,12 @@ function makeProviderSession(input: {
 }): OrchestrationV2ProviderSession {
   return {
     id: input.providerSessionId,
-    driver: CODEX_DRIVER,
+    driver: TEST_DRIVER,
     providerInstanceId: modelSelection.instanceId,
     status: "ready",
     cwd: process.cwd(),
     model: "gpt-5.4",
-    capabilities: input.capabilities ?? CodexCapabilities,
+    capabilities: input.capabilities ?? TestCapabilities,
     createdAt: input.now,
     updatedAt: input.now,
     lastError: null,
@@ -315,7 +312,7 @@ function makeThreadCreatedEvent(input: {
         fixtureName: "provider-session-manager",
       }));
     const providerThreadId = input.idAllocator.derive.providerThread({
-      driver: CODEX_DRIVER,
+      driver: TEST_DRIVER,
       nativeThreadId: "native-thread",
     });
     const thread: OrchestrationV2AppThread = {
@@ -369,16 +366,16 @@ function makeProviderThread(input: {
   const nativeThreadId = input.nativeThreadId ?? "native-thread";
   return {
     id: input.idAllocator.derive.providerThread({
-      driver: CODEX_DRIVER,
+      driver: TEST_DRIVER,
       nativeThreadId,
     }),
-    driver: CODEX_DRIVER,
+    driver: TEST_DRIVER,
     providerInstanceId: modelSelection.instanceId,
     providerSessionId: input.providerSessionId,
     appThreadId: input.threadId,
     ownerNodeId: null,
     nativeThreadRef: {
-      driver: CODEX_DRIVER,
+      driver: TEST_DRIVER,
       nativeId: nativeThreadId,
       strength: "strong",
     },
@@ -396,7 +393,7 @@ function makeProviderThread(input: {
 function unimplemented(detail: string) {
   return Effect.fail(
     new ProviderAdapter.ProviderAdapterProtocolError({
-      driver: CODEX_DRIVER,
+      driver: TEST_DRIVER,
       detail,
     }),
   );
@@ -462,9 +459,9 @@ const makeProviderAdapter = Effect.fnUntraced(function* (
     ),
   );
   return ProviderAdapter.ProviderAdapterV2.of({
-    instanceId: ProviderInstanceId.make("codex"),
-    driver: CODEX_DRIVER,
-    getCapabilities: () => Effect.succeed(options.capabilities ?? CodexCapabilities),
+    instanceId: ProviderInstanceId.make("amp"),
+    driver: TEST_DRIVER,
+    getCapabilities: () => Effect.succeed(options.capabilities ?? TestCapabilities),
     planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" }),
     openSession: (input) =>
       Effect.gen(function* () {
@@ -511,8 +508,8 @@ const makeProviderAdapter = Effect.fnUntraced(function* (
         }
 
         return {
-          instanceId: ProviderInstanceId.make("codex"),
-          driver: CODEX_DRIVER,
+          instanceId: ProviderInstanceId.make("amp"),
+          driver: TEST_DRIVER,
           providerSessionId: input.providerSessionId,
           ...(options.normalizeThreadLoadModelSelection === undefined
             ? {}
@@ -523,7 +520,7 @@ const makeProviderAdapter = Effect.fnUntraced(function* (
           events: options.failEventStream
             ? Stream.fail(
                 new ProviderAdapter.ProviderAdapterEventStreamError({
-                  driver: CODEX_DRIVER,
+                  driver: TEST_DRIVER,
                   providerSessionId: input.providerSessionId,
                   cause: "process exited",
                 }),
@@ -1418,8 +1415,8 @@ it.effect.each([
     Effect.gen(function* () {
       const state = yield* Ref.make(emptyState);
       const capabilities = {
-        ...CodexCapabilities,
-        turns: { ...CodexCapabilities.turns, supportsNativeResume },
+        ...TestCapabilities,
+        turns: { ...TestCapabilities.turns, supportsNativeResume },
       };
       yield* Effect.gen(function* () {
         const eventSink = yield* EventSink.EventSinkV2;
@@ -1481,7 +1478,7 @@ it.effect("ProviderSessionManagerV2 interrupts event subscriptions on server shu
       assert.isDefined(adapterQueue);
       yield* Queue.offer(adapterQueue!, {
         type: "provider_session.updated",
-        driver: CODEX_DRIVER,
+        driver: TEST_DRIVER,
         providerSession: runtime.providerSession,
       });
       assert.isTrue(Option.isSome(yield* activeSubscription.events.pipe(Stream.runHead)));
@@ -1524,16 +1521,16 @@ it.effect("ProviderSessionManagerV2 drains subscribers when the provider stops",
       const adapterQueue = (yield* Ref.get(state)).eventQueues.get(String(providerSessionId));
       assert.isDefined(adapterQueue);
       const providerThreadId = idAllocator.derive.providerThread({
-        driver: CODEX_DRIVER,
+        driver: TEST_DRIVER,
         nativeThreadId: "provider-stop-thread",
       });
       const providerTurnId = idAllocator.derive.providerTurn({
-        driver: CODEX_DRIVER,
+        driver: TEST_DRIVER,
         nativeTurnId: "provider-stop-turn",
       });
       yield* Queue.offer(adapterQueue!, {
         type: "turn.terminal",
-        driver: CODEX_DRIVER,
+        driver: TEST_DRIVER,
         providerThreadId,
         providerTurnId,
         runOrdinal: 1,
@@ -1543,7 +1540,7 @@ it.effect("ProviderSessionManagerV2 drains subscribers when the provider stops",
       });
       yield* Queue.offer(adapterQueue!, {
         type: "provider_session.updated",
-        driver: CODEX_DRIVER,
+        driver: TEST_DRIVER,
         providerSession: {
           ...runtime.providerSession,
           status: "stopped",
@@ -1740,13 +1737,7 @@ it.effect("ProviderSessionManagerV2 terminal detach revokes the thread's MCP cre
   }),
 );
 
-it.effect.each([
-  { name: "default load key", normalizeThreadLoadModelSelection: undefined },
-  {
-    name: "Codex load key",
-    normalizeThreadLoadModelSelection: normalizeCodexThreadLoadModelSelection,
-  },
-])(
+it.effect.each([{ name: "default load key", normalizeThreadLoadModelSelection: undefined }])(
   "ProviderSessionManagerV2 opens one shared runtime, broadcasts events, and detaches threads independently ($name)",
   ({ normalizeThreadLoadModelSelection }) =>
     Effect.gen(function* () {
@@ -1797,7 +1788,7 @@ it.effect.each([
               id: yield* idAllocator.allocate.event({ threadId: firstThreadId }),
               type: "provider-thread.updated",
               threadId: firstThreadId,
-              driver: CODEX_DRIVER,
+              driver: TEST_DRIVER,
               occurredAt: now,
               payload: firstProviderThread,
             },
@@ -1806,11 +1797,11 @@ it.effect.each([
               type: "provider-turn.updated",
               threadId: firstThreadId,
               runId: firstRunId,
-              driver: CODEX_DRIVER,
+              driver: TEST_DRIVER,
               occurredAt: now,
               payload: {
                 id: idAllocator.derive.providerTurn({
-                  driver: CODEX_DRIVER,
+                  driver: TEST_DRIVER,
                   nativeTurnId: "native-turn-shared-runtime-a",
                 }),
                 providerThreadId: firstProviderThread.id,
@@ -1900,10 +1891,10 @@ it.effect.each([
           );
           yield* Queue.offer(turnEvents!, {
             type: "turn.terminal",
-            driver: CODEX_DRIVER,
+            driver: TEST_DRIVER,
             providerThreadId: secondProviderThread.id,
             providerTurnId: idAllocator.derive.providerTurn({
-              driver: CODEX_DRIVER,
+              driver: TEST_DRIVER,
               nativeTurnId: `native-effort-turn-${ordinal}`,
             }),
             runOrdinal: ordinal,
@@ -1933,7 +1924,7 @@ it.effect.each([
         assert.isDefined(queue);
         yield* Queue.offer(queue!, {
           type: "provider_session.updated",
-          driver: CODEX_DRIVER,
+          driver: TEST_DRIVER,
           providerSession: firstRuntime.providerSession,
         });
         const received = yield* Effect.all([

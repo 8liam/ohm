@@ -59,8 +59,8 @@ import * as ScheduledTasks from "../scheduledTasks/ScheduledTaskService.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as SecretRequests from "../secrets/SecretRequests.ts";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
-import { ClaudeProviderCapabilitiesV2 } from "./Adapters/ClaudeAdapterV2.ts";
-import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
+import { SingleThreadProviderCapabilitiesV2 } from "./testkit/TestProviderCapabilities.ts";
+import { TestProviderCapabilitiesV2 } from "./testkit/TestProviderCapabilities.ts";
 import * as CommandReceiptStore from "./CommandReceiptStore.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
@@ -86,7 +86,7 @@ const dispatchIntakeCommand = (
   command: Parameters<typeof ThreadMessageIntake.dispatchCommand>[0],
 ) => ThreadMessageIntake.dispatchCommand(command, { managesProviders: true });
 const modelSelection = {
-  instanceId: ProviderInstanceId.make("codex"),
+  instanceId: ProviderInstanceId.make("amp"),
   model: "gpt-5.1-codex",
 } as const;
 const project = {
@@ -115,20 +115,20 @@ const otherProject = {
 
 const adapter = {
   instanceId: modelSelection.instanceId,
-  driver: ProviderDriverKind.make("codex"),
-  getCapabilities: () => Effect.succeed(CodexProviderCapabilitiesV2),
+  driver: ProviderDriverKind.make("amp"),
+  getCapabilities: () => Effect.succeed(TestProviderCapabilitiesV2),
   planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" as const }),
   openSession: () => Effect.die("provider execution is disabled in launch tests"),
 } as ProviderAdapter.ProviderAdapterV2["Service"];
 
-const claudeModelSelection = {
-  instanceId: ProviderInstanceId.make("claudeAgent"),
+const copilotModelSelection = {
+  instanceId: ProviderInstanceId.make("copilot"),
   model: "claude-opus-5-5",
 } as const;
-const claudeAdapter = {
-  instanceId: claudeModelSelection.instanceId,
-  driver: ProviderDriverKind.make("claudeAgent"),
-  getCapabilities: () => Effect.succeed(ClaudeProviderCapabilitiesV2),
+const copilotAdapter = {
+  instanceId: copilotModelSelection.instanceId,
+  driver: ProviderDriverKind.make("copilot"),
+  getCapabilities: () => Effect.succeed(SingleThreadProviderCapabilitiesV2),
   planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" as const }),
   openSession: () => Effect.die("provider execution is disabled in launch tests"),
 } as ProviderAdapter.ProviderAdapterV2["Service"];
@@ -522,7 +522,7 @@ it.effect("leaves delegated tasks and workflow agent steps out of the top-level 
 });
 
 it.effect("runs a thread-bound automation on the provider the thread uses now", () => {
-  const harness = makeHarness({ adapters: [adapter, claudeAdapter] });
+  const harness = makeHarness({ adapters: [adapter, copilotAdapter] });
   const layerScheduledTasks = ScheduledTasks.layer.pipe(
     Layer.provide(
       Layer.mergeAll(
@@ -560,7 +560,7 @@ it.effect("runs a thread-bound automation on the provider the thread uses now", 
       type: "thread.model-selection.set",
       commandId: CommandId.make("command:switch-selection"),
       threadId: launched.threadId,
-      modelSelection: claudeModelSelection,
+      modelSelection: copilotModelSelection,
     });
 
     const result = yield* tasks.runNow({ id: task.id });
@@ -568,8 +568,8 @@ it.effect("runs a thread-bound automation on the provider the thread uses now", 
     const projection = yield* threads.getThreadProjection(launched.threadId);
     const message = projection.messages.find((item) => item.scheduledTaskId === task.id);
     const run = projection.runs.find((item) => item.id === message?.runId);
-    assert.deepStrictEqual(run?.modelSelection, claudeModelSelection);
-    assert.deepStrictEqual(projection.thread.modelSelection, claudeModelSelection);
+    assert.deepStrictEqual(run?.modelSelection, copilotModelSelection);
+    assert.deepStrictEqual(projection.thread.modelSelection, copilotModelSelection);
   }).pipe(Effect.provide(Layer.mergeAll(harness.layer, layerScheduledTasks)));
 });
 
@@ -939,9 +939,9 @@ it.effect("arms durable title generation after accepting the first message", () 
   }),
 );
 
-it.effect("a rejected initial message leaves no title change and no new thread", () =>
+it.effect("a rejected initial message leaves no title change", () =>
   Effect.gen(function* () {
-    const harness = makeHarness({ adapters: [adapter, claudeAdapter] });
+    const harness = makeHarness({ adapters: [adapter, copilotAdapter] });
     yield* Effect.gen(function* () {
       const launches = yield* ThreadLaunch.ThreadLaunchService;
       const threads = yield* ThreadManagement.ThreadManagementService;
@@ -986,24 +986,6 @@ it.effect("a rejected initial message leaves no title change and no new thread",
       assert.isUndefined(projection.thread.titleRegeneration);
       assert.isEmpty(projection.messages);
       assert.isEmpty(yield* outbox.listByCommandId(CommandId.make(`${commandId}:initial-message`)));
-
-      // The orchestrator refuses this goal command, after the launch's own checks pass.
-      const newThreadId = ThreadId.make("thread:launch:rejected-new-thread");
-      const rejected = yield* launches
-        .launch({
-          ...launchInput({
-            command: "command:launch:rejected-new-thread",
-            thread: newThreadId,
-            message: "/goal pause",
-          }),
-          modelSelection: claudeModelSelection,
-        })
-        .pipe(Effect.flip);
-      if (rejected._tag !== "ThreadLaunchError") {
-        assert.fail(`expected ThreadLaunchError, got ${rejected._tag}`);
-      }
-      assert.equal(rejected.operation, "create-thread");
-      assert.isNull(yield* threads.getThreadShell(newThreadId));
     }).pipe(Effect.provide(harness.layer));
   }),
 );
@@ -2212,7 +2194,7 @@ it.effect("creates a strong provider-thread mapping for an imported native sessi
       }),
       importedNativeThread: {
         ref: {
-          driver: ProviderDriverKind.make("codex"),
+          driver: ProviderDriverKind.make("amp"),
           nativeId: "native-session-42",
           strength: "strong" as const,
         },

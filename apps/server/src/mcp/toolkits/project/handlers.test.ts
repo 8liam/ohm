@@ -62,7 +62,7 @@ const clientLaunchHarness = (input: {
 }) => {
   const projectId = ProjectId.make("project:client-target");
   const modelSelection = {
-    instanceId: ProviderInstanceId.make("claudeAgent"),
+    instanceId: ProviderInstanceId.make("amp"),
     model: "claude-opus",
   };
   // The project's own default model, which a test can clear between launches.
@@ -316,7 +316,7 @@ it.effect(
       expect(untargeted.result).toMatchObject({ code: "target_required" });
 
       const overrideModel = {
-        instanceId: ProviderInstanceId.make("codex"),
+        instanceId: ProviderInstanceId.make("copilot"),
         model: "gpt-settings",
       };
       const fromSettings = yield* launchWith("full-access", "full-access", {
@@ -404,13 +404,13 @@ it.effect("a worker launched by a thread starts with that thread's tool override
         id: ThreadId.make("thread:bot"),
         projectId: ProjectId.make("project:client-target"),
         modelSelection: {
-          instanceId: ProviderInstanceId.make("claudeAgent"),
+          instanceId: ProviderInstanceId.make("amp"),
           model: "claude-opus",
         },
         runtimeMode: "full-access",
         interactionMode: "default",
         toolOverrides,
-        providerInstanceId: ProviderInstanceId.make("claudeAgent"),
+        providerInstanceId: ProviderInstanceId.make("amp"),
         activeRunId: "run:bot",
         archivedAt: null,
         deletedAt: null,
@@ -432,7 +432,7 @@ it.effect("a worker launched by a thread starts with that thread's tool override
 it.effect("a launch with a model its provider does not advertise creates no thread", () =>
   Effect.gen(function* () {
     const launched: Array<ThreadLaunch.ThreadLaunchInput> = [];
-    const providers: ServerProvider[] = ["claudeAgent", "codex"].map((driver) => ({
+    const providers: ServerProvider[] = ["amp", "copilot"].map((driver) => ({
       instanceId: ProviderInstanceId.make(driver),
       driver: ProviderDriverKind.make(driver),
       enabled: true,
@@ -442,7 +442,7 @@ it.effect("a launch with a model its provider does not advertise creates no thre
       auth: { status: "authenticated" },
       checkedAt: "2026-01-01T00:00:00Z",
       models: [
-        driver === "claudeAgent"
+        driver === "amp"
           ? {
               slug: "claude-opus",
               name: "Opus",
@@ -456,7 +456,7 @@ it.effect("a launch with a model its provider does not advertise creates no thre
       skills: [],
       // The project folder's own provider config adds a model the machine catalog lacks.
       workspaceSnapshots:
-        driver === "codex"
+        driver === "copilot"
           ? [
               {
                 cwd: "/projects/client-target",
@@ -496,8 +496,8 @@ it.effect("a launch with a model its provider does not advertise creates no thre
         );
 
     for (const [instanceId, model] of [
-      ["claudeAgent", "claude-unadvertised"],
-      ["codex", "opus"],
+      ["amp", "claude-unadvertised"],
+      ["copilot", "opus"],
     ] as const) {
       expect(yield* launchWith(instanceId, model)).toMatchObject({
         code: "model_unavailable",
@@ -508,11 +508,11 @@ it.effect("a launch with a model its provider does not advertise creates no thre
     }
     expect(launched).toHaveLength(0);
 
-    expect(yield* launchWith("claudeAgent", "Opus")).toMatchObject({
-      modelSelection: { instanceId: "claudeAgent", model: "Opus" },
+    expect(yield* launchWith("amp", "Opus")).toMatchObject({
+      modelSelection: { instanceId: "amp", model: "Opus" },
     });
-    expect(yield* launchWith("codex", "folder-local")).toMatchObject({
-      modelSelection: { instanceId: "codex", model: "folder-local" },
+    expect(yield* launchWith("copilot", "folder-local")).toMatchObject({
+      modelSelection: { instanceId: "copilot", model: "folder-local" },
     });
     expect(launched).toHaveLength(2);
   }),
@@ -893,8 +893,8 @@ it.effect("a defaulted worktree launch stays shared only when Git says HEAD has 
 it.effect("a client launches with the fallback for an exhausted default", () =>
   Effect.gen(function* () {
     const launched: ThreadLaunch.ThreadLaunchInput[] = [];
-    const fallbackModel = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-6.1-sol" };
-    const providers: ServerProvider[] = ["claudeAgent", "codex"].map((driver) => ({
+    const fallbackModel = { instanceId: ProviderInstanceId.make("copilot"), model: "gpt-6.1-sol" };
+    const providers: ServerProvider[] = ["amp", "copilot"].map((driver) => ({
       instanceId: ProviderInstanceId.make(driver),
       driver: ProviderDriverKind.make(driver),
       enabled: true,
@@ -906,7 +906,7 @@ it.effect("a client launches with the fallback for an exhausted default", () =>
       models: [],
       slashCommands: [],
       skills: [],
-      ...(driver === "claudeAgent"
+      ...(driver === "amp"
         ? {
             usageLimits: {
               checkedAt: "2026-01-01T00:00:00Z",

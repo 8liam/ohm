@@ -250,7 +250,7 @@ async function onDiskNames(
   return names;
 }
 
-export function physicalSourceIdOf(scope: string, windowsPath: string): string {
+function physicalSourceIdOf(scope: string, windowsPath: string): string {
   return NodeCrypto.createHash("sha256")
     .update(`${scope}\0${windowsPath}`)
     .digest("hex")
