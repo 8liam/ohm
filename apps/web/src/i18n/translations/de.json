@@ -6171,48 +6171,6 @@
   "b493dfbf4be54572": "Datei kann nicht angezeigt werden",
   "1526b2291263031f": "Link kann nicht geöffnet werden.",
   "0e9bcadb0926d4dd": "Systemeinstellungen können nicht geöffnet werden.",
-  "1fa5fc7da32a345d": "Open VSX hat fehlerhafte Design-Details zurückgegeben.",
-  "c2e3c3c3b63ea680": "Open VSX hat zu lange für eine Antwort gebraucht.",
-  "027f403ccd41459f": "Die Open-VSX-Suche ist gerade nicht verfügbar.",
-  "4d61476f04edf4a9": "Open VSX hat eine unerwartet große Antwort zurückgegeben.",
-  "2e694fc04d46f45a": "Open VSX hat eine unlesbare Antwort zurückgegeben.",
-  "84f1da06fe6a969e": "Open VSX hat eine unlesbare Suchantwort zurückgegeben.",
-  "ec69f8d97868d1c4": "Die Design-Details von Open VSX sind nicht verfügbar.",
-  "6319cbefc79efd83": "Open VSX hat eine unerwartet große Detailantwort zurückgegeben.",
-  "ebae9b409a1fa046": "Open VSX hat ein unerwartet großes Manifest zurückgegeben.",
-  "2d4b659296aa63ad": "Erweiterungsmanifest",
-  "f6984f01415c7949": "Open VSX hat unlesbare Design-Details zurückgegeben.",
-  "97bc0c1adce990b6": "Die Design-Details von Open VSX sind gerade nicht verfügbar.",
-  "b1af34ecfb358375": [["description"], " ist kein gültiges JSON."],
-  "d7c1bbca6cd628f4": "Der Design-Pfad ist kein sicherer relativer Paketpfad.",
-  "ce1beeedeb1b46a6": "Der Design-Pfad verlässt das Erweiterungspaket.",
-  "9c16b6c4dda2ddbd": "Dieses Erweiterungspaket hat kein ZIP-Verzeichnis.",
-  "8960d0b3fbb841c4": "Dieses Erweiterungspaket hat ein ungültiges ZIP-Verzeichnis.",
-  "037fb626ffb2a749": "Dieses Erweiterungspaket enthält zu viele Dateien.",
-  "71a445a24349db4f": "Dieses Erweiterungspaket enthält nicht unterstützte ZIP64-Metadaten.",
-  "470973131e369710": "Dieses Erweiterungspaket überschreitet entpackt das sichere Importlimit.",
-  "d433b9cbdfdd059a": "Dieses Erweiterungspaket hat ein unsicheres Kompressionsverhältnis.",
-  "1c56b4b9364b22d4": [["description"], " fehlt im Erweiterungspaket."],
-  "95745db4630ee73f": [["description"], " hat unlesbare Größenangaben."],
-  "9d8ceefbe758be27": [["description"], " ist zu groß."],
-  "331d927b0401fd43": "Design-Includes sind zu tief verschachtelt.",
-  "a9fea5530c531a91": "Design-Includes enthalten einen Zyklus.",
-  "fecee82bdd64ccc9": "Diese Erweiterung verweist auf zu viele Design-Dateien.",
-  "91c6c1ad2a9d6a9c": "Dieses Open-VSX-Design konnte nicht heruntergeladen werden.",
-  "4af9ddcb8e34d86e": "Diese Design-Erweiterung ist zu groß für einen sicheren Import.",
-  "a70a730797ff0829": "Diese Open-VSX-Erweiterung hat kein lesbares Manifest.",
-  "1c63acc81dd47294": "Das Manifest dieser Open-VSX-Erweiterung ist zu groß.",
-  "7f5db54c4b687546": "Diese Erweiterung enthält keine Farbdesigns.",
-  "89d828d37f0323e9": "Diese Erweiterung enthält zu viele Farbdesigns für einen sicheren Import.",
-  "75c450c2fa57ab13": "Dieses Open-VSX-Design hat keine lesbare Prüfsumme.",
-  "0e3160abf579fbe3": "Die Prüfsummenantwort von Open VSX ist ungültig.",
-  "d714ff16813afa89": "Dieses Open-VSX-Design hat eine ungültige Prüfsumme.",
-  "5567f39cde88160b": "Dieses Open-VSX-Design hat die Integritätsprüfung nicht bestanden.",
-  "4d514e1225a5edba": "Dieses Open-VSX-Erweiterungspaket konnte nicht geöffnet werden.",
-  "fa5e7cd6b78fa81f": "Dieses Erweiterungspaket passt nicht zum ausgewählten Open-VSX-Design.",
-  "db8f903a7fe7f4bc": "Dieses Erweiterungspaket passt nicht zur angegebenen Lizenz.",
-  "1e04834c2ea257b5": "Mindestens ein Farbdesign dieser Erweiterung konnte nicht sicher importiert werden.",
-  "c6b2ce032370ce8d": "Diese Erweiterung hat keine kompatiblen Farbdesigns.",
   "e6923dd37872e51a": "Grau",
   "f49d6ba6c406a5f7": "Rot",
   "0785d19a6f4077ec": "Orange",
@@ -18922,13 +18880,6 @@
   ],
   "26aafec418058787": "Auf diesem Gerät",
   "23196cabaa71f1da": "In einer Umgebung",
-  "0380a55af2abd035": [
-    "Cloud über ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "6793112a0a873441": "Schlüssel verwalten",
   "172bd168010e1783": "Kein Sprachmodell passt.",
   "15cf1e5f6faf65ee": "Keine Stimme passt.",
@@ -21013,7 +20964,6 @@
   "7a0519cb192a9918": "Wird gelesen…",
   "d9faaa2e9a656592": "T3-Code- oder VS-Code-.json-Dateien hier ablegen",
   "d9b33fc9ec6e71e5": "Design hinzufügen",
-  "bd980445dcea2bc1": "oder eine Datei importieren",
   "00980f2deaad3a4c": "Design-JSON",
   "953c4ea38392ee7f": "Bereits installiert",
   "dd6d9503934ab707": "Bestehendes aktualisieren",
@@ -21024,59 +20974,6 @@
   "b7d70c86cfb1f2b3": ["Dunklen Modus von ", ["label"], " verwenden"],
   "705547f361b619a6": "Nur für hellen Modus verwenden",
   "a1d31348fd8e97d0": "Nur für dunklen Modus verwenden",
-  "072c44b1534e2f1d": "Meiste Downloads",
-  "dc494c6688b58d18": "Beste Bewertung",
-  "c1b811c0d252c23e": "Neueste",
-  "905bbf0eeebb73fd": "Relevanteste",
-  "9762cbaa0b29aea6": "Open-VSX-Suche fehlgeschlagen.",
-  "693e7e95fa5c8b8a": "Installierte Designs konnten nicht gelesen werden.",
-  "0dd4b1666157a2cd": "Dieses Design konnte nicht hinzugefügt werden.",
-  "aefee9de33b20e49": "Open-VSX-Designs durchsuchen",
-  "f9a96943b2430d2b": "Designs suchen...",
-  "ac8133513996336f": "Designs sortieren",
-  "5828ed299c99b791": "Designs werden gesucht...",
-  "53efbc666d4e729a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " unterstütztes Design gefunden."],
-        "other": [["count"], " unterstützte Designs gefunden."]
-      }
-    ]
-  ],
-  "d2a72df6448d8909": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " Download"],
-        "other": [["formatted"], " Downloads"]
-      }
-    ]
-  ],
-  "3d5a80b3632103bb": "Ein Community-Farbdesign für deinen Editor.",
-  "f02a82691ebf5309": ["Quelle von ", ["name"], " anzeigen"],
-  "7db56829d11fb697": [["name"], " wird aktualisiert"],
-  "1edeca56924fd717": [["name"], " wird installiert"],
-  "ea5bf68561e439e3": "Wird aktualisiert...",
-  "99e00c68ff416064": "Wird installiert...",
-  "b2fa8f0ed78a0d2f": "Community-Designs durchsuchen",
-  "756a1dc784ba21da": "Open-Source-Designs von Open VSX finden.",
-  "d14f980a339f2441": "Beliebt",
-  "ca2fbe7d996582c0": "Sortieren",
-  "6fec51ceec4ac4c9": "Designs werden gesucht...",
-  "527534aec969c018": "Keine unterstützten Open-Source-Designs gefunden",
-  "4ca87c4e87b59c95": [
-    "„",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "“ aktualisieren?"
-  ],
-  "85aedcd69539b7b2": "Dadurch werden die installierten Varianten ersetzt, einschließlich lokaler Änderungen. Varianten, die nicht mehr in der Erweiterung enthalten sind, werden entfernt.",
-  "0e4a746700703607": "Design aktualisieren",
   "ce4436e92abbcc3a": "Helle und dunkle Designvarianten",
   "55ff2c88b363c8d0": ["Helle Variante wählen, ", ["length"], " Optionen, aktuell ", ["label"]],
   "c9d63f1e7c7749c0": ["Dunkle Variante wählen, ", ["length"], " Optionen, aktuell ", ["label"]],
@@ -21393,6 +21290,13 @@
   "790951b4fc82052f": "Modell testen",
   "a3eda37e8d337ebb": "Sprich einen Satz. Die Bereinigung wird übersprungen, damit du genau siehst, was das Modell gehört hat.",
   "1119a2b45988a069": "Auf diesem Mac",
+  "0380a55af2abd035": [
+    "Cloud über ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "625f25278bc683ba": "Gewählte Umgebung (nicht verfügbar)",
   "c613b9c5d54f3c91": "Mikrofone aktualisieren",
   "e69e34d4f44d4136": "Integriert",

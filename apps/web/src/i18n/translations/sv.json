@@ -6069,48 +6069,6 @@
   "b493dfbf4be54572": "Det gick inte att visa filen",
   "1526b2291263031f": "Det gick inte att öppna länken.",
   "0e9bcadb0926d4dd": "Det gick inte att öppna Systeminställningar.",
-  "1fa5fc7da32a345d": "Open VSX returnerade felformaterad temainformation.",
-  "c2e3c3c3b63ea680": "Open VSX tog för lång tid att svara.",
-  "027f403ccd41459f": "Sökning i Open VSX är inte tillgänglig just nu.",
-  "4d61476f04edf4a9": "Open VSX returnerade ett oväntat stort svar.",
-  "2e694fc04d46f45a": "Open VSX returnerade ett oläsbart svar.",
-  "84f1da06fe6a969e": "Open VSX returnerade ett oläsbart söksvar.",
-  "ec69f8d97868d1c4": "Temainformation från Open VSX är inte tillgänglig.",
-  "6319cbefc79efd83": "Open VSX returnerade ett oväntat stort informationssvar.",
-  "ebae9b409a1fa046": "Open VSX returnerade ett oväntat stort manifest.",
-  "2d4b659296aa63ad": "Tilläggsmanifest",
-  "f6984f01415c7949": "Open VSX returnerade oläsbar temainformation.",
-  "97bc0c1adce990b6": "Temainformation från Open VSX är inte tillgänglig just nu.",
-  "b1af34ecfb358375": [["description"], " är inte giltig JSON."],
-  "d7c1bbca6cd628f4": "Temasökvägen är inte en säker relativ paketsökväg.",
-  "ce1beeedeb1b46a6": "Temasökvägen går utanför tilläggspaketet.",
-  "9c16b6c4dda2ddbd": "Tilläggspaketet har ingen ZIP-katalog.",
-  "8960d0b3fbb841c4": "Tilläggspaketet har en ogiltig ZIP-katalog.",
-  "037fb626ffb2a749": "Tilläggspaketet har för många filer.",
-  "71a445a24349db4f": "Tilläggspaketet har ZIP64-metadata som inte stöds.",
-  "470973131e369710": "Tilläggspaketet packas upp till mer än den säkra importgränsen.",
-  "d433b9cbdfdd059a": "Tilläggspaketet har ett osäkert komprimeringsförhållande.",
-  "1c56b4b9364b22d4": [["description"], " saknas i tilläggspaketet."],
-  "95745db4630ee73f": [["description"], " har oläsbar storleksmetadata."],
-  "9d8ceefbe758be27": [["description"], " är för stor."],
-  "331d927b0401fd43": "Temainkluderingarna är för djupt nästlade.",
-  "a9fea5530c531a91": "Temainkluderingarna innehåller en cykel.",
-  "fecee82bdd64ccc9": "Tillägget refererar till för många temafiler.",
-  "91c6c1ad2a9d6a9c": "Open VSX-temat kunde inte laddas ned.",
-  "4af9ddcb8e34d86e": "Tematillägget är för stort för att importeras säkert.",
-  "a70a730797ff0829": "Open VSX-tillägget har inget läsbart manifest.",
-  "1c63acc81dd47294": "Manifestet för Open VSX-tillägget är för stort.",
-  "7f5db54c4b687546": "Tillägget innehåller inga färgteman.",
-  "89d828d37f0323e9": "Tillägget innehåller för många färgteman för att importeras säkert.",
-  "75c450c2fa57ab13": "Open VSX-temat har ingen läsbar kontrollsumma.",
-  "0e3160abf579fbe3": "Kontrollsummesvaret från Open VSX är ogiltigt.",
-  "d714ff16813afa89": "Open VSX-temat har en ogiltig kontrollsumma.",
-  "5567f39cde88160b": "Open VSX-temat klarade inte integritetskontrollen.",
-  "4d514e1225a5edba": "Open VSX-tilläggspaketet kunde inte öppnas.",
-  "fa5e7cd6b78fa81f": "Tilläggspaketet matchar inte det valda Open VSX-temat.",
-  "db8f903a7fe7f4bc": "Tilläggspaketet matchar inte sin angivna licens.",
-  "1e04834c2ea257b5": "Ett eller flera färgteman i tillägget kunde inte importeras säkert.",
-  "c6b2ce032370ce8d": "Tillägget har inga kompatibla färgteman.",
   "e6923dd37872e51a": "Grå",
   "f49d6ba6c406a5f7": "Röd",
   "0785d19a6f4077ec": "Orange",
@@ -18730,13 +18688,6 @@
   ],
   "26aafec418058787": "På den här enheten",
   "23196cabaa71f1da": "I en miljö",
-  "0380a55af2abd035": [
-    "Moln via ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "6793112a0a873441": "Hantera nyckel",
   "172bd168010e1783": "Ingen talmodell matchar.",
   "15cf1e5f6faf65ee": "Ingen röst matchar.",
@@ -20820,7 +20771,6 @@
   "7a0519cb192a9918": "Läser…",
   "d9faaa2e9a656592": "Släpp .json-filer från T3 Code eller VS Code",
   "d9b33fc9ec6e71e5": "Lägg till ett tema",
-  "bd980445dcea2bc1": "eller importera en fil",
   "00980f2deaad3a4c": "Tema-JSON",
   "953c4ea38392ee7f": "Redan installerat",
   "dd6d9503934ab707": "Uppdatera befintligt",
@@ -20831,59 +20781,6 @@
   "b7d70c86cfb1f2b3": ["Använd ", ["label"], " i mörkt läge"],
   "705547f361b619a6": "Använd endast i ljust läge",
   "a1d31348fd8e97d0": "Använd endast i mörkt läge",
-  "072c44b1534e2f1d": "Mest nedladdade",
-  "dc494c6688b58d18": "Högst betyg",
-  "c1b811c0d252c23e": "Nyaste",
-  "905bbf0eeebb73fd": "Mest relevanta",
-  "9762cbaa0b29aea6": "Sökningen i Open VSX misslyckades.",
-  "693e7e95fa5c8b8a": "Installerade teman kunde inte läsas.",
-  "0dd4b1666157a2cd": "Temat kunde inte läggas till.",
-  "aefee9de33b20e49": "Sök teman i Open VSX",
-  "f9a96943b2430d2b": "Sök teman...",
-  "ac8133513996336f": "Sortera teman",
-  "5828ed299c99b791": "Söker teman...",
-  "53efbc666d4e729a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " tema som stöds hittades."],
-        "other": [["count"], " teman som stöds hittades."]
-      }
-    ]
-  ],
-  "d2a72df6448d8909": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " nedladdning"],
-        "other": [["formatted"], " nedladdningar"]
-      }
-    ]
-  ],
-  "3d5a80b3632103bb": "Ett färgtema från communityn för din redigerare.",
-  "f02a82691ebf5309": ["Visa källa för ", ["name"]],
-  "7db56829d11fb697": ["Uppdaterar ", ["name"]],
-  "1edeca56924fd717": ["Installerar ", ["name"]],
-  "ea5bf68561e439e3": "Uppdaterar...",
-  "99e00c68ff416064": "Installerar...",
-  "b2fa8f0ed78a0d2f": "Sök teman från communityn",
-  "756a1dc784ba21da": "Hitta teman med öppen källkod från Open VSX.",
-  "d14f980a339f2441": "Populära",
-  "ca2fbe7d996582c0": "Sortera",
-  "6fec51ceec4ac4c9": "Söker teman...",
-  "527534aec969c018": "Inga teman med öppen källkod som stöds hittades",
-  "4ca87c4e87b59c95": [
-    "Uppdatera ”",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”?"
-  ],
-  "85aedcd69539b7b2": "Detta ersätter dess installerade varianter, inklusive lokala ändringar. Varianter som inte längre finns i tillägget tas bort.",
-  "0e4a746700703607": "Uppdatera tema",
   "ce4436e92abbcc3a": "Ljusa och mörka temavarianter",
   "55ff2c88b363c8d0": [
     "Välj ljus variant, ",
@@ -21206,6 +21103,13 @@
   "790951b4fc82052f": "Testa modell",
   "a3eda37e8d337ebb": "Säg en mening. Rensningen hoppas över, så du ser exakt vad modellen hörde.",
   "1119a2b45988a069": "På den här Macen",
+  "0380a55af2abd035": [
+    "Moln via ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "625f25278bc683ba": "Vald miljö (inte tillgänglig)",
   "c613b9c5d54f3c91": "Uppdatera mikrofoner",
   "e69e34d4f44d4136": "Inbyggd",

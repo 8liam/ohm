@@ -6143,48 +6143,6 @@
   "b493dfbf4be54572": "Impossible d’afficher le fichier",
   "1526b2291263031f": "Impossible d’ouvrir le lien.",
   "0e9bcadb0926d4dd": "Impossible d’ouvrir les Réglages Système.",
-  "1fa5fc7da32a345d": "Open VSX a renvoyé des détails de thème mal formés.",
-  "c2e3c3c3b63ea680": "Open VSX a mis trop de temps à répondre.",
-  "027f403ccd41459f": "La recherche Open VSX est indisponible pour le moment.",
-  "4d61476f04edf4a9": "Open VSX a renvoyé une réponse anormalement volumineuse.",
-  "2e694fc04d46f45a": "Open VSX a renvoyé une réponse illisible.",
-  "84f1da06fe6a969e": "Open VSX a renvoyé une réponse de recherche illisible.",
-  "ec69f8d97868d1c4": "Les détails du thème Open VSX sont indisponibles.",
-  "6319cbefc79efd83": "Open VSX a renvoyé des détails anormalement volumineux.",
-  "ebae9b409a1fa046": "Open VSX a renvoyé un manifeste anormalement volumineux.",
-  "2d4b659296aa63ad": "Manifeste de l’extension",
-  "f6984f01415c7949": "Open VSX a renvoyé des détails de thème illisibles.",
-  "97bc0c1adce990b6": "Les détails du thème Open VSX sont indisponibles pour le moment.",
-  "b1af34ecfb358375": [["description"], " n’est pas un JSON valide."],
-  "d7c1bbca6cd628f4": "Le chemin du thème n’est pas un chemin relatif sûr dans le paquet.",
-  "ce1beeedeb1b46a6": "Le chemin du thème sort du paquet de l’extension.",
-  "9c16b6c4dda2ddbd": "Ce paquet d’extension n’a pas de répertoire ZIP.",
-  "8960d0b3fbb841c4": "Ce paquet d’extension a un répertoire ZIP non valide.",
-  "037fb626ffb2a749": "Ce paquet d’extension contient trop de fichiers.",
-  "71a445a24349db4f": "Ce paquet d’extension contient des métadonnées ZIP64 non prises en charge.",
-  "470973131e369710": "Une fois décompressé, ce paquet d’extension dépasse la limite d’import sûre.",
-  "d433b9cbdfdd059a": "Ce paquet d’extension a un taux de compression dangereux.",
-  "1c56b4b9364b22d4": [["description"], " est absent du paquet de l’extension."],
-  "95745db4630ee73f": ["Les métadonnées de taille de ", ["description"], " sont illisibles."],
-  "9d8ceefbe758be27": [["description"], " est trop volumineux."],
-  "331d927b0401fd43": "Les inclusions du thème sont trop imbriquées.",
-  "a9fea5530c531a91": "Les inclusions du thème contiennent un cycle.",
-  "fecee82bdd64ccc9": "Cette extension référence trop de fichiers de thème.",
-  "91c6c1ad2a9d6a9c": "Impossible de télécharger ce thème Open VSX.",
-  "4af9ddcb8e34d86e": "Cette extension de thème est trop volumineuse pour être importée en toute sécurité.",
-  "a70a730797ff0829": "Cette extension Open VSX n’a pas de manifeste lisible.",
-  "1c63acc81dd47294": "Le manifeste de cette extension Open VSX est trop volumineux.",
-  "7f5db54c4b687546": "Cette extension ne contient aucun thème de couleurs.",
-  "89d828d37f0323e9": "Cette extension contient trop de thèmes de couleurs pour être importée en toute sécurité.",
-  "75c450c2fa57ab13": "Ce thème Open VSX n’a pas de somme de contrôle lisible.",
-  "0e3160abf579fbe3": "La réponse de somme de contrôle d’Open VSX n’est pas valide.",
-  "d714ff16813afa89": "Ce thème Open VSX a une somme de contrôle non valide.",
-  "5567f39cde88160b": "Ce thème Open VSX a échoué à la vérification d’intégrité.",
-  "4d514e1225a5edba": "Impossible d’ouvrir ce paquet d’extension Open VSX.",
-  "fa5e7cd6b78fa81f": "Ce paquet d’extension ne correspond pas au thème Open VSX sélectionné.",
-  "db8f903a7fe7f4bc": "Ce paquet d’extension ne correspond pas à la licence annoncée.",
-  "1e04834c2ea257b5": "Un ou plusieurs thèmes de couleurs de cette extension n’ont pas pu être importés en toute sécurité.",
-  "c6b2ce032370ce8d": "Cette extension n’a aucun thème de couleurs compatible.",
   "e6923dd37872e51a": "Gris",
   "f49d6ba6c406a5f7": "Rouge",
   "0785d19a6f4077ec": "Orange",
@@ -18936,13 +18894,6 @@
   ],
   "26aafec418058787": "Sur cet appareil",
   "23196cabaa71f1da": "Dans un environnement",
-  "0380a55af2abd035": [
-    "Cloud via ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "6793112a0a873441": "Gérer la clé",
   "172bd168010e1783": "Aucun modèle vocal ne correspond.",
   "15cf1e5f6faf65ee": "Aucune voix ne correspond.",
@@ -21036,7 +20987,6 @@
   "7a0519cb192a9918": "Lecture…",
   "d9faaa2e9a656592": "Déposez des fichiers .json T3 Code ou VS Code",
   "d9b33fc9ec6e71e5": "Ajouter un thème",
-  "bd980445dcea2bc1": "ou importer un fichier",
   "00980f2deaad3a4c": "JSON du thème",
   "953c4ea38392ee7f": "Déjà installé",
   "dd6d9503934ab707": "Mettre à jour l’existant",
@@ -21047,59 +20997,6 @@
   "b7d70c86cfb1f2b3": ["Utiliser ", ["label"], " en mode sombre"],
   "705547f361b619a6": "Utiliser uniquement pour le mode clair",
   "a1d31348fd8e97d0": "Utiliser uniquement pour le mode sombre",
-  "072c44b1534e2f1d": "Les plus téléchargés",
-  "dc494c6688b58d18": "Les mieux notés",
-  "c1b811c0d252c23e": "Les plus récents",
-  "905bbf0eeebb73fd": "Les plus pertinents",
-  "9762cbaa0b29aea6": "La recherche Open VSX a échoué.",
-  "693e7e95fa5c8b8a": "Impossible de lire les thèmes installés.",
-  "0dd4b1666157a2cd": "Impossible d’ajouter ce thème.",
-  "aefee9de33b20e49": "Rechercher des thèmes Open VSX",
-  "f9a96943b2430d2b": "Rechercher des thèmes...",
-  "ac8133513996336f": "Trier les thèmes",
-  "5828ed299c99b791": "Recherche de thèmes...",
-  "53efbc666d4e729a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " thème pris en charge trouvé."],
-        "other": [["count"], " thèmes pris en charge trouvés."]
-      }
-    ]
-  ],
-  "d2a72df6448d8909": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " téléchargement"],
-        "other": [["formatted"], " téléchargements"]
-      }
-    ]
-  ],
-  "3d5a80b3632103bb": "Un thème de couleurs communautaire pour votre éditeur.",
-  "f02a82691ebf5309": ["Voir la source de ", ["name"]],
-  "7db56829d11fb697": ["Mise à jour de ", ["name"]],
-  "1edeca56924fd717": ["Installation de ", ["name"]],
-  "ea5bf68561e439e3": "Mise à jour...",
-  "99e00c68ff416064": "Installation...",
-  "b2fa8f0ed78a0d2f": "Rechercher des thèmes communautaires",
-  "756a1dc784ba21da": "Trouvez des thèmes open source sur Open VSX.",
-  "d14f980a339f2441": "Populaires",
-  "ca2fbe7d996582c0": "Trier",
-  "6fec51ceec4ac4c9": "Recherche de thèmes...",
-  "527534aec969c018": "Aucun thème open source pris en charge trouvé",
-  "4ca87c4e87b59c95": [
-    "Mettre à jour « ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " » ?"
-  ],
-  "85aedcd69539b7b2": "Cela remplace ses variantes installées, y compris vos modifications locales. Les variantes qui ne sont plus dans l’extension seront supprimées.",
-  "0e4a746700703607": "Mettre à jour le thème",
   "ce4436e92abbcc3a": "Variantes claire et sombre du thème",
   "55ff2c88b363c8d0": [
     "Choisir la variante claire, ",
@@ -21431,6 +21328,13 @@
   "790951b4fc82052f": "Tester le modèle",
   "a3eda37e8d337ebb": "Dites une phrase. Le nettoyage est ignoré, vous voyez donc exactement ce que le modèle a entendu.",
   "1119a2b45988a069": "Sur ce Mac",
+  "0380a55af2abd035": [
+    "Cloud via ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "625f25278bc683ba": "Environnement choisi (indisponible)",
   "c613b9c5d54f3c91": "Actualiser les microphones",
   "e69e34d4f44d4136": "Intégrées",

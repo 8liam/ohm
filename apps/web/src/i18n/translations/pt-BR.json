@@ -6112,48 +6112,6 @@
   "b493dfbf4be54572": "Não foi possível mostrar o arquivo",
   "1526b2291263031f": "Não foi possível abrir o link.",
   "0e9bcadb0926d4dd": "Não foi possível abrir as Configurações do Sistema.",
-  "1fa5fc7da32a345d": "O Open VSX retornou detalhes de tema malformados.",
-  "c2e3c3c3b63ea680": "O Open VSX demorou demais para responder.",
-  "027f403ccd41459f": "A pesquisa do Open VSX não está disponível no momento.",
-  "4d61476f04edf4a9": "O Open VSX retornou uma resposta inesperadamente grande.",
-  "2e694fc04d46f45a": "O Open VSX retornou uma resposta ilegível.",
-  "84f1da06fe6a969e": "O Open VSX retornou uma resposta de pesquisa ilegível.",
-  "ec69f8d97868d1c4": "Os detalhes do tema no Open VSX não estão disponíveis.",
-  "6319cbefc79efd83": "O Open VSX retornou uma resposta de detalhes inesperadamente grande.",
-  "ebae9b409a1fa046": "O Open VSX retornou um manifesto inesperadamente grande.",
-  "2d4b659296aa63ad": "Manifesto da extensão",
-  "f6984f01415c7949": "O Open VSX retornou detalhes de tema ilegíveis.",
-  "97bc0c1adce990b6": "Os detalhes do tema no Open VSX não estão disponíveis no momento.",
-  "b1af34ecfb358375": [["description"], " não é um JSON válido."],
-  "d7c1bbca6cd628f4": "O caminho do tema não é um caminho relativo seguro no pacote.",
-  "ce1beeedeb1b46a6": "O caminho do tema sai do pacote da extensão.",
-  "9c16b6c4dda2ddbd": "Esse pacote de extensão não tem diretório ZIP.",
-  "8960d0b3fbb841c4": "Esse pacote de extensão tem um diretório ZIP inválido.",
-  "037fb626ffb2a749": "Esse pacote de extensão tem arquivos demais.",
-  "71a445a24349db4f": "Esse pacote de extensão tem metadados ZIP64 não compatíveis.",
-  "470973131e369710": "Esse pacote de extensão ultrapassa o limite seguro de importação ao ser expandido.",
-  "d433b9cbdfdd059a": "Esse pacote de extensão tem uma taxa de compressão insegura.",
-  "1c56b4b9364b22d4": [["description"], " não está no pacote da extensão."],
-  "95745db4630ee73f": [["description"], " tem metadados de tamanho ilegíveis."],
-  "9d8ceefbe758be27": [["description"], " é grande demais."],
-  "331d927b0401fd43": "Os includes do tema estão aninhados demais.",
-  "a9fea5530c531a91": "Os includes do tema contêm um ciclo.",
-  "fecee82bdd64ccc9": "Essa extensão referencia arquivos de tema demais.",
-  "91c6c1ad2a9d6a9c": "Não foi possível baixar esse tema do Open VSX.",
-  "4af9ddcb8e34d86e": "Essa extensão de tema é grande demais para importar com segurança.",
-  "a70a730797ff0829": "Essa extensão do Open VSX não tem um manifesto legível.",
-  "1c63acc81dd47294": "O manifesto dessa extensão do Open VSX é grande demais.",
-  "7f5db54c4b687546": "Essa extensão não contém temas de cores.",
-  "89d828d37f0323e9": "Essa extensão contém temas de cores demais para importar com segurança.",
-  "75c450c2fa57ab13": "Esse tema do Open VSX não tem um checksum legível.",
-  "0e3160abf579fbe3": "Essa resposta de checksum do Open VSX é inválida.",
-  "d714ff16813afa89": "Esse tema do Open VSX tem um checksum inválido.",
-  "5567f39cde88160b": "Esse tema do Open VSX falhou na verificação de integridade.",
-  "4d514e1225a5edba": "Não foi possível abrir esse pacote de extensão do Open VSX.",
-  "fa5e7cd6b78fa81f": "Esse pacote de extensão não corresponde ao tema do Open VSX selecionado.",
-  "db8f903a7fe7f4bc": "Esse pacote de extensão não corresponde à licença anunciada.",
-  "1e04834c2ea257b5": "Não foi possível importar com segurança um ou mais temas de cores dessa extensão.",
-  "c6b2ce032370ce8d": "Essa extensão não tem temas de cores compatíveis.",
   "e6923dd37872e51a": "Cinza",
   "f49d6ba6c406a5f7": "Vermelho",
   "0785d19a6f4077ec": "Laranja",
@@ -18864,13 +18822,6 @@
   ],
   "26aafec418058787": "Neste dispositivo",
   "23196cabaa71f1da": "Em um ambiente",
-  "0380a55af2abd035": [
-    "Nuvem via ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "6793112a0a873441": "Gerenciar chave",
   "172bd168010e1783": "Nenhum modelo de voz corresponde.",
   "15cf1e5f6faf65ee": "Nenhuma voz corresponde.",
@@ -20954,7 +20905,6 @@
   "7a0519cb192a9918": "Lendo…",
   "d9faaa2e9a656592": "Solte arquivos .json do T3 Code ou do VS Code",
   "d9b33fc9ec6e71e5": "Adicionar um tema",
-  "bd980445dcea2bc1": "ou importe um arquivo",
   "00980f2deaad3a4c": "JSON do tema",
   "953c4ea38392ee7f": "Já instalado",
   "dd6d9503934ab707": "Atualizar existente",
@@ -20965,59 +20915,6 @@
   "b7d70c86cfb1f2b3": ["Usar o modo escuro de ", ["label"]],
   "705547f361b619a6": "Usar só no modo claro",
   "a1d31348fd8e97d0": "Usar só no modo escuro",
-  "072c44b1534e2f1d": "Mais baixados",
-  "dc494c6688b58d18": "Mais bem avaliados",
-  "c1b811c0d252c23e": "Mais recentes",
-  "905bbf0eeebb73fd": "Mais relevantes",
-  "9762cbaa0b29aea6": "A pesquisa no Open VSX falhou.",
-  "693e7e95fa5c8b8a": "Não foi possível ler os temas instalados.",
-  "0dd4b1666157a2cd": "Não foi possível adicionar esse tema.",
-  "aefee9de33b20e49": "Pesquisar temas no Open VSX",
-  "f9a96943b2430d2b": "Pesquisar temas...",
-  "ac8133513996336f": "Ordenar temas",
-  "5828ed299c99b791": "Pesquisando temas...",
-  "53efbc666d4e729a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " tema compatível encontrado."],
-        "other": [["count"], " temas compatíveis encontrados."]
-      }
-    ]
-  ],
-  "d2a72df6448d8909": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["formatted"], " download"],
-        "other": [["formatted"], " downloads"]
-      }
-    ]
-  ],
-  "3d5a80b3632103bb": "Um tema de cores da comunidade para o seu editor.",
-  "f02a82691ebf5309": ["Ver o código-fonte de ", ["name"]],
-  "7db56829d11fb697": ["Atualizando ", ["name"]],
-  "1edeca56924fd717": ["Instalando ", ["name"]],
-  "ea5bf68561e439e3": "Atualizando...",
-  "99e00c68ff416064": "Instalando...",
-  "b2fa8f0ed78a0d2f": "Pesquisar temas da comunidade",
-  "756a1dc784ba21da": "Encontre temas de código aberto no Open VSX.",
-  "d14f980a339f2441": "Populares",
-  "ca2fbe7d996582c0": "Ordenar",
-  "6fec51ceec4ac4c9": "Pesquisando temas...",
-  "527534aec969c018": "Nenhum tema de código aberto compatível encontrado",
-  "4ca87c4e87b59c95": [
-    "Atualizar “",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”?"
-  ],
-  "85aedcd69539b7b2": "Isso substitui as variantes instaladas dele, incluindo edições locais. As variantes que não estão mais na extensão serão removidas.",
-  "0e4a746700703607": "Atualizar tema",
   "ce4436e92abbcc3a": "Variantes clara e escura do tema",
   "55ff2c88b363c8d0": ["Escolher variante clara, ", ["length"], " opções, atualmente ", ["label"]],
   "c9d63f1e7c7749c0": ["Escolher variante escura, ", ["length"], " opções, atualmente ", ["label"]],
@@ -21333,6 +21230,13 @@
   "790951b4fc82052f": "Testar modelo",
   "a3eda37e8d337ebb": "Diga uma frase. A limpeza é ignorada, então você vê exatamente o que o modelo ouviu.",
   "1119a2b45988a069": "Neste Mac",
+  "0380a55af2abd035": [
+    "Nuvem via ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "625f25278bc683ba": "Ambiente escolhido (indisponível)",
   "c613b9c5d54f3c91": "Atualizar microfones",
   "e69e34d4f44d4136": "Integrado",

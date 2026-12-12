@@ -6826,48 +6826,6 @@
   "b493dfbf4be54572": "Nie można pokazać pliku",
   "1526b2291263031f": "Nie można otworzyć linku.",
   "0e9bcadb0926d4dd": "Nie można otworzyć ustawień systemowych.",
-  "1fa5fc7da32a345d": "Open VSX zwróciło nieprawidłowe szczegóły motywu.",
-  "c2e3c3c3b63ea680": "Open VSX zbyt długo nie odpowiadało.",
-  "027f403ccd41459f": "Wyszukiwanie Open VSX jest teraz niedostępne.",
-  "4d61476f04edf4a9": "Open VSX zwróciło nieoczekiwanie dużą odpowiedź.",
-  "2e694fc04d46f45a": "Open VSX zwróciło nieczytelną odpowiedź.",
-  "84f1da06fe6a969e": "Open VSX zwróciło nieczytelną odpowiedź wyszukiwania.",
-  "ec69f8d97868d1c4": "Szczegóły motywu Open VSX są niedostępne.",
-  "6319cbefc79efd83": "Open VSX zwróciło nieoczekiwanie dużą odpowiedź ze szczegółami.",
-  "ebae9b409a1fa046": "Open VSX zwróciło nieoczekiwanie duży manifest.",
-  "2d4b659296aa63ad": "Manifest rozszerzenia",
-  "f6984f01415c7949": "Open VSX zwróciło nieczytelne szczegóły motywu.",
-  "97bc0c1adce990b6": "Szczegóły motywu Open VSX są teraz niedostępne.",
-  "b1af34ecfb358375": [["description"], " nie jest prawidłowym formatem JSON."],
-  "d7c1bbca6cd628f4": "Ścieżka motywu nie jest bezpieczną względną ścieżką pakietu.",
-  "ce1beeedeb1b46a6": "Ścieżka motywu wykracza poza pakiet rozszerzenia.",
-  "9c16b6c4dda2ddbd": "Ten pakiet rozszerzenia nie ma katalogu ZIP.",
-  "8960d0b3fbb841c4": "Ten pakiet rozszerzenia ma nieprawidłowy katalog ZIP.",
-  "037fb626ffb2a749": "Ten pakiet rozszerzenia ma zbyt wiele plików.",
-  "71a445a24349db4f": "Ten pakiet rozszerzenia ma nieobsługiwane metadane ZIP64.",
-  "470973131e369710": "Ten pakiet rozszerzenia rozpakowuje się poza bezpieczny limit importu.",
-  "d433b9cbdfdd059a": "Ten pakiet rozszerzenia ma niebezpieczny współczynnik kompresji.",
-  "1c56b4b9364b22d4": ["Brak ", ["description"], " w pakiecie rozszerzenia."],
-  "95745db4630ee73f": [["description"], " ma nieczytelne metadane rozmiaru."],
-  "9d8ceefbe758be27": [["description"], " jest za duże."],
-  "331d927b0401fd43": "Dołączenia motywu są zagnieżdżone zbyt głęboko.",
-  "a9fea5530c531a91": "Dołączenia motywu zawierają cykl.",
-  "fecee82bdd64ccc9": "To rozszerzenie odwołuje się do zbyt wielu plików motywów.",
-  "91c6c1ad2a9d6a9c": "Nie udało się pobrać tego motywu Open VSX.",
-  "4af9ddcb8e34d86e": "To rozszerzenie motywu jest za duże, aby zaimportować je bezpiecznie.",
-  "a70a730797ff0829": "To rozszerzenie Open VSX nie ma czytelnego manifestu.",
-  "1c63acc81dd47294": "Manifest tego rozszerzenia Open VSX jest za duży.",
-  "7f5db54c4b687546": "To rozszerzenie nie zawiera motywów kolorystycznych.",
-  "89d828d37f0323e9": "To rozszerzenie zawiera zbyt wiele motywów kolorystycznych, aby zaimportować je bezpiecznie.",
-  "75c450c2fa57ab13": "Ten motyw Open VSX nie ma czytelnej sumy kontrolnej.",
-  "0e3160abf579fbe3": "Odpowiedź sumy kontrolnej Open VSX jest nieprawidłowa.",
-  "d714ff16813afa89": "Ten motyw Open VSX ma nieprawidłową sumę kontrolną.",
-  "5567f39cde88160b": "Ten motyw Open VSX nie przeszedł sprawdzenia integralności.",
-  "4d514e1225a5edba": "Nie udało się otworzyć pakietu rozszerzenia Open VSX.",
-  "fa5e7cd6b78fa81f": "Ten pakiet rozszerzenia nie pasuje do wybranego motywu Open VSX.",
-  "db8f903a7fe7f4bc": "Ten pakiet rozszerzenia nie pasuje do deklarowanej licencji.",
-  "1e04834c2ea257b5": "Co najmniej jeden motyw kolorystyczny w tym rozszerzeniu nie mógł zostać zaimportowany bezpiecznie.",
-  "c6b2ce032370ce8d": "To rozszerzenie nie ma zgodnych motywów kolorystycznych.",
   "e6923dd37872e51a": "Szary",
   "f49d6ba6c406a5f7": "Czerwony",
   "0785d19a6f4077ec": "Pomarańczowy",
@@ -20260,13 +20218,6 @@
   ],
   "26aafec418058787": "Na tym urządzeniu",
   "23196cabaa71f1da": "Na środowisku",
-  "0380a55af2abd035": [
-    "Chmura przez ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "6793112a0a873441": "Zarządzaj kluczem",
   "172bd168010e1783": "Żaden model mowy nie pasuje.",
   "15cf1e5f6faf65ee": "Żaden głos nie pasuje.",
@@ -22423,7 +22374,6 @@
   "7a0519cb192a9918": "Czytanie…",
   "d9faaa2e9a656592": "Upuść pliki .json T3 Code lub VS Code",
   "d9b33fc9ec6e71e5": "Dodaj motyw",
-  "bd980445dcea2bc1": "albo zaimportuj plik",
   "00980f2deaad3a4c": "JSON motywu",
   "953c4ea38392ee7f": "Już zainstalowane",
   "dd6d9503934ab707": "Zaktualizuj istniejący",
@@ -22434,63 +22384,6 @@
   "b7d70c86cfb1f2b3": ["Użyj trybu ciemnego ", ["label"]],
   "705547f361b619a6": "Używaj tylko w trybie jasnym",
   "a1d31348fd8e97d0": "Używaj tylko w trybie ciemnym",
-  "072c44b1534e2f1d": "Najczęściej pobierane",
-  "dc494c6688b58d18": "Najwyżej oceniane",
-  "c1b811c0d252c23e": "Najnowsze",
-  "905bbf0eeebb73fd": "Najbardziej trafne",
-  "9762cbaa0b29aea6": "Wyszukiwanie w Open VSX nie powiodło się.",
-  "693e7e95fa5c8b8a": "Nie udało się odczytać zainstalowanych motywów.",
-  "0dd4b1666157a2cd": "Nie udało się dodać tego motywu.",
-  "aefee9de33b20e49": "Szukaj motywów w Open VSX",
-  "f9a96943b2430d2b": "Szukaj motywów...",
-  "ac8133513996336f": "Sortuj motywy",
-  "5828ed299c99b791": "Wyszukiwanie motywów...",
-  "53efbc666d4e729a": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Znaleziono ", ["count"], " obsługiwane motywy."],
-        "many": ["Znaleziono ", ["count"], " obsługiwanych motywów."],
-        "one": ["Znaleziono ", ["count"], " obsługiwany motyw."],
-        "other": ["Znaleziono ", ["count"], " obsługiwanych motywów."]
-      }
-    ]
-  ],
-  "d2a72df6448d8909": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["formatted"], " pobrania"],
-        "many": [["formatted"], " pobrań"],
-        "one": [["formatted"], " pobranie"],
-        "other": [["formatted"], " pobrań"]
-      }
-    ]
-  ],
-  "3d5a80b3632103bb": "Motyw kolorów od społeczności dla Twojego edytora.",
-  "f02a82691ebf5309": ["Zobacz źródło ", ["name"]],
-  "7db56829d11fb697": ["Aktualizowanie ", ["name"]],
-  "1edeca56924fd717": ["Instalowanie ", ["name"]],
-  "ea5bf68561e439e3": "Aktualizowanie...",
-  "99e00c68ff416064": "Instalowanie...",
-  "b2fa8f0ed78a0d2f": "Szukaj motywów społeczności",
-  "756a1dc784ba21da": "Znajdź motywy open source z Open VSX.",
-  "d14f980a339f2441": "Popularne",
-  "ca2fbe7d996582c0": "Sortuj",
-  "6fec51ceec4ac4c9": "Wyszukiwanie motywów...",
-  "527534aec969c018": "Nie znaleziono obsługiwanych motywów open source",
-  "4ca87c4e87b59c95": [
-    "Zaktualizować „",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "”?"
-  ],
-  "85aedcd69539b7b2": "To zastępuje jego zainstalowane warianty, w tym wszelkie lokalne edycje. Warianty, których nie ma już w rozszerzeniu, zostaną usunięte.",
-  "0e4a746700703607": "Zaktualizuj motyw",
   "ce4436e92abbcc3a": "Warianty motywu jasny i ciemny",
   "55ff2c88b363c8d0": ["Wybierz jasny wariant, opcje: ", ["length"], ", bieżący: ", ["label"]],
   "c9d63f1e7c7749c0": ["Wybierz ciemny wariant, opcje: ", ["length"], ", bieżący: ", ["label"]],
@@ -22810,6 +22703,13 @@
   "790951b4fc82052f": "Przetestuj model",
   "a3eda37e8d337ebb": "Powiedz zdanie. Czyszczenie jest pomijane, więc widzisz dokładnie to, co usłyszał model.",
   "1119a2b45988a069": "Na tym Macu",
+  "0380a55af2abd035": [
+    "Chmura przez ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "625f25278bc683ba": "Wybrane środowisko (niedostępne)",
   "c613b9c5d54f3c91": "Odśwież mikrofony",
   "e69e34d4f44d4136": "Wbudowane",
