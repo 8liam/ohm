@@ -537,10 +537,9 @@ const make = Effect.gen(function* () {
 
   const fetchAndSaveRates = Effect.fn("UsageService.fetchAndSaveRates")(function* () {
     const now = yield* Clock.currentTimeMillis;
-    let fetched = yield* fetchRates(LITELLM_RATES_URL);
-    if (fetched === null) {
-      fetched = yield* fetchRates(LITELLM_RATES_API_URL, "application/vnd.github.raw+json");
-    }
+    // The default egress allowlist has api.github.com (github.com's companion) but not raw.githubusercontent.com.
+    let fetched = yield* fetchRates(LITELLM_RATES_API_URL, "application/vnd.github.raw+json");
+    if (fetched === null) fetched = yield* fetchRates(LITELLM_RATES_URL);
     if (fetched === null) {
       ratesLastFailedAtMs = yield* Clock.currentTimeMillis;
       if (rates.size > 0) ratesStatus = "cached";
@@ -707,7 +706,7 @@ const make = Effect.gen(function* () {
     const requests: Array<UsageAccessRequest> = [];
     for (const driver of BUILT_IN_USAGE_DRIVERS) {
       const reader = driver.usage;
-      if (reader === undefined) continue;
+      if (reader === undefined || (reader.kind === "scan" && reader.readsOwnHistory)) continue;
       for (const instance of yield* usageInstances(driver, settings, "unasked")) {
         const paths =
           reader.kind === "transcripts"

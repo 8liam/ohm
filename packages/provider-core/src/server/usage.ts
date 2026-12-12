@@ -126,6 +126,8 @@ export type ProviderUsageReader<Config, R> =
   | (ProviderUsageRateModel & {
       readonly kind: "scan";
       readonly provider: UsageProviderKind;
+      /** Reads only the server's own turn records, so it needs no provider usage access grant. */
+      readonly readsOwnHistory?: true;
       /** Fails only when the whole usage read cannot go on; an unreadable source is a status. */
       readonly scan: (
         input: ProviderUsageScanInput<Config>,
