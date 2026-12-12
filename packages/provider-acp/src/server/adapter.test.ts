@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { EnvironmentId, McpServerName, ProviderInstanceId, ThreadId } from "@t3tools/contracts";
 
-import { acpMcpContext, acpUnnamedTextEndsInsideCode } from "./adapter.ts";
+import { acpMcpContext, acpPerTurnPromptUsage, acpUnnamedTextEndsInsideCode } from "./adapter.ts";
 
 describe("acpMcpContext", () => {
   it("reaches gateway-routed servers over the stdio bridge when the agent takes no HTTP", () => {
@@ -62,5 +62,47 @@ describe("acpUnnamedTextEndsInsideCode", () => {
     expect(acpUnnamedTextEndsInsideCode("I'll search **/*.ts for usages.")).toBe(false);
     expect(acpUnnamedTextEndsInsideCode("Checking")).toBe(false);
     expect(acpUnnamedTextEndsInsideCode("")).toBe(false);
+  });
+});
+
+describe("acpPerTurnPromptUsage", () => {
+  it("adds amp-acp cache counters back into input", () => {
+    expect(
+      acpPerTurnPromptUsage(
+        {
+          inputTokens: 12,
+          outputTokens: 340,
+          cachedReadTokens: 48_000,
+          cachedWriteTokens: 1_500,
+          totalTokens: 49_852,
+        },
+        false,
+        "completed",
+        "noCache",
+      ),
+    ).toEqual({
+      usageScope: "main_agent",
+      usageStatus: "complete",
+      hasSubagents: false,
+      inputTokens: 49_512,
+      outputTokens: 340,
+      cachedInputTokens: 48_000,
+      cacheCreationTokens: 1_500,
+    });
+    expect(
+      acpPerTurnPromptUsage(
+        { inputTokens: 900, outputTokens: 20, cachedReadTokens: 100, totalTokens: 1_020 },
+        true,
+        "completed",
+        "noCache",
+      ),
+    ).toEqual({
+      usageScope: "main_agent",
+      usageStatus: "complete",
+      hasSubagents: true,
+      inputTokens: 1_000,
+      outputTokens: 20,
+      cachedInputTokens: 100,
+    });
   });
 });

@@ -403,6 +403,12 @@ function addAcpUsage(
 }
 
 /**
+ * Which cache counters an agent's PromptResponse.usage.inputTokens already counts. Antigravity
+ * 1.5+ leaves out cache reads; amp-acp 0.13 leaves out reads and writes (Anthropic semantics).
+ */
+export type AcpPromptUsageInputCovers = "allCache" | "cacheWriteOnly" | "noCache";
+
+/**
  * Maps one per-turn usage sample (flavors with reportsPerTurnPromptUsage)
  * directly onto TurnTokenUsage: the response's counters already cover exactly
  * this prompt.
@@ -411,14 +417,15 @@ export function acpPerTurnPromptUsage(
   usage: EffectAcpSchema.Usage | null | undefined,
   hasSubagents: boolean,
   terminalStatus: OrchestrationV2ProviderTurn["status"],
-  geminiUsage = false,
+  inputCovers: AcpPromptUsageInputCovers = "allCache",
 ): TurnTokenUsage {
   if (usage == null) {
     return { usageScope: "main_agent", usageStatus: "unavailable", hasSubagents };
   }
-  const inputTokens = geminiUsage
-    ? usage.inputTokens + (usage.cachedReadTokens ?? 0)
-    : usage.inputTokens;
+  const cacheLeftOut =
+    (inputCovers === "allCache" ? 0 : (usage.cachedReadTokens ?? 0)) +
+    (inputCovers === "noCache" ? (usage.cachedWriteTokens ?? 0) : 0);
+  const inputTokens = usage.inputTokens + cacheLeftOut;
   const outputTokens = usage.outputTokens;
   // TurnTokenUsage contract: input includes cache read + write and reasoning
   // is a subset of output, so clamp counters that exceed their parent and
@@ -843,8 +850,8 @@ export interface AcpAdapterV2Flavor {
    * leaves usage semantics open, so this stays unset until proven live.
    */
   readonly reportsPerTurnPromptUsage?: boolean;
-  /** Antigravity 1.5+ usage: inputTokens leaves out cachedReadTokens, while outputTokens already includes thoughtTokens. */
-  readonly geminiPromptUsage?: boolean;
+  /** Cache counters PromptResponse.usage.inputTokens already counts; defaults to "allCache". */
+  readonly promptUsageInputCovers?: AcpPromptUsageInputCovers;
   /**
    * Fails a dispatched prompt after this long with no update for its session while no
    * agent request, tool or subagent is open, and replaces the agent before the next turn.
@@ -10771,7 +10778,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                   context.promptUsage,
                   context.subagents.size > 0,
                   status,
-                  flavor.geminiPromptUsage,
+                  flavor.promptUsageInputCovers,
                 ),
               }),
         });

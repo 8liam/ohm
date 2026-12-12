@@ -177,7 +177,7 @@ describe("acpPerTurnPromptUsage", () => {
         },
         false,
         "completed",
-        true,
+        "cacheWriteOnly",
       ),
       {
         usageScope: "main_agent",

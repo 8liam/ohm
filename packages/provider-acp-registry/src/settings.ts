@@ -34,7 +34,7 @@ export const AcpRegistrySettings = makeProviderSettingsSchema(
       Schema.withDecodingDefault(Effect.succeed("")),
       Schema.annotateKey({
         title: "Registry agent ID",
-        description: "Agent identifier from T3 Code's pinned agent list, for example 'amp-acp'.",
+        description: "Agent identifier from Ohm's pinned agent list, for example 'amp-acp'.",
         providerSettingsForm: { placeholder: "amp-acp", clearWhenEmpty: "persist" },
       }),
     ),
