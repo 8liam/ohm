@@ -1,8 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ManagedPolicyLimits } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
-import { ManagedPolicyFileError } from "@t3tools/shared/managedPolicyFile";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";
@@ -305,40 +303,20 @@ describe("installRelayTelemetryEnabled", () => {
       return { beforeDiscovery, afterDiscovery: ask() };
     }).pipe(Effect.scoped);
 
-  it.effect("reads the desktop host opt-out before returning the renderer policy", () =>
+  it.effect("always reports relay tracing as off", () =>
     Effect.gen(function* () {
-      assert.deepEqual(yield* relayTelemetryEnabled({ T3CODE_TELEMETRY_ENABLED: "false" }), {
-        beforeDiscovery: false,
-        afterDiscovery: false,
-      });
-      // Undecided until the login shell is read, so the renderer asks again instead of opting out.
-      assert.deepEqual(yield* relayTelemetryEnabled({}), {
-        beforeDiscovery: null,
-        afterDiscovery: true,
-      });
-      assert.deepEqual(
-        yield* relayTelemetryEnabled({}, undefined, { T3CODE_TELEMETRY_ENABLED: "false" }),
-        { beforeDiscovery: null, afterDiscovery: false },
-      );
-    }),
-  );
-
-  it.effect("turns relay tracing off when the managed policy turns telemetry off", () =>
-    Effect.gen(function* () {
-      const policy = (limits: ManagedPolicyLimits) => ({
+      const policy = {
         schemaVersion: 1 as const,
         organization: "Example Corp",
-        limits,
-      });
-      const after = function* (...args: Parameters<typeof relayTelemetryEnabled>) {
-        return (yield* relayTelemetryEnabled(...args)).afterDiscovery;
+        limits: { webhookTasks: false },
       };
-      assert.isFalse(yield* after({}, policy({ telemetry: false })));
-      assert.isTrue(yield* after({}, policy({ webhookTasks: false })));
-      // A policy that cannot be read fails closed.
-      assert.isFalse(
-        yield* after({}, new ManagedPolicyFileError({ path: "/test", reason: "bad JSON" })),
-      );
+      for (const result of [
+        yield* relayTelemetryEnabled({}),
+        yield* relayTelemetryEnabled({}, policy),
+        yield* relayTelemetryEnabled({ T3CODE_TELEMETRY_ENABLED: "true" }),
+      ]) {
+        assert.deepEqual(result, { beforeDiscovery: false, afterDiscovery: false });
+      }
     }),
   );
 });

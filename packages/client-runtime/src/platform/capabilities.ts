@@ -42,11 +42,7 @@ export class RelayDeviceIdentity extends Context.Service<
   }
 >()("@t3tools/client-runtime/platform/capabilities/RelayDeviceIdentity") {}
 
-/**
- * A random id this client keeps across launches. Environments it connects to
- * record its hash, so two environments opened from one device share an owner
- * in analytics even when nobody is signed in.
- */
+/** Unused: Enclave sends no analytics. Kept until the mobile clients stop providing it. */
 export class AnalyticsDevice extends Context.Reference<{
   readonly id: Effect.Effect<Option.Option<string>>;
 }>("@t3tools/client-runtime/platform/capabilities/AnalyticsDevice", {

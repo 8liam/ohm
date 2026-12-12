@@ -1,16 +1,26 @@
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- The redirect must come from a real HTTP/1.1 server.
+import * as NodeHttp from "node:http";
 import * as NodeHttp2 from "node:http2";
 import * as NodeNet from "node:net";
 import * as NodeTls from "node:tls";
 import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 import { FetchHttpClient, HttpClient } from "effect/http";
 import * as Undici from "undici";
 import { afterAll, afterEach, beforeAll, describe, expect } from "vite-plus/test";
 
 import {
+  allowedHostsFromSettings,
   builtinFetchUsesHttp2,
   ignoreMacosTypeOfServiceEinval,
   installHttp1FetchDispatcher,
+  installOutboundAllowlist,
+  isHostAllowed,
+  isLoopbackHost,
+  makeAllowlistDispatcher,
+  OutboundHostRefusedError,
+  setAllowedOutboundHosts,
 } from "./outboundHttp.ts";
 
 // Non-secret, self-signed 127.0.0.1 certificate, valid until 2126; ALPN h2 requires TLS.
@@ -113,5 +123,121 @@ describe("ignoreMacosTypeOfServiceEinval", () => {
 
     error = { code: "EINVAL" };
     expect(() => prototype.setTypeOfService.call(socket, 0)).toThrow();
+  });
+});
+
+const isOutboundHostRefused = Schema.is(OutboundHostRefusedError);
+
+const egress = (overrides: Partial<Parameters<typeof allowedHostsFromSettings>[0]> = {}) => ({
+  githubUrl: "https://github.com",
+  bitbucketUrl: "",
+  jiraUrl: "",
+  ampUrl: "https://ampcode.com",
+  npmRegistryUrl: "https://registry.npmjs.org",
+  additionalHosts: [],
+  ...overrides,
+});
+
+describe("egress allowlist", () => {
+  it("treats only this machine's names and 127.0.0.0/8 as loopback", () => {
+    for (const host of ["localhost", "LOCALHOST", "127.0.0.1", "127.8.9.10", "::1", "[::1]"]) {
+      expect(isLoopbackHost(host), host).toBe(true);
+    }
+    for (const host of ["0.0.0.0", "128.0.0.1", "localhost.example.com", "10.0.0.1", "::2"]) {
+      expect(isLoopbackHost(host), host).toBe(false);
+    }
+  });
+
+  it("allows the hosts the egress settings name, with the API host a known site needs", () => {
+    expect([...allowedHostsFromSettings(egress())].toSorted()).toEqual([
+      "ampcode.com",
+      "api.github.com",
+      "github.com",
+      "registry.npmjs.org",
+    ]);
+    const org = allowedHostsFromSettings(
+      egress({
+        githubUrl: "https://GHE.Corp.Example/",
+        bitbucketUrl: "bitbucket.corp.example:7990",
+        jiraUrl: "https://jira.corp.example/jira",
+        ampUrl: "",
+        npmRegistryUrl: "",
+        additionalHosts: ["huggingface.co", "not a url"],
+      }),
+    );
+    expect([...org].toSorted()).toEqual([
+      "bitbucket.corp.example",
+      "ghe.corp.example",
+      "huggingface.co",
+      "jira.corp.example",
+    ]);
+    expect(allowedHostsFromSettings(egress({ bitbucketUrl: "https://bitbucket.org" }))).toContain(
+      "api.bitbucket.org",
+    );
+  });
+
+  it("refuses every host outside the list and always allows loopback", () => {
+    const allowed = allowedHostsFromSettings(egress({ githubUrl: "", ampUrl: "" }));
+    expect(isHostAllowed("registry.npmjs.org.", allowed)).toBe(true);
+    expect(isHostAllowed("127.0.0.1", allowed)).toBe(true);
+    expect(isHostAllowed("github.com", allowed)).toBe(false);
+    expect(isHostAllowed("registry.npmjs.org.evil.example", allowed)).toBe(false);
+  });
+
+  const refusedHost = (error: unknown): string | undefined => {
+    const cause = error instanceof Error ? error.cause : undefined;
+    return isOutboundHostRefused(cause) ? cause.host : undefined;
+  };
+
+  it("fails a request to an unlisted host with an error that names it", async () => {
+    const mock = new Undici.MockAgent();
+    mock.disableNetConnect();
+    mock.get("https://api.github.com").intercept({ path: "/" }).reply(200, "listed");
+    const dispatcher = makeAllowlistDispatcher(mock, () => allowedHostsFromSettings(egress()));
+    try {
+      const listed = await Undici.fetch("https://api.github.com/", { dispatcher });
+      expect(await listed.text()).toBe("listed");
+
+      const refused = await Undici.fetch("https://telemetry.example/v1", { dispatcher }).then(
+        () => undefined,
+        (error: unknown) => error,
+      );
+      expect(refusedHost(refused)).toBe("telemetry.example");
+      expect(String((refused as Error).cause)).toContain("telemetry.example");
+    } finally {
+      await mock.close();
+    }
+  });
+
+  it("checks every redirect hop, and picks up allowlist changes without reinstalling", async () => {
+    const redirector = NodeHttp.createServer((_request, response) => {
+      response.writeHead(302, { location: "https://elsewhere.example/" });
+      response.end();
+    });
+    await new Promise<void>((resolve) => redirector.listen(0, "127.0.0.1", resolve));
+    const port = (redirector.address() as NodeNet.AddressInfo).port;
+    Undici.setGlobalDispatcher(new Undici.Agent());
+    setAllowedOutboundHosts(new Set());
+    installOutboundAllowlist();
+    const installed = Undici.getGlobalDispatcher();
+    installOutboundAllowlist();
+    try {
+      expect(Undici.getGlobalDispatcher()).toBe(installed);
+      const redirected = await Undici.fetch(`http://127.0.0.1:${port}/`).then(
+        () => undefined,
+        (error: unknown) => error,
+      );
+      expect(refusedHost(redirected)).toBe("elsewhere.example");
+
+      setAllowedOutboundHosts(new Set(["elsewhere.example"]));
+      const refused = await Undici.fetch("https://github.com/").then(
+        () => undefined,
+        (error: unknown) => error,
+      );
+      expect(refusedHost(refused)).toBe("github.com");
+    } finally {
+      setAllowedOutboundHosts(allowedHostsFromSettings(egress()));
+      await new Promise<void>((resolve) => redirector.close(() => resolve()));
+    }
   });
 });

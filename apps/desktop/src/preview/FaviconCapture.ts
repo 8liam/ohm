@@ -114,9 +114,10 @@ async function captureCandidate(input: {
     }
 
     const candidateOrigin = safeHttpOrigin(input.candidate);
-    if (!candidateOrigin) return { kind: "none" };
+    // Enclave: only the previewed page's own origin, never a third-party icon host.
+    if (candidateOrigin !== input.pageOrigin) return { kind: "none" };
     const response = await input.webContents.session.fetch(input.candidate, {
-      credentials: candidateOrigin === input.pageOrigin ? "include" : "omit",
+      credentials: "include",
       redirect: "error",
       signal: input.signal,
     });

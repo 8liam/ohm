@@ -18,8 +18,6 @@ const loadLamejs = () =>
     return import(NodeURL.pathToFileURL(entry).href);
   })());
 
-export const MAX_SYNTHESIS_BYTES = 32 * 1024 * 1024;
-
 /**
  * The lowest bitrate at which LAME keeps the input rate: lamejs's resampler turns speech into
  * near-silence. Self-contained so the synthesis worker can inline it with `toString()`.
@@ -91,6 +89,7 @@ export function supertonicText(text: string) {
     )
     .join("\n");
 }
+const MAX_SYNTHESIS_BYTES = 32 * 1024 * 1024;
 const MP3_SAMPLE_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
 // About half a second at 44.1 kHz, which encodes in about 15 ms.
 export const ENCODE_SLICE_SAMPLES = 1152 * 20;
@@ -205,35 +204,6 @@ export function peakLimiter(sampleRate: number, channels: number, ceiling = 0.89
   return {
     limit: (samples: Float32Array) => run(samples, false),
     flush: () => run(new Float32Array(0), true),
-  };
-}
-
-export function isEncodableFormat(rate: number, channels: number) {
-  return MP3_SAMPLE_RATES.includes(rate) && (channels === 1 || channels === 2);
-}
-
-/**
- * Encodes little-endian 16-bit PCM to MP3 as it arrives, so audio plays before the provider
- * finishes. Network chunks can split a sample or frame; the remainder waits for the next one.
- */
-export async function streamingMp3Encoder(rate: number, channels: number) {
-  const { Mp3Encoder } = await loadLamejs();
-  const encoder = new Mp3Encoder(1, rate, mp3Kbps(rate));
-  const frame = channels * 2;
-  let pending = new Uint8Array(0);
-  return {
-    /** The mono samples of whole frames received so far, and their MP3. */
-    push: (bytes: Uint8Array) => {
-      const joined = pending.length ? concat([pending, bytes]) : bytes;
-      const whole = joined.length - (joined.length % frame);
-      pending = joined.slice(whole);
-      const pcm = monoPcm16(joined.subarray(0, whole), channels);
-      const parts: Uint8Array[] = [];
-      for (let start = 0; start < pcm.length; start += ENCODE_SLICE_SAMPLES)
-        parts.push(encoder.encodeBuffer(pcm.subarray(start, start + ENCODE_SLICE_SAMPLES)));
-      return { pcm, mp3: concat(parts) };
-    },
-    flush: () => concat([encoder.flush()]),
   };
 }
 
