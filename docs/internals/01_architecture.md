@@ -1,7 +1,7 @@
 # Architecture
 
-T3 Code keeps execution in the environment that owns the workspace. Web and desktop clients
-control it over authenticated RPC. A remote client must never substitute its own filesystem,
+Ohm keeps execution in the environment that owns the workspace. Web and desktop clients
+control it over authenticated RPC. A client must never substitute its own filesystem,
 provider credentials, or machine state for the environment's. The desktop app bundles a server,
 but its renderer follows the same boundary.
 
