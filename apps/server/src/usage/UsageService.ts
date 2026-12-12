@@ -663,7 +663,7 @@ const make = Effect.gen(function* () {
   const usageInstances = Effect.fn("UsageService.usageInstances")(function* <Config>(
     driver: ProviderDriver<Config, unknown, unknown>,
     settings: ServerSettingsValue,
-    access: "allowed" | "unasked" = "allowed",
+    access: "allowed" | "unasked" | "any" = "allowed",
   ) {
     const entries = Object.entries(settings.providerInstances).filter(
       ([, instance]) => instance.driver === driver.driverKind,
@@ -680,9 +680,10 @@ const make = Effect.gen(function* () {
       entries.filter(
         ([, instance]) =>
           resolveProviderInstanceEnabled(instance) &&
-          (access === "allowed"
-            ? instance.usageAccess === "allowed"
-            : instance.usageAccess === undefined),
+          (access === "any" ||
+            (access === "allowed"
+              ? instance.usageAccess === "allowed"
+              : instance.usageAccess === undefined)),
       ),
       Effect.fnUntraced(function* ([id, instance]) {
         const instanceConfig: ProviderUsageInstance<Config> = {
@@ -1416,7 +1417,8 @@ const make = Effect.gen(function* () {
     const scans = Effect.forEach(
       scanReaders,
       ({ driver, reader }) =>
-        usageInstances(driver, settings).pipe(
+        // Ohm's own turn history needs no access grant, unlike another app's transcripts.
+        usageInstances(driver, settings, reader.readsOwnHistory ? "any" : "allowed").pipe(
           Effect.flatMap((instances) =>
             reader.scan({
               instances,

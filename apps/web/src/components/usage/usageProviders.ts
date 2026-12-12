@@ -13,6 +13,8 @@ type UsageProviderPresentation = {
   readonly label: string;
   readonly color: string;
   readonly driverKind: ProviderDriverKind;
+  /** Usage comes from Ohm's own turn history, so there is no access to grant. */
+  readonly readsOwnHistory?: true;
 };
 
 export const PROVIDER_PRESENTATION = {
@@ -60,11 +62,13 @@ export const PROVIDER_PRESENTATION = {
     label: PROVIDER_DISPLAY_NAMES[AMP_DRIVER_KIND] ?? AMP_DRIVER_KIND,
     color: "#f34e3f",
     driverKind: AMP_DRIVER_KIND,
+    readsOwnHistory: true,
   },
   copilot: {
     label: PROVIDER_DISPLAY_NAMES[COPILOT_DRIVER_KIND] ?? COPILOT_DRIVER_KIND,
     color: "#8957e5",
     driverKind: COPILOT_DRIVER_KIND,
+    readsOwnHistory: true,
   },
 } satisfies Record<UsageProviderKind, UsageProviderPresentation>;
 
