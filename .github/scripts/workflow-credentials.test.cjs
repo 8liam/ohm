@@ -18,10 +18,7 @@ function jobs(path) {
 }
 
 const steps = (block) => block.split(/^ {4,6}- /m).slice(1);
-const runsProjectCode = (block) =>
-  /setup-vp@|setup-ci-deps|eas-local-build|expo-github-action|\b(?:vp|pnpm|npm|npx|eas) /.test(
-    block,
-  );
+const runsProjectCode = (block) => /setup-vp@|setup-ci-deps|\b(?:vp|pnpm|npm|npx) /.test(block);
 
 test("the release version bump is pushed by a job that installs nothing, with a token for this repository only", () => {
   const { finalize } = jobs("workflows/release.yml");

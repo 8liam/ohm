@@ -33,9 +33,6 @@ dist-electron/
 .electron-runtime/
 .showcase/
 /.generated/
-artifacts/app-store/screenshots/
-artifacts/mobile-e2e/
-artifacts/mobile-behavior/
 scripts/.e2e/
 .github/pr-assets/
 native/**/target/

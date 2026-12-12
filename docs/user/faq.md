@@ -10,7 +10,6 @@ Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Ki
 
 - **Bring your own subscription**: Use Claude, Codex, and every other agent you already have installed in one place.
 - **Remote-first**: Run `t3 up` on any box and drive it from anywhere.
-- **Native mobile app**: Approve steps, review PRs, and steer threads from iOS and Android.
 - **Open source (MIT)**: Fork the source code under your own branding if you ever want something different.
 
 ## Can I use T3 Code with my Claude Code subscription?
@@ -19,7 +18,7 @@ Yes.
 
 ## How much does T3 Code cost?
 
-Nothing. You pay your own model/agent providers. T3 Connect is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
+Nothing. You pay your own model/agent providers. T3 Connect is free for up to 3 connected host machines per account (browsers don't count). You can also self-host or use LAN/Tailscale.
 
 ## Can I fork or redistribute T3 Code?
 
@@ -57,7 +56,7 @@ Enable automatic cleanup or run **Delete now** in **Settings → Worktrees → C
 
 ## Is there voice input?
 
-Yes—on-device speech on iOS, Android, and macOS 26+ desktop, or via a paired environment on web/desktop/mobile. See [Voice input](./voice-input.md).
+Yes—on-device speech on macOS 26+ desktop, or via a paired environment on web and desktop. See [Voice input](./voice-input.md).
 
 ## Does it work on Windows, Mac, and Linux?
 

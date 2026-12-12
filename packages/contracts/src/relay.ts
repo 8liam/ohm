@@ -120,17 +120,6 @@ export const RelayListDevicesResponseV1 = Schema.Struct({
   ),
 });
 
-export const RelayLiveActivityRegistrationRequest = Schema.Struct({
-  deviceId: TrimmedNonEmptyString,
-  activityPushToken: TrimmedNonEmptyString,
-});
-export type RelayLiveActivityRegistrationRequest = typeof RelayLiveActivityRegistrationRequest.Type;
-
-export const RelayDeviceUnregistrationParams = Schema.Struct({
-  deviceId: TrimmedNonEmptyString,
-});
-export type RelayDeviceUnregistrationParams = typeof RelayDeviceUnregistrationParams.Type;
-
 export const RelayAgentActivityState = Schema.Struct({
   environmentId: EnvironmentId,
   threadId: ThreadId,
@@ -622,19 +611,6 @@ export class RelayAgentActivityPublishRateLimitedError extends Schema.TaggedErro
   }
 }
 
-export class RelayMobileDeviceNotRegisteredError extends Schema.TaggedError<RelayMobileDeviceNotRegisteredError>()(
-  "RelayMobileDeviceNotRegisteredError",
-  {
-    code: Schema.Literal("mobile_device_not_registered"),
-    traceId: TrimmedNonEmptyString,
-  },
-  { httpApiStatus: 404 },
-) {
-  override get message(): string {
-    return "Relay has no registration for this mobile device";
-  }
-}
-
 export class RelayInternalError extends Schema.TaggedError<RelayInternalError>()(
   "RelayInternalError",
   {
@@ -804,11 +780,9 @@ export type RelayEnvironmentConnectRequest = typeof RelayEnvironmentConnectReque
 
 export const RelayEnvironmentConnectScope = "environment:connect" as const;
 export const RelayEnvironmentStatusScope = "environment:status" as const;
-export const RelayMobileRegistrationScope = "mobile:registration" as const;
 export const RelayDpopAccessTokenScope = Schema.Literals([
   RelayEnvironmentConnectScope,
   RelayEnvironmentStatusScope,
-  RelayMobileRegistrationScope,
 ]);
 export type RelayDpopAccessTokenScope = typeof RelayDpopAccessTokenScope.Type;
 
@@ -1078,64 +1052,6 @@ const RelayMetadataGroup = HttpApiGroup.make("metadata")
     }).annotate(OpenApi.Summary, "Read OAuth protected-resource metadata"),
   )
   .annotate(OpenApi.Description, "OAuth and DPoP discovery metadata.");
-
-export const RelayRegisterDeviceEndpoint = HttpApiEndpoint.post(
-  "registerDevice",
-  "/v1/mobile/devices",
-  {
-    headers: RelayDpopRequestHeaders,
-    payload: RelayDeviceRegistrationRequest,
-    success: RelayOkResponse,
-    error: RelayAuthAndInternalErrors,
-  },
-).annotate(OpenApi.Summary, "Register or update a mobile device");
-
-export const RelayRegisterLiveActivityEndpoint = HttpApiEndpoint.post(
-  "registerLiveActivity",
-  "/v1/mobile/live-activities",
-  {
-    headers: RelayDpopRequestHeaders,
-    payload: RelayLiveActivityRegistrationRequest,
-    success: RelayOkResponse,
-    error: [RelayAuthInvalidError, RelayMobileDeviceNotRegisteredError, RelayInternalError],
-  },
-).annotate(OpenApi.Summary, "Register a Live Activity push token");
-
-export const RelayAgentActivitySnapshotResponse = Schema.Struct({
-  aggregate: Schema.NullOr(RelayAgentActivityAggregateState),
-});
-export type RelayAgentActivitySnapshotResponse = typeof RelayAgentActivitySnapshotResponse.Type;
-
-export const RelayAgentActivitySnapshotEndpoint = HttpApiEndpoint.get(
-  "getAgentActivitySnapshot",
-  "/v1/mobile/agent-activity",
-  {
-    headers: RelayDpopRequestHeaders,
-    success: RelayAgentActivitySnapshotResponse,
-    error: RelayAuthAndInternalErrors,
-  },
-).annotate(OpenApi.Summary, "Read the current Live Activity aggregate");
-
-export const RelayUnregisterDeviceEndpoint = HttpApiEndpoint.delete(
-  "unregisterDevice",
-  "/v1/mobile/devices/:deviceId",
-  {
-    headers: RelayDpopRequestHeaders,
-    params: RelayDeviceUnregistrationParams,
-    success: RelayOkResponse,
-    error: RelayAuthAndInternalErrors,
-  },
-).annotate(OpenApi.Summary, "Unregister a mobile device");
-
-const RelayMobileGroup = HttpApiGroup.make("mobile")
-  .add(
-    RelayRegisterDeviceEndpoint,
-    RelayRegisterLiveActivityEndpoint,
-    RelayAgentActivitySnapshotEndpoint,
-    RelayUnregisterDeviceEndpoint,
-  )
-  .annotate(OpenApi.Description, "Mobile push-notification and Live Activity registration.")
-  .middleware(RelayDpopClientAuth);
 
 const RelayClientGroup = HttpApiGroup.make("client")
   .add(
@@ -1418,22 +1334,6 @@ const RelayHooksGroup = HttpApiGroup.make("hooks")
   )
   .annotate(OpenApi.Description, "Forward webhook requests to an environment.");
 
-export const RelayMobileTelemetrySignal = Schema.Literals(["logs", "metrics", "traces"]);
-export type RelayMobileTelemetrySignal = typeof RelayMobileTelemetrySignal.Type;
-
-// expo-observe appends `<easProjectId>/v1/<signal>` to its endpoint URL and cannot send credentials.
-const RelayMobileTelemetryParams = Schema.Struct({
-  projectId: Schema.String.check(Schema.isGUID()),
-  signal: RelayMobileTelemetrySignal,
-});
-const RelayMobileTelemetryGroup = HttpApiGroup.make("mobileTelemetry")
-  .add(
-    HttpApiEndpoint.post("ingest", "/v1/mobile/observe/:projectId/v1/:signal", {
-      params: RelayMobileTelemetryParams,
-    }),
-  )
-  .annotate(OpenApi.Description, "Receive mobile app telemetry from expo-observe.");
-
 // Clerk signs with Svix headers; the handler reads raw bytes to verify the signature.
 const RelayAccountWebhooksGroup = HttpApiGroup.make("accountWebhooks")
   .add(HttpApiEndpoint.post("clerk", "/v1/webhooks/clerk"))
@@ -1443,14 +1343,12 @@ export const RelayApi = HttpApi.make("RelayApi")
   .add(
     RelayHealthGroup,
     RelayMetadataGroup,
-    RelayMobileGroup,
     RelayClientGroup,
     RelayTokenGroup,
     RelayDpopClientGroup,
     RelayServerGroup,
     RelayHostEnrollmentGroup,
     RelayHooksGroup,
-    RelayMobileTelemetryGroup,
     RelayAccountWebhooksGroup,
   )
   .annotate(OpenApi.Title, "T3 Code Relay API")

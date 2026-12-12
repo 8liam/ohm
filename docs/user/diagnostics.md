@@ -20,8 +20,6 @@ Open **Settings → Maintenance → Diagnostics** (select an environment) to ins
 - Trace spans and CPU/memory resource history
 - Running child processes (with controls to signal or stop them)
 
-On mobile, startup crashes from the last 7 days are recorded under **Settings → Diagnostics** for bug reports.
-
 ## Inspect local trace files (`t3 trace`)
 
 Summarize latency, rates, interrupts, and failures from the server's rotated trace files directly from the host terminal:
