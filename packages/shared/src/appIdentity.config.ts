@@ -7,6 +7,7 @@
 const PORT_SHIFT = 20_000;
 
 export const APP_IDENTITY = {
+  displayName: "Ohm",
   baseDirName: ".ohm",
   cliName: "ohm",
   appId: "dev.ohm.app",

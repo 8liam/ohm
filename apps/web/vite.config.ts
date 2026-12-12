@@ -1,4 +1,4 @@
-import { APP_PORTS } from "@t3tools/shared/appIdentity";
+import { APP_IDENTITY, APP_PORTS } from "@t3tools/shared/appIdentity";
 import * as NodeZlib from "node:zlib";
 
 import { vite as gtCompiler } from "@generaltranslation/compiler";
@@ -379,7 +379,7 @@ function bootstrapTitlePlugin(): Plugin {
         hostedAppChannel: configuredHostedAppChannel,
         development,
       });
-      const title = formatAppDisplayName({ baseName: "T3 Code", stageLabel });
+      const title = formatAppDisplayName({ baseName: APP_IDENTITY.displayName, stageLabel });
       return html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
     },
   };
