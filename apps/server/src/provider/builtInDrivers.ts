@@ -1,6 +1,8 @@
 import {
   AcpRegistryDriver,
   type AcpRegistryDriverEnv,
+  AmpDriver,
+  CopilotDriver,
 } from "@t3tools/provider-acp-registry/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
@@ -29,6 +31,8 @@ export type BuiltInDriversEnv =
   | MuseDriverEnv;
 
 export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
+  AmpDriver,
+  CopilotDriver,
   CodexDriver,
   ClaudeDriver,
   CursorDriver,
@@ -38,6 +42,10 @@ export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv
   KiroDriver,
   PiDriver,
   MuseDriver,
+];
+
+/** Dev servers only: the generic ACP driver runs the free `Replay (dev)` agent. */
+export const DEV_ONLY_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
   AcpRegistryDriver,
 ];
 

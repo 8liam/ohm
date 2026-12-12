@@ -1,8 +1,4 @@
-import {
-  resolveOfficialAcpRegistryIconUrl,
-  type EnvironmentId,
-  type ProviderDriverKind,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProviderDriverKind } from "@t3tools/contracts";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 import {
@@ -69,9 +65,5 @@ export function providerInstanceNameLabel(props: {
   readonly displayName: string;
   readonly showBadge: boolean;
 }): string | null {
-  return props.showBadge &&
-    props.provider === "acpRegistry" &&
-    resolveOfficialAcpRegistryIconUrl(props.iconUrl) === null
-    ? props.displayName
-    : null;
+  return props.showBadge && props.provider === "acpRegistry" ? props.displayName : null;
 }
