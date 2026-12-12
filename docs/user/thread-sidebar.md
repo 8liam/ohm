@@ -110,7 +110,7 @@ The server automatically links open PRs matching an unsettled thread's branch. O
 
 ## Open a thread beside the one you are in
 
-On web and desktop, subagents, side chats, and [threads on linked machines](./remote-access.md#read-a-linked-machines-threads) open as a tab in the right panel by default so your main thread stays visible.
+On web and desktop, subagents and side chats open as a tab in the right panel by default so your main thread stays visible.
 
 ![The right panel, highlighted, open beside a thread. Its + button opens a new tab: Browser, Terminal, Files, Diff, Pull request, Linked items, Device, or Side chat](./images/right-panel.webp)
 
