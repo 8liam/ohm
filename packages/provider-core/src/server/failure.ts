@@ -83,22 +83,6 @@ export function providerProcessExitGuidance(output: unknown): string {
     : "Check the server logs for the provider's output, then retry the turn.";
 }
 
-// codex_protocol::protocol::validate_thread_goal_objective
-const CODEX_GOAL_VALIDATION_MESSAGE =
-  /^goal objective must (?:not be empty|be at most \d{1,6} characters)$/u;
-
-// OpenCode's /goal command rejecting an objective longer than it accepts.
-const OPENCODE_GOAL_LENGTH_REJECTION =
-  /^A goal objective is limited to \d{1,6} characters \(got \d{1,9}\)\.$/u;
-
-// codex_config::ConstraintError::InvalidValue for a managed requirements.toml or cloud policy.
-const CODEX_ACCESS_REQUIREMENT_REJECTION =
-  /invalid value for `(approval_policy|sandbox_mode)`: `([A-Za-z]{1,32})(?:\([^`]{0,512}\)| \{[^`]{0,512}\})?` is not in the allowed set /u;
-
-// Codex 0.177+ checks access against managed `allowed_permission_profiles` instead.
-const CODEX_PERMISSION_PROFILE_REJECTION =
-  /managed requirements do not allow `(:?[A-Za-z][\w-]{0,63})`/u;
-
 const PROVIDER_FAILURE_REASONS: Record<ProviderAdapterFailureReason, string> = {
   previous_turn_active: "the previous turn is still running",
   attachment_unreadable: "an attachment could not be read",
@@ -140,70 +124,11 @@ function curatedCauseMessages(cause: unknown): {
             category: categoryMessage(),
           };
         case "AcpModelSelectionError":
-        case "ClaudeBackgroundWorkBlocksQueryReplacementError":
-        case "ClaudeAppendSystemPromptFileError":
-        case "ClaudeAppendSystemPromptMissingValueError":
-        case "ClaudeSettingsLaunchArgError":
-        case "ClaudeMcpRegistrationTimeoutError":
-        case "ClaudeCodeRootRefusalError":
-        case "ClaudeCodeStartupExitError":
-        case "ClaudeConversationNotFoundError":
-        case "CursorModelUnavailableError":
-        case "CodexGoalObjectiveTooLongError":
-        case "CodexAppServerUnresponsiveError":
-        case "CodexAppServerRetiredError":
         case "ProviderSetupError":
         case "ProviderAdapterThreadInUseError":
         case "ProviderCompactionUnsupportedError":
           return { known: stringField(cause, "message"), category: categoryMessage() };
-        case "CodexAppServerRequestError": {
-          // Only Codex's fixed-shape goal validation and managed-requirements
-          // text is actionable and safe to show; other request error text stays hidden.
-          const rejection = stringField(cause, "message");
-          if (
-            (cause as Record<string, unknown>).method === "thread/goal/set" &&
-            rejection !== undefined &&
-            CODEX_GOAL_VALIDATION_MESSAGE.test(rejection)
-          ) {
-            return { known: `Codex rejected the goal: ${rejection}.`, category: categoryMessage() };
-          }
-          const access =
-            rejection === undefined ? null : CODEX_ACCESS_REQUIREMENT_REJECTION.exec(rejection);
-          if (access !== null) {
-            return {
-              known: `Codex's managed requirements do not allow \`${access[1]}\` \`${access[2]}\`, which this thread's access mode uses. Switch the thread to an access mode the policy allows.`,
-              category: categoryMessage(),
-            };
-          }
-          const profile =
-            rejection === undefined ? null : CODEX_PERMISSION_PROFILE_REJECTION.exec(rejection);
-          if (profile !== null) {
-            return {
-              known: `Codex's managed requirements do not allow the \`${profile[1]}\` permission profile, which this thread's access mode uses. Switch the thread to an access mode the policy allows.`,
-              category: categoryMessage(),
-            };
-          }
-          break;
-        }
-        case "CommandExecutionError": {
-          // Only OpenCode's fixed-shape goal text is shown; other command output stays hidden.
-          const rejection = stringField(cause, "message");
-          if ((cause as Record<string, unknown>).command !== "goal" || rejection === undefined) {
-            break;
-          }
-          if (OPENCODE_GOAL_LENGTH_REJECTION.test(rejection)) {
-            return {
-              known: `OpenCode rejected the goal: ${rejection} Shorten it and send /goal again.`,
-              category: categoryMessage(),
-            };
-          }
-          if (rejection === "No paused goal to resume.") {
-            return { known: "OpenCode has no paused goal to resume.", category: categoryMessage() };
-          }
-          break;
-        }
-        case "AcpProcessExitedError":
-        case "CodexAppServerProcessExitedError": {
+        case "AcpProcessExitedError": {
           const exit = `provider process exited${processExitStatus(cause)}`;
           const stage = category === undefined ? `The ${exit}` : `${category.summary}: the ${exit}`;
           const guidance = providerProcessExitGuidance((cause as Record<string, unknown>).stderr);

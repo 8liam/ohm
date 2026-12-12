@@ -110,13 +110,13 @@ it("preserves actionable T3 errors wrapped by turn startup", () => {
     new ContextHandoffBudgetError(),
     new ContextHandoffBackgroundWorkError(),
     new ProviderSetupError({
-      instanceId: ProviderInstanceId.make("codex"),
+      instanceId: ProviderInstanceId.make("amp"),
       operation: "runtime",
-      detail: "Codex 0.144.3 does not work with this T3 Code release.",
+      detail: "Amp 0.0.1 does not work with this T3 Code release.",
     }),
   ]) {
     const cause = new ProviderAdapter.ProviderAdapterTurnStartError({
-      driver: ProviderDriverKind.make("codex"),
+      driver: ProviderDriverKind.make("amp"),
       threadId: ThreadId.make("thread:handoff-error"),
       providerThreadId: ProviderThreadId.make("provider-thread:handoff-error"),
       runId: RunId.make("run:handoff-error"),
@@ -124,16 +124,6 @@ it("preserves actionable T3 errors wrapped by turn startup", () => {
     });
     assert.equal(makeProviderFailure({ cause: Cause.fail(cause) }).message, error.message);
   }
-  const unanswered = {
-    _tag: "CodexAppServerUnresponsiveError",
-    message: "Codex app-server did not answer turn/start within 2 minutes.",
-  };
-  assert.equal(
-    makeProviderFailure({
-      cause: Cause.fail({ _tag: "ProviderAdapterEventStreamError", cause: unanswered }),
-    }).message,
-    unanswered.message,
-  );
 });
 
 it("tells the user to sign in only when an ACP agent answers auth_required", () => {
@@ -153,68 +143,6 @@ it("tells the user to sign in only when an ACP agent answers auth_required", () 
   );
   assert.isUndefined(knownProviderFailureMessage(sessionOpenFailure(-32603)));
 });
-
-it("surfaces Codex managed requirements rejections for simple and compound policy variants", () => {
-  const codexRejection = (message: string) =>
-    new ProviderAdapter.ProviderAdapterTurnStartError({
-      driver: ProviderDriverKind.make("codex"),
-      threadId: ThreadId.make("thread:codex-requirements"),
-      providerThreadId: ProviderThreadId.make("provider-thread:codex-requirements"),
-      runId: RunId.make("run:codex-requirements"),
-      cause: {
-        _tag: "CodexAppServerRequestError",
-        method: "turn/start",
-        message,
-      },
-    });
-
-  assert.equal(
-    makeProviderFailure({
-      cause: Cause.fail(
-        codexRejection(
-          "invalid thread settings override: invalid value for `approval_policy`: `Never` is not in the allowed set [OnRequest, UnlessTrusted]",
-        ),
-      ),
-    }).message,
-    "Codex's managed requirements do not allow `approval_policy` `Never`, which this thread's access mode uses. Switch the thread to an access mode the policy allows.",
-  );
-
-  assert.equal(
-    makeProviderFailure({
-      cause: Cause.fail(
-        codexRejection(
-          "invalid thread settings override: invalid value for `approval_policy`: `Granular(GranularApprovalConfig { sandbox_approval: false, rules: false, skill_approval: false, request_permissions: false, mcp_elicitations: true })` is not in the allowed set [Never, OnRequest, UnlessTrusted]",
-        ),
-      ),
-    }).message,
-    "Codex's managed requirements do not allow `approval_policy` `Granular`, which this thread's access mode uses. Switch the thread to an access mode the policy allows.",
-  );
-
-  const sandboxFailure = makeProviderFailure({
-    cause: Cause.fail(
-      codexRejection(
-        'invalid thread settings override: invalid value for `sandbox_mode`: `WorkspaceWrite { writable_roots: ["/private/secret"] }` is not in the allowed set [ReadOnly]',
-      ),
-    ),
-  });
-  assert.equal(
-    sandboxFailure.message,
-    "Codex's managed requirements do not allow `sandbox_mode` `WorkspaceWrite`, which this thread's access mode uses. Switch the thread to an access mode the policy allows.",
-  );
-  assert.notInclude(sandboxFailure.message, "/private/secret");
-
-  // Codex 0.177's permission-profile requirements reject Full access with this wording.
-  const profileFailure = makeProviderFailure({
-    cause: Cause.fail(codexRejection("managed requirements do not allow `:danger-full-access`")),
-  });
-  assert.include(profileFailure.message, "managed requirements");
-  assert.include(profileFailure.message, "Switch the thread to an access mode the policy allows.");
-
-  assert.isUndefined(
-    knownProviderFailureMessage(codexRejection("unrelated internal codex error with secret=xyz")),
-  );
-});
-
 it("does not expose defect text nested inside a known error category", () => {
   const failure = makeProviderFailure({
     cause: {
