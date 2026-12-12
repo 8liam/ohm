@@ -1,11 +1,13 @@
 import type { SourceControlMediaUrl } from "@t3tools/source-control-core/shared/definition";
 
+import { GITHUB_DOT_COM, gitHubWebOrigin } from "./gitHubHost.ts";
+
 /**
  * Only hosts where a credential is what decides the answer belong here. `objects.githubusercontent.com`
  * and the `private-user-images` links GitHub's own HTML carries are already signed and load on their
  * own, and a token does nothing for them once that signature expires.
  */
-const WEB_HOSTS = new Set(["github.com", "www.github.com"]);
+const WEB_HOSTS = new Set([GITHUB_DOT_COM, `www.${GITHUB_DOT_COM}`]);
 const RAW_HOST = "raw.githubusercontent.com";
 const LFS_HOST = "media.githubusercontent.com";
 export const GITHUB_CREDENTIALED_MEDIA_HOSTS: ReadonlySet<string> = new Set([
@@ -61,10 +63,13 @@ export function gitHubMediaUrl(url: URL): SourceControlMediaUrl | null {
   if (host === LFS_HOST) return media(`https://${host}${url.pathname}${url.search}`);
   if (!WEB_HOSTS.has(host)) return null;
   if (ATTACHMENT_PATH_PATTERN.test(url.pathname)) {
-    return media(`https://github.com${url.pathname}`, { kind: "unknown", immutable: true });
+    return media(`${gitHubWebOrigin(GITHUB_DOT_COM)}${url.pathname}`, {
+      kind: "unknown",
+      immutable: true,
+    });
   }
   if (LEGACY_ATTACHMENT_PATH_PATTERN.test(url.pathname)) {
-    return media(`https://github.com${url.pathname}`, { immutable: true });
+    return media(`${gitHubWebOrigin(GITHUB_DOT_COM)}${url.pathname}`, { immutable: true });
   }
   const repositoryFile = REPOSITORY_FILE_PATTERN.exec(url.pathname);
   return repositoryFile

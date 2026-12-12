@@ -35,6 +35,7 @@ import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 
 import { GitIcon, JujutsuIcon, type Icon } from "../Icons";
+import { GitHubEnterpriseSettings } from "./GitHubEnterpriseSettings";
 import { IssueTrackerSettings } from "./IssueTrackerSettings";
 import { SourceControlHostSettings } from "./SourceControlHostSettings";
 import { SourceControlAccountSettings } from "./SourceControlAccountSettings";
@@ -646,6 +647,12 @@ export function SourceControlSettingsPanel() {
           error={discovery.error}
           isPending={discovery.isPending}
           onScan={handleScan}
+        />
+      )}
+      {environmentId === null ? null : (
+        <GitHubEnterpriseSettings
+          key={`github-enterprise-${environmentId}`}
+          environmentId={environmentId}
         />
       )}
       {environmentId === null ? null : (

@@ -1,4 +1,10 @@
-import { makeProviderSettingsSchema, SourceControlProviderKind } from "@t3tools/contracts";
+import {
+  makeProviderSettingsSchema,
+  SourceControlProviderKind,
+  TrimmedString,
+} from "@t3tools/contracts";
+import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -11,11 +17,13 @@ import {
   parseCommitPath,
   repositoryUrlFromPagePath,
   projectChangeRequestHost,
+  readSourceControlHostSettings,
   remoteWebOrigin,
   type SourceControlAppSignIn,
 } from "@t3tools/source-control-core/shared/definition";
 
 import { gitHubMediaUrl, gitHubRawFileUrl } from "./gitHubMedia.ts";
+import { GITHUB_DOT_COM, gitHubEnterpriseHost, gitHubWebOrigin } from "./gitHubHost.ts";
 import { icon } from "./icon.ts";
 import { gitHubReferenceAutolinks } from "./referenceAutolinks.ts";
 
@@ -50,13 +58,36 @@ function isRepositoryPath(repository: string): boolean {
 /** Signing in through the T3 Code for GitHub app lifts the per-user API rate limit to the app's. */
 export const APP_SIGN_IN: SourceControlAppSignIn = {
   appName: "T3 Code for GitHub",
-  hosts: ["github.com"],
-  installUrl: "https://github.com/apps/t3-code-for-github/installations/new",
-  revokeUrl: "https://github.com/settings/apps/authorizations",
+  hosts: [GITHUB_DOT_COM],
+  installUrl: `${gitHubWebOrigin(GITHUB_DOT_COM)}/apps/t3-code-for-github/installations/new`,
+  revokeUrl: `${gitHubWebOrigin(GITHUB_DOT_COM)}/settings/apps/authorizations`,
 };
 
-export const settings = makeProviderSettingsSchema(hostCredentialSettingsFields);
+// Stored loosely: a value that failed a strict schema would reset every GitHub setting, tokens
+// included. `gitHubEnterpriseHost` validates on read.
+export const settings = makeProviderSettingsSchema({
+  ...hostCredentialSettingsFields,
+  enableGitHubEnterprise: Schema.Boolean.pipe(
+    Schema.withDecodingDefault(Effect.succeed(false)),
+    Schema.annotateKey({ providerSettingsForm: { hidden: true } }),
+  ),
+  githubEnterpriseHost: TrimmedString.pipe(
+    Schema.withDecodingDefault(Effect.succeed("")),
+    Schema.annotateKey({ providerSettingsForm: { hidden: true } }),
+  ),
+});
 export type GitHubSettings = typeof settings.Type;
+
+export {
+  defaultGitHubHost,
+  gitHubApiUrls,
+  gitHubEnterpriseHost,
+  normalizeGitHubHost,
+} from "./gitHubHost.ts";
+
+/** The enterprise host a server's settings enable, for consumers outside this package. */
+export const gitHubEnterpriseHostFromSettings = (saved: unknown): string | null =>
+  gitHubEnterpriseHost(readSourceControlHostSettings(settings, saved));
 
 export const definition = defineSourceControl({
   kind: KIND,

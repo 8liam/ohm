@@ -903,6 +903,8 @@ it("reports every gh login and leads with the account Settings pin", () => {
     hosts: { "github.com": { account: "work", enabled: true } },
     tokens: {},
     signIns: {},
+    enableGitHubEnterprise: false,
+    githubEnterpriseHost: "",
   });
   assert.deepStrictEqual(auth.account, Option.some("work"));
   assert.deepStrictEqual(auth.accounts, [

@@ -79,6 +79,54 @@ describe("gitHubApiHostForRemote", () => {
     );
     assert.strictEqual(gitHubApiHostForRemote("git@gitlab.com:a/b.git"), null);
   });
+
+  it("claims the configured enterprise host whatever its name", () => {
+    const remotes = [
+      "https://git.acme.internal/platform/api.git",
+      "git@git.acme.internal:platform/api.git",
+      "ssh://git@git.acme.internal/platform/api.git",
+    ];
+    for (const url of remotes) {
+      assert.strictEqual(gitHubApiHostForRemote(url), null, url);
+      assert.strictEqual(gitHubApiHostForRemote(url, null), null, url);
+      assert.strictEqual(
+        gitHubApiHostForRemote(url, "git.acme.internal"),
+        "git.acme.internal",
+        url,
+      );
+    }
+    assert.strictEqual(gitHubApiHostForRemote("git@gitlab.com:a/b.git", "git.acme.internal"), null);
+    assert.strictEqual(
+      gitHubApiHostForRemote("git@acme.ghe.com:a/b.git", "git.acme.internal"),
+      "acme.ghe.com",
+    );
+  });
+
+  it("resolves a repository on the enterprise host and defaults to it", () => {
+    const remotes = "origin\tgit@git.acme.internal:platform/api.git (fetch)";
+    const input = { remotes, resolved: "", hostHint: undefined };
+    assert.deepStrictEqual(
+      resolveGitHubRepository({
+        ...input,
+        defaultHost: "git.acme.internal",
+        enterpriseHost: "git.acme.internal",
+      }),
+      {
+        host: "git.acme.internal",
+        locator: { host: "git.acme.internal", owner: "platform", name: "api" },
+      },
+    );
+    assert.deepStrictEqual(
+      resolveGitHubRepository({
+        remotes: "",
+        resolved: "",
+        hostHint: undefined,
+        defaultHost: "git.acme.internal",
+        enterpriseHost: "git.acme.internal",
+      }),
+      { host: "git.acme.internal", locator: null },
+    );
+  });
 });
 
 describe("github.com-<name> SSH aliases", () => {
