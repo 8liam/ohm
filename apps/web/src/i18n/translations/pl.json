@@ -9493,51 +9493,6 @@
   "da60b023e109ece8": ["Załącznik obrazu, ", ["name"], ", ", ["size"], ", ", ["status"]],
   "d8b012879dd4aea8": ["Załącznik obrazu, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Niedostępny kontekst, ", ["label"]],
-  "37f1cbba3275d771": "Ta instalacja używa poprawnej architektury.",
-  "0a9ab095e055f9f1": "Ten Mac ma Apple Silicon, ale T3 Code nadal uruchamia wersję Intel pod Rosettą. Pobierz dostępną aktualizację, aby przełączyć się na natywną wersję Apple Silicon.",
-  "f7fa423b8e364a86": "Ten Mac ma Apple Silicon, ale T3 Code nadal uruchamia wersję Intel pod Rosettą. Uruchom ponownie, aby zainstalować pobraną wersję Apple Silicon.",
-  "8f474b265b1c1c18": "Ten Mac ma Apple Silicon, ale T3 Code nadal uruchamia wersję Intel pod Rosettą. Następna aktualizacja aplikacji zastąpi ją natywną wersją Apple Silicon.",
-  "58403ab5a809153d": [
-    "Aktualizacja ",
-    ["version"],
-    " nie została zastosowana. Kliknij, aby ponowić."
-  ],
-  "5bfbd8914c1139f8": ["Pobieranie ", ["version"], " nie powiodło się. Kliknij, aby ponowić."],
-  "2e6c772c4d4be938": "Dostępna aktualizacja gotowa do pobrania",
-  "0e1c64e5095b181a": ["Aktualizacja ", ["version"], " gotowa do pobrania"],
-  "c45575c537bfaa12": ["Pobieranie aktualizacji (", ["percent"], "%)"],
-  "2a93fc6963cb16d8": "Pobieranie aktualizacji",
-  "0290bf8141e1211f": ["Instalacja ", ["version"], " nie powiodła się. Kliknij, aby ponowić."],
-  "4028a06ca7011326": "Aktualizacja pobrana. Kliknij, aby ponownie uruchomić i zainstalować.",
-  "37c66d57c4c2cc2d": [
-    "Aktualizacja ",
-    ["version"],
-    " pobrana. Kliknij, aby ponownie uruchomić i zainstalować."
-  ],
-  "048f1619c9b7a71d": "Aktualizacja nie powiodła się",
-  "b80079f025b79057": [
-    "Ta wersja ",
-    ["build"],
-    " ignoruje wydania ",
-    ["track"],
-    ". Sprawdź tor aktualizacji w Ustawieniach, aby zakończyć przełączanie."
-  ],
-  "da7dbb06eb0521bc": "Aktualne",
-  "1d45e88138b4a837": "Aktualizacja gotowa do pobrania",
-  "f44a122983fb1952": "Aktualizacja gotowa do instalacji",
-  "3ac5c5f3a546423a": [
-    "Zainstalować aktualizację ",
-    ["version"],
-    " i ponownie uruchomić T3 Code?\n\nWszelkie uruchomione zadania zostaną przerwane. Upewnij się, że jesteś gotowy, zanim kontynuujesz."
-  ],
-  "3675d866837f3ca0": "Zainstalować aktualizację i ponownie uruchomić T3 Code?\n\nWszelkie uruchomione zadania zostaną przerwane. Upewnij się, że jesteś gotowy, zanim kontynuujesz.",
-  "592fa6b64e637926": "Automatyczne aktualizacje nie są dostępne w tej wersji.",
-  "21f3082feec7a4a3": "Aktualizacje niedostępne",
-  "785d723afe13e35d": "Sprawdź aktualizacje",
-  "f1db4339a19ab6c7": "Nie można otworzyć informacji o wydaniu",
-  "bb8efb117b692fd9": "Aktualizacja pobrana",
-  "cfd874b32f0c1855": "Czytaj więcej",
-  "9592253e7bd2bc04": "Uruchom aplikację ponownie z przycisku aktualizacji, aby ją zainstalować.",
   "d79fec3060cebf1f": "Uruchom",
   "4bd6d5c945dae995": "Testuj",
   "e31ab43e664b6759": "Lintuj",
@@ -10306,19 +10261,10 @@
   "ad42a5a54e037bcd": "Nie udało się sprawdzić konfiguracji przechwytywania",
   "b55661ec711116fa": "Wykrywanie hostów SSH desktopa jest niedostępne.",
   "ce1c7cc8780d4a14": "Nie udało się wykryć hostów SSH.",
-  "b7a347c64e32125e": [
-    "Nie udało się odczytać początkowego stanu aktualizacji desktopa po ",
-    ["count"],
-    " próbach."
-  ],
   "8911e168161fd65e": "Stan WSL desktopa jest niedostępny.",
   "540fd44cfe628730": "Nie udało się wczytać stanu WSL.",
   "857a246a038cdef7": "Projekt nie pojawił się w aplikacji desktopowej.",
   "004b2b37fbbf025e": ["Zarządzane przez ", ["organization"], "."],
-  "32fc030f2962f0cf": "Połącz się z tym serwerem, aby sprawdzić wydania.",
-  "14cba9a2080ebbc9": "Ten serwer nie obsługuje sprawdzania rejestru. Zaktualizuj go przed przełączeniem torów.",
-  "5d381e48fec89417": "Nie udało się sprawdzić rejestru npm tego środowiska. Sprawdź połączenie i ustawienia rejestru.",
-  "86fc7cdafcf9b958": "Połącz się z serwerem, aby sprawdzić wydania.",
   "b7aedb07ed89a954": "Nie udało się ustalić, czy to środowisko działa na tym komputerze.",
   "6f0b47519a5e3916": "Przekierowanie portów wymaga aplikacji desktopowej.",
   "e92a5ec017519378": [
@@ -18065,10 +18011,6 @@
   "6d8afa770f773281": "Dodaj trasę bezpośrednią",
   "cc02b788b6488cf4": "Włącz dostęp do sieci, aby wykryć Tailscale.",
   "0c2a66276421595f": "Uruchom Tailscale, aby skonfigurować dostęp HTTPS przez MagicDNS.",
-  "7435b85fbb6eabfe": ["Pobieranie aktualizacji ", ["version"]],
-  "ebe3d7c09c1fc470": ["Pobrano aktualizację ", ["version"]],
-  "44493efcb69fb407": ["Dostępna aktualizacja ", ["version"]],
-  "bc180ba81f137d59": "Dostępna aktualizacja",
   "9cbd84a5ede57a8d": "Wymagany jest host SSH lub alias.",
   "f3e39020b6a86231": "Port SSH musi mieścić się w zakresie od 1 do 65535.",
   "55db22de95835682": "Podaj host backendu.",
@@ -18209,6 +18151,7 @@
   "26562aa6a47c090c": "Pokazuj środowiska jako",
   "32ba54fde0d97929": "Mapa",
   "b11c890761d84354": "Lista",
+  "a638ea15c994de6e": "Up to date",
   "493685e264877b13": "Pokazywanie dostępu dla",
   "5b2287f7b10cfa2f": "Offline",
   "03f150efa96ec728": "Przełącz na Windows",
@@ -20886,37 +20829,9 @@
   "f3941fb9826ff5bc": "Status i komunikaty",
   "a6256e93c82bea1a": "Wszystko",
   "44f0287ad13c4ac1": "Nigdy",
-  "2fcaef7c15ea7ab2": "Nie udało się potwierdzić aktualizacji",
-  "a03f1edc7c67a30c": "Potwierdzenie aktualizacji nie powiodło się.",
-  "d37284be709c98cf": "Nie udało się zainstalować aktualizacji",
-  "922783a6b2755f58": "Instalacja nie powiodła się.",
-  "3ef224a6d1edb064": "Nie udało się sprawdzić aktualizacji",
-  "3bd99f4244a51051": "Sprawdzenie aktualizacji nie powiodło się.",
-  "a2574f8f3909bcee": "Pobierz",
-  "4785cb44c3a35f8c": "Aktualne",
-  "93a0de7f3ff8287b": "Sprawdź aktualizacje",
-  "68898ceffcc969e0": "Dostępna aktualizacja.",
   "074d225fd9ccdd66": "Bieżąca wersja aplikacji.",
-  "57c78e9c8d07f649": [
-    ["policy"],
-    " Kompilacje Nightly nie są dostępne; przełącz się na Stable, aby nadal otrzymywać aktualizacje."
-  ],
-  "ca076b96fd7c5815": [["policy"], " Kompilacje Nightly nie są dostępne."],
-  "26ce9e63ab01b36f": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " komputery nadal używają ", ["track"], "."],
-        "many": [["count"], " komputerów nadal używa ", ["track"], "."],
-        "one": [["count"], " komputer nadal używa ", ["track"], "."],
-        "other": [["count"], " komputerów nadal używa ", ["track"], "."]
-      }
-    ]
-  ],
-  "f6e315143348a1ff": "Przełącza tę aplikację i każdy połączony komputer, którego bazę danych obsługuje docelowe wydanie.",
-  "22ebda96e6e5d30b": "Kanał aktualizacji",
   "8e331bd08e2e005e": "Przełącza kanał wydań aplikacji hostowanej.",
+  "22ebda96e6e5d30b": "Kanał aktualizacji",
   "36c7621ada1896ee": "Elementy nawigacji",
   "660d62a2c17be79f": "Motyw",
   "0acdabe0cc54abe7": "Zgodnie z systemem",
@@ -21103,10 +21018,8 @@
   "f21837892a7c1322": "Zobacz swoje agenty, zaimportuj projekty i skonfiguruj telefon.",
   "4caaafb5bd6e5556": "Informacje prawne",
   "54519fa37a8ba2b2": "Uwagi o zależnościach, zasobach i opcjonalnych narzędziach używanych przez T3 Code.",
-  "e39a57514be028e9": "Przegląd",
-  "7c0512387c3a42ea": "Stable",
-  "3476687eaa175b32": "Nightly",
   "0dde92a0e2d0258a": "Najnowsza",
+  "3476687eaa175b32": "Nightly",
   "cbf6a6bbc17e75e1": "Pokazuj powiadomienie, gdy inny wątek kończy się, kończy się niepowodzeniem lub wymaga danych wejściowych lub zatwierdzenia, gdy ta aplikacja ma fokus.",
   "83ca942c7163904f": "Łącz pasujące repozytoria między środowiskami.",
   "609da998ca13521e": "Kolejność projektów w selektorze projektów na pasku bocznym i palecie poleceń.",
@@ -22539,32 +22452,6 @@
   "aa30e856573729b0": "Bloki kodu, diffy, podglądy plików i terminal.",
   "08b028810a47dcf4": "Typografia",
   "a1fdf30827883729": ["Rodzina ", ["title"]],
-  "f185179de4cad4e1": [
-    "Nie udało się znaleźć najnowszego wydania ",
-    ["label"],
-    " w rejestrze npm tego środowiska."
-  ],
-  "6809d46f90948c8f": "Sprawdzanie wydań…",
-  "9009d3dd5fa62bb6": ["Nie udało się przełączyć na ", ["label"]],
-  "c92ee2b4eb62994b": ["Ta aplikacja nic nie pobrała, ani ", ["version"], ", ani nowszego."],
-  "f33eefd0ed491c5f": [
-    "Ta aplikacja pobrała ",
-    ["downloaded"],
-    ", a nie ",
-    ["version"],
-    " lub nowszy."
-  ],
-  "203b0c7de6b8a59b": ["Przełączyć na ", ["label"], "?"],
-  "b12bea69716ccd10": "Aktualizacje tej aplikacji są tu wyłączone, więc przeinstaluj ją sam, aby przełączyć.",
-  "b5e89aa812a44aa8": "Jeśli T3 Code nie otworzy się ponownie po restarcie, otwórz go jeszcze raz.",
-  "af1ffbe630449b72": ["Przełącz na ", ["label"]],
-  "3f2a49a89d19f97d": [
-    "Przełącz na ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "72c93eccca3a0af2": "Nie skonfigurowano żadnych źródeł użycia.",
   "2a942f0bc16dcc63": "Źródło limitów HTTP",
   "d0c48c036ea14b08": [["name"], " · Wyłączony"],
@@ -22802,6 +22689,7 @@
   "ba7fdeef79575be4": "Znana uszkodzona wersja",
   "2b9999cdd82a2860": ["Użyj wersji ", ["version"], " dla pełnego wsparcia."],
   "cbd76164d9b3af6b": "Zaktualizuj, aby mieć pełne wsparcie.",
+  "bc180ba81f137d59": "Dostępna aktualizacja",
   "de77a717df4b04a4": ["Dostępna aktualizacja: zainstaluj ", ["version"], "."],
   "84f8299ec3ca6406": "Dostępna aktualizacja: zainstaluj najnowszą wersję dostawcy.",
   "34eb59d0956c8bd9": "Przy webhooku",
@@ -23128,27 +23016,6 @@
       }
     ]
   ],
-  "9ca6dc8dd0127c29": "Ścieżka aktualizacji nie została zmieniona.",
-  "62a91a077eb715c2": [
-    "Ta aplikacja znalazła ",
-    ["found"],
-    ", co jest starsze niż ",
-    ["version"],
-    ". Spróbuj ponownie za kilka minut."
-  ],
-  "0a00f9710fca6bfb": ["Ta aplikacja nie znalazła builda ", ["version"], " do zainstalowania."],
-  "041ee8b4635da2e2": ["Każda połączona maszyna ma już ", ["label"], "."],
-  "e8008eac68e87309": ["Żadna maszyna nie może teraz przejść na ", ["label"], "."],
-  "a771da0f0109a587": [
-    "Każda połączona maszyna ma już ",
-    ["label"],
-    ". To tylko zapisuje ścieżkę."
-  ],
-  "8e37da8f57090188": [
-    "Żadna maszyna nie może teraz przejść na ",
-    ["label"],
-    ". To tylko zapisuje ścieżkę."
-  ],
   "1591611d81463719": "To połączenie nie może testować hostów urządzeń.",
   "abf442f5d96ccc55": "Nie udało się zapisać akcji projektu",
   "6e3ed65e6d847101": "Brak dostępnej maszyny albo zapisywana jest inna zmiana akcji.",
@@ -23443,474 +23310,6 @@
       }
     ]
   ],
-  "74285ef9addd8e87": ["uruchamia się ponownie za ", ["seconds"], " s"],
-  "c277f3ed47d88909": "ponowne uruchamianie",
-  "5d4ce58a69bafd3b": "pobieranie",
-  "2aed9f73e41e16ca": ["pobieranie ", ["percent"], "%"],
-  "fe1fbe68bd6d5208": "uruchamia się ponownie po serwerach",
-  "e821adbeb7085e2f": "Później",
-  "d6a3ce01f1a7330f": "Ta aplikacja",
-  "013b586a2034d312": "Zrestartuj, aby zaktualizować",
-  "bf51e139bf7b5f36": "Nie udało się pobrać aktualizacji",
-  "f2b9f0ec0a0cdd88": "Nie udało się rozpocząć pobierania aktualizacji",
-  "090e7070ddac5217": "Sprawdzanie aktualizacji…",
-  "8c7ca771b5379228": "Nie udało się zaktualizować wszystkiego",
-  "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
-  "27800417c1db21cd": "Informacje o wydaniu aktualizacji",
-  "9dd53d8800e2c835": "Wersja Intel na Apple Silicon",
-  "e5c53813e256fccc": "dziś",
-  "9775810a912ece0a": [["days"], " dni temu"],
-  "1e6116e85bb1f518": "Zobacz wydanie na GitHubie",
-  "bc16a7ddd4f105fc": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " kolejne zmiany na GitHubie"],
-        "many": [["count"], " kolejnych zmian na GitHubie"],
-        "one": [["count"], " kolejna zmiana na GitHubie"],
-        "other": [["count"], " kolejnych zmian na GitHubie"]
-      }
-    ]
-  ],
-  "384b3b4e3537cfde": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " starsze wydania na GitHubie"],
-        "many": [["count"], " starszych wydań na GitHubie"],
-        "one": [["count"], " starsze wydanie na GitHubie"],
-        "other": [["count"], " starszych wydań na GitHubie"]
-      }
-    ]
-  ],
-  "bf9b64067962d8fa": "Co się zmieniło",
-  "bfb881c6040ecffa": [
-    "Zmiany w ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "bd552766bcbbe3b3": "Aplikacja desktopowa",
-  "d34613bf880c6c24": "Nic do zaktualizowania",
-  "9f1635a2f4fa4dad": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Zaktualizować ", ["count"], " maszyny?"],
-        "many": ["Zaktualizować ", ["count"], " maszyn?"],
-        "one": ["Zaktualizować ", ["count"], " maszynę?"],
-        "other": ["Zaktualizować ", ["count"], " maszyn?"]
-      }
-    ]
-  ],
-  "f1eaa39a17043034": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " aktualizacje dostawców"],
-        "many": [["count"], " aktualizacji dostawców"],
-        "one": [["count"], " aktualizacja dostawcy"],
-        "other": [["count"], " aktualizacji dostawców"]
-      }
-    ]
-  ],
-  "531d6135bd5925a8": "Sprawdzanie dodatkowych…",
-  "5f1892b54fb11d35": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " pominięte"],
-        "many": [["count"], " pominiętych"],
-        "one": [["count"], " pominięty"],
-        "other": [["count"], " pominiętych"]
-      }
-    ]
-  ],
-  "3e1a1303f43f8f8d": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [
-          ["count"],
-          " działające wątki zostaną przerwane i będą mogły zostać wznowione po restarcie."
-        ],
-        "many": [
-          ["count"],
-          " działających wątków zostanie przerwanych i będzie mogło zostać wznowionych po restarcie."
-        ],
-        "one": [
-          ["count"],
-          " działający wątek zostanie przerwany i będzie mógł zostać wznowiony po restarcie."
-        ],
-        "other": [
-          ["count"],
-          " działających wątków zostanie przerwanych i będzie mogło zostać wznowionych po restarcie."
-        ]
-      }
-    ]
-  ],
-  "e28909c9679de967": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " działające wątki zostaną przerwane."],
-        "many": [["count"], " działających wątków zostanie przerwanych."],
-        "one": [["count"], " działający wątek zostanie przerwany."],
-        "other": [["count"], " działających wątków zostanie przerwanych."]
-      }
-    ]
-  ],
-  "aca4c889e5db3cb9": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " będzie można wznowić po restarcie."],
-        "many": [["count"], " będzie można wznowić po restarcie."],
-        "one": [["count"], " będzie można wznowić po restarcie."],
-        "other": [["count"], " będzie można wznowić po restarcie."]
-      }
-    ]
-  ],
-  "14eb31f3eb6dda11": "Aktualizuj",
-  "c8bac68c57d8335f": [
-    "Serwery do",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "3d9a2f6b9c114039": "Dostawcy",
-  "f4baf8deafbb227d": "Pominięte",
-  "f938bb483eb3d189": "uruchamia się ponownie jako ostatni",
-  "c7a96a282279387e": "zaktualizuj T3 Code na tym komputerze",
-  "4a537961b4c9ed6d": "niepołączony",
-  "b65827a0bb2842d9": "wymaga ręcznej aktualizacji",
-  "034c3b83bc55849a": ["na kanale ", ["channel"]],
-  "9e1ce5b0b20181ef": "wyłączone",
-  "f484d07028f10b3b": "wciąż się wczytuje",
-  "7ec0981306bb10d9": "brak uprawnień",
-  "2554fd24078d8752": "już się aktualizuje",
-  "936b24e87270b744": "Nightly",
-  "e0b83984bb26f730": "Stable",
-  "7cb1ccf72da24094": [
-    "jego serwer jest starszy niż sprawdzanie bazy danych; najpierw zaktualizuj go na ",
-    ["from"]
-  ],
-  "5bf1bff850b56ce0": [
-    ["version"],
-    " jest starsze niż sprawdzanie bazy danych; poczekaj na nowsze wydanie ",
-    ["to"]
-  ],
-  "666705b3d02b63b1": [
-    "jego baza danych zawiera zmiany, których ",
-    ["version"],
-    " jeszcze nie obsługuje; pozostań na ",
-    ["from"],
-    ", dopóki ",
-    ["to"],
-    " ich nie będzie miało"
-  ],
-  "5481d774ff388a5c": [
-    "Ta aplikacja nie może przełączyć: jej serwer jest starszy niż sprawdzanie bazy danych; najpierw zaktualizuj ją na ",
-    ["from"],
-    "."
-  ],
-  "60e720e394f3ad68": [
-    "Ta aplikacja nie może przełączyć: ",
-    ["version"],
-    " jest starsze niż sprawdzanie bazy danych; poczekaj na nowsze wydanie ",
-    ["to"],
-    "."
-  ],
-  "cd28639518a583e3": [
-    "Ta aplikacja nie może przełączyć: jej baza danych zawiera zmiany, których ",
-    ["version"],
-    " jeszcze nie obsługuje; pozostań na ",
-    ["from"],
-    ", dopóki ",
-    ["to"],
-    " ich nie będzie miało."
-  ],
-  "95e8a42009e3e264": "Ta aplikacja nie może przełączyć: jej serwer nie jest połączony, więc nie można sprawdzić jej bazy danych.",
-  "87bfe43f232120be": ["uruchom tam `", ["command"], "`"],
-  "57b3e781016d3dff": "uruchamia wersję preview",
-  "c046472a4d7893f5": "zmień kanał aktualizacji na tym komputerze",
-  "a939bb5278f574b8": "przełącz aplikację Mac na tym Macu",
-  "b901380bbc18e512": "<1 min",
-  "b3ca03ce18aecae6": ["Restart za ", ["seconds"], " s"],
-  "6b03a76101be7b38": ["Zaktualizowano ", ["done"], " z ", ["total"]],
-  "ec53e7669c2028c5": ["Pobieranie ", ["percent"], "%"],
-  "ad034b5017a756fd": ["Niepowodzenie: ", ["machine"]],
-  "dc8379827614781d": "aktualizowanie dostawców",
-  "702991d004304b1c": "oczekiwanie",
-  "ff69810de5340bfb": "gotowe",
-  "165a1c9ccc2ccb64": "niepowodzenie",
-  "34a97cfcb55a8a1b": ["Ta aplikacja: ", ["failure"]],
-  "ade9e9a774a9731d": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["machines"], " nadal się uruchamiają ponownie."],
-        "many": [["machines"], " nadal się uruchamia ponownie."],
-        "one": [["machines"], " nadal się uruchamia ponownie."],
-        "other": [["machines"], " nadal się uruchamia ponownie."]
-      }
-    ]
-  ],
-  "510fc278326d3020": [
-    "Zaktualizuj tę aplikację, ",
-    [
-      "servers",
-      "plural",
-      {
-        "few": [["servers"], " serwery"],
-        "many": [["servers"], " serwerów"],
-        "one": [["servers"], " serwer"],
-        "other": [["servers"], " serwerów"]
-      }
-    ],
-    " i ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ]
-  ],
-  "1bced8645b636cf9": [
-    "Zaktualizowano tę aplikację, ",
-    [
-      "servers",
-      "plural",
-      {
-        "few": [["servers"], " serwery"],
-        "many": [["servers"], " serwerów"],
-        "one": [["servers"], " serwer"],
-        "other": [["servers"], " serwerów"]
-      }
-    ],
-    " i ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ]
-  ],
-  "5a23363fdeebac94": [
-    "Zaktualizuj tę aplikację i ",
-    [
-      "servers",
-      "plural",
-      {
-        "few": [["servers"], " serwery"],
-        "many": [["servers"], " serwerów"],
-        "one": [["servers"], " serwer"],
-        "other": [["servers"], " serwerów"]
-      }
-    ]
-  ],
-  "5310e4732b9b10c4": [
-    "Zaktualizowano tę aplikację i ",
-    [
-      "servers",
-      "plural",
-      {
-        "few": [["servers"], " serwery"],
-        "many": [["servers"], " serwerów"],
-        "one": [["servers"], " serwer"],
-        "other": [["servers"], " serwerów"]
-      }
-    ]
-  ],
-  "b522a0f7e58274df": [
-    "Zaktualizuj tę aplikację i ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ]
-  ],
-  "bde5b19a84d2c099": [
-    "Zaktualizowano tę aplikację i ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ]
-  ],
-  "169f5097f7df38bc": [
-    "Zaktualizuj ",
-    [
-      "servers",
-      "plural",
-      {
-        "few": [["servers"], " serwery"],
-        "many": [["servers"], " serwerów"],
-        "one": [["servers"], " serwer"],
-        "other": [["servers"], " serwerów"]
-      }
-    ],
-    " i ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ]
-  ],
-  "50f2dbc80465fa2b": [
-    "Zaktualizowano ",
-    [
-      "servers",
-      "plural",
-      {
-        "few": [["servers"], " serwery"],
-        "many": [["servers"], " serwerów"],
-        "one": [["servers"], " serwer"],
-        "other": [["servers"], " serwerów"]
-      }
-    ],
-    " i ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ]
-  ],
-  "a1add452670131e4": "Zaktualizuj tę aplikację",
-  "38cbf60286c00f12": "Zaktualizowano tę aplikację",
-  "a9349aae14b4e3be": [
-    "Zaktualizuj ",
-    [
-      "servers",
-      "plural",
-      {
-        "few": [["servers"], " serwery"],
-        "many": [["servers"], " serwerów"],
-        "one": [["servers"], " serwer"],
-        "other": [["servers"], " serwerów"]
-      }
-    ]
-  ],
-  "3f5e485e9c58c003": [
-    "Zaktualizowano ",
-    [
-      "servers",
-      "plural",
-      {
-        "few": [["servers"], " serwery"],
-        "many": [["servers"], " serwerów"],
-        "one": [["servers"], " serwer"],
-        "other": [["servers"], " serwerów"]
-      }
-    ]
-  ],
-  "44f4b38d4af447bd": [
-    "Zaktualizuj ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ],
-    " na ",
-    [
-      "machines",
-      "plural",
-      {
-        "few": [["machines"], " komputerach"],
-        "many": [["machines"], " komputerach"],
-        "one": [["machines"], " komputerze"],
-        "other": [["machines"], " komputerach"]
-      }
-    ]
-  ],
-  "e1d8d85e5aa14824": [
-    "Zaktualizuj ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ]
-  ],
-  "8c02abf264b9f963": [
-    "Zaktualizowano ",
-    [
-      "providers",
-      "plural",
-      {
-        "few": [["providers"], " dostawców"],
-        "many": [["providers"], " dostawców"],
-        "one": [["providers"], " dostawcę"],
-        "other": [["providers"], " dostawców"]
-      }
-    ]
-  ],
-  "98fa843b3d894abe": ["Zaktualizuj ", ["items"]],
-  "e419a0d544b3220c": "Nie udało się rozpocząć aktualizacji",
-  "ef55990f7990c126": [["machine"], ": ", ["failure"]],
-  "a7be9c004ebea0fa": ["Nie wróciła po ", ["minutes"], " minutach"],
-  "2d7f09fb99b5c4a9": "Aktualizacja nie została zastosowana",
-  "03deefc7f37055c1": [
-    "T3 Code jest nadal na ",
-    ["current"],
-    ". Zainstaluj ",
-    ["version"],
-    " ponownie z przycisku aktualizacji."
-  ],
-  "9e415f0ae5ad30e1": "Aktualizacja dostawcy przerwana",
   "aed147971ae54e39": "Nie udało się skopiować",
   "6f1987ad33d55517": ["Nasycenie i jasność: ", ["label"]],
   "7370efcc114209eb": ["Nasycenie: ", ["label"]],
@@ -24533,7 +23932,9 @@
   "f93922a9de93c2fb": "pracuje",
   "27476552e042a3c1": ["budzi się za ", ["duration"]],
   "02a653303ed085cc": "zaraz się obudzi",
+  "702991d004304b1c": "oczekiwanie",
   "5b5e1f0f58bc6344": "działa",
+  "165a1c9ccc2ccb64": "niepowodzenie",
   "67a9703a0adc15f2": ["Odpowiedziałeś: ", ["choice"]],
   "a10e5816028d73f9": [["who"], " powiedział: ", ["choice"]],
   "5d909061745095f6": "nikt nie odpowiedział",
