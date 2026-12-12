@@ -1,3 +1,4 @@
+import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId } from "@t3tools/contracts";
 import { useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -27,6 +28,9 @@ export function GitHubEnterpriseSettings({
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings, {
     label: "save GitHub Enterprise settings",
   });
+  const canUpdateSettings = useAtomValue(
+    serverEnvironment.updateSettings.permissionAtom(environmentId),
+  );
   const [draft, setDraft] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const host = draft ?? saved.githubEnterpriseHost;
@@ -62,7 +66,7 @@ export function GitHubEnterpriseSettings({
         control={
           <Switch
             checked={saved.enableGitHubEnterprise}
-            disabled={saving}
+            disabled={saving || !canUpdateSettings}
             onCheckedChange={(checked) => void save({ enableGitHubEnterprise: Boolean(checked) })}
             aria-label={m(messages.enableTitle)}
           />
@@ -76,7 +80,7 @@ export function GitHubEnterpriseSettings({
             className="w-full sm:w-56"
             value={host}
             placeholder={m(messages.hostPlaceholder)}
-            disabled={!saved.enableGitHubEnterprise || saving}
+            disabled={!saved.enableGitHubEnterprise || saving || !canUpdateSettings}
             spellCheck={false}
             autoCapitalize="none"
             aria-label={gt`GitHub Enterprise host`}
