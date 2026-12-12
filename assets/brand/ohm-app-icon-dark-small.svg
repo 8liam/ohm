@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#020202"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect width="1024" height="1024" rx="228"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1024" height="1024" fill="url(#tile)"/>
+    <rect x="197" y="357.12" width="56" height="462.88" fill="#ffffff"/><rect x="279" y="261.4" width="56" height="558.6" fill="#ffffff"/><rect x="361" y="213.78" width="56" height="162.87" fill="#ffffff"/><rect x="443" y="192.56" width="56" height="136.46" fill="#ffffff"/><rect x="525" y="192.56" width="56" height="136.46" fill="#ffffff"/><rect x="607" y="213.78" width="56" height="162.87" fill="#ffffff"/><rect x="689" y="261.4" width="56" height="558.6" fill="#ffffff"/><rect x="771" y="357.12" width="56" height="462.88" fill="#ffffff"/>
+    <rect width="1024" height="1024" fill="url(#sheen)"/>
+  </g>
+  <rect x="4" y="4" width="1016" height="1016" rx="224" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="8"/>
+</svg>
