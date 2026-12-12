@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // oxlint-disable effecttsgo/node-builtin-import -- Node's typed junction API avoids Windows symlink privileges while keeping the probe isolated.
 
+import { APP_IDENTITY } from "@t3tools/shared/appIdentity";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeCrypto from "node:crypto";
 import * as NodeModule from "node:module";
@@ -2932,7 +2933,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       protocols: [
         {
           name: "T3 Code",
-          schemes: ["t3code", "t3code-dev"],
+          schemes: [APP_IDENTITY.protocolScheme, APP_IDENTITY.devProtocolScheme],
         },
         {
           name: "Web site URL",
@@ -2985,7 +2986,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       protocols: [
         {
           name: "T3 Code",
-          schemes: ["t3code", "t3code-dev"],
+          schemes: [APP_IDENTITY.protocolScheme, APP_IDENTITY.devProtocolScheme],
         },
       ],
       desktop: {
