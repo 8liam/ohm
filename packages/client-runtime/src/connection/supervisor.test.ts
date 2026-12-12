@@ -1482,10 +1482,6 @@ describe("EnvironmentSupervisor", () => {
             expiresAt: "2026-09-04T01:00:00.000Z",
           };
         }),
-        registerDevice: unused,
-        unregisterDevice: unused,
-        registerLiveActivity: unused,
-        getAgentActivitySnapshot: unused,
         resetTokenCache: Effect.void,
       });
       const layerHttp = RpcHttp.layerRemoteHttpClient(fetchFn);
