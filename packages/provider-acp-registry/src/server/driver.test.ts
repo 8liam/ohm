@@ -488,6 +488,42 @@ describe("acpRegistrySnapshotReadiness", () => {
     },
   );
 
+  it("names the install and sign-in commands for pinned agents", () => {
+    const settings = decodeSettings({ agentId: "amp-acp" });
+    const missing = buildCheckedAcpRegistrySnapshot({
+      ...identity,
+      settings,
+      checkedAt: "2026-08-13T10:00:00.000Z",
+      inspection: {
+        status: "missing_runner",
+        agentId: "amp-acp",
+        version: "1.0.0",
+        distribution: "binary",
+        runner: "amp",
+      },
+    });
+    expect(missing.message).toMatch(/^Amp is not installed\. Run `.+` on this environment/);
+
+    const signedOut = buildCheckedAcpRegistrySnapshot({
+      ...identity,
+      settings,
+      checkedAt: "2026-08-13T10:00:00.000Z",
+      inspection: {
+        status: "ready",
+        agentId: "amp-acp",
+        version: "1.0.0",
+        distribution: "binary",
+      },
+      probeError: new AcpRegistryOperationError({
+        reason: "authentication_failed",
+        message: "Login required.",
+      }),
+    });
+    expect(signedOut.message).toBe(
+      "Amp is not signed in. Run `amp login` on this environment, then refresh.",
+    );
+  });
+
   it("keeps a richer probed catalog when a live session reports one provisional model", () => {
     const provider = providerWithModels(
       [

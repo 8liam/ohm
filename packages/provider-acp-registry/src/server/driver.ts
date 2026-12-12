@@ -8,6 +8,8 @@ import {
 } from "@t3tools/contracts";
 import { AcpRegistrySettings } from "../settings.ts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { vendorCliInstallCommand } from "@t3tools/shared/vendorCliInstall";
+import { PINNED_AGENT_SETUP } from "./agents.config.ts";
 import { createModelCapabilities } from "@t3tools/shared/model";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
@@ -257,6 +259,18 @@ function acpRegistrySnapshotReadiness(
   }
 }
 
+function hostInstallPlatform(): "darwin" | "linux" | "windows" | "unknown" {
+  const platform = HostProcess.Platform.defaultValue();
+  if (platform === "win32") return "windows";
+  return platform === "darwin" || platform === "linux" ? platform : "unknown";
+}
+
+/** A pinned agent whose runner is missing names the command that installs its CLI. */
+function setupMessage(setup: { readonly name: string; readonly driver: "amp" | "copilot" }) {
+  const install = vendorCliInstallCommand(setup.driver, hostInstallPlatform());
+  return `${setup.name} is not installed. Run \`${install}\` on this environment, then refresh.`;
+}
+
 interface SnapshotIdentity {
   readonly driverKind: ProviderDriverKind;
   readonly instanceId: ProviderInstance["instanceId"];
@@ -440,7 +454,15 @@ export function buildCheckedAcpRegistrySnapshot(
     readonly probeError?: AcpRegistryOperationError;
   },
 ): ServerProvider {
-  const readiness = acpRegistrySnapshotReadiness(input.inspection);
+  const setup =
+    input.settings.source === "registry"
+      ? PINNED_AGENT_SETUP.get(input.settings.agentId)
+      : undefined;
+  const checked = acpRegistrySnapshotReadiness(input.inspection);
+  const readiness =
+    setup !== undefined && input.inspection.status === "missing_runner"
+      ? { ...checked, message: setupMessage(setup) }
+      : checked;
   const probeFailed = input.probeError !== undefined;
   const advertisedAuthMethod =
     input.probeError?.reason === "authentication_failed"
@@ -448,14 +470,17 @@ export function buildCheckedAcpRegistrySnapshot(
           (method) => method.id === input.settings.authMethodId,
         ) ?? input.probeError.authMethods?.[0])
       : undefined;
-  const authenticationMessage = advertisedAuthMethod
-    ? advertisedAuthMethod.type === "terminal" && advertisedAuthMethod.command
-      ? `Sign in in provider settings using "${advertisedAuthMethod.name}". The login terminal runs on this environment.`
-      : advertisedAuthMethod.type === "env_var" &&
-          (advertisedAuthMethod.envVarNames?.length ?? 0) > 0
-        ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. T3 Code will detect it on the next provider refresh.`
-        : `Sign in in provider settings using "${advertisedAuthMethod.name}".`
-    : undefined;
+  const authenticationMessage =
+    setup !== undefined && input.probeError?.reason === "authentication_failed"
+      ? `${setup.name} is not signed in. Run \`${setup.signIn}\` on this environment, then refresh.`
+      : advertisedAuthMethod
+        ? advertisedAuthMethod.type === "terminal" && advertisedAuthMethod.command
+          ? `Sign in in provider settings using "${advertisedAuthMethod.name}". The login terminal runs on this environment.`
+          : advertisedAuthMethod.type === "env_var" &&
+              (advertisedAuthMethod.envVarNames?.length ?? 0) > 0
+            ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. T3 Code will detect it on the next provider refresh.`
+            : `Sign in in provider settings using "${advertisedAuthMethod.name}".`
+        : undefined;
   return baseSnapshot({
     ...input,
     ...(input.inspection.status === "ready" && input.inspection.documentationUrl

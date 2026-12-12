@@ -23,3 +23,15 @@ const PINNED_AGENT_DRIVERS: ReadonlyMap<string, ProviderDriverKind> = new Map([
 /** The driver that owns a pinned agent, so policy checks name the provider a user sees. */
 export const pinnedAgentDriver = (agentId: string): ProviderDriverKind | undefined =>
   PINNED_AGENT_DRIVERS.get(agentId);
+
+/** What a user runs on the host when a pinned agent is missing or signed out. */
+export const PINNED_AGENT_SETUP: ReadonlyMap<
+  string,
+  { readonly name: string; readonly driver: "amp" | "copilot"; readonly signIn: string }
+> = new Map([
+  [AMP_ACP_AGENT_ID, { name: "Amp", driver: "amp", signIn: "amp login" }],
+  [
+    COPILOT_ACP_AGENT_ID,
+    { name: "GitHub Copilot", driver: "copilot", signIn: "copilot, then /login" },
+  ],
+]);
