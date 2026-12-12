@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./appIdentity": {
+      "types": "./src/appIdentity.config.ts",
+      "import": "./src/appIdentity.config.ts"
+    },
     "./read-aloud": "./src/readAloud.ts",
     "./formatBytes": {
       "types": "./src/formatBytes.ts",
