@@ -44,10 +44,6 @@ import {
   AuthPairingCredentialResult,
   AuthRevokeClientSessionInput,
   AuthRevokePairingLinkInput,
-  AuthApproveConnectDeviceInput,
-  AuthApproveConnectDeviceResult,
-  AuthRevokeConnectDeviceInput,
-  AuthRevokeConnectDeviceResult,
   AuthEnvironmentScope,
   AuthTokenExchangeRequest,
   AuthSessionState,
@@ -541,22 +537,6 @@ class EnvironmentAuthHttpApi extends HttpApiGroup.make("auth")
       payload: AuthRevokeClientSessionInput,
       success: AuthClientSessionRevokeResult,
       error: EnvironmentSessionRevokeErrors,
-    }).middleware(EnvironmentAuthenticatedAuth),
-  )
-  .add(
-    HttpApiEndpoint.post("approveConnectDevice", "/api/auth/connect-devices/approve", {
-      headers: OptionalBearerHeaders,
-      payload: AuthApproveConnectDeviceInput,
-      success: AuthApproveConnectDeviceResult,
-      error: EnvironmentScopedOperationErrors,
-    }).middleware(EnvironmentAuthenticatedAuth),
-  )
-  .add(
-    HttpApiEndpoint.post("revokeConnectDevice", "/api/auth/connect-devices/revoke", {
-      headers: OptionalBearerHeaders,
-      payload: AuthRevokeConnectDeviceInput,
-      success: AuthRevokeConnectDeviceResult,
-      error: EnvironmentScopedOperationErrors,
     }).middleware(EnvironmentAuthenticatedAuth),
   )
   .add(

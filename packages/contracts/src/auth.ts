@@ -491,26 +491,6 @@ export const AuthRevokeClientSessionInput = Schema.Struct({
 });
 export type AuthRevokeClientSessionInput = typeof AuthRevokeClientSessionInput.Type;
 
-export const AuthApproveConnectDeviceInput = Schema.Struct({
-  pairingLinkId: TrimmedNonEmptyString,
-});
-export type AuthApproveConnectDeviceInput = typeof AuthApproveConnectDeviceInput.Type;
-
-export const AuthApproveConnectDeviceResult = Schema.Struct({
-  approved: Schema.Boolean,
-});
-export type AuthApproveConnectDeviceResult = typeof AuthApproveConnectDeviceResult.Type;
-
-export const AuthRevokeConnectDeviceInput = Schema.Struct({
-  proofKeyThumbprint: TrimmedNonEmptyString,
-});
-export type AuthRevokeConnectDeviceInput = typeof AuthRevokeConnectDeviceInput.Type;
-
-export const AuthRevokeConnectDeviceResult = Schema.Struct({
-  revoked: Schema.Boolean,
-});
-export type AuthRevokeConnectDeviceResult = typeof AuthRevokeConnectDeviceResult.Type;
-
 const pairingCredentialFields = {
   label: Schema.optionalKey(TrimmedNonEmptyString),
   scopes: Schema.optionalKey(AuthGrantScopes),

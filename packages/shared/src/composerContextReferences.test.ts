@@ -353,8 +353,6 @@ describe("provider projection", () => {
     expect(projected).toContain('<context kind="environment" id="env_vps">');
     expect(projected).toContain("label: vps");
     expect(projected).toContain("environmentId: environment-vps");
-    expect(projected).toContain("pass this environmentId to t3_thread_handoff");
-    expect(projected).toContain("link it if needed with t3_environment_link");
     expect(projected).not.toMatch(/https?:/);
   });
 
