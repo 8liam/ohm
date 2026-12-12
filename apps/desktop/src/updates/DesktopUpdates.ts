@@ -61,7 +61,7 @@ export class DesktopUpdates extends Context.Service<
   }
 >()("@t3tools/desktop/updates/DesktopUpdates") {}
 
-export const make = Effect.gen(function* () {
+const make = Effect.gen(function* () {
   const environment = yield* DesktopEnvironment.DesktopEnvironment;
   const electronApp = yield* ElectronApp.ElectronApp;
   const electronWindow = yield* ElectronWindow.ElectronWindow;

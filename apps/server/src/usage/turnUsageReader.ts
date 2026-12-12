@@ -40,7 +40,7 @@ const PROVIDER_NAMES: Record<"amp" | "copilot", string> = {
 const decodeTurnUsage = Schema.decodeUnknownOption(Schema.fromJsonString(TurnTokenUsage));
 
 /** Turns without counters are reported on the source, never counted as zero-token records. */
-export function turnUsageRecords(
+function turnUsageRecords(
   provider: UsageProviderKind,
   rows: readonly TurnUsageRow[],
   rateModel: (model: string) => string,
@@ -85,10 +85,10 @@ export function turnUsageRecords(
 }
 
 /** Amp ids carry the vendor (`anthropic/claude-opus-5-5`); the rate table lists the bare name. */
-export const ampRateModel = (model: string): string => model.slice(model.lastIndexOf("/") + 1);
+const ampRateModel = (model: string): string => model.slice(model.lastIndexOf("/") + 1);
 
 /** Copilot names Claude versions with dots (`claude-sonnet-5.5`); first-party rates use hyphens. */
-export const copilotRateModel = (model: string): string =>
+const copilotRateModel = (model: string): string =>
   model.startsWith("claude-") ? model.replaceAll(".", "-") : model;
 
 const makeTurnUsageReader = (

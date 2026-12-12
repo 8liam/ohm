@@ -1,6 +1,6 @@
 import * as Duration from "effect/Duration";
 
-export const UPDATE_RELEASE_REPOSITORY = { owner: "8liam", repo: "ohm" } as const;
+const UPDATE_RELEASE_REPOSITORY = { owner: "8liam", repo: "ohm" } as const;
 
 export const UPDATE_LATEST_RELEASE_URL = `https://api.github.com/repos/${UPDATE_RELEASE_REPOSITORY.owner}/${UPDATE_RELEASE_REPOSITORY.repo}/releases/latest`;
 
