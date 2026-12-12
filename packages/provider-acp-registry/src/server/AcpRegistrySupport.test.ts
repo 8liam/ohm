@@ -19,6 +19,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
+import { COPILOT_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
 import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
 
 const registryUrl = "https://registry.test/registry.json";
@@ -398,6 +399,44 @@ describe("AcpRegistrySupport", () => {
       ),
     );
   });
+
+  it.effect(
+    "launches Copilot from PATH with --acp instead of installing the pinned package",
+    () => {
+      const requests: Array<string> = [];
+      return Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const cacheDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-acp-copilot-" });
+        const binDir = `${cacheDir}/bin`;
+        yield* fileSystem.makeDirectory(binDir);
+        yield* fileSystem.writeFileString(`${binDir}/copilot`, "#!/bin/sh\n");
+        yield* fileSystem.chmod(`${binDir}/copilot`, 0o755);
+        const catalog = yield* AcpRegistrySupport.makeAcpRegistryCatalog({
+          cacheDir,
+          toolsDir: `${cacheDir}/tools`,
+        });
+        const resolved = yield* catalog.resolve(
+          settings({ agentId: COPILOT_ACP_AGENT_ID }),
+          "/workspace",
+          { PATH: binDir },
+        );
+
+        expect(resolved.spawn.command).toBe(`${binDir}/copilot`);
+        expect(resolved.spawn.args).toEqual(["--acp"]);
+        expect(requests).toEqual([]);
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(
+          layerResolver((request) => {
+            requests.push(request.url);
+            return Effect.succeed(
+              HttpClientResponse.fromWeb(request, new Response("", { status: 404 })),
+            );
+          }),
+        ),
+      );
+    },
+  );
 
   describe("on a musl Linux host", () => {
     const release = "https://github.com/vinhnx/VTCode/releases/download/0.96.14/vtcode-0.96.14";
