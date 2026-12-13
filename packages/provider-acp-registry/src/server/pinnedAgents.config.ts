@@ -20,6 +20,28 @@ export const REQUIRED_PATH_COMMANDS: Readonly<Record<string, string>> = {
   [COPILOT_ACP_AGENT_ID]: vendorCliBinary("copilot"),
 };
 
+/**
+ * amp-acp 0.13.0 passes `--model` when it resumes a thread, and Amp now rejects `--model` on
+ * `threads continue`. The shim, set as amp-acp's `AMP_CLI_PATH`, sends the same model as `--mode`,
+ * which Amp accepts there. Fixed upstream in tao12345666333/amp-acp#113; drop it with the next pin.
+ */
+export const AMP_CLI_RESUME_SHIM = {
+  agentId: AMP_ACP_AGENT_ID,
+  environmentVariable: "AMP_CLI_PATH",
+  fileName: "amp-resume-shim.sh",
+  script: `#!/bin/sh
+resuming=0
+[ "$1" = threads ] && [ "$2" = continue ] && resuming=1
+first=1
+for argument do
+  [ "$first" = 1 ] && set -- && first=0
+  [ "$resuming" = 1 ] && [ "$argument" = --model ] && argument=--mode
+  set -- "$@" "$argument"
+done
+exec ${vendorCliBinary("amp")} "$@"
+`,
+} as const;
+
 const AMP_ACP_VERSION = "0.13.0";
 const AMP_ACP_RELEASE = `https://github.com/tao12345666333/amp-acp/releases/download/v${AMP_ACP_VERSION}`;
 const COPILOT_VERSION = "1.0.125";

@@ -45,6 +45,7 @@ import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
 
 import {
+  AMP_CLI_RESUME_SHIM,
   PINNED_ACP_INDEX,
   PREFERRED_PATH_COMMANDS,
   REQUIRED_PATH_COMMANDS,
@@ -1674,6 +1675,30 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
     },
   );
 
+  // Written next to the installed binary on each launch, so an existing install picks it up too.
+  const ampResumeShimEnvironment = Effect.fn("AcpRegistryCatalog.ampResumeShimEnvironment")(
+    function* (agentId: string, command: string, environment: NodeJS.ProcessEnv) {
+      if (
+        agentId !== AMP_CLI_RESUME_SHIM.agentId ||
+        platform === "win32" ||
+        environment[AMP_CLI_RESUME_SHIM.environmentVariable] !== undefined
+      ) {
+        return {};
+      }
+      const shimPath = path.join(path.dirname(command), AMP_CLI_RESUME_SHIM.fileName);
+      const written = yield* fileSystem.writeFileString(shimPath, AMP_CLI_RESUME_SHIM.script).pipe(
+        Effect.andThen(fileSystem.chmod(shimPath, 0o755)),
+        Effect.as(true),
+        Effect.catch((cause) =>
+          Effect.logWarning("Could not write the Amp resume shim", { cause }).pipe(
+            Effect.as(false),
+          ),
+        ),
+      );
+      return written ? { [AMP_CLI_RESUME_SHIM.environmentVariable]: shimPath } : {};
+    },
+  );
+
   const resolveWithRegistry = Effect.fn("AcpRegistryCatalog.resolveWithRegistry")(function* (
     settings: AcpRegistrySettings,
     cwd: string,
@@ -1738,6 +1763,7 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
     const baseSpawnEnvironment = {
       ...effectiveEnvironment,
       ...distribution.env,
+      ...(yield* ampResumeShimEnvironment(agent.id, command, effectiveEnvironment)),
     };
     const spawnEnvironment =
       commandBinDirectory === undefined
