@@ -3,6 +3,7 @@ import * as NodeHttp from "node:http";
 import * as NodeHttp2 from "node:http2";
 import * as NodeNet from "node:net";
 import * as NodeTls from "node:tls";
+import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@t3tools/contracts";
 import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -22,6 +23,7 @@ import {
   OutboundHostRefusedError,
   setAllowedOutboundHosts,
 } from "./outboundHttp.ts";
+import { userServerUrls } from "./outboundHttpPolicy.ts";
 
 // Non-secret, self-signed 127.0.0.1 certificate, valid until 2126; ALPN h2 requires TLS.
 const TEST_KEY = `-----BEGIN PRIVATE KEY-----
@@ -196,6 +198,43 @@ describe("egress allowlist", () => {
     expect(withMcp).toContain("mcp.linear.app");
     expect(withMcp).toContain("auth.linear.app");
     expect(withMcp).not.toContain("off.example");
+  });
+
+  it("allows the servers the user pointed an integration at", () => {
+    const settings = {
+      ...DEFAULT_SERVER_SETTINGS,
+      sourceControlHosts: {
+        bitbucket: { bitbucketServerUrl: "https://git.corp.example:7990/bitbucket" },
+        github: { enableGitHubEnterprise: true, githubEnterpriseHost: "acme.ghe.com" },
+      },
+      textGenerators: {
+        [ProviderInstanceId.make("local")]: {
+          kind: "openaiCompatible" as const,
+          baseUrl: "https://llm.corp.example/v1",
+          apiKey: "",
+          enabled: true,
+        },
+        [ProviderInstanceId.make("off")]: {
+          kind: "anthropic" as const,
+          baseUrl: "https://off.example",
+          apiKey: "",
+          enabled: false,
+        },
+      },
+    };
+    const allowed = allowedHostsFromSettings(
+      egress({ githubUrl: "", ampUrl: "", npmRegistryUrl: "" }),
+      {},
+      userServerUrls(settings, "https://env-bitbucket.corp.example"),
+    );
+    expect([...allowed].toSorted()).toEqual([
+      "acme.ghe.com",
+      "api.acme.ghe.com",
+      "env-bitbucket.corp.example",
+      "git.corp.example",
+      "llm.corp.example",
+      "storage.googleapis.com",
+    ]);
   });
 
   it("refuses every host outside the list and always allows loopback", () => {

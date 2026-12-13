@@ -125,11 +125,13 @@ const hostOf = (value: string): string | undefined => {
 
 /**
  * Every host the egress settings name, plus the API hosts a known site needs, the tools' pinned
- * downloads, and the HTTP MCP servers the user added, with their sign-in hosts.
+ * downloads, the HTTP MCP servers the user added, with their sign-in hosts, and the servers the
+ * user pointed an integration at, such as a Bitbucket Data Center.
  */
 export function allowedHostsFromSettings(
   egress: EgressSettings,
   mcpServers: McpServers = {},
+  userServerUrls: ReadonlyArray<string> = [],
 ): ReadonlySet<string> {
   const hosts = new Set<string>(TOOL_DOWNLOAD_HOSTS);
   for (const server of Object.values(mcpServers)) {
@@ -147,6 +149,7 @@ export function allowedHostsFromSettings(
     egress.ampUrl,
     egress.npmRegistryUrl,
     ...egress.additionalHosts,
+    ...userServerUrls,
   ];
   for (const site of sites) {
     const host = hostOf(site);
