@@ -1,5 +1,4 @@
 import * as Effect from "effect/Effect";
-import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import type * as Scope from "effect/Scope";
@@ -18,8 +17,7 @@ import * as DesktopEnvironment from "./DesktopEnvironment.ts";
 import * as DesktopObservability from "./DesktopObservability.ts";
 import * as DesktopState from "./DesktopState.ts";
 
-const RELEASES_URL = "https://github.com/pingdotgg/t3code/releases";
-const LAST_STARTED_VERSION_FILE = "desktop-last-started-version";
+const RELEASES_URL = "https://github.com/8liam/ohm/releases";
 // Buttons are plain links to this host; will-navigate cancels them and runs the action.
 const ACTION_ORIGIN = "https://startup-recovery.invalid";
 
@@ -28,23 +26,16 @@ const { logInfo, logWarning } = DesktopObservability.makeComponentLogger(
 );
 
 export type StartupRecoveryOffer =
-  | { readonly _tag: "Reinstall"; readonly version: string }
   | { readonly _tag: "Releases" }
   | { readonly _tag: "ManagedPolicy" };
 
-const STARTUP_RECOVERY_ACTIONS = ["reinstall", "releases", "copy", "quit"] as const;
+const STARTUP_RECOVERY_ACTIONS = ["releases", "copy", "quit"] as const;
 type StartupRecoveryAction = (typeof STARTUP_RECOVERY_ACTIONS)[number];
 
-/** Prefer the last build that started on this machine, then the releases page. */
 export function resolveStartupRecoveryOffer(
-  currentVersion: string,
-  lastStartedVersion: string | null,
-  managedPolicy = false,
+  kind: BackendStartupFailure["kind"],
 ): StartupRecoveryOffer {
-  if (managedPolicy) return { _tag: "ManagedPolicy" };
-  if (lastStartedVersion !== null && lastStartedVersion !== currentVersion) {
-    return { _tag: "Reinstall", version: lastStartedVersion };
-  }
+  if (kind === "managed-policy") return { _tag: "ManagedPolicy" };
   return { _tag: "Releases" };
 }
 
@@ -60,16 +51,9 @@ const actionLink = (action: StartupRecoveryAction, label: string, primary = fals
 
 function describeOffer(offer: StartupRecoveryOffer): { text: string; action: string } {
   switch (offer._tag) {
-    case "Reinstall":
-      return {
-        text: m(
-          msg`Version ${{ version: offer.version }} started correctly on this computer. Download it and install it to go back.`,
-        ),
-        action: actionLink("reinstall", m(msg`Download ${{ version: offer.version }}`), true),
-      };
     case "Releases":
       return {
-        text: m(msg("Get a different version from the releases page.")),
+        text: m(msg("Check the releases page for updates.")),
         action: actionLink("releases", m(msg("Open releases")), true),
       };
     case "ManagedPolicy":
@@ -92,6 +76,12 @@ function buildStartupRecoveryHtml(input: {
 }): string {
   const offer = describeOffer(input.offer);
   const output = input.failure.output.trim();
+  const footer =
+    input.failure.kind === "incompatible-database"
+      ? m(msg`Version ${{ version: input.appVersion }}. Logs: ${{ logDir: input.logDir }}`)
+      : m(
+          msg`Version ${{ version: input.appVersion }}. Ohm tries again in the background. Logs: ${{ logDir: input.logDir }}`,
+        );
   const title = escapeHtml(m(msg("Ohm could not start")));
   return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${title}</title><style>
 :root{color-scheme:light dark;--bg:#fff;--fg:#111;--muted:#666;--line:#ddd;--code:#f4f4f4}
@@ -109,7 +99,7 @@ pre{flex:1;min-height:60px;margin:0;overflow:auto;background:var(--code);border:
 <p>${escapeHtml(offer.text)}</p>
 <div class="actions">${offer.action}${actionLink("copy", m(msg("Copy details")))}${actionLink("quit", m(msg({ context: "button, quits the app" })`Quit`))}</div>
 <pre>${escapeHtml(output.length > 0 ? output : m(msg("The server wrote no output.")))}</pre>
-<p class="muted">${escapeHtml(m(msg`Version ${{ version: input.appVersion }}. Ohm tries again in the background. Logs: ${{ logDir: input.logDir }}`))}</p>
+<p class="muted">${escapeHtml(footer)}</p>
 </body></html>`;
 }
 
@@ -123,7 +113,6 @@ export const listen: Effect.Effect<
   | ElectronShell.ElectronShell
   | ElectronTheme.ElectronTheme
   | ElectronWindow.ElectronWindow
-  | FileSystem.FileSystem
   | Scope.Scope
 > = Effect.gen(function* () {
   const { primaryBackendStartup, quitting } = yield* DesktopState.DesktopState;
@@ -132,30 +121,15 @@ export const listen: Effect.Effect<
   const electronShell = yield* ElectronShell.ElectronShell;
   const electronTheme = yield* ElectronTheme.ElectronTheme;
   const electronWindow = yield* ElectronWindow.ElectronWindow;
-  const fileSystem = yield* FileSystem.FileSystem;
   const runFork = Effect.runForkWith(yield* Effect.context<never>());
 
-  const lastStartedVersionPath = environment.path.join(
-    environment.stateDir,
-    LAST_STARTED_VERSION_FILE,
-  );
-  const lastStartedVersion = yield* fileSystem.readFileString(lastStartedVersionPath).pipe(
-    Effect.map((text) => text.trim() || null),
-    Effect.orElseSucceed(() => null),
-  );
-
   const windowRef = yield* Ref.make(Option.none<Electron.BrowserWindow>());
-  // The failure that opened the window; later restarts do not reload its details.
   const failureRef = yield* Ref.make(Option.none<BackendStartupFailure>());
   const renderedHtmlRef = yield* Ref.make("");
   let backendHasStarted = false;
   const offer = Ref.get(failureRef).pipe(
     Effect.map((failure) =>
-      resolveStartupRecoveryOffer(
-        environment.appVersion,
-        lastStartedVersion,
-        Option.exists(failure, ({ managedPolicy }) => managedPolicy),
-      ),
+      resolveStartupRecoveryOffer(Option.isSome(failure) ? failure.value.kind : "generic"),
     ),
   );
 
@@ -177,13 +151,7 @@ export const listen: Effect.Effect<
     action: StartupRecoveryAction,
   ) {
     yield* logInfo("startup recovery action", { action });
-    const current = yield* offer;
     switch (action) {
-      case "reinstall":
-        if (current._tag === "Reinstall") {
-          yield* electronShell.openExternal(`${RELEASES_URL}/tag/v${current.version}`);
-        }
-        return;
       case "releases":
         yield* electronShell.openExternal(RELEASES_URL);
         return;
@@ -208,6 +176,10 @@ export const listen: Effect.Effect<
       const main = yield* electronWindow.main;
       if (
         backendHasStarted &&
+        !Option.exists(
+          yield* Ref.get(failureRef),
+          (failure) => failure.kind === "incompatible-database",
+        ) &&
         Option.isSome(main) &&
         !main.value.isDestroyed() &&
         main.value.isVisible()
@@ -215,6 +187,7 @@ export const listen: Effect.Effect<
         return;
       const existing = yield* Ref.get(windowRef);
       if (Option.isSome(existing) && !existing.value.isDestroyed()) {
+        yield* render;
         yield* electronWindow.reveal(existing.value);
         return;
       }
@@ -279,15 +252,6 @@ export const listen: Effect.Effect<
     },
   );
 
-  const rememberStartedVersion = Effect.gen(function* () {
-    if (lastStartedVersion === environment.appVersion) return;
-    yield* fileSystem.writeFileString(lastStartedVersionPath, environment.appVersion);
-  }).pipe(
-    Effect.catch((error) =>
-      logWarning("could not record the started version", { errorTag: error._tag }),
-    ),
-  );
-
   yield* SubscriptionRef.changes(primaryBackendStartup).pipe(
     Stream.runForEach(
       Effect.fn("desktop.startupRecovery.onStartupChange")(function* (startup) {
@@ -295,11 +259,16 @@ export const listen: Effect.Effect<
           backendHasStarted = true;
           yield* Ref.set(failureRef, Option.none());
           yield* closeWhenMainReady;
-          yield* rememberStartedVersion;
           return;
         }
         if (startup._tag !== "Failing") return;
-        if (Option.isSome(yield* Ref.get(failureRef))) return;
+        // Keep the first crash details, but replace them if a retry found a specific refusal.
+        const previous = yield* Ref.get(failureRef);
+        if (
+          Option.isSome(previous) &&
+          (startup.kind === "generic" || previous.value.kind === startup.kind)
+        )
+          return;
         const { _tag, ...failure } = startup;
         yield* Ref.set(failureRef, Option.some(failure));
         // The backend manager already logs each failure's reason.

@@ -34,4 +34,4 @@ Open **Settings → Providers** and click **Update now** on individual providers
 - **Version mismatch**: Update whichever side (app or server) the connection notice names.
 - **Failed update**: Retry once; confirm you updated the host machine (not just the client) and that only one server owns the Ohm home directory.
 - **macOS Alpha → Beta**: Open `/Applications/Ohm (Beta).app` manually and re-pin it to the Dock.
-- **Desktop won't start**: Install the last version that worked, or use **Copy details** in the recovery window for a bug report.
+- **Desktop won't start**: If the recovery window reports an incompatible migration history, install the version that last wrote to the database or a compatible update. Otherwise install the last version that worked, or use **Copy details** in the recovery window for a bug report.
