@@ -17,6 +17,7 @@ import {
   type StandaloneIssueTrackerDescriptor,
 } from "@t3tools/contracts";
 import type {
+  IssueTrackerCredential,
   IssueTrackerError,
   StandaloneIssueTrackerApi,
   TrackerIssueSummary,
@@ -40,6 +41,12 @@ const DESCRIPTOR: StandaloneIssueTrackerDescriptor = {
     ],
   },
 };
+
+/** A Jira Cloud site the credential names. Any other host stays behind `egress.jiraUrl`. */
+export function jiraCredentialHost(credential: IssueTrackerCredential): string | null {
+  const host = URL.parse(JiraApi.siteOrigin(credential.fields["site"] ?? "") ?? "")?.hostname;
+  return host?.endsWith(`.${DESCRIPTOR.host}`) === true ? host : null;
+}
 
 /** `https://<site>.atlassian.net/browse/<PROJECT>-<n>`, keeping the site as the workspace. */
 export function parseJiraIssueUrl(url: URL) {
@@ -327,8 +334,7 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
       capabilities: CAPABILITIES,
       standalone: DESCRIPTOR,
       parseIssueUrl: parseJiraIssueUrl,
-      credentialHost: (credential) =>
-        URL.parse(JiraApi.siteOrigin(credential.fields["site"] ?? "") ?? "")?.hostname ?? null,
+      credentialHost: jiraCredentialHost,
 
       probeCredential: (credential) =>
         Effect.all([jira.myself(credential), jira.projects(credential)], {
@@ -336,7 +342,8 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
         }).pipe(
           Effect.map(([me, projects]) => ({
             account: me.displayName?.trim() || me.emailAddress?.trim() || me.accountId,
-            workspace: api.credentialHost(credential) ?? undefined,
+            workspace: URL.parse(JiraApi.siteOrigin(credential.fields["site"] ?? "") ?? "")
+              ?.hostname,
             scopes: projects.flatMap((project) =>
               project.key.trim() && project.name.trim()
                 ? [{ key: project.key, name: project.name }]

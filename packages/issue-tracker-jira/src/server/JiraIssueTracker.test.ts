@@ -125,6 +125,15 @@ const listInput = {
 } as const;
 
 describe("JiraIssueTracker", () => {
+  it("lets egress reach only a Jira Cloud site the credential names", () => {
+    const host = (site: string) =>
+      JiraIssueTracker.jiraCredentialHost({ token: "t", fields: { site } });
+    expect(host("acme")).toBe("acme.atlassian.net");
+    expect(host("https://Acme.atlassian.net/browse/ENG-1")).toBe("acme.atlassian.net");
+    expect(host("jira.corp.example")).toBeNull();
+    expect(host("atlassian.net.evil.example")).toBeNull();
+  });
+
   it.effect("vets a credential against its own site before anything is stored", () =>
     Effect.gen(function* () {
       const { tracker, requests } = fakeJira(
