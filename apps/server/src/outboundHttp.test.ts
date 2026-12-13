@@ -156,6 +156,7 @@ describe("egress allowlist", () => {
       "objects.githubusercontent.com",
       "registry.npmjs.org",
       "release-assets.githubusercontent.com",
+      "storage.googleapis.com",
     ]);
     const org = allowedHostsFromSettings(
       egress({
@@ -172,10 +173,29 @@ describe("egress allowlist", () => {
       "ghe.corp.example",
       "huggingface.co",
       "jira.corp.example",
+      "storage.googleapis.com",
     ]);
     expect(allowedHostsFromSettings(egress({ bitbucketUrl: "https://bitbucket.org" }))).toContain(
       "api.bitbucket.org",
     );
+    const withMcp = allowedHostsFromSettings(egress(), {
+      linear: {
+        enabled: true,
+        transport: {
+          type: "http",
+          url: "https://mcp.linear.app/mcp",
+          headers: [],
+          oauth: { clientId: "id", issuer: "https://auth.linear.app" },
+        },
+      },
+      off: {
+        enabled: false,
+        transport: { type: "http", url: "https://off.example/mcp", headers: [] },
+      },
+    });
+    expect(withMcp).toContain("mcp.linear.app");
+    expect(withMcp).toContain("auth.linear.app");
+    expect(withMcp).not.toContain("off.example");
   });
 
   it("refuses every host outside the list and always allows loopback", () => {

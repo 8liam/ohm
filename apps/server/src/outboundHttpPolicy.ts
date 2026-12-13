@@ -7,7 +7,9 @@ import { allowedHostsFromSettings, setAllowedOutboundHosts } from "./outboundHtt
 import * as ServerSettingsModule from "./serverSettings.ts";
 
 const apply = (settings: ServerSettings) =>
-  Effect.sync(() => setAllowedOutboundHosts(allowedHostsFromSettings(settings.egress)));
+  Effect.sync(() =>
+    setAllowedOutboundHosts(allowedHostsFromSettings(settings.egress, settings.mcpServers)),
+  );
 
 /** Keeps the egress allowlist in step with the saved and managed `egress` settings. */
 export const layer = Layer.effectDiscard(
