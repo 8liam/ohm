@@ -27,6 +27,7 @@ import {
 } from "@t3tools/source-control-core/server/IssueTracker";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import { setIssueTrackerHosts } from "../outboundHttp.ts";
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import * as IssueService from "./IssueService.ts";
 import {
@@ -201,6 +202,40 @@ const make = Effect.gen(function* () {
     }),
   );
 
+  /** The site of every saved credential, read from the store so it survives a restart. */
+  const savedHosts = Effect.gen(function* () {
+    const accounts = yield* bindings.listAccounts;
+    const hosts: string[] = [];
+    for (const api of yield* registry.standalone) {
+      const ids = [
+        null,
+        ...accounts.filter((account) => account.tracker === api.kind).map((a) => a.accountId),
+      ];
+      for (const accountId of ids) {
+        const stored = yield* secrets.get(issueTrackerSecretName(api.kind, accountId));
+        const host = Option.isSome(stored)
+          ? api.credentialHost(decodeIssueTrackerCredential(stored.value))
+          : null;
+        if (host !== null) hosts.push(host);
+      }
+    }
+    return hosts;
+  });
+
+  /** Sites whose key is being probed before it is saved, one entry per probe. */
+  const probing: string[] = [];
+
+  /** Lets egress reach the saved sites and the ones being probed. */
+  const syncAllowedHosts = () =>
+    savedHosts.pipe(
+      Effect.map((hosts) => setIssueTrackerHosts([...hosts, ...probing])),
+      Effect.catch((cause) =>
+        Effect.logWarning("issue tracker sites were not added to the egress allowlist", { cause }),
+      ),
+    );
+
+  yield* syncAllowedHosts();
+
   const disconnect = Effect.fn("IssueTrackerConnections.disconnect")(function* (
     api: StandaloneIssueTrackerApi,
     accountId: IssueTrackerAccountId | null,
@@ -213,7 +248,7 @@ const make = Effect.gen(function* () {
       .removeAccount({ tracker: api.kind, accountId })
       .pipe(Effect.mapError(secretFailure(api.kind, "The project bindings could not be cleared.")));
     return disconnected(api, accountId);
-  });
+  }, Effect.ensuring(syncAllowedHosts()));
 
   /** Whether another of the tracker's accounts already holds this exact credential. */
   const heldElsewhere = Effect.fn("IssueTrackerConnections.heldElsewhere")(function* (
@@ -273,8 +308,15 @@ const make = Effect.gen(function* () {
       token,
       fields: Object.fromEntries(wanted.map((field) => [field.key, input.fields![field.key]!])),
     };
+    const site = api.credentialHost(credential);
+    if (site !== null) probing.push(site);
+    const probeDone = Effect.sync(() => {
+      if (site !== null) probing.splice(probing.indexOf(site), 1);
+    });
     // The tracker is asked before the lock, so a slow probe never holds up other settings.
-    const probed = yield* api.probeCredential(credential).pipe(
+    const probed = yield* syncAllowedHosts().pipe(
+      Effect.andThen(api.probeCredential(credential)),
+      Effect.ensuring(probeDone),
       Effect.mapError(
         (error) =>
           new IssueTrackerConnectionError({
@@ -331,7 +373,7 @@ const make = Effect.gen(function* () {
       scopes: probed.scopes,
       fields: credential.fields,
     };
-  });
+  }, Effect.ensuring(syncAllowedHosts()));
 
   const bindProject: IssueTrackerConnections["Service"]["bindProject"] = Effect.fn(
     "IssueTrackerConnections.bindProject",

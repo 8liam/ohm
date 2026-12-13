@@ -327,6 +327,8 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
       capabilities: CAPABILITIES,
       standalone: DESCRIPTOR,
       parseIssueUrl: parseJiraIssueUrl,
+      credentialHost: (credential) =>
+        URL.parse(JiraApi.siteOrigin(credential.fields["site"] ?? "") ?? "")?.hostname ?? null,
 
       probeCredential: (credential) =>
         Effect.all([jira.myself(credential), jira.projects(credential)], {
@@ -334,8 +336,7 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
         }).pipe(
           Effect.map(([me, projects]) => ({
             account: me.displayName?.trim() || me.emailAddress?.trim() || me.accountId,
-            workspace: URL.parse(JiraApi.siteOrigin(credential.fields["site"] ?? "") ?? "")
-              ?.hostname,
+            workspace: api.credentialHost(credential) ?? undefined,
             scopes: projects.flatMap((project) =>
               project.key.trim() && project.name.trim()
                 ? [{ key: project.key, name: project.name }]

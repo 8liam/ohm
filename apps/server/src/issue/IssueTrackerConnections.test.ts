@@ -15,6 +15,7 @@ import {
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
+import { isOutboundHostAllowed } from "../outboundHttp.ts";
 import * as IssueTrackerConnections from "./IssueTrackerConnections.ts";
 import * as IssueTrackerRegistry from "./IssueTrackerRegistry.ts";
 
@@ -33,6 +34,7 @@ describe("IssueTrackerConnections", () => {
         host: "linear.app",
         credential: { label: "API key", helpUrl: null },
       },
+      credentialHost: ({ token }: { readonly token: string }) => `${token}.tracker.example`,
       probeCredential: ({ token }: { readonly token: string }) =>
         token === "bad"
           ? Effect.fail(
@@ -86,6 +88,9 @@ describe("IssueTrackerConnections", () => {
         addAccount: true,
       });
 
+      expect(isOutboundHostAllowed("work.tracker.example")).toBe(true);
+      expect(isOutboundHostAllowed("home.tracker.example")).toBe(true);
+
       // The first account keeps the name it was saved under before accounts existed.
       expect(Object.fromEntries(secrets)).toEqual({
         "issue-tracker-bGluZWFy-token": "work",
@@ -115,6 +120,7 @@ describe("IssueTrackerConnections", () => {
         ),
       ).toMatchObject({ detail: "This credential is already connected as another account." });
       expect(secrets.size).toBe(2);
+      expect(isOutboundHostAllowed("bad.tracker.example")).toBe(false);
 
       // A removal does not wait on a replacement key's probe, and the replacement then finds its
       // account gone instead of storing a key for it.
@@ -122,6 +128,8 @@ describe("IssueTrackerConnections", () => {
         .connect({ tracker: LINEAR, accountId, token: "slow" })
         .pipe(Effect.forkChild({ startImmediately: true }));
       yield* Deferred.await(probing);
+      // A site is reachable while its key is probed, before it is saved.
+      expect(isOutboundHostAllowed("slow.tracker.example")).toBe(true);
       yield* connections.connect({ tracker: LINEAR, accountId, token: null });
       yield* Deferred.succeed(released, undefined);
       expect(yield* Effect.flip(Fiber.join(replacing))).toMatchObject({
@@ -130,6 +138,9 @@ describe("IssueTrackerConnections", () => {
       expect([...secrets.keys()]).toEqual(["issue-tracker-bGluZWFy-token"]);
       const after = yield* connections.list;
       expect([after.accounts, after.accountBindings]).toEqual([[], {}]);
+      expect(isOutboundHostAllowed("work.tracker.example")).toBe(true);
+      expect(isOutboundHostAllowed("home.tracker.example")).toBe(false);
+      expect(isOutboundHostAllowed("slow.tracker.example")).toBe(false);
       expect(
         yield* Effect.flip(
           connections.bindProject({

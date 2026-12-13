@@ -195,15 +195,26 @@ export function makeAllowlistDispatcher(
   });
 }
 
-let allowedHosts: ReadonlySet<string> = allowedHostsFromSettings({
+let settingsHosts: ReadonlySet<string> = allowedHostsFromSettings({
   ...DEFAULT_EGRESS_URLS,
   additionalHosts: [],
 });
+let issueTrackerHosts: ReadonlySet<string> = new Set();
+let allowedHosts: ReadonlySet<string> = settingsHosts;
 
-/** Replaces the hosts the server may contact; loopback is always allowed. */
+/** Replaces the hosts the settings allow; loopback is always allowed. */
 export function setAllowedOutboundHosts(hosts: ReadonlySet<string>): void {
-  allowedHosts = hosts;
+  settingsHosts = hosts;
+  allowedHosts = new Set([...settingsHosts, ...issueTrackerHosts]);
 }
+
+/** Replaces the sites of the issue tracker credentials the user saved, such as a Jira site. */
+export function setIssueTrackerHosts(hosts: Iterable<string>): void {
+  issueTrackerHosts = new Set([...hosts].map(normalizeHost));
+  allowedHosts = new Set([...settingsHosts, ...issueTrackerHosts]);
+}
+
+export const isOutboundHostAllowed = (host: string): boolean => isHostAllowed(host, allowedHosts);
 
 const allowlistDispatchers = new WeakSet<Undici.Dispatcher>();
 
