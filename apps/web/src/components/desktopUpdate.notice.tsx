@@ -16,14 +16,14 @@ let activeToastId: string | null = null;
 export function desktopUpdateInstallLabel(state: DownloadedUpdate): string {
   return state.installMethod === "restart"
     ? m(msg("Restart to update"))
-    : m(msg({ context: "button, opens the downloaded Ohm installer" })`Open installer`);
+    : m(msg({ context: "button, opens the Ohm release page" })`Open download page`);
 }
 
 export function desktopUpdateReadyDescription(state: DownloadedUpdate): string {
   return state.installMethod === "restart"
     ? m(msg`Ohm ${{ version: state.version }} is ready. Restart Ohm to finish updating.`)
     : m(
-        msg`Ohm ${{ version: state.version }} is downloaded. Opening the installer quits Ohm; drag the new Ohm into Applications.`,
+        msg`Ohm ${{ version: state.version }} is out. Ohm can't replace itself from where it runs, so download it and drag it into Applications.`,
       );
 }
 

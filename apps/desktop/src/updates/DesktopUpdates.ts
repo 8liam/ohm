@@ -1,7 +1,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Hashes the installer as it streams to disk.
 import * as NodeCrypto from "node:crypto";
 
-import type { DesktopUpdateState } from "@t3tools/contracts";
+import type { DesktopUpdateInstallMethod, DesktopUpdateState } from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -24,20 +24,28 @@ import {
   UPDATE_CHECK_INTERVAL,
   UPDATE_DOWNLOAD_DIRECTORY_NAME,
   UPDATE_DOWNLOAD_TIMEOUT,
-  UPDATE_INSTALL_METHOD_BY_PLATFORM,
+  MAC_STAGED_APP_DIRECTORY_NAME,
   UPDATE_LATEST_RELEASE_URL,
+  UPDATE_PROGRESS_STEP,
   UPDATE_REQUEST_TIMEOUT,
   UPDATE_SHA256_DIGEST_PREFIX,
   UPDATE_STARTUP_DELAY,
   UPDATE_USER_AGENT,
 } from "./desktopUpdates.config.ts";
-import { openDiskImage, startWindowsInstallerOnQuit } from "./installUpdate.ts";
+import {
+  macAppBundlePath,
+  openReleasePage,
+  startMacSwapOnQuit,
+  startWindowsInstallerOnQuit,
+  unpackMacUpdate,
+} from "./installUpdate.ts";
 import {
   GitHubRelease,
   isUpdatablePlatform,
   selectUpdate,
   type SelectedUpdate,
 } from "./releaseSelection.ts";
+import type { UpdatablePlatform } from "./desktopUpdates.config.ts";
 
 const { logInfo, logWarning } = makeComponentLogger("desktop-updates");
 
@@ -84,7 +92,9 @@ const make = Effect.gen(function* () {
     status: platform === null ? "disabled" : "idle",
     currentVersion,
   });
-  const installerPathRef = yield* Ref.make<string | null>(null);
+  // The Windows installer, or the unpacked macOS bundle; null for a release-page update.
+  const preparedPathRef = yield* Ref.make<string | null>(null);
+  const macBundle = platform === "darwin" ? macAppBundlePath(process.execPath) : null;
   const busy = yield* Semaphore.make(1);
 
   const setState = Effect.fnUntraced(function* (state: DesktopUpdateState) {
@@ -100,19 +110,52 @@ const make = Effect.gen(function* () {
       Effect.timeout(UPDATE_REQUEST_TIMEOUT),
     );
 
-  const download = Effect.fn("DesktopUpdates.download")(function* (update: SelectedUpdate) {
+  // An app run from a disk image or a translocated copy cannot be replaced; it gets the release page.
+  const canReplaceMacBundle = (bundle: string) =>
+    Effect.forEach([bundle, path.dirname(bundle)], (target) =>
+      fileSystem.access(target, { writable: true }),
+    ).pipe(
+      Effect.as(true),
+      Effect.orElseSucceed(() => false),
+    );
+
+  const installMethodFor = (updatablePlatform: UpdatablePlatform) =>
+    updatablePlatform === "win32"
+      ? Effect.succeed<DesktopUpdateInstallMethod>("restart")
+      : macBundle === null
+        ? Effect.succeed<DesktopUpdateInstallMethod>("open-release-page")
+        : canReplaceMacBundle(macBundle).pipe(
+            Effect.map((replaceable): DesktopUpdateInstallMethod =>
+              replaceable ? "restart" : "open-release-page",
+            ),
+          );
+
+  const download = Effect.fn("DesktopUpdates.download")(function* (
+    update: SelectedUpdate,
+    onProgress: (progress: number) => Effect.Effect<void>,
+  ) {
     const { asset } = update;
     yield* fileSystem.remove(downloadDirectory, { recursive: true, force: true });
     yield* fileSystem.makeDirectory(downloadDirectory, { recursive: true });
     const installerPath = path.join(downloadDirectory, path.basename(asset.name));
     const hash = NodeCrypto.createHash("sha256");
     yield* httpClient.get(asset.browser_download_url).pipe(
-      Effect.flatMap((response) =>
-        response.stream.pipe(
-          Stream.tap((chunk) => Effect.sync(() => hash.update(chunk))),
+      Effect.flatMap((response) => {
+        const total = Number(response.headers["content-length"]);
+        let received = 0;
+        let reported = 0;
+        return response.stream.pipe(
+          Stream.tap((chunk) => {
+            hash.update(chunk);
+            received += chunk.byteLength;
+            const progress = total > 0 ? Math.min(received / total, 1) : 0;
+            if (progress - reported < UPDATE_PROGRESS_STEP) return Effect.void;
+            reported = progress;
+            return onProgress(progress);
+          }),
           Stream.run(fileSystem.sink(installerPath)),
-        ),
-      ),
+        );
+      }),
       Effect.timeout(UPDATE_DOWNLOAD_TIMEOUT),
     );
     const expectedDigest = asset.digest?.startsWith(UPDATE_SHA256_DIGEST_PREFIX)
@@ -123,7 +166,13 @@ const make = Effect.gen(function* () {
       yield* fileSystem.remove(installerPath, { force: true });
       return yield* new DesktopUpdateDigestMismatchError({ assetName: asset.name });
     }
-    return installerPath;
+    if (macBundle === null) return installerPath;
+    return yield* unpackMacUpdate({
+      archivePath: installerPath,
+      stagingDirectory: path.join(downloadDirectory, MAC_STAGED_APP_DIRECTORY_NAME),
+      bundleName: path.basename(macBundle),
+      expectedVersion: update.version,
+    });
   });
 
   const runCheck = Effect.gen(function* () {
@@ -139,14 +188,18 @@ const make = Effect.gen(function* () {
     });
     if (update === null) return yield* setState({ status: "up-to-date", currentVersion });
     const offer = { currentVersion, version: update.version, releaseUrl: update.releaseUrl };
+    const installMethod = yield* installMethodFor(platform);
+    if (installMethod === "open-release-page") {
+      yield* Ref.set(preparedPathRef, null);
+      return yield* setState({ status: "downloaded", ...offer, installMethod });
+    }
     yield* logInfo("downloading update", { version: update.version, asset: update.asset.name });
-    yield* setState({ status: "downloading", ...offer });
-    yield* Ref.set(installerPathRef, yield* download(update));
-    return yield* setState({
-      status: "downloaded",
-      ...offer,
-      installMethod: UPDATE_INSTALL_METHOD_BY_PLATFORM[platform],
-    });
+    yield* setState({ status: "downloading", ...offer, progress: null });
+    const prepared = yield* download(update, (progress) =>
+      setState({ status: "downloading", ...offer, progress }).pipe(Effect.asVoid),
+    );
+    yield* Ref.set(preparedPathRef, prepared);
+    return yield* setState({ status: "downloaded", ...offer, installMethod });
   }).pipe(
     Effect.catch((error) =>
       logWarning("update check failed", { error: error.message }).pipe(
@@ -166,13 +219,18 @@ const make = Effect.gen(function* () {
 
   const install = Effect.gen(function* () {
     const state = yield* Ref.get(stateRef);
-    const installerPath = yield* Ref.get(installerPathRef);
-    if (state.status !== "downloaded" || installerPath === null) return state;
+    if (state.status !== "downloaded") return state;
     yield* logInfo("installing update", { version: state.version, method: state.installMethod });
-    if (state.installMethod === "open-installer") {
-      yield* openDiskImage(installerPath);
+    if (state.installMethod === "open-release-page") {
+      yield* openReleasePage(state.releaseUrl);
+      return state;
+    }
+    const preparedPath = yield* Ref.get(preparedPathRef);
+    if (preparedPath === null) return state;
+    if (macBundle !== null) {
+      yield* startMacSwapOnQuit({ stagedBundle: preparedPath, bundle: macBundle });
     } else {
-      yield* startWindowsInstallerOnQuit(installerPath);
+      yield* startWindowsInstallerOnQuit(preparedPath);
     }
     yield* electronApp.quit;
     return state;

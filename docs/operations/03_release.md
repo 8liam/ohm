@@ -1,53 +1,32 @@
-# Release Runbook
+# Release runbook
 
-Unified release workflow: `.github/workflows/release.yml`. Beta is a product label, not a release channel—channels remain `stable` and `nightly` (plus `preview` for maintainer test builds).
+Ohm releases are built on a maintainer's Mac and published to GitHub Releases on `8liam/ohm`. CI does not build them. The repository is public so the desktop updater can read releases without a token.
 
-## Channels and triggers
+## Cut a macOS release
 
-- **Stable (`channel=stable` on `main`, or pushing a `vX.Y.Z` tag):** Manual dispatch promotes the commit from the **highest published nightly version** using its base version unless overridden. Pushing a `vX.Y.Z` tag ships that exact commit. Finalization commits version bumps to `main` using `RELEASE_APP_ID` / `RELEASE_APP_PRIVATE_KEY`.
-- **Nightly (scheduled every 30 min when new commits exist and >=6 h elapsed, or manual `channel=nightly` on `main`):** Publishes a GitHub prerelease, `nightly` desktop updater channel, `nightly` npm dist-tag, hosted `nightly` web alias, and marketing site. Does not bump versions on `main`.
-  - Pause/resume automatic nightlies: `gh variable set PAUSE_NIGHTLY -b true -R pingdotgg/t3code` / `gh variable delete PAUSE_NIGHTLY -R pingdotgg/t3code`.
-- **Preview (`channel=preview`, any branch—default dispatch channel):** Exercises build, signing, notarization, and smoke tests into a **draft** GitHub release and skips npm, web, AUR, and announcements. **Never publish a preview draft or push a test tag**—there is no dry-run tag path (any non-nightly `v*` tag publishes stable), and published preview tags hide nightlies from the update feed. Rebase onto `main` before dispatching `preview`.
-- **PR macOS previews:** Applying the `preview:mac` label triggers a two-workflow split (`desktop-macos-preview.yml` builds the untrusted JS bundle; `desktop-macos-preview-publish.yml` checks author trust against `main`'s `.github/VOUCHED.td`, packages/signs using `main`, and publishes to rolling `desktop-preview`). One-shot per commit; label is removed automatically.
+1. Merge to `main` and check out its tip. The Rust toolchain must be on `PATH` (`rustup` from Homebrew puts `cargo` in `/opt/homebrew/opt/rustup/bin`).
+2. Build: `node scripts/build-desktop-artifact.ts --platform mac --target dmg --arch arm64 --build-version <x.y.z> --output-dir <dir>`. It writes `Ohm-<x.y.z>-arm64.dmg` and `Ohm-<x.y.z>-arm64.zip`.
+3. Write `SHA256SUMS.txt` with `shasum -a 256` over both files.
+4. Create the release as a draft on the `main` commit, upload the three files, then publish it as latest. Large uploads can time out; retry the single asset with `gh release upload --clobber`.
 
-## Critical release invariants
+Keep the asset names. The updater finds `Ohm-<version>-<arch>.zip` on macOS and `.exe` on Windows, and refuses any asset without the sha256 digest GitHub records on upload.
 
-- **Server self-update ordering:** Connected servers update to the exact client version by downloading the GitHub Release CLI archive (or `npx t3@<version>`). Keep the release graph order strictly: `release` (CLI archives + `SHA256SUMS` + desktop installers) → `publish_cli` (`t3` npm launcher) → `deploy_web` (hosted channel alias). Never publish clients before the archives and npm launcher exist.
-- **Standalone CLI archives & Node pin:** `engines.node` in root `package.json` must stay exact (Node SEA builds reject mismatches). There is no macOS x64 CLI archive (SEA is unsupported there; x64 desktop uses Electron).
-- **Smoke fixture:** `scripts/fixtures/desktop-launch` is intentionally an old SQLite snapshot to verify forward migrations on packaged builds—never regenerate it on schema changes.
-- **Hosted web & marketing:** Vercel Git auto-deployments stay disabled (`apps/{web,marketing}/vercel.ts`). Releases build with `--skip-domain` and alias `app.t3.codes` / `latest.app.t3.codes` (stable) or `nightly.app.t3.codes` + marketing (nightly) only after publication.
+## How the desktop updater installs
 
-## Update feed
+The app checks `releases/latest` 15 seconds after launch and every 30 minutes, and downloads a newer release in the background.
 
-The desktop updater takes the higher version from GitHub's `releases.atom` and the `update-feed` release's `nightly.json`. It can also scan the GitHub API if Atom has no nightly. **Never delete the `update-feed` release.**
+- **macOS, unsigned:** Ohm unpacks the zip with `ditto`, checks the bundle's version, and on "Restart to update" quits. A detached script waits for the old process to exit, swaps the bundle in with renames, and relaunches. An app the updater cannot write to, such as one run from the DMG, gets the release page instead.
+- **Windows:** the NSIS installer runs silently on quit and relaunches Ohm.
 
-- **Retrying a release.** Once a higher nightly ships, start a fresh run on `main`. Retrying an older run can use an old workflow that predates the rollback check.
-- **Pointer failure.** Each nightly and unpaused scheduled run checks `nightly.json` against the highest published nightly version and verifies repairs at the public download URL. Check the download and the GitHub release assets if verification fails. The next scheduled run retries the repair.
-- **Atom warning.** Older installs rely on the first nightly among GitHub's ten most recent tags. GitHub can lag just after publication. If the warning persists, inspect the tags in the job log. Only remove confirmed stray tags. Converting a release to a draft leaves its tag in place.
-- **To pull a bad nightly:** delete its release and tag, run `gh release delete-asset update-feed nightly.json` (so installs fall back until the next tick rewrites it), and move npm's `nightly` dist-tag back with `npm dist-tag add t3@<last-good> nightly`.
+## Signing macOS builds later
+
+Unsigned builds need right-click, then Open, on first launch. Signing and notarizing removes that, and the swap updater keeps working, since it replaces the whole bundle. To switch:
+
+1. Join the Apple Developer Program and create a Developer ID Application certificate.
+2. Set `T3CODE_DESKTOP_SIGNED=true`, plus `CSC_LINK` (base64 `.p12`), `CSC_KEY_PASSWORD`, and `APPLE_API_KEY`, `APPLE_API_KEY_ID` and `APPLE_API_ISSUER` for notarization, when you run the build.
+3. Remove the passkey requirement first. Signed builds still expect `T3CODE_APPLE_TEAM_ID`, a provisioning profile and Clerk passkey domains, which T3 Connect needed and Ohm does not (`resolveMacPasskeySigningConfiguration` in `scripts/build-desktop-artifact.ts`).
+4. Optional: move to `electron-updater` (Squirrel.Mac), as T3 Code does. It needs signed builds and a `latest-mac.yml` on each release. The removed integration is in git history before commit `cff0655b14`.
 
 ## Windows payload topology and update validation
 
 Windows packages the bundled server and its unpacked native modules in `resources/server.asar` (+ `server.asar.unpacked`) and embeds the matching-architecture Linux CLI archive as `resources/wsl-runtime.tar.gz` + SHA-256 sidecar (passed via `--wsl-runtime`). Avoid whole-package smart unpacking (keeps unpacked file counts and NSIS differential blockmaps bounded). `scripts/build-desktop-artifact.ts` enforces all structural, native-load, and WSL archive checks at build time.
-
-## One-time credentials setup
-
-### npm OIDC trusted publishing
-
-Configure `t3` on npm with GitHub Actions Trusted Publishing for `.github/workflows/release.yml` (the workflow publishes only the `t3` launcher tarball via `npm publish --provenance`). Set the publisher's environment to `production`, which `publish_cli` declares.
-
-### Apple signing and notarization (macOS)
-
-- **Secrets:** `CSC_LINK` (base64 `.p12`), `CSC_KEY_PASSWORD`, `APPLE_API_KEY` (raw `.p8`), `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`, `MACOS_PROVISIONING_PROFILE` (base64 profile for `com.t3tools.t3code` with Associated Domains).
-- **Variables:** `APPLE_TEAM_ID`.
-
-### Azure Trusted Signing (Windows)
-
-Set secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TRUSTED_SIGNING_ENDPOINT`, `AZURE_TRUSTED_SIGNING_ACCOUNT_NAME`, `AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME`, and `AZURE_TRUSTED_SIGNING_PUBLISHER_NAME` with an Entra service principal granted Trusted Signing permissions.
-
-## Ongoing stable release checklist
-
-1. Verify the latest nightly (desktop launch, `npm view t3@<version> version`, remote server update + DB migration smoke test).
-2. Dispatch **Release** on `main` with `channel=stable` (leave `version` blank unless overriding the nightly's base version).
-3. Confirm `Resolve release commit` matches the verified nightly, then verify `release` → `publish_cli` → `deploy_web` all succeed.
-4. Smoke-test the published artifacts.

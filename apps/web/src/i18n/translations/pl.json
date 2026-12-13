@@ -8831,12 +8831,12 @@
   "d8b012879dd4aea8": ["Załącznik obrazu, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Niedostępny kontekst, ", ["label"]],
   "4abee348e58b2712": "Restart to update",
-  "36a6c1253fd0e64c": "Open installer",
+  "a9a00e6eb5060496": "Open download page",
   "21390c24119a70a6": ["Ohm ", ["version"], " is ready. Restart Ohm to finish updating."],
-  "c7fd46e1b432cb0a": [
+  "2caff827038d8ee6": [
     "Ohm ",
     ["version"],
-    " is downloaded. Opening the installer quits Ohm; drag the new Ohm into Applications."
+    " is out. Ohm can't replace itself from where it runs, so download it and drag it into Applications."
   ],
   "922783a6b2755f58": "Install failed.",
   "3fb50a4bd8d376d1": "Could not install the update",
@@ -16644,10 +16644,11 @@
   ],
   "c56b618d212bf018": "Uruchom ponownie i odzyskaj",
   "d553d23d5be64904": "This build of Ohm does not update itself.",
-  "553570afff6968b1": "Ohm checks GitHub for new releases every few hours.",
+  "38d6cb7e1ec530ed": "Ohm checks GitHub for new releases every 30 minutes.",
   "afaa58115c45bfaa": "Checking for updates.",
   "ee93c41e0d1f5375": ["Ohm ", ["version"], " is the latest version."],
   "737f1ed758ee121f": ["Downloading Ohm ", ["version"], "."],
+  "8579784244bbb376": ["Downloading Ohm ", ["version"], ": ", ["percent"], "%."],
   "da1dc603969ef690": ["Could not update Ohm: ", ["message"]],
   "cb7e37cc5c7f83de": "Check for updates",
   "2f712bd044f73b7d": "Sprawdzanie środowisk…",
@@ -20871,6 +20872,9 @@
   "2fbd421139ce3c29": "Wstecz",
   "c4828c33d09ed09c": "Do przodu",
   "c9eee98ab97021f1": "Strona główna Ohm",
+  "dfcc396a2c8ff466": ["Downloading Ohm ", ["version"]],
+  "c31ca18d82db1912": ["Downloading Ohm ", ["version"], ": ", ["percent"], "%"],
+  "ef13a5a91255f64e": ["Update to Ohm ", ["version"]],
   "aba2fe3ecdb4e1ed": [
     [
       "count",
