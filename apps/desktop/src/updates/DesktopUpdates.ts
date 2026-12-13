@@ -130,14 +130,27 @@ const make = Effect.gen(function* () {
             ),
           );
 
+  // Best effort: macOS can hold files in an unpacked bundle, and a stale copy must not block an update.
+  const removeStaleDownloads = fileSystem.readDirectory(downloadDirectory).pipe(
+    Effect.flatMap((entries) =>
+      Effect.forEach(entries, (entry) =>
+        fileSystem
+          .remove(path.join(downloadDirectory, entry), { recursive: true, force: true })
+          .pipe(Effect.ignore),
+      ),
+    ),
+    Effect.ignore,
+  );
+
   const download = Effect.fn("DesktopUpdates.download")(function* (
     update: SelectedUpdate,
     onProgress: (progress: number) => Effect.Effect<void>,
   ) {
     const { asset } = update;
-    yield* fileSystem.remove(downloadDirectory, { recursive: true, force: true });
     yield* fileSystem.makeDirectory(downloadDirectory, { recursive: true });
-    const installerPath = path.join(downloadDirectory, path.basename(asset.name));
+    yield* removeStaleDownloads;
+    const workDirectory = yield* fileSystem.makeTempDirectory({ directory: downloadDirectory });
+    const installerPath = path.join(workDirectory, path.basename(asset.name));
     const hash = NodeCrypto.createHash("sha256");
     yield* httpClient.get(asset.browser_download_url).pipe(
       Effect.flatMap((response) => {
@@ -169,7 +182,7 @@ const make = Effect.gen(function* () {
     if (macBundle === null) return installerPath;
     return yield* unpackMacUpdate({
       archivePath: installerPath,
-      stagingDirectory: path.join(downloadDirectory, MAC_STAGED_APP_DIRECTORY_NAME),
+      stagingDirectory: path.join(workDirectory, MAC_STAGED_APP_DIRECTORY_NAME),
       bundleName: path.basename(macBundle),
       expectedVersion: update.version,
     });
