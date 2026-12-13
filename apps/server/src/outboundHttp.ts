@@ -1,7 +1,7 @@
 import * as NodeModule from "node:module";
 import * as NodeNet from "node:net";
 
-import type { EgressSettings } from "@t3tools/contracts";
+import type { EgressSettings, McpServers } from "@t3tools/contracts";
 import { DEFAULT_EGRESS_URLS } from "@t3tools/contracts/egress";
 import * as Schema from "effect/Schema";
 import type * as Undici from "undici";
@@ -10,6 +10,7 @@ import {
   COMPANION_API_HOSTS,
   IPV4_LOOPBACK_PREFIX,
   LOOPBACK_HOSTNAMES,
+  TOOL_DOWNLOAD_HOSTS,
 } from "./outboundHttp.config.ts";
 
 // undici is external to the CLI bundle; Node single-executables can load it from disk only with require.
@@ -96,7 +97,7 @@ export class OutboundHostRefusedError extends Schema.TaggedError<OutboundHostRef
   { host: Schema.String },
 ) {
   override get message(): string {
-    return `Enclave refused a request to ${this.host}: the host is not on the egress allowlist. An administrator can add it under the egress settings.`;
+    return `Ohm refused a request to ${this.host}: the host is not on the egress allowlist. An administrator can add it under the egress settings.`;
   }
 }
 
@@ -122,9 +123,23 @@ const hostOf = (value: string): string | undefined => {
   return url === null || url.hostname === "" ? undefined : normalizeHost(url.hostname);
 };
 
-/** Every host the egress settings name, plus the API hosts a known site needs. */
-export function allowedHostsFromSettings(egress: EgressSettings): ReadonlySet<string> {
-  const hosts = new Set<string>();
+/**
+ * Every host the egress settings name, plus the API hosts a known site needs, the tools' pinned
+ * downloads, and the HTTP MCP servers the user added, with their sign-in hosts.
+ */
+export function allowedHostsFromSettings(
+  egress: EgressSettings,
+  mcpServers: McpServers = {},
+): ReadonlySet<string> {
+  const hosts = new Set<string>(TOOL_DOWNLOAD_HOSTS);
+  for (const server of Object.values(mcpServers)) {
+    const { transport } = server;
+    if (!server.enabled || transport.type !== "http") continue;
+    for (const site of [transport.url, transport.oauth?.issuer, transport.oauth?.tokenEndpoint]) {
+      const host = site === undefined ? undefined : hostOf(site);
+      if (host !== undefined) hosts.add(host);
+    }
+  }
   const sites = [
     egress.githubUrl,
     egress.bitbucketUrl,

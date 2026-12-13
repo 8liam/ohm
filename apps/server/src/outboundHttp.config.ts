@@ -15,3 +15,9 @@ export const COMPANION_API_HOSTS: Readonly<Record<string, ReadonlyArray<string>>
   ],
   "bitbucket.org": ["api.bitbucket.org"],
 };
+
+/**
+ * Pinned downloads that agent tools need, each checked against a SHA-256 before use, so they are
+ * allowed whatever the egress settings say. Chrome for Testing runs the preview and `html_render`.
+ */
+export const TOOL_DOWNLOAD_HOSTS: ReadonlyArray<string> = ["storage.googleapis.com"];
