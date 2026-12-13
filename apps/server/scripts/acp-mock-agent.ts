@@ -85,6 +85,8 @@ const clientFsProbePath = process.env.T3_ACP_CLIENT_FS_PROBE_PATH;
 const clientFsProbeLogPath = process.env.T3_ACP_CLIENT_FS_PROBE_LOG_PATH;
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 const emitEmptySuccessfulBash = process.env.T3_ACP_EMIT_EMPTY_SUCCESSFUL_BASH === "1";
+// Runs an Amp-style code_exec script that finishes once the test creates this file.
+const codeExecReleasePath = process.env.T3_ACP_EMIT_CODE_EXEC_RELEASE_PATH;
 const emitEmptySuccessfulBashThenHang =
   process.env.T3_ACP_EMIT_EMPTY_SUCCESSFUL_BASH_THEN_HANG === "1";
 const failLoadSession = process.env.T3_ACP_FAIL_LOAD_SESSION === "1";
@@ -1632,6 +1634,26 @@ const program = Effect.gen(function* () {
 
       if (hangPromptForever || (emitEmptySuccessfulBashThenHang && promptCount === 2)) {
         return yield* Effect.never;
+      }
+
+      if (codeExecReleasePath !== undefined) {
+        const codeExec = (status: "in_progress" | "completed") =>
+          agent.client.sessionUpdate({
+            sessionId: requestedSessionId,
+            update: {
+              sessionUpdate: "tool_call_update",
+              toolCallId: "code-exec-1",
+              title: "code_exec",
+              kind: "execute",
+              status,
+              rawInput: { code: 'import { html_render } from "ohm"' },
+              ...(status === "completed" ? { rawOutput: "- **Html render:** Page" } : {}),
+            },
+          });
+        yield* codeExec("in_progress");
+        while (!NodeFS.existsSync(codeExecReleasePath)) yield* Effect.sleep("10 millis");
+        yield* codeExec("completed");
+        return yield* finishPrompt(requestedSessionId, "end_turn");
       }
 
       if (emitEmptySuccessfulBash || (emitEmptySuccessfulBashThenHang && promptCount === 1)) {

@@ -3800,6 +3800,95 @@ describe("AcpAdapterV2", () => {
     }).pipe(Effect.provide(layerTest)),
   );
 
+  it.effect("shows the pages and messages a Code Mode script produced as their own tools", () =>
+    Effect.gen(function* () {
+      const childProcessSpawner = yield* ChildProcessSpawner.ChildProcessSpawner;
+      const fileSystem = yield* FileSystem.FileSystem;
+      const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
+      const mockAgentPath = yield* bundledMockAgentPath;
+      const releasePath = NodePath.join(yield* fileSystem.makeTempDirectoryScoped(), "release");
+      const instanceId = ProviderInstanceId.make("acp-test-code-mode");
+      const adapter = yield* makeAcpAdapterV2({
+        instanceId,
+        flavor: {
+          driver: ACP_TEST_DRIVER,
+          capabilities: AcpProviderCapabilitiesV2,
+          codeModeToolNames: ["code_exec"],
+          makeRuntime: makeMockRuntime({
+            childProcessSpawner,
+            mockAgentPath,
+            environment: { T3_ACP_EMIT_CODE_EXEC_RELEASE_PATH: releasePath },
+          }),
+        },
+        selfInvocation: yield* resolveSelfInvocation(),
+      });
+      const threadId = ThreadId.make("thread-acp-code-mode");
+      const runtimePolicy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
+        runtimeMode: "full-access",
+        interactionMode: "default",
+        cwd: process.cwd(),
+      });
+      const modelSelection = { instanceId, model: "default" } as const;
+      const runtime = yield* adapter.openSession({
+        threadId,
+        providerSessionId: ProviderSessionId.make("provider-session-acp-code-mode"),
+        modelSelection,
+        runtimePolicy,
+      });
+      const providerThread = yield* runtime.ensureThread({
+        threadId,
+        modelSelection,
+        runtimePolicy,
+      });
+      const pageInput = { html: "<p>hi</p>", title: "Page", height: 200 };
+      const page = (attachmentId: string) => ({ attachmentId, title: "Page", height: 200 });
+      yield* mcpSessions.recordHtmlRender(threadId, pageInput, page("before-script"));
+      const now = yield* DateTime.now;
+      yield* runtime.startTurn(
+        makeTurnInput({ threadId, providerThread, instanceId, runtimePolicy, now, ordinal: 1 }),
+      );
+      let released = false;
+      const nestedTools = Array.from(
+        yield* runtime.events.pipe(
+          Stream.tap((event) =>
+            !released &&
+            event.type === "turn_item.updated" &&
+            event.turnItem.nativeItemRef?.nativeId === "code-exec-1"
+              ? Effect.gen(function* () {
+                  released = true;
+                  yield* mcpSessions.recordHtmlRender(threadId, pageInput, page("from-script"));
+                  yield* mcpSessions.recordToolResult(
+                    threadId,
+                    "send_to_user",
+                    { message: "Hi" },
+                    {
+                      sentMessage: "Hi",
+                    },
+                  );
+                  yield* fileSystem.writeFileString(releasePath, "");
+                })
+              : Effect.void,
+          ),
+          Stream.takeUntil((event) => event.type === "turn.terminal"),
+          Stream.runCollect,
+        ),
+      ).flatMap((event) =>
+        event.type === "turn_item.updated" && event.turnItem.type === "dynamic_tool"
+          ? [{ toolName: event.turnItem.toolName, output: event.turnItem.output }]
+          : [],
+      );
+
+      assert.deepEqual(nestedTools, [
+        { toolName: "html_render", output: { htmlRender: page("from-script") } },
+        { toolName: "send_to_user", output: { sentMessage: "Hi" } },
+      ]);
+      assert.deepEqual(
+        yield* mcpSessions.takeHtmlRender(threadId, pageInput),
+        page("before-script"),
+      );
+    }).pipe(Effect.provide(layerTest)),
+  );
+
   it.live(
     "loads the persisted ACP session during startup without creating a throwaway session",
     () =>

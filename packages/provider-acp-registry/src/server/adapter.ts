@@ -6,7 +6,7 @@ import {
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
-import { AMP_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
+import { AMP_ACP_AGENT_ID, AMP_CODE_MODE_TOOL_NAMES } from "./pinnedAgents.config.ts";
 import { defaultInstanceIdForDriver, ProviderDriverKind } from "@t3tools/contracts";
 import { readCustomModelEntries } from "@t3tools/shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
@@ -179,7 +179,11 @@ export const makeAcpRegistryAdapterV2 = Effect.fn("makeAcpRegistryAdapterV2")(fu
     followAgentWorkState: true,
     extractSubagentSessionEvent: extractAcpSubagentSessionEvent,
     ...(isAmp
-      ? { reportsPerTurnPromptUsage: true, promptUsageInputCovers: "noCache" as const }
+      ? {
+          reportsPerTurnPromptUsage: true,
+          promptUsageInputCovers: "noCache" as const,
+          codeModeToolNames: AMP_CODE_MODE_TOOL_NAMES,
+        }
       : {}),
     ...(copilotRouting === undefined
       ? {}

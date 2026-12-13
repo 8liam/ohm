@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Pure synchronous hashing keeps page matching bounded without a runtime dependency.
 import * as NodeCrypto from "node:crypto";
 import type { ProviderApprovalPushHooks, ProviderInstanceId, ThreadId } from "@t3tools/contracts";
-import type { HtmlRenderReference } from "@t3tools/shared/htmlRender";
+import { HTML_RENDER_TOOL_NAME, type HtmlRenderReference } from "@t3tools/shared/htmlRender";
 import { stableStringify } from "@t3tools/shared/relaySigning";
 import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
 import * as Context from "effect/Context";
@@ -33,12 +33,20 @@ interface KeptHtmlRender {
   readonly htmlHash: string;
   readonly htmlEnd: string;
   readonly reference: HtmlRenderReference;
+  readonly sequence: number;
 }
 
 interface KeptToolResult {
   readonly toolName: string;
   readonly inputHash: string;
   readonly outputJson: string;
+  readonly output: Record<string, unknown>;
+  readonly sequence: number;
+}
+
+/** A T3 tool result a Code Mode script produced, as its own tool would have reported it. */
+export interface NestedToolResult {
+  readonly toolName: string;
   readonly output: Record<string, unknown>;
 }
 
@@ -112,6 +120,15 @@ export class McpProviderSessions extends Context.Service<
       reported?: Record<string, unknown>,
     ) => Effect.Effect<Record<string, unknown> | undefined>;
     readonly clearToolResults: (threadId: ThreadId) => Effect.Effect<void>;
+    // Code Mode scripts (Amp's code_exec) report nested T3 calls only as a reformatted script
+    // result. An adapter notes the sequence when a script starts, then takes what was recorded
+    // after it, so an older unclaimed result never lands on a later script.
+    readonly resultSequence: Effect.Effect<number>;
+    readonly takeResultsSince: (
+      threadId: ThreadId,
+      sequence: number,
+      toolNames: ReadonlyArray<string>,
+    ) => Effect.Effect<ReadonlyArray<NestedToolResult>>;
     // The provider's client hands an adapter a server name and the message. This is how the
     // adapter learns a request is T3's own, and what it names, from T3 itself: kept from when
     // T3 asks until it has the answer. Recording returns the request's own id, and only that id
@@ -261,6 +278,7 @@ interface ThreadStoreState {
   readonly htmlRenders: ReadonlyMap<ThreadId, ReadonlyArray<KeptHtmlRender>>;
   readonly toolResultState: ToolResultState;
   readonly approvalRequests: ReadonlyMap<ThreadId, ReadonlyArray<KeptApprovalRequest>>;
+  readonly sequence: number;
 }
 
 const make = Effect.gen(function* () {
@@ -269,6 +287,7 @@ const make = Effect.gen(function* () {
     htmlRenders: new Map(),
     toolResultState: { entries: new Map(), epochs: new Map() },
     approvalRequests: new Map(),
+    sequence: 0,
   });
   const approvalRequestsShownBy = yield* Ref.make<ReadonlySet<ProviderInstanceId>>(new Set());
   const toolResultImagesRecoveredBy = yield* Ref.make<ReadonlySet<ProviderInstanceId>>(new Set());
@@ -299,6 +318,7 @@ const make = Effect.gen(function* () {
           return { ...current, sessions };
         }
         return {
+          ...current,
           sessions,
           htmlRenders: withoutThread(current.htmlRenders, config.threadId),
           toolResultState: clearThreadToolResults(current.toolResultState, config.threadId),
@@ -311,6 +331,7 @@ const make = Effect.gen(function* () {
     }),
     clear: Effect.fn("McpProviderSessions.clear")(function (threadId) {
       return Ref.update(store, (current) => ({
+        ...current,
         sessions: withoutThread(current.sessions, threadId),
         htmlRenders: withoutThread(current.htmlRenders, threadId),
         toolResultState: clearThreadToolResults(current.toolResultState, threadId),
@@ -321,6 +342,7 @@ const make = Effect.gen(function* () {
       function (threadId, input, reference) {
         return Ref.update(store, (current) => ({
           ...current,
+          sequence: current.sequence + 1,
           htmlRenders: new Map(current.htmlRenders).set(
             threadId,
             [
@@ -336,6 +358,7 @@ const make = Effect.gen(function* () {
                   "utf16le",
                 ),
                 reference,
+                sequence: current.sequence + 1,
               },
             ].slice(-MAX_KEPT_HTML_RENDERS),
           ),
@@ -371,12 +394,8 @@ const make = Effect.gen(function* () {
       function (threadId, toolName, input, output, options) {
         const providerSessionId = options?.providerSessionId;
         const canonicalTool = resolveT3McpToolId(toolName) ?? toolName;
-        const entry: KeptToolResult = {
-          toolName: canonicalTool,
-          inputHash: hashToolInput(input),
-          outputJson: stableStringify(output),
-          output,
-        };
+        const inputHash = hashToolInput(input);
+        const outputJson = stableStringify(output);
         const expectedEpoch = options?.epoch;
         return Ref.update(store, (current) => {
           if (providerSessionId !== undefined) {
@@ -394,6 +413,14 @@ const make = Effect.gen(function* () {
           if (expectedEpoch !== undefined && (state.epochs.get(threadId) ?? 0) !== expectedEpoch) {
             return current;
           }
+          const sequence = current.sequence + 1;
+          const entry: KeptToolResult = {
+            toolName: canonicalTool,
+            inputHash,
+            outputJson,
+            output,
+            sequence,
+          };
           const entries = new Map(state.entries);
           entries.set(
             threadId,
@@ -401,7 +428,7 @@ const make = Effect.gen(function* () {
               [...(entries.get(threadId) ?? []), entry].slice(-MAX_KEPT_TOOL_RESULTS),
             ),
           );
-          return { ...current, toolResultState: { ...state, entries } };
+          return { ...current, sequence, toolResultState: { ...state, entries } };
         });
       },
     ),
@@ -432,6 +459,54 @@ const make = Effect.gen(function* () {
         toolResultState: clearThreadToolResults(current.toolResultState, threadId),
       }));
     }),
+    resultSequence: Ref.get(store).pipe(Effect.map((current) => current.sequence)),
+    takeResultsSince: Effect.fn("McpProviderSessions.takeResultsSince")(
+      function (threadId, sequence, toolNames) {
+        return Ref.modify(store, (current) => {
+          const isNested = (entry: { readonly sequence: number }) => entry.sequence > sequence;
+          const pages = toolNames.includes(HTML_RENDER_TOOL_NAME)
+            ? (current.htmlRenders.get(threadId) ?? []).filter(isNested)
+            : [];
+          const keptResults = current.toolResultState.entries.get(threadId) ?? [];
+          const results = keptResults.filter(
+            (entry) => isNested(entry) && toolNames.includes(entry.toolName),
+          );
+          if (pages.length === 0 && results.length === 0) return [[], current];
+          const restPages = (current.htmlRenders.get(threadId) ?? []).filter(
+            (page) => !pages.includes(page),
+          );
+          const restResults = keptResults.filter((entry) => !results.includes(entry));
+          const entries = new Map(current.toolResultState.entries);
+          if (restResults.length === 0) entries.delete(threadId);
+          else entries.set(threadId, restResults);
+          const taken = [
+            ...pages.map((page) => ({
+              sequence: page.sequence,
+              toolName: HTML_RENDER_TOOL_NAME,
+              output: { htmlRender: page.reference },
+            })),
+            ...results.map((entry) => ({
+              sequence: entry.sequence,
+              toolName: entry.toolName,
+              output: entry.output,
+            })),
+          ]
+            .toSorted((left, right) => left.sequence - right.sequence)
+            .map(({ toolName, output }): NestedToolResult => ({ toolName, output }));
+          return [
+            taken,
+            {
+              ...current,
+              htmlRenders:
+                restPages.length === 0
+                  ? withoutThread(current.htmlRenders, threadId)
+                  : new Map(current.htmlRenders).set(threadId, restPages),
+              toolResultState: { ...current.toolResultState, entries },
+            },
+          ];
+        });
+      },
+    ),
     recordApprovalRequest: Effect.fn("McpProviderSessions.recordApprovalRequest")(
       function (threadId, request) {
         return randomUuidV4.pipe(

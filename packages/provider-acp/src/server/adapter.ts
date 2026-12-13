@@ -52,6 +52,7 @@ import {
   htmlRenderFromToolItem,
   mcpToolResultOutput,
   omitToolOutputImageData,
+  SEND_TO_USER_TOOL_NAME,
   toolOutputImages,
 } from "@t3tools/shared/toolOutput";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
@@ -182,6 +183,8 @@ const ACP_UNREQUESTED_CANCEL_EXIT_GRACE: Duration.Input = "3 seconds";
 const ACP_BUSY_PROMPT_RETRY_INTERVAL: Duration.Input = "1 second";
 // Agents such as omp advertise a loaded session's commands shortly after answering session/load.
 const ACP_LOADED_COMMANDS_WAIT: Duration.Input = "2 seconds";
+// Nested T3 results a Code Mode script shows inline; the client reads them only from their own tool.
+const CODE_MODE_INLINE_TOOL_NAMES = [HTML_RENDER_TOOL_NAME, SEND_TO_USER_TOOL_NAME];
 const ACP_PROMPT_INACTIVITY_SLICE_MILLIS = 60_000;
 const ACP_HOST_SLEEP_TOLERANCE_MILLIS = 10_000;
 
@@ -520,6 +523,11 @@ export interface AcpAdapterV2Flavor {
    * `"proxy"` keeps a fixed core set plus `tool_search` and `tool_call` for agents that freeze tools per turn.
    */
   readonly deferMcpTools?: boolean | "proxy";
+  /**
+   * Tools that run a script calling T3's MCP tools (Amp's `code_exec`). The agent reports only the
+   * script's reformatted result, so T3 shows the pages and messages its server recorded meanwhile.
+   */
+  readonly codeModeToolNames?: ReadonlyArray<string>;
   readonly normalizeSessionUpdate?: (
     notification: EffectAcpSchema.SessionNotification,
   ) => EffectAcpSchema.SessionNotification;
@@ -2132,6 +2140,8 @@ interface ActiveAcpTurn {
   recoveredImageChars: number;
   /** `${toolCallId}\0${tool}\0${inputHash}` keys that already drained a recorded MCP result. */
   readonly drainedToolResultKeys: Set<string>;
+  /** Running Code Mode scripts, with the recorded-result sequence when each started. */
+  readonly codeModeSequences: Map<string, number>;
   /** `${toolCallId}\0${tool}\0${inputHash}` keys that reached terminal failure and must never do input-only recovery. */
   readonly blockedInputRecoveryKeys: Set<string>;
   /** `${toolCallId}\0${tool}\0${inputHash}` keys already tried for input-only recovery. */
@@ -6489,6 +6499,16 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
           const previous = context.tools.get(incoming.toolCallId);
           const merged = mergeToolCallState(previous, incoming);
           const normalized = flavor.normalizeToolCall?.(merged) ?? merged;
+          // The runtime model rewrites `title` for display; the agent's own name stays in data.
+          const nativeTitle = normalized.data.title;
+          if (
+            previous === undefined &&
+            projectedStatus === undefined &&
+            typeof nativeTitle === "string" &&
+            flavor.codeModeToolNames?.includes(nativeTitle) === true
+          ) {
+            context.codeModeSequences.set(normalized.toolCallId, yield* mcpSessions.resultSequence);
+          }
           const backgroundTaskId = flavor.extractBackgroundTaskId?.(normalized);
           const backgroundCommandTaskId =
             flavor.isBackgroundCommandTool?.(normalized) === true
@@ -6986,6 +7006,35 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             });
           }
           yield* emitProviderEvent({ type: "turn_item.updated", driver, turnItem });
+          const codeModeSequence = context.codeModeSequences.get(toolCall.toolCallId);
+          if (codeModeSequence !== undefined && (status === "completed" || status === "failed")) {
+            context.codeModeSequences.delete(toolCall.toolCallId);
+            const nested = yield* mcpSessions.takeResultsSince(
+              context.input.threadId,
+              codeModeSequence,
+              CODE_MODE_INLINE_TOOL_NAMES,
+            );
+            for (const [index, result] of nested.entries()) {
+              const nestedNativeId = `${nativeItemId}:nested:${index}`;
+              yield* emitProviderEvent({
+                type: "turn_item.updated",
+                driver,
+                turnItem: {
+                  ...base,
+                  id: providerTurnItemId(nestedNativeId),
+                  nativeItemRef: { driver, nativeId: nestedNativeId, strength: "weak" },
+                  ordinal: yield* resolveItemOrdinal(context, nestedNativeId),
+                  status: "completed",
+                  title: null,
+                  completedAt: completedAt ?? now,
+                  type: "dynamic_tool",
+                  toolName: result.toolName,
+                  input: {},
+                  output: result.output,
+                },
+              });
+            }
+          }
           if (
             projectedStatus === undefined &&
             flavor.subagentsOutlivingPrompt !== undefined &&
@@ -12326,6 +12375,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
               claimedToolResults: new Map(),
               recoveredImageChars: 0,
               drainedToolResultKeys: new Set(),
+              codeModeSequences: new Map(),
               blockedInputRecoveryKeys: new Set(),
               attemptedInputRecoveryKeys: new Set(),
               stoppedToolCallIds: new Set(),
