@@ -261,8 +261,11 @@ const DesktopUpdateOffer = {
   releaseUrl: Schema.String,
 };
 
-/** "restart" runs the installer in place; "open-installer" opens the disk image for a manual install. */
-export const DesktopUpdateInstallMethodSchema = Schema.Literals(["restart", "open-installer"]);
+/**
+ * "restart" quits Ohm and installs the update in place. "open-release-page" opens the release for a
+ * manual install, when Ohm runs from somewhere it cannot replace itself.
+ */
+export const DesktopUpdateInstallMethodSchema = Schema.Literals(["restart", "open-release-page"]);
 export type DesktopUpdateInstallMethod = typeof DesktopUpdateInstallMethodSchema.Type;
 
 export const DesktopUpdateStateSchema = Schema.Union([
@@ -270,7 +273,12 @@ export const DesktopUpdateStateSchema = Schema.Union([
     status: Schema.Literals(["disabled", "idle", "checking", "up-to-date"]),
     currentVersion: Schema.String,
   }),
-  Schema.Struct({ status: Schema.Literal("downloading"), ...DesktopUpdateOffer }),
+  Schema.Struct({
+    status: Schema.Literal("downloading"),
+    ...DesktopUpdateOffer,
+    /** Share downloaded, 0 to 1; null while the size is unknown. */
+    progress: Schema.NullOr(Schema.Number),
+  }),
   Schema.Struct({
     status: Schema.Literal("downloaded"),
     ...DesktopUpdateOffer,

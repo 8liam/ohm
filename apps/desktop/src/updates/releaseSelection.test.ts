@@ -30,7 +30,7 @@ describe("selectUpdate", () => {
         ...input,
       })?.asset.name ?? null;
 
-    expect(pick({})).toBe("Ohm-0.2.0-arm64.dmg");
+    expect(pick({})).toBe("Ohm-0.2.0-arm64.zip");
     expect(pick({ platform: "win32", arch: "x64" })).toBe("Ohm-0.2.0-x64.exe");
     expect(pick({ currentVersion: "0.2.0" })).toBeNull();
     expect(pick({ currentVersion: "0.3.0" })).toBeNull();

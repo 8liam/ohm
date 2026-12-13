@@ -20,13 +20,17 @@ function describeUpdate(
     case "disabled":
       return resolve(msg("This build of Ohm does not update itself."));
     case "idle":
-      return resolve(msg("Ohm checks GitHub for new releases every few hours."));
+      return resolve(msg("Ohm checks GitHub for new releases every 30 minutes."));
     case "checking":
       return resolve(msg("Checking for updates."));
     case "up-to-date":
       return resolve(msg`Ohm ${{ version: state.currentVersion }} is the latest version.`);
     case "downloading":
-      return resolve(msg`Downloading Ohm ${{ version: state.version }}.`);
+      return state.progress === null
+        ? resolve(msg`Downloading Ohm ${{ version: state.version }}.`)
+        : resolve(
+            msg`Downloading Ohm ${{ version: state.version }}: ${{ percent: Math.round(state.progress * 100) }}%.`,
+          );
     case "downloaded":
       return desktopUpdateReadyDescription(state);
     case "error":
