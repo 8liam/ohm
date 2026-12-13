@@ -7,6 +7,8 @@ import type { AcpRegistryAgent, AcpRegistryIndex } from "./AcpRegistrySupport.ts
  * (registry.json version 1.0.0). Nothing is fetched at runtime: update this file to move a pin.
  */
 export const AMP_ACP_AGENT_ID = "amp-acp";
+/** Amp runs MCP tools from a script in this tool rather than calling them itself. */
+export const AMP_CODE_MODE_TOOL_NAMES = ["code_exec"] as const;
 export const COPILOT_ACP_AGENT_ID = "github-copilot-cli";
 
 /** A command on PATH the agent may launch with instead of its pinned distribution. */

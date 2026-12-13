@@ -160,6 +160,46 @@ describe("McpProviderSessions tool results", () => {
   );
 });
 
+describe("McpProviderSessions Code Mode results", () => {
+  const threadId = ThreadId.make("thread-code-mode");
+  const page = (attachmentId: string) => ({ attachmentId, title: "Page", height: 200 });
+  const pageInput = { html: "<p>hi</p>", title: "Page", height: 200 };
+
+  it.effect("takes only what a script produced after it started, in call order", () =>
+    Effect.gen(function* () {
+      const sessions = yield* McpProviderSessions.McpProviderSessions;
+      yield* sessions.recordHtmlRender(threadId, pageInput, page("stale"));
+      const started = yield* sessions.resultSequence;
+      yield* sessions.recordToolResult(
+        threadId,
+        "send_to_user",
+        { message: "A" },
+        {
+          sentMessage: "A",
+        },
+      );
+      yield* sessions.recordHtmlRender(threadId, pageInput, page("fresh"));
+      yield* sessions.recordToolResult(threadId, "delegate_task", { task: "B" }, { taskId: "t" });
+
+      assert.deepEqual(
+        yield* sessions.takeResultsSince(threadId, started, ["html_render", "send_to_user"]),
+        [
+          { toolName: "send_to_user", output: { sentMessage: "A" } },
+          { toolName: "html_render", output: { htmlRender: page("fresh") } },
+        ],
+      );
+      assert.deepEqual(
+        yield* sessions.takeResultsSince(threadId, started, ["html_render", "send_to_user"]),
+        [],
+      );
+      assert.deepEqual(yield* sessions.takeHtmlRender(threadId, pageInput), page("stale"));
+      assert.deepEqual(yield* sessions.takeToolResult(threadId, "delegate_task", { task: "B" }), {
+        taskId: "t",
+      });
+    }).pipe(Effect.provide(McpProviderSessions.layer)),
+  );
+});
+
 describe("McpProviderSessions approval requests", () => {
   const threadId = ThreadId.make("thread-approval-requests");
   const pushHooks = { branch: "tools", files: [".husky/pre-push"], commands: [] };
