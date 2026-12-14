@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      version:
+        description: Desktop build version, e.g. 0.2.10. Defaults to the package version.
+        required: false
+        type: string
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -193,7 +198,9 @@ jobs:
 
       - name: Build desktop app
         shell: bash
-        run: node scripts/build-desktop-artifact.ts --platform ${{ matrix.platform }} --target ${{ matrix.target }} --arch ${{ matrix.arch }}
+        env:
+          BUILD_VERSION: ${{ inputs.version }}
+        run: node scripts/build-desktop-artifact.ts --platform ${{ matrix.platform }} --target ${{ matrix.target }} --arch ${{ matrix.arch }} ${BUILD_VERSION:+--build-version "$BUILD_VERSION"}
 
       - name: Upload build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
