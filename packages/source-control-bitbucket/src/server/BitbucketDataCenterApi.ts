@@ -361,6 +361,8 @@ export const make = Effect.gen(function* () {
     readonly query?: Readonly<Record<string, string | ReadonlyArray<string>>>;
     readonly body?: unknown;
     readonly maxBytes?: number;
+    /** The `.diff` endpoint answers 406 to `application/json`. */
+    readonly accept?: "text/plain";
     /** For a probe of a token not yet saved. */
     readonly target?: Target;
   }): Effect.fn.Return<Response, DataCenterApiError> {
@@ -369,7 +371,12 @@ export const make = Effect.gen(function* () {
     const base = HttpClientRequest.make(input.method)(
       url,
       input.query === undefined ? {} : { urlParams: input.query },
-    ).pipe(HttpClientRequest.bearerToken(resolved.token), HttpClientRequest.acceptJson);
+    ).pipe(
+      HttpClientRequest.bearerToken(resolved.token),
+      input.accept === undefined
+        ? HttpClientRequest.acceptJson
+        : HttpClientRequest.accept(input.accept),
+    );
     const request =
       input.body === undefined ? base : base.pipe(HttpClientRequest.bodyJsonUnsafe(input.body));
     return yield* throttled(
@@ -535,6 +542,7 @@ export const make = Effect.gen(function* () {
         method: "GET",
         path: `${path}/pull-requests/${input.number}.diff`,
         maxBytes: MAX_RESPONSE_BYTES,
+        accept: "text/plain",
       }).pipe(Effect.map((response) => ({ patch: response.body, truncated: response.truncated }))),
     );
 

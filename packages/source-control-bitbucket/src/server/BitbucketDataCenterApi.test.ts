@@ -123,7 +123,11 @@ interface Recorded {
 }
 
 function makeLayer(input: {
-  readonly respond: (request: { readonly method: string; readonly url: URL }) => Response;
+  readonly respond: (request: {
+    readonly method: string;
+    readonly url: URL;
+    readonly accept: string | undefined;
+  }) => Response;
   readonly settings?: Partial<Record<string, string>>;
   readonly remoteUrl?: string;
 }) {
@@ -144,7 +148,10 @@ function makeLayer(input: {
         authorization: request.headers.authorization,
         body,
       });
-      return HttpClientResponse.fromWeb(request, input.respond({ method: request.method, url }));
+      return HttpClientResponse.fromWeb(
+        request,
+        input.respond({ method: request.method, url, accept: request.headers.accept }),
+      );
     });
   const settings: ServerSettings = {
     ...DEFAULT_SERVER_SETTINGS,
@@ -430,6 +437,20 @@ it.effect("posts inline review comments with anchors, then records the verdict",
         ],
       ],
     );
+  }).pipe(Effect.provide(layer));
+});
+
+it.effect("reads a pull request's diff as plain text, which the server refuses as JSON", () => {
+  const patch = "diff --git a/a.ts b/a.ts\n";
+  const { layer } = makeLayer({
+    respond: ({ accept }) =>
+      accept === "text/plain" ? new Response(patch) : new Response("", { status: 406 }),
+  });
+  return Effect.gen(function* () {
+    const api = yield* BitbucketDataCenterApi.BitbucketDataCenterPullRequestApi;
+    const diff = yield* api.getPullRequestDiff({ repository: "plat/web", number: 7 });
+
+    assert.deepStrictEqual(diff, { patch, truncated: false });
   }).pipe(Effect.provide(layer));
 });
 
