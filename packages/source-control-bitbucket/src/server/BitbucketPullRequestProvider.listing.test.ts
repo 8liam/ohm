@@ -113,3 +113,60 @@ it.effect("pages through rows that share an update instant by excluding those al
     assert.isFalse(last.truncated);
   }),
 );
+
+it.effect("lists only the viewer's pull requests, or those awaiting their review", () =>
+  Effect.gen(function* () {
+    const user = (nickname: string) => ({ nickname, display_name: nickname.toUpperCase() });
+    const rows = [
+      { id: 1, author: user("bilal"), reviewers: [user("ada")] },
+      { id: 2, author: user("ada"), reviewers: [user("bilal")] },
+      { id: 3, author: user("ada"), reviewers: [] },
+    ].map((row) => ({
+      ...row,
+      title: `Pull request ${row.id}`,
+      state: "OPEN",
+      created_on: "2026-10-11T00:00:00.000000+00:00",
+      updated_on: "2026-10-11T00:00:00.000000+00:00",
+      source: { branch: { name: `feat/${row.id}` } },
+      destination: { branch: { name: "main" } },
+      links: { html: { href: `https://bitbucket.org/acme/web/pull-requests/${row.id}` } },
+    }));
+    const provider = yield* BitbucketPullRequestProvider.make.pipe(
+      Effect.provide(
+        Layer.merge(
+          noDataCenter,
+          BitbucketPullRequestApi.layer.pipe(
+            Layer.provide(
+              Layer.mock(BitbucketApi.BitbucketApi)({
+                request: ({ url }) => {
+                  const filter =
+                    new URL(url, "https://api.bitbucket.org").searchParams.get("q") ?? "";
+                  const author = /author\.nickname = "([^"]+)"/.exec(filter)?.[1];
+                  const values = rows.filter(
+                    (row) => author === undefined || row.author.nickname === author,
+                  );
+                  return Effect.succeed({ body: JSON.stringify({ values }), truncated: false });
+                },
+              }),
+            ),
+          ),
+        ),
+      ),
+    );
+    const list = (involvement: "authored" | "reviewing") =>
+      provider
+        .listChangeRequests({
+          cwd: "/w",
+          repository: "acme/web",
+          host: "bitbucket.org",
+          state: "open",
+          involvement,
+          viewer: "bilal",
+          limit: 10,
+        })
+        .pipe(Effect.map((page) => page.items.map((item) => item.number)));
+
+    assert.deepStrictEqual(yield* list("authored"), [1]);
+    assert.deepStrictEqual(yield* list("reviewing"), [2]);
+  }),
+);

@@ -93,6 +93,15 @@ function bitbucketProviderFailure(
   return { reason: "failed" };
 }
 
+/** Bitbucket has no review-requested filter, so the rows are narrowed here. */
+function isReviewRequested(pullRequest: BitbucketPullRequest, viewer: string): boolean {
+  const login = viewer.toLowerCase();
+  return (
+    pullRequest.author?.login.toLowerCase() !== login &&
+    pullRequest.reviewRequestLogins.some((candidate) => candidate.toLowerCase() === login)
+  );
+}
+
 function toChangeRequest(pullRequest: BitbucketPullRequest): ProviderChangeRequest {
   return {
     number: pullRequest.number,
@@ -246,15 +255,22 @@ export const make = Effect.gen(function* () {
           query: input.query,
           cursor: input.cursor,
           author:
-            input.filters?.author === undefined
-              ? undefined
-              : resolvePullRequestAuthorFilter(input.filters.author, input.viewer),
+            input.filters?.author !== undefined
+              ? resolvePullRequestAuthorFilter(input.filters.author, input.viewer)
+              : input.involvement === "authored"
+                ? input.viewer
+                : undefined,
           draft: input.filters?.draft === undefined ? undefined : input.filters.draft === "only",
         })
         .pipe(
           Effect.mapError(fail("listChangeRequests")),
           Effect.map((batch) => ({
-            items: batch.items.map(toChangeRequest),
+            items: batch.items
+              .filter(
+                (pullRequest) =>
+                  input.involvement !== "reviewing" || isReviewRequested(pullRequest, input.viewer),
+              )
+              .map(toChangeRequest),
             truncated: batch.truncated,
             continues: true,
           })),
