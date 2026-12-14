@@ -54,11 +54,14 @@ runs:
           echo "found=true" >> "$GITHUB_OUTPUT"
         fi
 
+    # Windows processes cannot read Git Bash's /c/... form of the path.
     - name: Use cached Vite+
       if: steps.vp_cache.outputs.cache-hit == 'true'
       shell: bash
       run: |
-        echo "$HOME/.vite-plus/bin" >> "$GITHUB_PATH"
+        bin="$HOME/.vite-plus/bin"
+        if [[ "$RUNNER_OS" == "Windows" ]]; then bin="$(cygpath -w "$bin")"; fi
+        echo "$bin" >> "$GITHUB_PATH"
         "$HOME/.vite-plus/bin/vp" env use "${{ steps.vp.outputs.node }}"
 
     # vp gives each Node.js download attempt 10 minutes by default, so one
