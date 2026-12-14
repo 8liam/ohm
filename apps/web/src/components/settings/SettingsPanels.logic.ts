@@ -132,6 +132,7 @@ export type BrowserDefaultSettings = Pick<
   | "browserCustomSearchUrl"
   | "browserAutoShowFloatingPreview"
   | "pullRequestLinksOpenInApp"
+  | "pullRequestShowDisplayNames"
 >;
 
 function isSamePreviewViewport(
@@ -181,6 +182,10 @@ export function getChangedBrowserSettingLabels(
       : []),
     ...(settings.pullRequestLinksOpenInApp !== DEFAULT_UNIFIED_SETTINGS.pullRequestLinksOpenInApp
       ? [resolve(msg("Open pull requests in Ohm"))]
+      : []),
+    ...(settings.pullRequestShowDisplayNames !==
+    DEFAULT_UNIFIED_SETTINGS.pullRequestShowDisplayNames
+      ? [resolve(msg("Show display names"))]
       : []),
   ];
 }

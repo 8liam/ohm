@@ -26,6 +26,7 @@ import {
   PullRequestActorAvatar,
   PullRequestReviewOutcomeBadge,
   resolvePullRequestState,
+  usePullRequestActorName,
 } from "./pullRequestPresentation";
 
 interface PullRequestLinkPreviewTarget {
@@ -201,19 +202,16 @@ export function PullRequestLinkPreview({
   );
 }
 
-function actorLabel(actor: { readonly login: string } | null | undefined) {
-  return actor?.login ?? "ghost";
-}
-
 function LinkedComment({
   subject,
 }: {
   subject: Extract<ReturnType<typeof pullRequestLinkSubject>, { kind: "comment" }>;
 }) {
   const outcome = pullRequestReviewOutcome(subject.reviewState);
+  const actorName = usePullRequestActorName();
   const author = (
     <span className="min-w-0 truncate font-medium text-foreground">
-      {actorLabel(subject.author)}
+      {actorName(subject.author)}
     </span>
   );
   return (
@@ -252,6 +250,7 @@ function LinkedCommit({
 }: {
   commit: Extract<ReturnType<typeof pullRequestLinkSubject>, { kind: "commit" }>["commit"];
 }) {
+  const actorName = usePullRequestActorName();
   const author = commit.authors?.[0];
   return (
     <div className="mt-2 min-w-0">
@@ -267,7 +266,7 @@ function LinkedCommit({
           <>
             <span aria-hidden>·</span>
             <PullRequestActorAvatar actor={author} className="size-4" />
-            <span className="min-w-0 truncate">{actorLabel(author)}</span>
+            <span className="min-w-0 truncate">{actorName(author)}</span>
           </>
         )}
         <span aria-hidden>·</span>

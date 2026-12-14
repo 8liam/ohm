@@ -14,6 +14,8 @@ import {
   PullRequestActorAvatar,
   PullRequestConflictGlyph,
   PullRequestStateGlyph,
+  pullRequestActorTooltip,
+  usePullRequestActorName,
 } from "./pullRequestPresentation";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
@@ -118,14 +120,14 @@ export function PullRequestRowAuthor({
   className?: string;
   labelClassName?: string;
 }) {
-  const login = actor?.login ?? "ghost";
+  const actorName = usePullRequestActorName();
   return (
     <SharedTooltipTrigger
       render={<span className={cn("inline-flex min-w-0 items-center gap-1", className)} />}
-      label={actor?.name && actor.name !== login ? `${actor.name} (@${login})` : login}
+      label={pullRequestActorTooltip(actor)}
     >
       <PullRequestActorAvatar actor={actor} className="size-3.5" />
-      <span className={cn("truncate", labelClassName)}>{login}</span>
+      <span className={cn("truncate", labelClassName)}>{actorName(actor)}</span>
     </SharedTooltipTrigger>
   );
 }

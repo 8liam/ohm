@@ -62,7 +62,7 @@ import {
   type PullRequestLabelFacet,
 } from "./pullRequestList.logic";
 import { resolveFilterOptions } from "./pullRequestListOptions";
-import { PullRequestActorAvatar } from "./pullRequestPresentation";
+import { PullRequestActorAvatar, usePullRequestActorName } from "./pullRequestPresentation";
 import { PullRequestGlyph } from "./pullRequestIcons";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import type { Unresolved } from "~/i18n/messages";
@@ -327,6 +327,7 @@ function PullRequestAuthorChoices({
   scope: ReadonlyArray<PullRequestFilterOptionScope>;
   onChange: (author: string | undefined) => void;
 }) {
+  const actorName = usePullRequestActorName();
   const gt = useGT();
   const [query, setQuery] = useState("");
   const hosted = useHostedFilterOptions(scope, "authors", query);
@@ -365,7 +366,7 @@ function PullRequestAuthorChoices({
             <MenuRadioItem key={option.actor.login.toLowerCase()} value={option.actor.login}>
               <span className="flex min-w-0 items-center gap-2">
                 <PullRequestActorAvatar actor={option.actor} />
-                <span className="min-w-0 flex-1 truncate">{option.actor.login}</span>
+                <span className="min-w-0 flex-1 truncate">{actorName(option.actor)}</span>
                 {option.mergedCount > 0 ? (
                   <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
                     {gt`${plural(

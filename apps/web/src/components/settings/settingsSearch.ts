@@ -1345,6 +1345,12 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "pull-request-show-display-names",
+    title: msg("Show display names"),
+    to: "/settings/diffs",
+    searchTerms: [msg("pull request author reviewer username full name people")],
+  },
+  {
     id: "browser-auto-show-floating-preview",
     title: msg("Auto-show floating preview"),
     to: "/settings/browser",

@@ -72,6 +72,7 @@ import {
   pullRequestReviewOutcomeLabel,
   pullRequestReviewOutcomeStaleLabel,
   pullRequestReviewOutcomeToneClassName,
+  usePullRequestActorName,
 } from "./pullRequestPresentation";
 import { PullRequestGlyph } from "./pullRequestIcons";
 import {
@@ -125,7 +126,8 @@ function TimelineBody({
 }
 
 function ActorName({ actor }: { actor: PullRequestActor | null }) {
-  return <span className="font-semibold text-foreground">{actor?.login ?? "ghost"}</span>;
+  const actorName = usePullRequestActorName();
+  return <span className="font-semibold text-foreground">{actorName(actor)}</span>;
 }
 
 function TimelineMarker({
@@ -525,6 +527,7 @@ function ReviewThreadEvent({
   onOpen: OpenOnHost;
   reactions: ReactionSurface;
 }) {
+  const actorName = usePullRequestActorName();
   const gt = useGT();
   const dismissed = pullRequestReviewOutcome(event.reviewState) === "dismissed";
   const [expanded, setExpanded] = useState(
@@ -585,7 +588,7 @@ function ReviewThreadEvent({
         ) : null}
         {expanded ? null : (
           <span className="shrink-0">
-            · {event.actor?.login ?? "ghost"}
+            · {actorName(event.actor)}
             {replyCount > 0 ? (
               <>
                 {" "}

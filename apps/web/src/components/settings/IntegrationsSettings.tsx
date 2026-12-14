@@ -862,6 +862,37 @@ export function PullRequestLinksOpenInAppSetting() {
   );
 }
 
+export function PullRequestShowDisplayNamesSetting() {
+  const searchableSetting = useSearchableSetting();
+  const gt = useGT();
+  const showDisplayNames = useClientSettings((settings) => settings.pullRequestShowDisplayNames);
+  const updateSettings = useUpdatePrimarySettings();
+
+  return (
+    <SettingsRow
+      {...searchableSetting("pull-request-show-display-names")}
+      description={gt`Show people in pull requests by their display name, such as Ada Lovelace, when the git host has one. Turn off to show usernames.`}
+      resetAction={
+        showDisplayNames ? null : (
+          <SettingResetButton
+            ariaLabel={gt`Reset show display names to default`}
+            onClick={() => updateSettings({ pullRequestShowDisplayNames: true })}
+          />
+        )
+      }
+      control={
+        <Switch
+          checked={showDisplayNames}
+          onCheckedChange={(checked) =>
+            updateSettings({ pullRequestShowDisplayNames: Boolean(checked) })
+          }
+          aria-label={gt`Show display names`}
+        />
+      }
+    />
+  );
+}
+
 function DeviceIntegrationSettings() {
   const gt = useGT();
   const { search, environment: selected } = useSettingsScope();

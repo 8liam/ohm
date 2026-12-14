@@ -27,6 +27,7 @@ import { Children, type CSSProperties, isValidElement, type ReactNode, useState 
 
 import { m, type MessageResolver } from "~/i18n/messages";
 import { useOpenLink } from "~/browser/useOpenLink";
+import { useClientSettings } from "~/hooks/useSettings";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 
@@ -472,6 +473,25 @@ export function PullRequestReviewOutcomeBadge({
   );
 }
 
+/** The name a person is shown by: their display name when the setting is on, else their username. */
+export function pullRequestActorName(
+  actor: PullRequestActor | null | undefined,
+  showDisplayNames: boolean,
+): string {
+  return (showDisplayNames ? actor?.name?.trim() : undefined) || actor?.login || "ghost";
+}
+
+/** Tooltip text: the display name with the username when the two differ. */
+export function pullRequestActorTooltip(actor: PullRequestActor | null | undefined): string {
+  const login = actor?.login ?? "ghost";
+  return actor?.name && actor.name !== login ? `${actor.name} (@${login})` : login;
+}
+
+export function usePullRequestActorName(): (actor: PullRequestActor | null | undefined) => string {
+  const showDisplayNames = useClientSettings((settings) => settings.pullRequestShowDisplayNames);
+  return (actor) => pullRequestActorName(actor, showDisplayNames);
+}
+
 export function PullRequestActorAvatar({
   actor,
   className,
@@ -521,12 +541,13 @@ export function PullRequestActorLabel({
 }) {
   const gt = useGT();
   const openLink = useOpenLink(threadRef);
+  const actorName = usePullRequestActorName();
   const login = actor?.login ?? "ghost";
   const label = (
     <span className={cn("flex min-w-0 items-baseline", variant === "label" && "gap-1.5")}>
       <PullRequestActorAvatar actor={actor} className="self-center" />
       <span className={variant === "label" ? "truncate font-medium text-foreground" : "sr-only"}>
-        {login}
+        {actorName(actor)}
       </span>
     </span>
   );
@@ -557,7 +578,7 @@ export function PullRequestActorLabel({
       }
       label={
         <>
-          {actor?.name && actor.name !== login ? `${actor.name} (@${login})` : login}
+          {pullRequestActorTooltip(actor)}
           {profileUrl ? ` · ${gt`Open profile`}` : ""}
         </>
       }
