@@ -14,7 +14,17 @@ export const COMPANION_API_HOSTS: Readonly<Record<string, ReadonlyArray<string>>
     "release-assets.githubusercontent.com",
   ],
   "bitbucket.org": ["api.bitbucket.org"],
+  "ampcode.com": ["ampcode.app"],
 };
+
+/**
+ * Allowed domains whose subdomains are allowed too, such as the hosts that serve images in Amp
+ * threads. A subdomain passes only while its domain is on the list.
+ */
+export const SUBDOMAIN_ALLOWED_DOMAINS: ReadonlySet<string> = new Set([
+  "ampcode.com",
+  "ampcode.app",
+]);
 
 /**
  * Pinned downloads that agent tools need, each checked against a SHA-256 before use, so they are

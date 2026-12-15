@@ -152,6 +152,7 @@ describe("egress allowlist", () => {
 
   it("allows the hosts the egress settings name, with the API host a known site needs", () => {
     expect([...allowedHostsFromSettings(egress())].toSorted()).toEqual([
+      "ampcode.app",
       "ampcode.com",
       "api.github.com",
       "github.com",
@@ -243,6 +244,20 @@ describe("egress allowlist", () => {
     expect(isHostAllowed("127.0.0.1", allowed)).toBe(true);
     expect(isHostAllowed("github.com", allowed)).toBe(false);
     expect(isHostAllowed("registry.npmjs.org.evil.example", allowed)).toBe(false);
+  });
+
+  it("allows Amp's domains and their subdomains only while Amp is allowed", () => {
+    const amp = allowedHostsFromSettings(egress());
+    for (const host of ["ampcode.com", "static.ampcode.com", "ampcode.app", "a.b.ampcode.app"]) {
+      expect(isHostAllowed(host, amp), host).toBe(true);
+    }
+    for (const host of ["ampcode.com.evil.example", "evilampcode.com", "notampcode.app"]) {
+      expect(isHostAllowed(host, amp), host).toBe(false);
+    }
+    const off = allowedHostsFromSettings(egress({ ampUrl: "" }));
+    for (const host of ["ampcode.com", "static.ampcode.com", "ampcode.app", "a.b.ampcode.app"]) {
+      expect(isHostAllowed(host, off), host).toBe(false);
+    }
   });
 
   const refusedHost = (error: unknown): string | undefined => {

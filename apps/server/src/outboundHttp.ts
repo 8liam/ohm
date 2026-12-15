@@ -10,6 +10,7 @@ import {
   COMPANION_API_HOSTS,
   IPV4_LOOPBACK_PREFIX,
   LOOPBACK_HOSTNAMES,
+  SUBDOMAIN_ALLOWED_DOMAINS,
   TOOL_DOWNLOAD_HOSTS,
 } from "./outboundHttp.config.ts";
 
@@ -160,8 +161,20 @@ export function allowedHostsFromSettings(
   return hosts;
 }
 
-export const isHostAllowed = (host: string, allowed: ReadonlySet<string>): boolean =>
-  isLoopbackHost(host) || allowed.has(normalizeHost(host));
+const isAllowedSubdomain = (host: string, allowed: ReadonlySet<string>): boolean => {
+  for (let dot = host.indexOf("."); dot !== -1; dot = host.indexOf(".", dot + 1)) {
+    const domain = host.slice(dot + 1);
+    if (SUBDOMAIN_ALLOWED_DOMAINS.has(domain) && allowed.has(domain)) return true;
+  }
+  return false;
+};
+
+export const isHostAllowed = (host: string, allowed: ReadonlySet<string>): boolean => {
+  const normalized = normalizeHost(host);
+  return (
+    isLoopbackHost(normalized) || allowed.has(normalized) || isAllowedSubdomain(normalized, allowed)
+  );
+};
 
 const noop = () => {};
 
