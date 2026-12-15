@@ -32,6 +32,7 @@ Open **Settings → Providers** and click **Update now** on individual providers
 ## Troubleshooting
 
 - **Version mismatch**: Update whichever side (app or server) the connection notice names.
+- **Company-managed devices**: Ohm trusts root certificates in your operating system's store as well as Node's own, so networks that inspect TLS with a company root work without extra setup. Set `NODE_USE_SYSTEM_CA=0` to trust only Node's roots.
 - **Failed update**: Retry once; confirm you updated the host machine (not just the client) and that only one server owns the Ohm home directory.
 - **macOS Alpha → Beta**: Open `/Applications/Ohm (Beta).app` manually and re-pin it to the Dock.
 - **Desktop won't start**: If the recovery window reports an incompatible migration history, install the version that last wrote to the database or a compatible update. Otherwise install the last version that worked, or use **Copy details** in the recovery window for a bug report.

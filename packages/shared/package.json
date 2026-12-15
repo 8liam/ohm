@@ -8,6 +8,10 @@
       "import": "./src/appIdentity.config.ts"
     },
     "./read-aloud": "./src/readAloud.ts",
+    "./systemCertificates": {
+      "types": "./src/systemCertificates.ts",
+      "import": "./src/systemCertificates.ts"
+    },
     "./messageTimestamp": {
       "types": "./src/messageTimestamp.ts",
       "import": "./src/messageTimestamp.ts"

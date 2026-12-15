@@ -11,6 +11,8 @@ export async function runCliCommand() {
     printCliVersion();
     return;
   }
+  const { useSystemCertificates } = await import("@t3tools/shared/systemCertificates");
+  useSystemCertificates();
   // Install the socket guards before importing code that can open outbound connections.
   // Fast paths such as the Cursor SDK worker never reach runCli, so they need these here too.
   const {

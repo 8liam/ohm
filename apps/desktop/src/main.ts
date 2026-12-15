@@ -4,6 +4,7 @@ import { handleStdioError } from "./app/stdioErrors.ts";
 for (const stream of [process.stdout, process.stderr]) {
   stream.on("error", handleStdioError);
 }
+useSystemCertificates();
 
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
@@ -16,6 +17,8 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import * as Electron from "electron";
+
+import { useSystemCertificates } from "@t3tools/shared/systemCertificates";
 
 import * as NetService from "@t3tools/shared/Net";
 import * as HostProcess from "@t3tools/shared/HostProcess";
