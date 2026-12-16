@@ -345,12 +345,18 @@ export function markdownDestinationHostPath(destination: string): string | null 
 
 const AMP_MEDIA_SOURCE_PATTERN = /[#&]amp-media-source=([^&]*)/;
 
-/** Amp swaps local images for auth-only attachment URLs and keeps the file URL in this fragment. */
+/**
+ * Amp swaps local images for auth-only attachment URLs and keeps the local source in this
+ * fragment, as a file URL or (on some Amp servers) a bare absolute path.
+ */
 function ampMediaSourceFileUrl(source: string): string | null {
   if (!/^https?:/i.test(source)) return null;
   const match = AMP_MEDIA_SOURCE_PATTERN.exec(splitMarkdownLinkSearchAndHash(source).hash);
-  const fileUrl = match ? safeDecodeURIComponent(match[1] ?? "") : "";
-  return /^file:/i.test(fileUrl) ? fileUrl : null;
+  const value = match ? safeDecodeURIComponent(match[1] ?? "") : "";
+  if (/^file:/i.test(value)) return value;
+  if (!value.startsWith("/") && !isWindowsAbsolutePath(value)) return null;
+  const segments = value.replaceAll("\\", "/").split("/").map(encodeURIComponent).join("/");
+  return `file://${segments.startsWith("/") ? "" : "/"}${segments}`;
 }
 
 const DIRECT_IMAGE_SOURCE_PATTERN = /^(?:https?:|data:|blob:|\/\/)/i;

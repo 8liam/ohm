@@ -30,6 +30,22 @@ describe("classifyMarkdownImageSource", () => {
     });
   });
 
+  it.each([
+    [
+      "%2Fworkspace%2Fmy%20project%2F.amp%2Fin%2F1-shot.png",
+      "/workspace/my project/.amp/in/1-shot.png",
+    ],
+    ["C%3A%5Cwork%5Cproject%5C1-shot.png", "C:/work/project/1-shot.png"],
+  ])("maps an Amp amp-media-source absolute path %s", (fragmentPath, path) => {
+    const source =
+      "https://acme.ampcode.app/user-content/attachments/3f9c2a1b7e-1-shot.png" +
+      `#amp-media-source=${fragmentPath}&amp-media-width=1280&amp-media-height=633`;
+    expect(classifyMarkdownImageSource(source, "/workspace/project")).toEqual({
+      _tag: "WorkspaceFile",
+      path,
+    });
+  });
+
   it.each(["image.png", "javascript:alert(1)"])(
     "blocks unsupported or unresolved source %s",
     (source) => {
