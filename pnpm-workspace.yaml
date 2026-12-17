@@ -34,6 +34,8 @@ catalog:
   "@alchemy.run/axiom": 2.0.0-beta.88
   "@alchemy.run/cloudflare": 2.0.0-beta.88
   "@cloudflare/workers-types": 5.20261129.1
+  # Must match the version alchemy depends on.
+  "@distilled.cloud/cloudflare": 1.0.0-rc.23
   "@effect/atom-react": 4.2.0
   "@effect/graphql-generator": 4.2.0
   "@effect/openapi-generator": 4.2.0
