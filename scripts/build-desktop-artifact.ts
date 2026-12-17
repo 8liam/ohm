@@ -1059,8 +1059,9 @@ export function resolveWindowsServerAsarIgnoreGlobs(arch: typeof BuildArch.Type)
   ];
 }
 
-// The server compile cache alone adds about 42 files; 120 still keeps NSIS update installs quick.
-export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 120;
+// Ohm builds Windows on Windows, so the server compile cache is generated (about 150 files);
+// upstream cross-builds and skips it. 240 still keeps NSIS update installs quick.
+export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 240;
 export const WINDOWS_SERVER_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/windows-server";
 export const WINDOWS_SERVER_EXTRA_RESOURCES = [
   {
