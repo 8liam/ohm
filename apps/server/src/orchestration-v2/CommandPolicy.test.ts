@@ -13,8 +13,8 @@ import {
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 
-import { SingleThreadProviderCapabilitiesV2 } from "./testkit/TestProviderCapabilities.ts";
-import { TestProviderCapabilitiesV2 } from "./testkit/TestProviderCapabilities.ts";
+import { SingleThreadProviderCapabilitiesV2 } from "../../testkit/TestProviderCapabilities.ts";
+import { TestProviderCapabilitiesV2 } from "../../testkit/TestProviderCapabilities.ts";
 import * as CommandPolicy from "./CommandPolicy.ts";
 
 const commandId = CommandId.make("command-policy-test");

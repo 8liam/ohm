@@ -7,8 +7,8 @@ import * as Layer from "effect/Layer";
 const DESKTOP_UPDATES_DISABLED_REASON =
   "Update Ohm from the desktop app: Settings, About, Check for updates.";
 
-export interface DesktopTrackSwitch {
-  readonly channel: string;
+export interface DesktopUpdateTarget {
+  readonly channel?: string;
   readonly targetVersion: string;
 }
 
@@ -21,7 +21,7 @@ export class DesktopAppUpdate extends Context.Service<
       reportProgress: (
         stage: ServerSelfUpdateProgressStage,
       ) => Effect.Effect<void, ServerSelfUpdateError>,
-      trackSwitch?: DesktopTrackSwitch,
+      target?: DesktopUpdateTarget,
     ) => Effect.Effect<ServerSelfUpdateResult, ServerSelfUpdateError>;
     readonly commit: (
       requestId: string,

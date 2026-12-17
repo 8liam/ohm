@@ -22,7 +22,7 @@ export function SidebarDesktopUpdatePill() {
       ? resolve(msg`Downloading Ohm ${{ version: state.version }}`)
       : resolve(msg`Downloading Ohm ${{ version: state.version }}: ${{ percent }}%`)
     : resolve(msg`Update to Ohm ${{ version: state.version }}`);
-  const description = downloading ? title : desktopUpdateReadyDescription(state);
+  const description = downloading ? title : desktopUpdateReadyDescription(state, resolve);
 
   return (
     <div className="relative mx-(--sidebar-row-content-inset) flex min-h-7 shrink-0 items-center overflow-hidden rounded-lg bg-sidebar-control-surface text-2xs leading-4 font-medium text-sidebar-foreground">
@@ -42,7 +42,7 @@ export function SidebarDesktopUpdatePill() {
             className="relative z-[1] flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left enabled:hover:bg-sidebar-row-hover"
             onClick={() => {
               setInstalling(true);
-              void installDesktopUpdate().finally(() => setInstalling(false));
+              void installDesktopUpdate(resolve).finally(() => setInstalling(false));
             }}
           >
             <DownloadIcon className="size-3.5 shrink-0" />

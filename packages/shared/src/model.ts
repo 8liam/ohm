@@ -527,6 +527,20 @@ export function createModelSelection(
   return selections.length > 0 ? { ...base, options: selections } : base;
 }
 
+export function normalizeSelectionOptions(
+  selection: ModelSelection,
+  capabilities: ModelCapabilities | null | undefined,
+): ModelSelection {
+  if (!capabilities || !selection.options?.length) return selection;
+  const options = buildExplicitProviderOptionSelectionsFromDescriptors(
+    getProviderOptionDescriptors({ caps: capabilities, selections: selection.options }),
+    selection.options,
+  );
+  return options
+    ? { ...selection, options }
+    : { instanceId: selection.instanceId, model: selection.model };
+}
+
 /** A model picker's pick: re-picking the current model keeps its options, another model starts without any. */
 export function pickModelSelection(
   current: ModelSelection | null | undefined,

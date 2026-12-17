@@ -18,7 +18,7 @@ const APP_BUNDLE_ID = isDevelopment
   ? `dev.ohm.app.dev.${devBundleIdSuffix || "local"}`
   : "dev.ohm.app";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["ohm-dev"] : ["ohm"];
-const LAUNCHER_VERSION = 20;
+const LAUNCHER_VERSION = 22;
 const developmentMacIconPngPath = NodePath.join(
   repoRoot,
   "assets",

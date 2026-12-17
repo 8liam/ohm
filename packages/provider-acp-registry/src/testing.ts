@@ -1,7 +1,7 @@
 export {
   ACP_REGISTRY_DEFAULT_INSTANCE_ID,
   ACP_REGISTRY_PROVIDER,
-  makeAcpRegistryAdapterV2,
+  makeAcpRegistryAdapter,
 } from "./server/adapter.ts";
 export { extractCopilotSubagentUpdate, makeCopilotSubagentRouting } from "./server/copilotAcp.ts";
 export {

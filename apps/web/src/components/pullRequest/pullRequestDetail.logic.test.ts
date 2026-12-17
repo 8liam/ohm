@@ -41,7 +41,6 @@ import {
   pullRequestLinkSubject,
   readPullRequestDetailSnapshot,
   resolveDisplayedPullRequestDetail,
-  pullRequestReferenceHostTarget,
   resolvePullRequestPrimaryControl,
   allowsSinglePullRequestMerge,
   pullRequestTabUsesActivity,
@@ -648,6 +647,31 @@ describe("adding a remark to the chat", () => {
     expect(sent).toContain("more characters of the review summary are omitted");
   });
 
+  it("keeps a flag or joined emoji at a long review summary's cut whole", () => {
+    const url = "https://github.com/pingdotgg/t3code/pull/42";
+    const after = [`Review: ${url}#pullrequestreview-9`, "This review posted no line comments."];
+    const room = 16_000 - after.join("\n\n").length - 200;
+    const kept = (emoji: string, before: number) => {
+      const body = `${"x".repeat(room - "octocat: ".length - before)}${emoji}${"x".repeat(100)}`;
+      const text = buildPullRequestCommentContext(
+        { ...pullRequest, url, reviewThreads: [], reviewThreadsTruncated: false },
+        {
+          kind: "comment",
+          comment: {
+            ...remark("r9", body),
+            kind: "review",
+            url: `${url}#pullrequestreview-9`,
+            reviewState: "COMMENTED",
+          },
+        },
+      )!.text;
+      return text.slice(0, text.indexOf("\n… "));
+    };
+
+    expect(kept("🇧🇩", 2).slice(-3)).toBe("xxx");
+    expect(kept("👨‍👩‍👧", 3).slice(-3)).toBe("xxx");
+  });
+
   it("drops a bot's bookkeeping so it cannot crowd the remark out of the bound", () => {
     const context = buildPullRequestCommentContext(pullRequest, {
       kind: "comment",
@@ -968,46 +992,6 @@ describe("cached pull request detail", () => {
     expect(readPullRequestDetailSnapshot(storage, "env-1", numbered(2))?.number).toBe(2);
     expect(readPullRequestDetailSnapshot(storage, "env-1", numbered(21))?.number).toBe(21);
     expect(storage.size()).toBe(21);
-  });
-
-  it("opens a reference on its own host, not the project's", () => {
-    const github = {
-      canonicalKey: "github.com/pingdotgg/t3code",
-      locator: {
-        source: "git-remote",
-        remoteName: "origin",
-        remoteUrl: "https://github.com/pingdotgg/t3code.git",
-      },
-      provider: SourceControlProviderKind.make("github"),
-    } as const;
-    const pr = { projectId: reference.projectId, repository: "pingdotgg/t3code", number: 49038 };
-    expect(pullRequestReferenceHostTarget({ ...pr, host: "bitbucket.org" }, github)).toEqual({
-      provider: "bitbucket",
-      url: "https://bitbucket.org/pingdotgg/t3code/pull-requests/49038",
-    });
-    expect(pullRequestReferenceHostTarget(pr, github)).toEqual({
-      provider: "github",
-      url: "https://github.com/pingdotgg/t3code/pull/49038",
-    });
-    expect(pullRequestReferenceHostTarget({ ...pr, host: "github.com" }, github).provider).toBe(
-      "github",
-    );
-    // A self-hosted host has no public definition and stays the project's.
-    const gitlab = {
-      canonicalKey: "gitlab.acme.dev/team/web",
-      locator: {
-        source: "git-remote",
-        remoteName: "origin",
-        remoteUrl: "https://gitlab.acme.dev/team/web.git",
-      },
-      provider: SourceControlProviderKind.make("gitlab"),
-    } as const;
-    expect(
-      pullRequestReferenceHostTarget(
-        { ...pr, repository: "team/web", host: "gitlab.acme.dev" },
-        gitlab,
-      ).provider,
-    ).toBe("gitlab");
   });
 
   it("isolates stored and displayed details between hosts with the same repository and number", () => {
