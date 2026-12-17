@@ -247,6 +247,7 @@ export function toDataCenterPullRequest(
     headSha: trimmed(raw.fromRef.latestCommit),
     headRepositoryNameWithOwner: dataCenterRepositoryName(raw.fromRef.repository),
     baseBranch: raw.toRef.displayId,
+    baseSha: trimmed(raw.toRef.latestCommit),
     state: toState(raw.state),
     isDraft: raw.draft ?? false,
     mergeability: "unknown",

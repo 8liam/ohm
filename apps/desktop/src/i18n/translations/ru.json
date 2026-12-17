@@ -17,21 +17,30 @@
   "1d2cdba7f33a334f": "Не удалось запустить бэкенд WSL",
   "6d0b45f6e8b39247": "Переключение на бэкенд Windows, чтобы Ohm мог открыться. Снова включите бэкенд WSL в Настройки > Общий доступ, когда дистрибутив WSL будет исправлен.",
   "0a896d3b10dcd80c": "Another Ohm server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `ohm update`. If the older launcher cannot update, run `ohm service uninstall` and optionally reinstall with `ohm service install` from a current CLI. Pass `--base-dir` with the service's Ohm home to each command. Then reopen Ohm. You can also set a separate OHM_HOME and pair with the running server.",
-  "c40df1bf204945e0": [
+  "bf781f777b1c7879": [
+    "Another Ohm server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `ohm update`. If the older launcher cannot update, run `ohm service uninstall` and optionally reinstall with `ohm service install` from a current CLI. Pass `",
+    ["flag"],
+    "` to each command. Then reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
+  ],
+  "1067007d80eadc8e": [
     "The Ohm background service is using this Ohm home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stop it with `ohm service uninstall`, passing `--base-dir` with this Ohm home, and reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
+    "). Stop it with `",
+    ["command"],
+    "` and reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
   ],
-  "177250bf663ce781": [
+  "bebeb3f7afa80b51": [
     "The Ohm background service is using this Ohm home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stop it with `ohm service uninstall`, passing `--base-dir` with this Ohm home, and reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
+    "). Stop it with `",
+    ["command"],
+    "` and reopen Ohm. You can also set a separate OHM_HOME and pair with the running server."
   ],
   "651a8dd925514fae": [
     "Another Ohm server (for example `ohm serve`, or one started over SSH) is using this Ohm home (PID ",

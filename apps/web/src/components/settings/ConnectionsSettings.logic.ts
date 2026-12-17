@@ -1,10 +1,10 @@
 import * as DateTime from "effect/DateTime";
 import type { TimestampFormat } from "@t3tools/contracts/settings";
-import { msg, plural, part as gtPart } from "gt-react";
+import { mSource, msg, plural, part as gtPart } from "gt-react";
 
 import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls";
 import { setPairingTokenOnUrl } from "@t3tools/shared/remote";
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
 import {
   isLoopbackHostname,
@@ -116,7 +116,7 @@ export function sortDesktopPairingLinks(links: ReadonlyArray<ServerPairingLinkRe
 export function summarizeAuthorizedClients(
   sessions: ReadonlyArray<ServerClientSessionRecord>,
   links: ReadonlyArray<ServerPairingLinkRecord>,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   const parts = [
     resolve(
@@ -258,6 +258,8 @@ export function resolveCurrentOriginPairingUrl(
   if ((url.protocol !== "http:" && url.protocol !== "https:") || isLoopbackHostname(url.hostname)) {
     return null;
   }
+  // Every `.localhost` name resolves to loopback (RFC 6761), so it names the scanning device.
+  if (/(?:^|\.)localhost\.?$/u.test(url.hostname)) return null;
   return setPairingTokenOnUrl(url, credential).toString();
 }
 
@@ -273,7 +275,7 @@ export function isHostedAppPairingUrl(value: string): boolean {
 export function endpointShareHint(
   endpoint: AdvertisedEndpoint,
   url: string,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   if (isHostedAppPairingUrl(url)) {
     return resolve(msg("Opens the hosted app, no install needed"));

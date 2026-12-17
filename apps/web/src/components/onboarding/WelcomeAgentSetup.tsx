@@ -14,11 +14,10 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import { vendorCliInstallCommand } from "@t3tools/shared/vendorCliInstall";
 import type { Atom } from "effect/reactivity";
-import { T, useGT, useMessages } from "gt-react";
+import { type M, T, useGT, useMessages } from "gt-react";
 import { CheckIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { m } from "~/i18n/messages";
 import { cn } from "../../lib/utils";
 import {
   enqueueSetup,
@@ -119,7 +118,7 @@ export function ReadyMark() {
   );
 }
 
-function commandFailureMessage(result: AtomCommandResult<unknown, unknown>) {
+function commandFailureMessage(result: AtomCommandResult<unknown, unknown>, m: M) {
   if (result._tag === "Success" || isAtomCommandInterrupted(result)) return null;
   const cause = squashAtomCommandFailure(result);
   return cause instanceof Error ? (thrownErrorMessage(cause, m) ?? cause.message) : null;
@@ -145,6 +144,7 @@ export function useWelcomeSetup({
   readonly finished: (instanceId: ProviderInstanceId) => boolean;
   readonly onCancel: (instanceId: ProviderInstanceId) => void;
 }) {
+  const m = useMessages();
   const gt = useGT();
   const startInstall = useAtomCommand(serverEnvironment.startProviderInstall, QUIET);
   const cancelInstall = useAtomCommand(serverEnvironment.cancelProviderInstall, QUIET);
@@ -248,7 +248,7 @@ export function useWelcomeSetup({
     if (signal.aborted) return false;
     if (result._tag !== "Success") {
       if (!isAtomCommandInterrupted(result)) {
-        const message = commandFailureMessage(result) ?? gt`Could not install.`;
+        const message = commandFailureMessage(result, m) ?? gt`Could not install.`;
         setInstallErrors((current) => withEntry(current, instanceId, message));
       }
       return false;
@@ -409,10 +409,7 @@ export function SetupAgentRow({
   if (!open) {
     const detail =
       state === "ready" ? (
-        <span className="inline-flex items-center gap-1.5">
-          <ReadyMark />
-          {provider.auth.label ? <span>· {provider.auth.label}</span> : null}
-        </span>
+        provider.auth.label
       ) : isInstallRunning(install) ? (
         <InstallProgressText install={install} />
       ) : phase === "done" ? (
@@ -432,7 +429,9 @@ export function SetupAgentRow({
         gt`Not set up`
       );
     const trailing =
-      state === "ready" || waiting ? null : phase === "done" ? (
+      state === "ready" ? (
+        <ReadyMark />
+      ) : waiting ? null : phase === "done" ? (
         settingsLink(
           provider.installed && provider.compatibilityAdvisory?.status === "broken"
             ? gt({ context: "verb, updates an agent CLI" })`Update`

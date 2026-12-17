@@ -42,4 +42,5 @@ See [Install Ohm](./install.md) for installation.
 | ------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `ohm doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`); names a settings file it cannot read. |
 | `ohm browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser.   |
+| `ohm browser open`  | Open a URL in the thread's built-in browser or the default browser; Linux terminals use it as `BROWSER`.   |
 | `ohm trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                             |

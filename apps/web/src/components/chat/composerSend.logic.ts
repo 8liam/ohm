@@ -1,6 +1,6 @@
 import type { EnvironmentId, ThreadContextRecord } from "@t3tools/contracts";
-import { msg } from "gt-react";
-import { m, type MessageResolver } from "../../i18n/messages";
+import { mSource, msg } from "gt-react";
+import type { MessageResolver } from "../../i18n/messages";
 import { collectInlineContextIds } from "../../lib/composerContextReferences";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
 
@@ -37,14 +37,22 @@ export function referencedThreadContexts(draft: {
   return draft.threadContexts.filter((record) => referenced.has(record.contextId));
 }
 
+interface ThreadReaders {
+  readonly threadContexts: ReadonlyArray<ThreadContextRecord>;
+  readonly candidateEnvironmentIds: ReadonlyArray<EnvironmentId>;
+}
+
+/** The candidates whose agent can read every attached thread: those holding all of them. */
+export function environmentsReadingEveryThread(input: ThreadReaders): EnvironmentId[] {
+  return input.candidateEnvironmentIds.filter((environmentId) =>
+    input.threadContexts.every((record) => record.environmentId === environmentId),
+  );
+}
+
 /** Why a send waits for the user to pick a machine when no machine was chosen automatically. */
 export function loadBalancingSendWarning(
-  input: {
-    readonly pending: boolean;
-    readonly threadContexts: ReadonlyArray<ThreadContextRecord>;
-    readonly candidateEnvironmentIds: ReadonlyArray<EnvironmentId>;
-  },
-  resolve: MessageResolver = m,
+  input: ThreadReaders & { readonly pending: boolean },
+  resolve: MessageResolver = mSource,
 ) {
   if (input.pending) {
     return {
@@ -55,10 +63,7 @@ export function loadBalancingSendWarning(
     };
   }
   const noMachineReadsEveryThread =
-    input.threadContexts.length > 0 &&
-    !input.candidateEnvironmentIds.some((environmentId) =>
-      input.threadContexts.every((record) => record.environmentId === environmentId),
-    );
+    input.threadContexts.length > 0 && environmentsReadingEveryThread(input).length === 0;
   return {
     title: resolve(msg("Choose a machine to continue")),
     description: noMachineReadsEveryThread
@@ -106,7 +111,7 @@ export function approvalRedirectNotice(
     readonly approvalResponding: boolean;
     readonly approvalArrived: boolean;
   },
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string | null {
   if (input.draftChanged) {
     return input.declined

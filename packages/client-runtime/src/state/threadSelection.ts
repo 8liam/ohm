@@ -1,3 +1,4 @@
+import { threadRuntimeCanArchive } from "./models.ts";
 import type { EnvironmentThreadShell } from "./shell.ts";
 
 export type ThreadSelectionState =
@@ -25,4 +26,22 @@ export interface BulkThreadActionsPlan {
   readonly delete: ReadonlyArray<EnvironmentThreadShell>;
   readonly primaryAction: BulkPrimaryThreadAction;
   readonly secondaryAction: BulkSecondaryThreadAction;
+}
+
+/**
+ * Mark unread rewinds the visit to just before the latest run ended, and a stopped or cancelled
+ * run or a scheduled check that said nothing never reads as unread, so none of those can be
+ * marked unread.
+ */
+export function canMarkThreadUnread(
+  thread: Pick<EnvironmentThreadShell, "latestRun" | "runtime" | "source">,
+): boolean {
+  const run = thread.latestRun;
+  return (
+    run?.completedAt != null &&
+    run.status !== "interrupted" &&
+    run.status !== "cancelled" &&
+    thread.source.latestRunQuiet !== true &&
+    threadRuntimeCanArchive(thread.runtime)
+  );
 }

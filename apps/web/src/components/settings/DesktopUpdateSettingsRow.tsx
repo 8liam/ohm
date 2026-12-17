@@ -32,7 +32,7 @@ function describeUpdate(
             msg`Downloading Ohm ${{ version: state.version }}: ${{ percent: Math.round(state.progress * 100) }}%.`,
           );
     case "downloaded":
-      return desktopUpdateReadyDescription(state);
+      return desktopUpdateReadyDescription(state, resolve);
     case "error":
       return resolve(msg`Could not update Ohm: ${{ message: state.message }}`);
   }
@@ -52,10 +52,10 @@ export function DesktopUpdateSettingsRow() {
         disabled={installing}
         onClick={() => {
           setInstalling(true);
-          void installDesktopUpdate().finally(() => setInstalling(false));
+          void installDesktopUpdate(resolve).finally(() => setInstalling(false));
         }}
       >
-        {desktopUpdateInstallLabel(state)}
+        {desktopUpdateInstallLabel(state, resolve)}
       </Button>
     ) : state.status === "disabled" ? null : (
       <Button

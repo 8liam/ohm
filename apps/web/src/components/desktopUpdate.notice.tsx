@@ -1,8 +1,7 @@
 import type { DesktopUpdateState } from "@t3tools/contracts";
-import { msg } from "gt-react";
+import { type M, mSource, msg } from "gt-react";
 import { DownloadIcon } from "lucide-react";
 
-import { m } from "../i18n/messages";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { desktopUpdateStateAtom } from "../state/desktopUpdate";
 import { toastManager } from "./ui/toast";
@@ -13,13 +12,13 @@ type DownloadedUpdate = Extract<DesktopUpdateState, { status: "downloaded" }>;
 const postponedVersions = new Set<string>();
 let activeToastId: string | null = null;
 
-export function desktopUpdateInstallLabel(state: DownloadedUpdate): string {
+export function desktopUpdateInstallLabel(state: DownloadedUpdate, m: M = mSource): string {
   return state.installMethod === "restart"
     ? m(msg("Restart to update"))
     : m(msg({ context: "button, opens the Ohm release page" })`Open download page`);
 }
 
-export function desktopUpdateReadyDescription(state: DownloadedUpdate): string {
+export function desktopUpdateReadyDescription(state: DownloadedUpdate, m: M = mSource): string {
   return state.installMethod === "restart"
     ? m(msg`Ohm ${{ version: state.version }} is ready. Restart Ohm to finish updating.`)
     : m(
@@ -27,7 +26,7 @@ export function desktopUpdateReadyDescription(state: DownloadedUpdate): string {
       );
 }
 
-export async function installDesktopUpdate(): Promise<void> {
+export async function installDesktopUpdate(m: M = mSource): Promise<void> {
   const bridge = window.desktopBridge;
   if (!bridge) return;
   const failure = await bridge.installUpdate().then(
@@ -42,22 +41,22 @@ export async function installDesktopUpdate(): Promise<void> {
   });
 }
 
-function showReadyNotice(state: DownloadedUpdate): void {
+function showReadyNotice(state: DownloadedUpdate, m: M): void {
   if (activeToastId !== null || postponedVersions.has(state.version)) return;
   const close = () => {
     if (activeToastId !== null) toastManager.close(activeToastId);
   };
   activeToastId = toastManager.add({
     title: m(msg("Update ready")),
-    description: desktopUpdateReadyDescription(state),
+    description: desktopUpdateReadyDescription(state, m),
     timeout: 0,
     onClose: () => {
       postponedVersions.add(state.version);
       activeToastId = null;
     },
     actionProps: {
-      children: desktopUpdateInstallLabel(state),
-      onClick: () => void installDesktopUpdate(),
+      children: desktopUpdateInstallLabel(state, m),
+      onClick: () => void installDesktopUpdate(m),
     },
     data: {
       actionLayout: "stacked-end",
@@ -71,12 +70,12 @@ function showReadyNotice(state: DownloadedUpdate): void {
   });
 }
 
-export function startDesktopUpdateNotice(): void {
-  appAtomRegistry.subscribe(
+export function startDesktopUpdateNotice(m: M = mSource): () => void {
+  return appAtomRegistry.subscribe(
     desktopUpdateStateAtom,
     (result) => {
       if (result._tag === "Success" && result.value?.status === "downloaded") {
-        showReadyNotice(result.value);
+        showReadyNotice(result.value, m);
       }
     },
     { immediate: true },
