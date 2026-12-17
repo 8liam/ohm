@@ -526,7 +526,11 @@ describe("IdleCompactionService", () => {
       const data = records({ cacheExpiresInMs: 2 * MINUTE_MS });
       const dispatched: Array<string> = [];
       const runtimeLayer = makeIdleCompactionRuntime({
-        settings: { idleCompaction: "beforeCacheExpires", backgroundCompactionEnabled: true },
+        settings: {
+          idleCompaction: "beforeCacheExpires",
+          backgroundCompactionEnabled: true,
+          providerInstances,
+        },
         onDispatch: (commandId) => {
           dispatched.push(commandId);
         },
