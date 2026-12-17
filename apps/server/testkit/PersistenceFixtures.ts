@@ -34,8 +34,8 @@ import * as ProjectionMaintenance from "../src/orchestration-v2/ProjectionMainte
 import * as ProjectionStore from "../src/orchestration-v2/ProjectionStore.ts";
 import * as ProjectionReplay from "./ProjectionReplay.ts";
 
-export const TEST_PROVIDER_INSTANCE_ID = ProviderInstanceId.make("codex");
-export const TEST_PROVIDER_DRIVER = ProviderDriverKind.make("codex");
+export const TEST_PROVIDER_INSTANCE_ID = ProviderInstanceId.make("amp");
+export const TEST_PROVIDER_DRIVER = ProviderDriverKind.make("amp");
 export const TEST_MODEL_SELECTION = {
   instanceId: TEST_PROVIDER_INSTANCE_ID,
   model: "gpt-5.4",

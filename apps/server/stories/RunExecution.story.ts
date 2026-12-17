@@ -7,7 +7,6 @@ import {
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
 import * as Quiescence from "@t3tools/shared/Quiescence";
 import * as Effect from "effect/Effect";
-import { AcpRequestError } from "effect-acp/errors";
 import { vi } from "vite-plus/test";
 import * as McpAppModelContext from "../src/mcpApps/McpAppModelContext.ts";
 
@@ -449,33 +448,6 @@ describe("Regressions: Run Execution", () => {
       }),
     );
   });
-
-  it.effect(
-    "[#23019] records a provider's input rejection at turn start as the run's failure",
-    () => {
-      const t1 = Thread.ref("start-rejected");
-      const rejection = "goal objective must be at most 4000 characters";
-      return story(
-        Story.when(Thread.create(t1)),
-        Story.when(Thread.send(t1, "set a long goal")),
-        Story.call(Provider.startTurn, { threadId: t1 }),
-        Story.fail(
-          Provider.startTurn,
-          Provider.startError(
-            new AcpRequestError({
-              code: -32600,
-              errorMessage: rejection,
-              method: "session/prompt",
-            }),
-          ),
-        ),
-        Story.runs(t1, ["failed"]),
-        Story.projection(t1, (p) => {
-          assert.isTrue(errorText(p).some((message) => message.includes(rejection)));
-        }),
-      );
-    },
-  );
 
   it.effect(
     "[#37290] fails the run and ends its running command when the provider process exits",

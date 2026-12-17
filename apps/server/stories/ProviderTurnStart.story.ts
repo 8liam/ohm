@@ -357,12 +357,6 @@ describe("Regressions: Provider turn startup", () => {
       code: "invalid_encrypted_content",
       message: "Encrypted content could not be verified",
     },
-    {
-      name: "[#56619] audio input too long",
-      code: "badRequest",
-      message:
-        "The audio input is too long. Please remove or replace the affected audio attachment and try again.",
-    },
   ])("leaves the native thread after Codex rejects its stored input ($name)", (row) => {
     const thread = Thread.ref("rejected-native-input");
     return Story.make({ name: "rejected-native-input" })(

@@ -40,9 +40,9 @@ import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";
 
-const driver = ProviderDriverKind.make("codex");
-const codexInstanceId = ProviderInstanceId.make("codex");
-const modelSelection = { instanceId: codexInstanceId, model: "gpt-5.4" };
+const driver = ProviderDriverKind.make("amp");
+const ampInstanceId = ProviderInstanceId.make("amp");
+const modelSelection = { instanceId: ampInstanceId, model: "gpt-5.4" };
 
 const makeStubAdapter = (
   instanceId: ProviderInstanceId,
@@ -66,7 +66,7 @@ const makeLayer = (options?: {
   const layerCore = ProviderReplayHarness.layerWithRegistry(
     { name: "thread-management-test" },
     ProviderAdapterRegistry.layerFromAdapters(
-      options?.adapters ?? [makeStubAdapter(codexInstanceId)],
+      options?.adapters ?? [makeStubAdapter(ampInstanceId)],
     ),
     {
       databaseLayer: layerDb,
@@ -143,11 +143,11 @@ it.effect(
   () => {
     const projectId = ProjectId.make("project:thread-management:chokepoint");
     const threadId = ThreadId.make("thread:thread-management:chokepoint");
-    const instanceId = ProviderInstanceId.make("codex_work");
+    const instanceId = ProviderInstanceId.make("amp_work");
     const layer = makeLayer({
       adapters: [makeStubAdapter(instanceId)],
       settings: {
-        providerInstances: { [instanceId]: { driver: "codex", enabled: true } },
+        providerInstances: { [instanceId]: { driver: "amp", enabled: true } },
         projectSettingsOverrides: {
           [projectId]: { providerInstances: { [instanceId]: { enabled: false } } },
         },

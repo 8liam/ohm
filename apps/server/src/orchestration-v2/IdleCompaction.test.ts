@@ -45,6 +45,10 @@ const runId = RunId.make("run-1");
 const instanceId = ProviderInstanceId.make("claudeAgent");
 const providerThreadId = ProviderThreadId.make("provider-thread");
 const modelSelection = { instanceId, model: "claude-opus-5-5" };
+// Ohm enables only Amp and Copilot when unconfigured, so the Claude instance is configured.
+const providerInstances = {
+  [instanceId]: { driver: ProviderDriverKind.make("claudeAgent"), enabled: true },
+};
 
 function scheduledTaskLookupLayer(tasks: ReadonlyMap<ScheduledTaskId, ScheduledTask>) {
   const unsupported = () => Effect.die("Unexpected ScheduledTaskService call in IdleCompaction");
@@ -334,7 +338,7 @@ describe("IdleCompactionService", () => {
     { mode: "beforeCacheExpires", override: "off", reads: 0 },
     { mode: "beforeCacheExpires", projectDisabled: true, reads: 0 },
     { mode: "beforeCacheExpires", driver: "codex", instance: "codex", reads: 0 },
-    { mode: "beforeCacheExpires", unconfigured: true, reads: 1 },
+    { mode: "beforeCacheExpires", unconfigured: true, reads: 0 },
   ] as const)(
     "loads history only for eligible idle compaction: $mode/$override/$projectDisabled/$instance/$unconfigured",
     (scenario) => {
@@ -471,7 +475,7 @@ describe("IdleCompactionService", () => {
       const dispatched: Array<string> = [];
       const dispatchedSignal = yield* Deferred.make<void>();
       const runtimeLayer = makeIdleCompactionRuntime({
-        settings: { idleCompaction: "beforeCacheExpires" },
+        settings: { idleCompaction: "beforeCacheExpires", providerInstances },
         onDispatch: (commandId) => {
           dispatched.push(commandId);
           Deferred.doneUnsafe(dispatchedSignal, Effect.void);
@@ -580,7 +584,7 @@ describe("IdleCompactionService", () => {
         runCount: 1,
       };
       const runtimeLayer = makeIdleCompactionRuntime({
-        settings: { idleCompaction: "onReturn" },
+        settings: { idleCompaction: "onReturn", providerInstances },
         tasks: new Map([[taskId, task]]),
         onDispatch: () => {
           dispatches++;
