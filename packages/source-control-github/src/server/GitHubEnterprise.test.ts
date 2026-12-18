@@ -21,6 +21,7 @@ const restAnswering = (
     credential: () =>
       Effect.succeed({ token: Redacted.make("token"), fingerprint: "f", source: "gh" as const }),
     appCredential: () => Effect.succeedNone,
+    withRepositoryAccount: (_input, effect) => effect,
   });
 
 const ok = (body: string, headers: Record<string, string> = {}) => ({
