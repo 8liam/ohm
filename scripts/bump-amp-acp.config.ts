@@ -1,5 +1,5 @@
 export const AMP_ACP_BUMP = {
-  repository: "tao12345666333/amp-acp",
+  repository: "8liam/amp-acp",
   pinFile: "packages/provider-acp-registry/src/server/pinnedAgents.config.ts",
   archives: [
     "amp-acp-darwin-aarch64.tar.gz",
