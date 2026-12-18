@@ -6,7 +6,11 @@ import {
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
-import { AMP_ACP_AGENT_ID, AMP_CODE_MODE_TOOL_NAMES } from "./pinnedAgents.config.ts";
+import {
+  AMP_ACP_AGENT_ID,
+  AMP_CODE_MODE_TOOL_NAMES,
+  AMP_PROMPT_INACTIVITY_TIMEOUT,
+} from "./pinnedAgents.config.ts";
 import { defaultInstanceIdForDriver, ProviderDriverKind } from "@t3tools/contracts";
 import { readCustomModelEntries } from "@t3tools/shared/model";
 import type { AcpRegistrySettings } from "../settings.ts";
@@ -183,6 +187,7 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
           reportsPerTurnPromptUsage: true,
           promptUsageInputCovers: "noCache" as const,
           codeModeToolNames: AMP_CODE_MODE_TOOL_NAMES,
+          promptInactivityTimeout: AMP_PROMPT_INACTIVITY_TIMEOUT,
         }
       : {}),
     ...(copilotRouting === undefined

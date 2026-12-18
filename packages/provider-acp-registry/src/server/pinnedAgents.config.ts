@@ -9,6 +9,11 @@ import type { AcpRegistryAgent, AcpRegistryIndex } from "./AcpRegistrySupport.ts
 export const AMP_ACP_AGENT_ID = "amp-acp";
 /** Amp runs MCP tools from a script in this tool rather than calling them itself. */
 export const AMP_CODE_MODE_TOOL_NAMES = ["code_exec"] as const;
+/**
+ * amp-acp can leave `session/prompt` open with no updates after Amp stalls. A turn this quiet,
+ * with no tool, subagent or agent request open, fails so the user can send again.
+ */
+export const AMP_PROMPT_INACTIVITY_TIMEOUT = "10 minutes";
 export const COPILOT_ACP_AGENT_ID = "github-copilot-cli";
 
 /** A command on PATH the agent may launch with instead of its pinned distribution. */
