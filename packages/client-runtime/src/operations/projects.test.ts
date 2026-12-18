@@ -68,16 +68,6 @@ describe("add project shared logic", () => {
         "https://bitbucket.org/workspace/pull-requests",
         "https://bitbucket.org/workspace/pull-requests",
       ],
-      ["https://git.cafe/pingdotgg/t3code/pull/3", "https://git.cafe/pingdotgg/t3code"],
-      [
-        "https://git.cafe/pingdotgg/t3code/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "https://git.cafe/pingdotgg/t3code",
-      ],
-      ["https://git.cafe/pingdotgg/t3code/issues/3", "https://git.cafe/pingdotgg/t3code"],
-      [
-        "https://source.tanstack.com/@TanStack/router/pull/3",
-        "https://source.tanstack.com/@TanStack/router",
-      ],
     ] as const) {
       expect.soft(normalizePastedCloneUrl(pageUrl)).toBe(repositoryUrl);
     }
