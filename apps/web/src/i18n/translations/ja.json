@@ -14413,7 +14413,7 @@
     ["path"],
     " にある別の ohm が先に実行されます。Ohm の ohm を使うには、それを削除してください。"
   ],
-  "19e134c99d7eb5fe": ["Run Ohm's CLI as `ohm` from any terminal in WSL (", ["distro"], ")."],
+  "cceb6c84e87a4036": ["Run Ohm's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
   "71d721954e056bcd": "Ohm の CLI を、どのターミナルからでも `ohm` として実行できるようにします。",
   "985671631c3dd1db": [
     "WSL (",
@@ -14422,12 +14422,12 @@
     ["path"],
     " にインストールしました。使うには新しい WSL ターミナルを開いてください。"
   ],
-  "4a645d343c0647bf": [
+  "b5de56eab5cea1d8": [
     "Installed in WSL (",
     ["distro"],
     ") at ",
     ["path"],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `ohm`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
   ],
   "497204e7b2dfae2d": [
     ["path"],

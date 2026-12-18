@@ -14188,7 +14188,7 @@
     ["path"],
     " 的另一个 ohm 会优先运行。请将其移除以使用 Ohm 的版本。"
   ],
-  "19e134c99d7eb5fe": ["Run Ohm's CLI as `ohm` from any terminal in WSL (", ["distro"], ")."],
+  "cceb6c84e87a4036": ["Run Ohm's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
   "71d721954e056bcd": "在任意终端通过 `ohm` 运行 Ohm 的 CLI。",
   "985671631c3dd1db": [
     "已安装在 WSL (",
@@ -14197,12 +14197,12 @@
     ["path"],
     "。打开新的 WSL 终端即可使用。"
   ],
-  "4a645d343c0647bf": [
+  "b5de56eab5cea1d8": [
     "Installed in WSL (",
     ["distro"],
     ") at ",
     ["path"],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `ohm`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
   ],
   "497204e7b2dfae2d": ["已安装在 ", ["path"], "。打开新终端即可使用。"],
   "08a21c563e58a6e1": [

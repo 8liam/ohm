@@ -15202,7 +15202,7 @@
     ["path"],
     " körs först i en ny terminal. Ta bort den för att använda Ohm."
   ],
-  "19e134c99d7eb5fe": ["Run Ohm's CLI as `ohm` from any terminal in WSL (", ["distro"], ")."],
+  "cceb6c84e87a4036": ["Run Ohm's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
   "71d721954e056bcd": "Kör Ohm CLI som `ohm` från valfri terminal.",
   "985671631c3dd1db": [
     "Installerad i WSL (",
@@ -15211,12 +15211,12 @@
     ["path"],
     ". Öppna en ny WSL-terminal för att använda den."
   ],
-  "4a645d343c0647bf": [
+  "b5de56eab5cea1d8": [
     "Installed in WSL (",
     ["distro"],
     ") at ",
     ["path"],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `ohm`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
   ],
   "497204e7b2dfae2d": ["Installerad i ", ["path"], ". Öppna en ny terminal för att använda den."],
   "08a21c563e58a6e1": [

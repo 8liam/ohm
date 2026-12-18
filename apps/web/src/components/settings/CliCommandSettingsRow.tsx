@@ -68,14 +68,14 @@ export function CliCommandSettingsRow() {
     : state.wslDistro !== undefined
       ? !installed
         ? resolve(
-            msg`Run Ohm's CLI as \`ohm\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
+            msg`Run Ohm's CLI as \`t3\` from any terminal in WSL (${{ distro: state.wslDistro }}).`,
           )
         : state.onPath
           ? resolve(
               msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}. Open a new WSL terminal to use it.`,
             )
           : resolve(
-              msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`ohm\`.`,
+              msg`Installed in WSL (${{ distro: state.wslDistro }}) at ${{ path: state.installedPath }}, which is not on your PATH yet. Add its folder to your PATH to run \`t3\`.`,
             )
       : !installed
         ? resolve(msg("Run Ohm's CLI as `ohm` from any terminal."))

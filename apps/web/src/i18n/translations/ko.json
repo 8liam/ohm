@@ -14396,7 +14396,7 @@
     ["path"],
     "의 다른 t3가 먼저 실행됩니다. Ohm Code의 t3를 사용하려면 해당 항목을 제거하세요."
   ],
-  "19e134c99d7eb5fe": ["Run Ohm's CLI as `ohm` from any terminal in WSL (", ["distro"], ")."],
+  "cceb6c84e87a4036": ["Run Ohm's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
   "71d721954e056bcd": "어느 터미널에서나 Ohm Code의 CLI를 `ohm`로 실행합니다.",
   "985671631c3dd1db": [
     "WSL (",
@@ -14405,12 +14405,12 @@
     ["path"],
     "에 설치되었습니다. 사용하려면 새 WSL 터미널을 여세요."
   ],
-  "4a645d343c0647bf": [
+  "b5de56eab5cea1d8": [
     "Installed in WSL (",
     ["distro"],
     ") at ",
     ["path"],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `ohm`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
   ],
   "497204e7b2dfae2d": [["path"], "에 설치되었습니다. 사용하려면 새 터미널을 여세요."],
   "08a21c563e58a6e1": [

@@ -15300,7 +15300,7 @@
     ["path"],
     " wird in einem neuen Terminal zuerst ausgeführt. Entferne es, um das von Ohm zu verwenden."
   ],
-  "19e134c99d7eb5fe": ["Run Ohm's CLI as `ohm` from any terminal in WSL (", ["distro"], ")."],
+  "cceb6c84e87a4036": ["Run Ohm's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
   "71d721954e056bcd": "Die CLI von Ohm als `ohm` in jedem Terminal ausführen.",
   "985671631c3dd1db": [
     "In WSL (",
@@ -15309,12 +15309,12 @@
     ["path"],
     " installiert. Öffne ein neues WSL-Terminal, um es zu verwenden."
   ],
-  "4a645d343c0647bf": [
+  "b5de56eab5cea1d8": [
     "Installed in WSL (",
     ["distro"],
     ") at ",
     ["path"],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `ohm`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
   ],
   "497204e7b2dfae2d": [
     "Installiert unter ",
