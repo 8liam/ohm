@@ -3062,6 +3062,8 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' supera el límite de adjuntos de ", ["size"], "."],
+  "b4761d662bed1fc9": "No se puede bifurcar desde la última respuesta.",
+  "faf9a54c3da0cfa0": "Device hub",
   "eb6ece736b73c30b": "No hay ningún firmante DPoP disponible para autorizar la solicitud al entorno.",
   "1cc3606699b32265": "No se pudo crear la prueba de autorización de la solicitud al entorno.",
   "80f2e896f90df81a": "El entorno no está conectado.",
@@ -7529,6 +7531,11 @@
   "5e26a7ec14a66804": ["¿Eliminar el hilo \"", ["title"], "\"?"],
   "58be89b53188dea6": "Esto borra de forma permanente el historial de conversación de este hilo.",
   "2713f967f437f01d": "No se pudo eliminar el hilo",
+  "2a75a0477e58f02c": ["Proyectos: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
+  "985e9f1dac7c604e": "Buscar proyectos",
+  "c5411f9b4e5753a8": "Buscar proyectos...",
+  "a39800db88f2d5c6": ["Ajustes del proyecto ", ["project"]],
   "67869bdb794465ef": "Resultados de búsqueda de hilos",
   "234faf7d865dd9e7": "No se pudo buscar en los mensajes de los hilos",
   "783b07af89f80cc1": "No se encontraron hilos",
@@ -9091,6 +9098,8 @@
   "cd4d7b3556bc9fdf": "La imagen pegada aún no ha terminado de copiarse. Vuelve a pegarla en un momento.",
   "3a630343c380cc91": "La salida de la terminal no se puede añadir a la respuesta de una pregunta.",
   "f18898795b277134": "Responde o descarta primero la pregunta y luego añádelo al chat.",
+  "f375755981ab2e2b": "Resuelve los nombres de clave duplicados antes de enviar.",
+  "32137d14e14a2f21": "Protege o elimina las claves pendientes antes de enviar.",
   "8178a60ae9696668": "Actualiza este servidor para enviar archivos con las respuestas a preguntas",
   "ed9c6eb7c5321dcf": "Vuelve a adjuntar el archivo interrumpido o quítalo",
   "9c1fd8d1616cfe23": "Vuelve a adjuntar los archivos interrumpidos o quítalos",
@@ -9111,6 +9120,8 @@
   "bbe74fb72b580e54": "No se puede añadir la carpeta",
   "3d8f1885a3a44cc6": "Solo se puede hacer referencia a carpetas en un servidor que se ejecuta en este equipo",
   "06b27eebdd3f33be": "No se pudo abrir el selector de carpetas",
+  "107939c6a1f8b95e": "Esta respuesta requiere una selección. Revisa las claves pegadas en el borrador después de responder.",
+  "ceb38970ff933095": "No se pudieron proteger todas las claves. Inténtalo de nuevo.",
   "e09777ac514010b6": "Cargando el contexto del hilo…",
   "479375e8d537cea3": [
     [
@@ -9143,6 +9154,8 @@
   "dda50387fe076103": "Elige un proyecto arriba para iniciar un hilo",
   "94722bcbd8fb621e": "Activa un proveedor en Ajustes para enviar un mensaje",
   "aa043d5d3cbc027c": "Usar el prompt sugerido",
+  "6f4555929091e289": "Proteger clave",
+  "c26bcadea290b1d5": ["Proteger todas (", ["count"], ")"],
   "f8f53a7be3e36bb7": [
     "Cambiar a",
     " ",
@@ -9463,8 +9476,6 @@
   "348af08b0abfeedd": "Añade un proyecto",
   "4c363d865e9f082e": "Elige un proyecto",
   "3054a3b9fe618eeb": ["En el grupo ", ["name"]],
-  "985e9f1dac7c604e": "Buscar proyectos",
-  "c5411f9b4e5753a8": "Buscar proyectos...",
   "1bbfd30a652f7e0f": "o empieza sin proyecto",
   "f003a9f95602d5f5": [
     {
@@ -9780,6 +9791,11 @@
   "c49793ad30124210": "Maximizar el panel",
   "624adfca6a962529": ["Restaurar el tamaño del panel (", ["shortcut"], ")"],
   "045ede436cff0fe1": ["Maximizar el panel (", ["shortcut"], ")"],
+  "e899a947a2091ee6": "Nombre de la clave",
+  "0754bbb9be3c7dbc": "Pegar tal cual",
+  "9b20df3e21a3d401": "Renombrar",
+  "8cbef9d49220e19b": "Nombre de clave duplicado",
+  "8322e484448eb9c1": "Reemplazar la anterior",
   "6235ffd3f9e6e53e": "La API del portapapeles no está disponible al copiar el plan.",
   "b2087513c8c98673": "No se pudo copiar el plan al portapapeles.",
   "4ec45d8f95fdcfe2": "No se pudo copiar el plan",
@@ -9929,6 +9945,7 @@
   "9d4dd7d1d3c2c1bf": "Issues no disponibles",
   "fbffff98bed0878f": "Actualiza el servidor de Ohm de este entorno para explorar issues.",
   "d11234c744676a1e": ["Mostrar ", ["label"]],
+  "fe7cbb7c366db384": "La clave completa aparecerá en el borrador y, si lo envías, en el historial del chat.",
   "993dcd04611f9571": "Guardar de forma segura",
   "a5d211c810f56b07": "Rechazar",
   "0d0ebe731397aaf5": "Salida",
@@ -11024,6 +11041,7 @@
   "9b9e4718603d7ee4": "Cambiar el modelo de respuesta de este hilo",
   "7622fc5f36567f48": "Hacer una pregunta aparte en un chat lateral nuevo",
   "fc03ea4f0b8998b7": "Igual que /side",
+  "18617c48ad63b6fb": "Bifurcar desde la última respuesta",
   "cdba0f49a3696806": "Iniciar una sesión nueva; los mensajes anteriores siguen visibles",
   "5b64e8bec77304dd": "Ejecutar comando del proveedor",
   "e9be2b28ba668425": ["Skill de ", ["scope"]],
@@ -11102,6 +11120,7 @@
   "742ce4cd7cd769fd": "Algunos adjuntos no se restauraron",
   "6ca648b265e746d8": "Puede que la entrada del stash vuelva",
   "989a6088ad746efc": "El almacenamiento del navegador rechazó la eliminación, así que este prompt podría volver a aparecer tras recargar.",
+  "fca93266dde179b4": "Protege o elimina las claves pendientes antes de guardar el borrador.",
   "b345a9b725d6628f": "Vuelve a guardarlo en el stash cuando se resuelva su chip.",
   "eb62502ae9bd9efb": "Aún se está comprimiendo una imagen pegada.",
   "007822d7fd32df98": "Vuelve a guardarlo en el stash cuando termine de comprimirse.",
@@ -11388,7 +11407,6 @@
   "97a0918368637d1a": "El SDK de Android está disponible.",
   "aa08d60db30c1d73": "Configurar dispositivos",
   "66dffd5ccc368fb8": "Revisa lo que se ejecuta en este entorno antes de usar simuladores y emuladores.",
-  "faf9a54c3da0cfa0": "Device hub",
   "8c17dca2ebf5a65a": "Simuladores",
   "fe07417ad744e88c": "Acceso de los agentes",
   "aef0117743a4cfda": "Activar el device hub",
@@ -11995,6 +12013,8 @@
   "ba30c99f384b47e2": ["'", ["path"], "' no existe."],
   "889dc706634b035f": "No se puede cargar la carpeta.",
   "5b1c5de444b1e917": "No se pudo descargar el archivo",
+  "d498e8e9a32fe62b": "No se pudo acceder al servidor.",
+  "0f6d03b1323bca27": "Algo salió mal. Vuelve a intentarlo.",
   "bbb158c9f8808458": "No se pudo publicar el comentario",
   "c0a2d58ea50122a3": "El gestor de issues lo rechazó.",
   "687d9e0b04e5d23e": "Añadir un comentario",
@@ -13084,7 +13104,6 @@
   "29fb3b6df867952f": "Comentario",
   "e7588632064e0364": "Copiado",
   "3b15f9504d621ef8": "No se pudo enviar la revisión",
-  "0f6d03b1323bca27": "Algo salió mal. Vuelve a intentarlo.",
   "c92c71007261fb79": "Revisión enviada",
   "ea920c951eb5d3d8": "Resolver conflictos",
   "d3e7281c3d7f33f1": "Fusión automática",
@@ -14835,8 +14854,11 @@
   "8945d4f46f6f548f": "Restablecer la visualización del esfuerzo al valor predeterminado",
   "ed11c79aa6b8865d": "Visualización del esfuerzo",
   "09e3374ce6e149d0": "Palabra (predeterminado)",
+  "45b09710cf223ed7": "Oculta en pantalla los correos electrónicos, las direcciones IP y las claves de API que se detecten. Algunos datos podrían seguir visibles. El texto enviado y copiado no cambia.",
   "b39959839820cb3f": "Compone matemáticas LaTeX, como $x^2$ o \\[x^2\\], en los mensajes y las vistas previas de Markdown. El cuadro de mensaje mantiene editable el código TeX.",
   "fbf55f7b88a7ed01": "Restablecer el renderizado matemático al valor predeterminado",
+  "a81738c75c1f0847": "Modo de transmisión",
+  "2b918a120ee107fa": "streaming compartir pantalla privacidad secretos",
   "742e09370bcf1022": "Renderizar matemáticas",
   "d63c0bde4186681f": "Define la rapidez con la que se abren y cierran los paneles.",
   "a7bf434e6b31c8fd": "Duración de la animación de los paneles",
@@ -15236,7 +15258,22 @@
     ["path"],
     " se ejecuta primero en una terminal nueva. Quítalo para usar el de Ohm."
   ],
+  "19e134c99d7eb5fe": ["Run Ohm's CLI as `ohm` from any terminal in WSL (", ["distro"], ")."],
   "71d721954e056bcd": "Ejecuta la CLI de Ohm como `ohm` desde cualquier terminal.",
+  "985671631c3dd1db": [
+    "Instalado en WSL (",
+    ["distro"],
+    ") en ",
+    ["path"],
+    ". Abre una terminal de WSL nueva para usarlo."
+  ],
+  "4a645d343c0647bf": [
+    "Installed in WSL (",
+    ["distro"],
+    ") at ",
+    ["path"],
+    ", which is not on your PATH yet. Add its folder to your PATH to run `ohm`."
+  ],
   "497204e7b2dfae2d": ["Instalado en ", ["path"], ". Abre una terminal nueva para usarlo."],
   "08a21c563e58a6e1": [
     "Instalado en ",
@@ -18445,7 +18482,6 @@
   "795283fe03fcfac4": "Llega a los repositorios de las cuentas y organizaciones que instalaron la app.",
   "834dced9a4651f60": "Instalar en una organización",
   "d15cc7522e8d9637": "Gestionar en GitHub",
-  "d498e8e9a32fe62b": "No se pudo acceder al servidor.",
   "b269aff4fddd4621": ["Connected to ", ["server"], " ", ["version"], " as ", ["account"], "."],
   "ba513bd51a61d626": "Autenticado",
   "70a1cf200c5e035f": "No autenticado",
@@ -19837,8 +19873,6 @@
   "d65c42826207b5ea": ", terminado",
   "ed6d7d499e49f776": ", en curso",
   "5d951bbad16901a1": "Fijados",
-  "2a75a0477e58f02c": ["Proyectos: ", ["projects"]],
-  "a39800db88f2d5c6": ["Ajustes del proyecto ", ["project"]],
   "e2d530b6975f1016": "Descartar aviso de actualización del proveedor",
   "3cef7762c22f5fb1": "Descartar hasta que cambie el estado del proveedor",
   "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
@@ -20193,6 +20227,7 @@
       }
     ]
   ],
+  "6595ad358d877e28": "Filtrar entornos",
   "05df841368f3c7ec": "Algunos entornos no pudieron informar del uso",
   "d66fb5526257009b": "Escaneando…",
   "9e0cde6ba449c59f": "Listo",
@@ -20939,5 +20974,54 @@
   "f105ebba00bd4f07": "No se pudo iniciar una guía de revisión",
   "1e8399e4f616e26d": "E/S de disco",
   "e8b1eff0331c7115": "Espera alta",
-  "4c87b38125336ea7": "Espera moderada"
+  "4c87b38125336ea7": "Espera moderada",
+  "c626556267b04869": "No se envió el dictado. Guarda de forma segura o elimina las claves del borrador original y vuelve a enviarlo.",
+  "1774ab1bf4f8947d": "Ancho de panel compartido",
+  "0a29678f5952bd2d": "derecho lateral panel diff cambios navegador redimensionar tamaño cada todos hilos",
+  "b782e83d7a9d58a7": "Usa un mismo ancho para el panel derecho en todos los hilos. Si está desactivado, cada hilo conserva su propio ancho.",
+  "73002d07c97d5cdf": "Restablecer el ancho de panel compartido al valor predeterminado",
+  "7617d40445b3d64c": "Usar el mismo ancho del panel derecho en todos los hilos",
+  "ecc1823f3b7b99dc": ["Cuenta de ", ["label"], " para ", ["owner"], " en ", ["host"]],
+  "371d90deafc56de4": ["Cuenta de ", ["label"], " para ", ["repository"], " en ", ["host"]],
+  "54603e12d94d2b7d": ["Cuenta de ", ["label"], " · ", ["environment"]],
+  "d9d03bb9f1e156ab": ["Cuenta de ", ["label"]],
+  "639231705b9eebf8": "El inicio de sesión elegido ya no está activo, así que se usa la cuenta predeterminada.",
+  "cdea84304882e4b6": [
+    "El inicio de sesión con el que se leen y escriben las pull requests de ",
+    ["repository"],
+    ". Predeterminado sigue al propietario ",
+    ["owner"],
+    " en la configuración de Control de versiones."
+  ],
+  "a21254b9f28477f8": ["Cuenta de ", ["label"], " para ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Predeterminada (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Predeterminada",
+  "9074ac3bf0bf490a": [
+    "Este inicio de sesión ya no está activo, así que ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " usa la cuenta predeterminada."
+  ],
+  "4e1b110c75783939": "Quitar anulación",
+  "8c55d525001ecbb6": "Propietarios de repositorios",
+  "4e15e440ba9dc3f5": "Repositorios",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " está definido en el servidor, así que anula esta elección hasta que se quite."
+  ],
+  "aaa9c9ba42349d8f": ["Quitar anulación de ", ["name"]],
+  "a53fb5c2c4ea1862": "Cuenta predeterminada",
+  "db7510b9fd01d062": "Anulaciones",
+  "4b0d04596075e4c8": "Todos los repositorios usan la cuenta predeterminada. Añade una anulación para usar otro inicio de sesión en un propietario o repositorio.",
+  "1c62629150f90c20": "Todos los repositorios de este propietario",
+  "d474542c17ada902": "Añadir anulación"
 }
