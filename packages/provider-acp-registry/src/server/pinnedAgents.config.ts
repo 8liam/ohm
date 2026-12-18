@@ -11,15 +11,17 @@ export const AMP_ACP_AGENT_ID = "amp-acp";
 export const AMP_CODE_MODE_TOOL_NAMES = ["code_exec"] as const;
 /**
  * amp-acp can leave `session/prompt` open with no updates after Amp stalls. A turn this quiet,
- * with no tool, subagent or agent request open, fails so the user can send again.
+ * with no tool, subagent or agent request open, fails so the user can send again. Keep it longer
+ * than amp-acp's own 10-minute watchdog, which stops the CLI cleanly with a clearer error.
  */
-export const AMP_PROMPT_INACTIVITY_TIMEOUT = "10 minutes";
+export const AMP_PROMPT_INACTIVITY_TIMEOUT = "12 minutes";
 /**
  * amp-acp closes a tool only on Amp's `tool_result`, so a stream that dies mid-tool (such as
  * across host sleep) leaves it open. After this long with no update, open tools stop holding
- * the timeout above.
+ * the timeout above. Amp sends nothing between `tool_use` and `tool_result`, so a long silent
+ * build must fit inside this. amp-acp reconciles dead streams itself; this is the last resort.
  */
-export const AMP_OPEN_TOOL_INACTIVITY_HOLD = "30 minutes";
+export const AMP_OPEN_TOOL_INACTIVITY_HOLD = "2 hours";
 export const COPILOT_ACP_AGENT_ID = "github-copilot-cli";
 
 /** A command on PATH the agent may launch with instead of its pinned distribution. */

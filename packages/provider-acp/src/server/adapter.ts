@@ -12102,7 +12102,11 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 return "retired" as const;
               }
               const failed = recorded === "completed" ? undefined : recorded;
-              const minutes = Math.max(1, Math.round(timeoutMillis / 60_000));
+              const silenceMillis =
+                openToolsExpired && openToolInactivityHoldMillis !== undefined
+                  ? openToolInactivityHoldMillis
+                  : timeoutMillis;
+              const minutes = Math.max(1, Math.round(silenceMillis / 60_000));
               yield* finalizeTurn(
                 context,
                 "failed",

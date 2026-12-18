@@ -3104,7 +3104,9 @@ describe("AcpAdapter", () => {
       assert.isTrue(yield* acp.nextTurnRejected());
       yield* TestClock.adjust("1 millis");
       const t2 = yield* acp.thread.turn("turn 2");
-      assert.equal((yield* t1.awaitTerminal()).status, "failed");
+      const failed = yield* t1.awaitTerminal();
+      assert.equal(failed.status, "failed");
+      assert.include(failed.failure?.message, "30 minutes");
       assert.equal(t2.terminal.status, "completed");
       assert.equal(
         acp
