@@ -2831,6 +2831,7 @@ describe("AcpAdapter", () => {
       readonly readPromptBackgroundActivity?: AcpAdapterFlavor["readPromptBackgroundActivity"];
       readonly unsettledReplyVerifyGrace?: Duration.Input;
       readonly followAgentWorkState?: boolean;
+      readonly openToolInactivityHold?: Duration.Input;
       readonly runtime?: OpenAcpOptions["runtime"];
     } = {},
   ) {
@@ -2852,6 +2853,9 @@ describe("AcpAdapter", () => {
               unsettledReplyVerifyGrace: opts.unsettledReplyVerifyGrace,
             }),
         ...(opts.followAgentWorkState === true ? { followAgentWorkState: true } : {}),
+        ...(opts.openToolInactivityHold === undefined
+          ? {}
+          : { openToolInactivityHold: opts.openToolInactivityHold }),
       },
       testHooks: {
         onPromptInactivityCheck: (outcome) =>
@@ -2884,6 +2888,7 @@ describe("AcpAdapter", () => {
       const silent = yield* t1.awaitTerminal();
       assert.equal(silent.status, "failed");
       assert.include(silent.failure?.message, "15 minutes");
+      assert.include(silent.failure?.message, "Ohm stopped the turn");
       assert.equal(t2.terminal.status, "completed");
       assert.equal(acp.spawnCount(), 2);
     }).pipe(Effect.provide(layerTest)),
@@ -3074,6 +3079,43 @@ describe("AcpAdapter", () => {
       }).pipe(Effect.provide(layerTest)),
   );
 
+  it.effect("stops an open tool holding the inactivity timeout after the hold limit", () =>
+    Effect.gen(function* () {
+      const acp = yield* openInactivityHarness({
+        openToolInactivityHold: "30 minutes",
+        runtime: (index) => ({
+          onPrompt:
+            index > 0
+              ? () => Effect.succeed(END_TURN)
+              : Effect.fn("toolHoldLimit.onPrompt")(function* (_p, _o, ctrl) {
+                  yield* ctrl.emitSessionUpdate(
+                    u.tc("orphaned-tool-call", "Run tests", "execute", "in_progress"),
+                  );
+                  return yield* Effect.never;
+                }),
+        }),
+      });
+      const t1 = yield* acp.thread.startTurn("turn 1");
+      yield* acp.harness.awaitEventOf(
+        "turn_item.updated",
+        (e) => e.turnItem.nativeItemRef?.nativeId === "orphaned-tool-call",
+      );
+      yield* TestClock.adjust(Duration.millis(30 * 60_000 - 1));
+      assert.isTrue(yield* acp.nextTurnRejected());
+      yield* TestClock.adjust("1 millis");
+      const t2 = yield* acp.thread.turn("turn 2");
+      assert.equal((yield* t1.awaitTerminal()).status, "failed");
+      assert.equal(t2.terminal.status, "completed");
+      assert.equal(
+        acp
+          .items()
+          .filter((i) => i.nativeItemRef?.nativeId === "orphaned-tool-call")
+          .at(-1)?.status,
+        "failed",
+      );
+    }).pipe(Effect.provide(layerTest)),
+  );
+
   it.effect("delivers a follow-up the agent rejects while it is still processing", () =>
     Effect.gen(function* () {
       let promptCalls = 0;
@@ -3107,6 +3149,7 @@ describe("AcpAdapter", () => {
     Effect.gen(function* () {
       const acp = yield* openInactivityHarness({
         runtimeMode: "approval-required",
+        openToolInactivityHold: "30 minutes",
         runtime: {
           onPrompt: Effect.fn("approvalHold.onPrompt")(function* (_p, _o, ctrl) {
             yield* ctrl.emitSessionUpdate(u.tc("tool-call-1", "Run cmd", "execute", "in_progress"));
@@ -3121,7 +3164,6 @@ describe("AcpAdapter", () => {
       });
       const t1 = yield* acp.thread.startTurn("turn 1");
       const req = yield* t1.awaitRequest();
-      yield* acp.controller().emitSessionUpdate(u.done("tool-call-1"));
       yield* TestClock.adjust("1 hour");
       assert.isTrue(yield* acp.nextTurnRejected());
       yield* t1.respond({ requestId: req.id, decision: "accept" });

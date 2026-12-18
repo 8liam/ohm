@@ -35,6 +35,7 @@ import {
   type ThreadId,
   isRuntimeModeAbove,
   parseGoalCommand,
+  PROVIDER_DISPLAY_NAMES,
   type TurnTokenUsage,
 } from "@t3tools/contracts";
 import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
@@ -880,6 +881,12 @@ export interface AcpAdapterFlavor {
    * agent request, tool or subagent is open, and replaces the agent before the next turn.
    */
   readonly promptInactivityTimeout?: Duration.Input;
+  /**
+   * Open tool calls stop holding `promptInactivityTimeout` once the session has sent no
+   * update for this long, for agents whose dead stream leaves a tool open forever.
+   * Agent requests awaiting the user still hold it.
+   */
+  readonly openToolInactivityHold?: Duration.Input;
   /**
    * After `usage_update` closes a reply while `session/prompt` stays silent, verify the native
    * outcome once this grace elapses and complete and recycle the runtime if the turn finished.
@@ -2195,6 +2202,8 @@ interface ActiveAcpTurn {
   nativePromptId: string | undefined;
   /** Clock millis of the prompt's last progress, for `promptInactivityTimeout`. */
   lastProgressAt: number;
+  /** Like `lastProgressAt`, but never advanced by a pause, for `openToolInactivityHold`. */
+  lastAgentUpdateAt: number;
   lastBackgroundProgressTokens: ReadonlyArray<string> | undefined;
   inactivityWatchdog: Fiber.Fiber<void> | undefined;
   inactivityOutcomeCheck: AcpPromptOutcomeCheck | undefined;
@@ -3834,6 +3843,10 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           flavor.promptInactivityTimeout === undefined
             ? undefined
             : Duration.toMillis(flavor.promptInactivityTimeout);
+        const openToolInactivityHoldMillis =
+          flavor.openToolInactivityHold === undefined
+            ? undefined
+            : Duration.toMillis(flavor.openToolInactivityHold);
         const unsettledReplyVerifyGraceMillis =
           flavor.unsettledReplyVerifyGrace === undefined
             ? undefined
@@ -3866,6 +3879,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               return;
             }
             context.lastProgressAt = yield* Clock.currentTimeMillis;
+            context.lastAgentUpdateAt = context.lastProgressAt;
           });
         const closeAgentRequest = (agentRequests: Set<string>, requestId: string) =>
           Effect.suspend(() =>
@@ -12049,7 +12063,13 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                   activity.progressTokens.some(
                     (token) => previousTokens?.includes(token) !== true,
                   ));
-              if (backgroundAdvanced || (yield* promptInactivityPaused(context))) {
+              const openToolsExpired =
+                openToolInactivityHoldMillis !== undefined &&
+                context.lastAgentUpdateAt + openToolInactivityHoldMillis <= now;
+              if (
+                backgroundAdvanced ||
+                (yield* promptInactivityPaused(context, openToolsExpired ? () => true : undefined))
+              ) {
                 context.lastProgressAt = now;
                 return "rearm" as const;
               }
@@ -12089,7 +12109,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 failed?.failure ??
                   makeProviderFailure({
                     class: "provider_error",
-                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so T3 Code stopped the turn and restarted the agent. Send a message to continue.`,
+                    message: `${flavor.runtimeHarness ?? PROVIDER_DISPLAY_NAMES[driver] ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so Ohm stopped the turn and restarted the agent. Send a message to continue.`,
                   }),
                 failed === undefined ? undefined : { threadDisposition: failed.threadDisposition },
               );
@@ -12121,6 +12141,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           const dispatchedAt = yield* Clock.currentTimeMillis;
           if (context.promptDispatched !== dispatched) return;
           context.lastProgressAt = dispatchedAt;
+          context.lastAgentUpdateAt = dispatchedAt;
           while (context.promptDispatched === dispatched) {
             const sliceStartedAt = yield* Clock.currentTimeMillis;
             const remaining = context.lastProgressAt + timeoutMillis - sliceStartedAt;
@@ -12135,6 +12156,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 now - sliceStartedAt > slice + ACP_HOST_SLEEP_TOLERANCE_MILLIS
               ) {
                 context.lastProgressAt = now;
+                context.lastAgentUpdateAt = now;
               }
               continue;
             }
@@ -12975,6 +12997,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               replyOpen: false,
               nativePromptId: undefined,
               lastProgressAt: 0,
+              lastAgentUpdateAt: 0,
               lastBackgroundProgressTokens: undefined,
               inactivityWatchdog: undefined,
               inactivityOutcomeCheck: undefined,
