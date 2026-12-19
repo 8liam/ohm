@@ -12,7 +12,7 @@ export const AMP_CODE_MODE_TOOL_NAMES = ["code_exec"] as const;
 /** `ohm` is the MCP server name T3 sends over ACP; Amp exposes each server as a module. */
 export const AMP_T3_TOOL_INSTRUCTIONS = `## T3 tools in Amp
 
-T3's tools are functions in the \`ohm\` module. Find one with your \`tool_search\` by its exact name, such as \`schedule_task\`, then import it from "ohm" in \`code_exec\`.
+T3's tools are functions in the \`ohm\` module, called from \`code_exec\`. Every script starts fresh, so begin each one with its import, such as \`import { schedule_task } from "ohm"\`. Don't guess arguments: before the first use of a tool, give your \`tool_search\` its qualified name, such as \`ohm.schedule_task\`, to get its full signature.
 
 Your own \`create_thread\`, \`amp\` schedules and \`artifact\` do not show up in the user's T3 Code app. For a new thread use \`t3_thread_launch\`, for a schedule \`schedule_task\`, and for a visual \`html_preview\`, then \`html_render\`.
 
