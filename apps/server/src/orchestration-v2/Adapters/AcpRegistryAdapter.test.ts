@@ -881,6 +881,11 @@ describe("AcpRegistryAdapter", () => {
         },
       ];
 
+      const amp = yield* inspectTransport({ agentId: "amp-acp" });
+      assert.deepEqual(amp.initial.httpMcpServers, []);
+      assert.deepEqual(amp.initial.mcpServers, stdio("Bearer opened-token", false));
+      assert.deepEqual(amp.loadActivation?.mcpServers, stdio("Bearer rotated-token", false));
+
       const copilot = yield* inspectTransport({ agentId: "github-copilot-cli" });
       assert.deepEqual(copilot.initial.httpMcpServers, http("Bearer opened-token", "deferred"));
       assert.deepEqual(copilot.initial.acpMcpServers, [

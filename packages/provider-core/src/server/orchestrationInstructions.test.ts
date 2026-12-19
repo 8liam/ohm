@@ -126,6 +126,21 @@ describe("T3 device instructions", () => {
     assert.include(withProxy, "including `delegate_task`");
     assert.include(withProxy, "tool_call({ name, arguments })");
     assert.notInclude(t3AcpPromptWithInstructions({ prompt: "Hi.", state }), "tool_call(");
+    const guided = { ...state, providerInstructions: "Import T3 tools from ohm." };
+    const resent = t3AcpPromptWithInstructions({
+      prompt: "Hi.",
+      state: guided,
+      previousState: state,
+    });
+    assert.include(resent, guided.providerInstructions);
+    assert.equal(
+      t3AcpPromptWithInstructions({ prompt: "Again.", state: guided, previousState: guided }),
+      "Again.",
+    );
+    assert.notInclude(
+      t3AcpPromptWithInstructions({ prompt: "Hi.", state: { ...guided, hasT3Mcp: false } }),
+      guided.providerInstructions,
+    );
   });
 
   it("strips echoed T3 prompt-instruction envelopes without mangling normal prose", () => {

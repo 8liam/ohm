@@ -529,6 +529,8 @@ export interface AcpAdapterFlavor {
    * `"proxy"` keeps a fixed core set plus `tool_search` and `tool_call` for agents that freeze tools per turn.
    */
   readonly deferMcpTools?: boolean | "proxy";
+  /** Sent after T3's tool instructions: how this agent reaches T3's tools. */
+  readonly t3ToolInstructions?: string;
   /**
    * Tools that run a script calling T3's MCP tools (Amp's `code_exec`). The agent reports only the
    * script's reformatted result, so T3 shows the pages and messages its server recorded meanwhile.
@@ -12322,6 +12324,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             hasDeviceTools: mcpSession?.capabilities?.has("device") === true,
             hasBrowserTools: mcpSession?.capabilities?.has("preview") === true,
             ...(toolExposure === undefined ? {} : { toolExposure }),
+            providerInstructions: flavor.t3ToolInstructions,
           } satisfies T3AcpInstructionState;
           const userText =
             flavor.rewriteUserText === undefined

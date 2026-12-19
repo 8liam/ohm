@@ -9,6 +9,14 @@ import type { AcpRegistryAgent, AcpRegistryIndex } from "./AcpRegistrySupport.ts
 export const AMP_ACP_AGENT_ID = "amp-acp";
 /** Amp runs MCP tools from a script in this tool rather than calling them itself. */
 export const AMP_CODE_MODE_TOOL_NAMES = ["code_exec"] as const;
+/** `ohm` is the MCP server name T3 sends over ACP; Amp exposes each server as a module. */
+export const AMP_T3_TOOL_INSTRUCTIONS = `## T3 tools in Amp
+
+T3's tools are functions in the \`ohm\` module, called from \`code_exec\`. Every script starts fresh, so begin each one with its import, such as \`import { schedule_task } from "ohm"\`. Don't guess arguments: before the first use of a tool, give your \`tool_search\` its qualified name, such as \`ohm.schedule_task\`, to get its full signature.
+
+Your own \`create_thread\`, \`amp\` schedules and \`artifact\` do not show up in the user's T3 Code app. For a new thread use \`t3_thread_launch\`, for a schedule \`schedule_task\`, and for a visual \`html_preview\`, then \`html_render\`.
+
+\`Task\` is your native subagent tool. Use \`delegate_task\` for a separate worktree or another provider or model.`;
 /**
  * amp-acp can leave `session/prompt` open with no updates after Amp stalls. A turn this quiet,
  * with no tool, subagent or agent request open, fails so the user can send again. Keep it longer
@@ -35,7 +43,7 @@ export const REQUIRED_PATH_COMMANDS: Readonly<Record<string, string>> = {
   [COPILOT_ACP_AGENT_ID]: vendorCliBinary("copilot"),
 };
 
-const AMP_ACP_VERSION = "0.14.0";
+const AMP_ACP_VERSION = "0.15.0";
 const AMP_ACP_RELEASE = `https://github.com/8liam/amp-acp/releases/download/v${AMP_ACP_VERSION}`;
 const COPILOT_VERSION = "1.0.125";
 
@@ -51,27 +59,27 @@ const ampAcp = {
       "darwin-aarch64": {
         archive: `${AMP_ACP_RELEASE}/amp-acp-darwin-aarch64.tar.gz`,
         cmd: "./amp-acp",
-        sha256: "96a359076934e78be8371f3ffad117fb1189bafa28ef248bc256162640b4165c",
+        sha256: "5c7363b404522e7aaef81fb0d6010bacd325b94cd0ff8d995281724b74d24bf2",
       },
       "darwin-x86_64": {
         archive: `${AMP_ACP_RELEASE}/amp-acp-darwin-x86_64.tar.gz`,
         cmd: "./amp-acp",
-        sha256: "569941f00bfe90b80e577158f94c0a7f88f082994379fc224081b24786e85087",
+        sha256: "72284f6b0f933064896778eeec3f7f2bef4613e537b5b97892b9abbfc0a308c2",
       },
       "linux-aarch64": {
         archive: `${AMP_ACP_RELEASE}/amp-acp-linux-aarch64.tar.gz`,
         cmd: "./amp-acp",
-        sha256: "6f85d82f416c126c35188d115e1048d0eb586146ff2bb6ea22a67fa371e61909",
+        sha256: "db6c793bfefbc6e3de8d09c536a1976f348ba6e693addbdb656d5162ecc71f9b",
       },
       "linux-x86_64": {
         archive: `${AMP_ACP_RELEASE}/amp-acp-linux-x86_64.tar.gz`,
         cmd: "./amp-acp",
-        sha256: "ecec02afba84833289b8ce3900084fa1592a8ee8fabfd04fc39fbce9e8d475f9",
+        sha256: "c20804d3fb585bdf9a789a23dc4da45a0a70bc45ef4440d2e64df326bab79c7b",
       },
       "windows-x86_64": {
         archive: `${AMP_ACP_RELEASE}/amp-acp-windows-x86_64.zip`,
         cmd: "amp-acp.exe",
-        sha256: "2a0981ad2d5d2222bbf4faf3e122d02bf4aff1145fda4f8ca661ec535fafa540",
+        sha256: "580215a6398d051c5bd7ed63a8a58341f46cb136cd687267dbd45d1092d03117",
       },
     },
   },
