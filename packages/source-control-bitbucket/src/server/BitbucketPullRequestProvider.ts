@@ -196,6 +196,8 @@ export const make = Effect.gen(function* () {
       listComments: (input) => Effect.flatMap(pick, (api) => api.listComments(input)),
       listCommits: (input) => Effect.flatMap(pick, (api) => api.listCommits(input)),
       listChecks: (input) => Effect.flatMap(pick, (api) => api.listChecks(input)),
+      readCheckLogs: (input) => Effect.flatMap(pick, (api) => api.readCheckLogs(input)),
+      rerunChecks: (input) => Effect.flatMap(pick, (api) => api.rerunChecks(input)),
       listReviewerCandidates: (input) =>
         Effect.flatMap(pick, (api) => api.listReviewerCandidates(input)),
       setReviewerRequest: (input) => Effect.flatMap(pick, (api) => api.setReviewerRequest(input)),
@@ -345,6 +347,16 @@ export const make = Effect.gen(function* () {
         Effect.map(([pullRequest, checks]) => ({ state: pullRequest.state, checks })),
         Effect.mapError(fail("getChangeRequestChecks")),
       ),
+
+    getCheckLogs: (input) =>
+      forHost(input.host)
+        .readCheckLogs(input)
+        .pipe(Effect.mapError(fail("getCheckLogs"))),
+
+    rerunChecks: (input) =>
+      forHost(input.host)
+        .rerunChecks(input)
+        .pipe(Effect.mapError(fail("rerunChecks"))),
 
     getChangeRequestPreview: (input) =>
       forHost(input.host)

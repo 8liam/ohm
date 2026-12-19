@@ -82,6 +82,8 @@ const apiTokenScopes = [
   "admin:repository:bitbucket",
   "read:pullrequest:bitbucket",
   "write:pullrequest:bitbucket",
+  "read:pipeline:bitbucket",
+  "write:pipeline:bitbucket",
 ];
 
 const apiTokenCreationUrl = `https://id.atlassian.com/manage-profile/security/api-tokens?${new URLSearchParams(

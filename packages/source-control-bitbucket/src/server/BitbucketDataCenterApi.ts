@@ -92,6 +92,8 @@ const CONCURRENCY = 4;
 const HEADER_SAFE = /^[\x21-\x7e]+$/u;
 const KIND = SourceControlProviderKind.make("bitbucket");
 const DATA_CENTER_NAME = "Bitbucket Data Center";
+const NO_PIPELINES =
+  "Bitbucket Data Center has no Pipelines, only statuses from an external build server. Open the check's link instead.";
 
 const DataCenterEnvConfig = Config.all({
   serverUrl: Config.String("ENCLAVE_BITBUCKET_SERVER_URL").pipe(Config.option),
@@ -751,6 +753,24 @@ export const make = Effect.gen(function* () {
                 decode: decodeDataCenterBuildStatusesJson,
               }).pipe(Effect.map((result) => result.items));
         }),
+      );
+    }),
+
+    readCheckLogs: Effect.fn("BitbucketDataCenterApi.pullRequests.readCheckLogs")(function (input) {
+      return Effect.succeed(
+        input.checks.map(({ name, url }) => ({
+          name,
+          url,
+          log: null,
+          truncated: false,
+          detail: NO_PIPELINES,
+        })),
+      );
+    }),
+
+    rerunChecks: Effect.fn("BitbucketDataCenterApi.pullRequests.rerunChecks")(function (input) {
+      return Effect.succeed(
+        input.checks.map(({ name }) => ({ name, rerun: false, detail: NO_PIPELINES })),
       );
     }),
 
