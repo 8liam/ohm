@@ -82,16 +82,13 @@ export function closeThreadWorkspaceDialog(request: ThreadWorkspaceDialogRequest
   }
 }
 
-export function readCanMoveThreadWorkspace(environmentId: EnvironmentId) {
-  return appAtomRegistry.get(canMoveThreadWorkspaceAtom(environmentId));
-}
-
 /** The limits "Move to project" in the thread menu and a drop on a project folder share. */
 export function canMoveThreadWorkspace(
   thread: Pick<EnvironmentThreadShell, "environmentId" | "lineage">,
 ) {
   return (
+    thread.lineage.sideChat !== true &&
     thread.lineage.relationshipToParent !== "subagent" &&
-    readCanMoveThreadWorkspace(thread.environmentId)
+    appAtomRegistry.get(canMoveThreadWorkspaceAtom(thread.environmentId))
   );
 }

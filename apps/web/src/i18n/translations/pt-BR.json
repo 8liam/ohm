@@ -5677,6 +5677,7 @@
   "68a6002c522ab033": ["Leu um arquivo e mais ", ["count"]],
   "27b24e3e8eaada60": ["Leu ", ["path"], " e mais ", ["count"]],
   "1eda8f0046341481": ["Leu ", ["path"]],
+  "9934be8a15d616f3": [["amount"], " (parcial)"],
   "730cbd27813906fc": [
     [
       "count",
@@ -6995,6 +6996,7 @@
   "f1f3d81d2a97f0ed": "Inicializando...",
   "463a465f7da99e88": "Inicializar Git",
   "f138b297bd462725": "Opções de ações do Git",
+  "2f138fe15b316411": "Carregando totais",
   "52a49c91029053f0": "Pasta",
   "49ab62abc64e7594": "Branch padrão",
   "105f99a4e5b6c362": "Arquivos",
@@ -7568,6 +7570,7 @@
   "b655b62eded46c1a": "Não foi possível carregar threads mais antigas. Tentar novamente",
   "6392f9e0f61ae70c": "Nenhum projeto ainda",
   "19df05d390e2c3ae": "Mostrar todos os projetos",
+  "2c9a9539e606d4fd": "Nenhuma thread nos ambientes selecionados",
   "84fa7d3765db7e84": "Nenhuma thread ainda",
   "5a1318ba39deca58": [
     {
@@ -8557,6 +8560,22 @@
   "9ade536105186bfc": "O servidor deste ambiente ainda não permite fixar threads. Atualize o servidor para usar Fixar.",
   "9f6d295cdaf7958b": "O servidor deste ambiente ainda não permite reordenar threads fixadas. Atualize o servidor para reordená-las.",
   "3b890173a6021412": "Atualize o servidor deste ambiente para reordenar as threads ativas.",
+  "54604e3f4e62f601": ["Desafixar o grupo \"", ["name"], "\"?"],
+  "a7c968e6e1d16e87": "As threads do grupo sairão da seção de fixadas.",
+  "7bac7ac07f4f49f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Desafixar ", ["count"], " thread?"],
+        "other": ["Desafixar ", ["count"], " threads?"]
+      }
+    ]
+  ],
+  "d6c1accd646153b4": "Essas threads sairão da seção de fixadas.",
+  "d1b05dce314d9c1e": "Desafixar a thread \"esta thread\"?",
+  "d76787f796274a3c": ["Desafixar a thread \"", ["title"], "\"?"],
+  "6695b76e97426e7a": "A thread sairá da seção de fixadas.",
   "705d2c620bd5c963": "Thread excluída, mas a navegação falhou",
   "e7948a6f2bea1555": "Falha ao desfazer o arquivamento",
   "99a1e8b0fadf39c2": "Esta é a única thread vinculada a este worktree:",
@@ -8568,11 +8587,6 @@
   "397b79de870fa784": "1 thread fixada",
   "f61766fb193b1c87": "Falha ao desfazer a desafixação",
   "94a54b6af4ff09a7": "Falha ao desfazer a conclusão",
-  "54604e3f4e62f601": ["Desafixar o grupo \"", ["name"], "\"?"],
-  "a7c968e6e1d16e87": "As threads do grupo sairão da seção de fixadas.",
-  "d1b05dce314d9c1e": "Desafixar a thread \"esta thread\"?",
-  "d76787f796274a3c": ["Desafixar a thread \"", ["title"], "\"?"],
-  "6695b76e97426e7a": "A thread sairá da seção de fixadas.",
   "d87195520fdeccd9": "Excluir a thread \"esta thread\"?",
   "73ea724d46b688d0": "Barra lateral exibida",
   "1ed74c01ee24f8c4": "Barra lateral oculta",
@@ -9720,28 +9734,9 @@
   "af6bc7ae73374c91": "Carregando o histórico de trabalho",
   "015a485547489ae6": "Nenhuma mensagem ainda",
   "70267e0b78c1df51": "Envie uma mensagem para iniciar a conversa.",
-  "8c2d81e40e6a8454": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    {
-      "t": "ArrowRightIcon",
-      "i": 3
-    },
-    {
-      "i": 4,
-      "v": "v"
-    },
-    " tokens"
-  ],
-  "1ef62b9636671aea": [
-    "Contexto compactado de ",
+  "34cd7ecdba15034c": "Contexto compactado",
+  "6e66ea25a61c51a4": [
+    "(",
     {
       "i": 1,
       "v": "v"
@@ -9754,7 +9749,7 @@
       "i": 3,
       "v": "v"
     },
-    " tokens"
+    " tokens)"
   ],
   "5e304d3afa0b58f1": "Interrompido por um redirecionamento",
   "a060187e70ab99ff": "Novo modelo",
@@ -10744,6 +10739,8 @@
   "72c2bd3bc227aba3": "Normal",
   "75cdbffdefbbae3a": "Modo Ultrafast ativado",
   "79c3a186139f8c86": "Modo Fast ativado",
+  "e7588632064e0364": "Copiado",
+  "08e4f118ba567126": "Aguardando nova tentativa",
   "46119b67f9a0235a": ["Retoma ", ["time"]],
   "d476966d0432c477": ["Renovado ", ["time"]],
   "48ccf4190b671dc7": ["Renova ", ["time"]],
@@ -12059,6 +12056,7 @@
   "6040bfe66c32b5d2": "Falha na consulta ao workspace.",
   "ba30c99f384b47e2": ["'", ["path"], "' não existe."],
   "889dc706634b035f": "Não foi possível carregar a pasta.",
+  "fd0322cdd77dacec": "Preparando o download do arquivo…",
   "5b1c5de444b1e917": "Não foi possível baixar o arquivo",
   "d498e8e9a32fe62b": "Não foi possível acessar o servidor.",
   "0f6d03b1323bca27": "Algo deu errado. Tente novamente.",
@@ -12615,7 +12613,6 @@
   "fd70fd2901ce4695": "Anexar ao chat",
   "f5c8b08a9b00899b": "Não foi possível copiar o caminho da captura de tela",
   "a46a40ee11ab130e": "Não foi possível copiar o caminho da gravação",
-  "b0f0eb1ac68d5dc8": "API da área de transferência indisponível.",
   "409b7b3fddc75973": "Não foi possível parar a gravação",
   "cb25da6e6a0ee47f": "Não foi possível iniciar a gravação",
   "51c6114e19228270": "Não foi possível fazer a captura de tela",
@@ -13144,7 +13141,6 @@
   "23185f14edb9c8ae": "Descartar comentários de linha pendentes",
   "9864e63ca4ff358a": "Fechar o editor",
   "29fb3b6df867952f": "Comentário",
-  "e7588632064e0364": "Copiado",
   "3b15f9504d621ef8": "Não foi possível enviar a revisão",
   "c92c71007261fb79": "Revisão enviada",
   "ea920c951eb5d3d8": "Resolver conflitos",
@@ -16164,6 +16160,7 @@
   "7654e172ff3b2511": "Não foi possível remover o atalho de teclado",
   "f8c163a469780599": "O atalho de teclado não foi removido.",
   "0d1271defa812dae": "Abrir keybindings.json",
+  "7baeba88b961ec4c": "Configuração do ambiente inteiro. Selecione Todos os projetos para alterá-la.",
   "ba861fd9cbf4595e": "Conecte um ambiente para alterar os atalhos de teclado.",
   "d2579ef5c9a5da83": "Esta conexão pode ver os atalhos de teclado, mas não alterá-los.",
   "4acff713c486c151": "O Ohm ainda não reconhece esta condição. Ela pode ser salva, mas talvez não corresponda a menos que o runtime a forneça.",
@@ -17547,7 +17544,7 @@
     " para gerenciar os provedores de segredos dele."
   ],
   "13d4f258e93f1dc1": "Conecte um ambiente para gerenciar os provedores de segredos de onde as variáveis de provedor dele leem.",
-  "88466f5a03be2419": "Configuração do ambiente inteiro. Selecione um ambiente para alterá-la.",
+  "613ad09677b05c45": "Configuração do ambiente inteiro. Selecione Todos os projetos para alterá-la.",
   "086f5a6d6476d383": [
     "Remover ",
     {
@@ -19575,6 +19572,9 @@
   "0a8e9faa011e7f80": ["Redefinir ", ["title"], " para o padrão"],
   "c0b6755ebd063022": "Redefinir a substituição para o padrão",
   "e84e6c201ab89df1": "Redefinir para o valor herdado",
+  "ee3a7b625ec7399d": "Esta conexão não tem permissão para alterar configurações no ambiente principal.",
+  "68449937bfdab97c": "Reconecte o ambiente selecionado para alterar esta configuração.",
+  "ef28651b439c7ef2": "Salvo neste dispositivo. Selecione Todos os projetos para alterar.",
   "4bec371d2bc40155": "Misto entre os ambientes selecionados",
   "3e5dfaef8d5cc08a": "Substituído neste projeto",
   "d8e7674da43f3186": "Herdado do t3.json do repositório",
@@ -19582,10 +19582,6 @@
   "84fa83b8efce4497": ["Herdado de ", ["environment"]],
   "c57cf74f4032f4ac": "Definido no ambiente",
   "ddc3377ea8cd893d": "Padrão integrado",
-  "ee3a7b625ec7399d": "Esta conexão não tem permissão para alterar configurações no ambiente principal.",
-  "68449937bfdab97c": "Reconecte o ambiente selecionado para alterar esta configuração.",
-  "2e31de228d8d4aa6": "Configuração do ambiente inteiro. Selecione um ambiente para alterá-la.",
-  "ef28651b439c7ef2": "Salvo neste dispositivo. Selecione Todos os projetos para alterar.",
   "1ae0f59f32d82ff4": "Redefinir para o padrão",
   "2275c11955885196": "Selecione um projeto para escolher um dos checkouts dele.",
   "ccc2752d7196d198": "Este ambiente não está mais disponível.",
@@ -21050,5 +21046,7 @@
   "db7510b9fd01d062": "Substituições",
   "4b0d04596075e4c8": "Todos os repositórios usam a conta padrão. Adicione uma substituição para usar outro login em um proprietário ou repositório.",
   "1c62629150f90c20": "Todos os repositórios deste proprietário",
-  "d474542c17ada902": "Adicionar substituição"
+  "d474542c17ada902": "Adicionar substituição",
+  "8077d6efcae6cf94": "Carregando issues",
+  "cd87cdd348f8dc82": "Não foi possível carregar as issues"
 }
