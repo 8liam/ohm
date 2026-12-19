@@ -522,8 +522,10 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
         const coveredInstanceFields = new Set(
           Object.values(instances).flatMap((instance) => Object.keys(instance)),
         );
+        // Amp and Copilot have no binary path or launch arguments, so a policy that pins them is invalid.
+        const unpinnableFields = new Set(["binaryPath", "launchArgs"]);
         const missingInstanceFields = Object.keys(ManagedProviderInstance.fields).filter(
-          (key) => !coveredInstanceFields.has(key),
+          (key) => !unpinnableFields.has(key) && !coveredInstanceFields.has(key),
         );
         assert.deepEqual(
           missingInstanceFields,
