@@ -102,6 +102,8 @@ export interface T3AcpInstructionState {
   readonly hasDeviceTools: boolean;
   readonly hasBrowserTools: boolean;
   readonly toolExposure?: McpToolExposureMode | undefined;
+  /** How this agent reaches T3's tools. */
+  readonly providerInstructions?: string | undefined;
 }
 
 /** ACP lacks system/developer fields; inject context on first prompt and tool/mode changes. */
@@ -117,7 +119,8 @@ export function t3AcpPromptWithInstructions(input: {
     input.previousState.hasT3Mcp === input.state.hasT3Mcp &&
     input.previousState.hasDeviceTools === input.state.hasDeviceTools &&
     input.previousState.hasBrowserTools === input.state.hasBrowserTools &&
-    input.previousState.toolExposure === input.state.toolExposure
+    input.previousState.toolExposure === input.state.toolExposure &&
+    input.previousState.providerInstructions === input.state.providerInstructions
   ) {
     return input.prompt;
   }
@@ -134,6 +137,7 @@ export function t3AcpPromptWithInstructions(input: {
             ? [T3_CODE_ACP_DEFERRED_PROXY_INSTRUCTIONS]
             : []),
           T3_CODE_ACP_MCP_FALLBACK_INSTRUCTIONS,
+          ...(input.state.providerInstructions ? [input.state.providerInstructions] : []),
         ]
       : []),
   ];

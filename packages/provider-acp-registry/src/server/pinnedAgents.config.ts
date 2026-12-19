@@ -9,6 +9,14 @@ import type { AcpRegistryAgent, AcpRegistryIndex } from "./AcpRegistrySupport.ts
 export const AMP_ACP_AGENT_ID = "amp-acp";
 /** Amp runs MCP tools from a script in this tool rather than calling them itself. */
 export const AMP_CODE_MODE_TOOL_NAMES = ["code_exec"] as const;
+/** `ohm` is the MCP server name T3 sends over ACP; Amp exposes each server as a module. */
+export const AMP_T3_TOOL_INSTRUCTIONS = `## T3 tools in Amp
+
+T3's tools are functions in the \`ohm\` module. Find one with your \`tool_search\` by its exact name, such as \`schedule_task\`, then import it from "ohm" in \`code_exec\`.
+
+Your own \`create_thread\`, \`amp\` schedules and \`artifact\` do not show up in the user's T3 Code app. For a new thread use \`t3_thread_launch\`, for a schedule \`schedule_task\`, and for a visual \`html_preview\`, then \`html_render\`.
+
+\`Task\` is your native subagent tool. Use \`delegate_task\` for a separate worktree or another provider or model.`;
 /**
  * amp-acp can leave `session/prompt` open with no updates after Amp stalls. A turn this quiet,
  * with no tool, subagent or agent request open, fails so the user can send again. Keep it longer

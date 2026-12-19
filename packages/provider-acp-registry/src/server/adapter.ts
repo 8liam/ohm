@@ -11,6 +11,7 @@ import {
   AMP_CODE_MODE_TOOL_NAMES,
   AMP_OPEN_TOOL_INACTIVITY_HOLD,
   AMP_PROMPT_INACTIVITY_TIMEOUT,
+  AMP_T3_TOOL_INSTRUCTIONS,
 } from "./pinnedAgents.config.ts";
 import { defaultInstanceIdForDriver, ProviderDriverKind } from "@t3tools/contracts";
 import { readCustomModelEntries } from "@t3tools/shared/model";
@@ -188,6 +189,9 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
           reportsPerTurnPromptUsage: true,
           promptUsageInputCovers: "noCache" as const,
           codeModeToolNames: AMP_CODE_MODE_TOOL_NAMES,
+          // Amp searches MCP tools itself, so T3's own search would nest inside Amp's.
+          deferMcpTools: false,
+          t3ToolInstructions: AMP_T3_TOOL_INSTRUCTIONS,
           promptInactivityTimeout: AMP_PROMPT_INACTIVITY_TIMEOUT,
           openToolInactivityHold: AMP_OPEN_TOOL_INACTIVITY_HOLD,
         }
