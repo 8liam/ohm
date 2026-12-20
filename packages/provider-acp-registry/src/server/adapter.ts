@@ -186,7 +186,6 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
     extractSubagentSessionEvent: extractAcpSubagentSessionEvent,
     ...(isAmp
       ? {
-          reportsPerTurnPromptUsage: true,
           promptUsageInputCovers: "noCache" as const,
           codeModeToolNames: AMP_CODE_MODE_TOOL_NAMES,
           // Amp searches MCP tools itself, so T3's own search would nest inside Amp's.

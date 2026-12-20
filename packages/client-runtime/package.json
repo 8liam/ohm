@@ -492,6 +492,10 @@
       "types": "./src/state/workspace.ts",
       "default": "./src/state/workspace.ts"
     },
+    "./icon-search": {
+      "types": "./src/iconSearch.ts",
+      "default": "./src/iconSearch.ts"
+    },
     "./state/thread-groups": {
       "types": "./src/state/threadGroups.ts",
       "default": "./src/state/threadGroups.ts"

@@ -6,11 +6,8 @@ import { resolveDesktopPairingUrl, resolveHostedPairingUrl } from "./pairingUrls
 import { setPairingTokenOnUrl } from "@t3tools/shared/remote";
 import type { MessageResolver } from "../../i18n/messages";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
-import {
-  isLoopbackHostname,
-  type ServerClientSessionRecord,
-  type ServerPairingLinkRecord,
-} from "~/environments/primary";
+import type { ServerClientSessionRecord, ServerPairingLinkRecord } from "~/environments/primary";
+import { isLoopbackHostname } from "~/environments/primary/target";
 import {
   type AdvertisedEndpoint,
   type AuthClientSession,
@@ -268,6 +265,8 @@ export function resolveCurrentOriginPairingUrl(
   }
   // Every `.localhost` name resolves to loopback (RFC 6761), so it names the scanning device.
   if (/(?:^|\.)localhost\.?$/u.test(url.hostname)) return null;
+  // WHATWG URL serializes IPv4-mapped IPv6 loopback (127.0.0.0/8) and wildcard (0.0.0.0) in hex.
+  if (/^\[::ffff:(?:7f[\da-f]{2}:|0:0\]$)/u.test(url.hostname)) return null;
   return setPairingTokenOnUrl(url, credential).toString();
 }
 

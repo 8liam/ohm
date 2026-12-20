@@ -823,6 +823,12 @@ export const makeAcpAgentDriver = (
       const lastObservedLiveRevision = yield* Ref.make(0);
       // Retains the last settled catalog so readiness stays populated after a probe clears live state.
       const lastAcceptedCatalog = yield* Ref.make<ReadonlyArray<ServerProviderModel> | null>(null);
+      // The model a live session reported as current, kept after a fresh probe clears that session's
+      // configuration: the probe runs in the server's directory, which may not choose the same model.
+      const lastLiveModelId = yield* Ref.make<string | null>(null);
+      const forgetAcceptedCatalog = Ref.set(lastAcceptedCatalog, null).pipe(
+        Effect.andThen(Ref.set(lastLiveModelId, null)),
+      );
       const enrichmentCache = yield* Ref.make<AcpRegistryEnrichmentCache>({
         generation: 0,
         entry: null,
@@ -861,7 +867,7 @@ export const makeAcpAgentDriver = (
       ) {
         if (input.auth.status === "unauthenticated") {
           yield* confirmedAuthentication.set(false);
-          yield* Ref.set(lastAcceptedCatalog, null);
+          yield* forgetAcceptedCatalog;
         }
         if (input.installed) yield* learnedModelOptions.setVersion(input.version);
         const cached = (yield* Ref.get(enrichmentCache)).entry;
@@ -902,7 +908,14 @@ export const makeAcpAgentDriver = (
         const liveSnapshot = yield* coordinator.getLiveConfigurationWithRevision(instanceId);
         yield* observeLiveRevision(liveSnapshot.revision);
         const base = yield* withAcceptedFallback(withCommands);
-        let withConfiguration = base;
+        let withConfiguration = yield* Ref.get(lastLiveModelId).pipe(
+          Effect.map((modelId) =>
+            modelId !== null &&
+            base.models.some((model) => !model.isCustom && model.slug === modelId)
+              ? { ...base, models: withAcpRegistryDefaultModel(base.models, modelId) }
+              : base,
+          ),
+        );
         if (Option.isSome(liveSnapshot.configuration)) {
           const configuration = liveSnapshot.configuration.value;
           // A provisional probe can keep an older live catalog, but its handshake is newer.
@@ -1007,10 +1020,7 @@ export const makeAcpAgentDriver = (
               .clearLiveConfiguration(instanceId)
               .pipe(Effect.andThen(runtimeCoordinator.value.clearAvailableCommands(instanceId)))
           : Effect.void
-      ).pipe(
-        Effect.andThen(clearLearnedModels),
-        Effect.andThen(Ref.set(lastAcceptedCatalog, null)),
-      );
+      ).pipe(Effect.andThen(clearLearnedModels), Effect.andThen(forgetAcceptedCatalog));
       const liveSnapshotSemaphore = yield* Semaphore.make(1);
       const invalidateEnrichmentCache = Ref.update(enrichmentCache, (current) => ({
         generation: current.generation + 1,
@@ -1204,12 +1214,23 @@ export const makeAcpAgentDriver = (
                     probedBuiltIn.length > 1 ||
                     (probedBuiltIn.length === 1 && modelsFromModelSelect);
                   if (runtimeChanged || authoritativeProbe) {
+                    const live = Option.isSome(runtimeCoordinator)
+                      ? yield* runtimeCoordinator.value.getLiveConfigurationWithRevision(instanceId)
+                      : undefined;
                     const cleared = Option.isSome(runtimeCoordinator)
                       ? yield* runtimeCoordinator.value.clearLiveConfigurationIfRevision(
                           instanceId,
                           probeStartLiveRevision,
                         )
                       : true;
+                    if (
+                      cleared &&
+                      live !== undefined &&
+                      Option.isSome(live.configuration) &&
+                      live.revision === probeStartLiveRevision
+                    ) {
+                      yield* Ref.set(lastLiveModelId, live.configuration.value.currentModelId);
+                    }
                     if (cleared) {
                       if (runtimeChanged) {
                         yield* clearLiveState;
@@ -1245,17 +1266,15 @@ export const makeAcpAgentDriver = (
 
           const publishLiveCommands = runtimeCoordinator.value.watchAvailableCommands(
             instanceId,
-            ({ slashCommands, skills }) =>
+            () =>
               liveSnapshotSemaphore.withPermit(
-                getSnapshot.pipe(
-                  Effect.flatMap((current) =>
-                    publishSnapshot({
-                      ...current,
-                      slashCommands,
-                      skills,
-                    }),
-                  ),
-                ),
+                Effect.gen(function* () {
+                  // A runtime change can clear the advertised commands while this update waits.
+                  const commands = yield* runtimeCoordinator.value.getAvailableCommands(instanceId);
+                  if (Option.isNone(commands)) return;
+                  const current = yield* getSnapshot;
+                  yield* publishSnapshot(applyAcpRegistryAvailableCommands(current, commands));
+                }),
               ),
           );
           const publishLiveConfiguration = Ref.get(lastObservedLiveRevision).pipe(
@@ -1426,7 +1445,7 @@ export const makeAcpAgentDriver = (
             : Effect.void
           ).pipe(
             Effect.andThen(clearLearnedModels),
-            Effect.andThen(Ref.set(lastAcceptedCatalog, null)),
+            Effect.andThen(forgetAcceptedCatalog),
             Effect.andThen(invalidateEnrichmentCache),
           ),
         ),
@@ -1510,7 +1529,7 @@ export const makeAcpAgentDriver = (
                     ? runtimeCoordinator.value.clearLiveConfiguration(instanceId)
                     : Effect.void
                   ).pipe(
-                    Effect.andThen(Ref.set(lastAcceptedCatalog, null)),
+                    Effect.andThen(forgetAcceptedCatalog),
                     Effect.andThen(invalidateEnrichmentCache),
                   ),
                 ),
@@ -1536,7 +1555,7 @@ export const makeAcpAgentDriver = (
                     ? runtimeCoordinator.value.clearLiveConfiguration(instanceId)
                     : Effect.void
                   ).pipe(
-                    Effect.andThen(Ref.set(lastAcceptedCatalog, null)),
+                    Effect.andThen(forgetAcceptedCatalog),
                     Effect.andThen(invalidateEnrichmentCache),
                   ),
                 ),
@@ -1559,7 +1578,7 @@ export const makeAcpAgentDriver = (
               Effect.tap(() =>
                 liveSnapshotSemaphore.withPermit(
                   invalidateEnrichmentCache.pipe(
-                    Effect.andThen(Ref.set(lastAcceptedCatalog, null)),
+                    Effect.andThen(forgetAcceptedCatalog),
                     Effect.andThen(clearLearnedModels),
                     Effect.andThen(
                       Option.isSome(runtimeCoordinator)
