@@ -7,7 +7,7 @@ import { setPairingTokenOnUrl } from "@t3tools/shared/remote";
 import type { MessageResolver } from "../../i18n/messages";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
 import type { ServerClientSessionRecord, ServerPairingLinkRecord } from "~/environments/primary";
-import { isLoopbackHostname } from "~/environments/primary/target";
+import { isLocalLoopbackHost, isWildcardHost } from "@t3tools/shared/hostClassification";
 import {
   type AdvertisedEndpoint,
   type AuthClientSession,
@@ -260,7 +260,11 @@ export function resolveCurrentOriginPairingUrl(
 ): string | null {
   const url = new URL("/pair", currentHref);
   // The packaged desktop window loads from ohm://app, which no other device can open.
-  if ((url.protocol !== "http:" && url.protocol !== "https:") || isLoopbackHostname(url.hostname)) {
+  if (
+    (url.protocol !== "http:" && url.protocol !== "https:") ||
+    isLocalLoopbackHost(url.hostname) ||
+    isWildcardHost(url.hostname)
+  ) {
     return null;
   }
   // Every `.localhost` name resolves to loopback (RFC 6761), so it names the scanning device.
