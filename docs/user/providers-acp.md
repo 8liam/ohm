@@ -26,6 +26,10 @@ Each agent reports its own models, and the model picker shows them. Add unlisted
 
 File reads and searches never wait for approval.
 
+## Token usage
+
+Ohm records per-turn token usage from any ACP agent that returns standard `PromptResponse.usage` counters (leaving turns as unavailable when an agent omits `usage`). Older agents that report cumulative session totals instead of per-turn counters can inflate recorded turn totals until fixed upstream.
+
 ## Checkpoints
 
 Checkpoint rollback restores workspace files as usual. ACP agents cannot rewind their own conversation, so the next turn starts a fresh session with the kept history.
