@@ -292,7 +292,7 @@ it.effect.each([
 it.effect("fails to start when mid-sentence synthesis fails before the word is timed", () =>
   Effect.gen(function* () {
     const streams = yield* SpeechSynthesisStreams.SpeechSynthesisStreams;
-    expect(yield* Effect.flip(streams.start("elevenlabs", { ...request, from: 5 }))).toMatchObject({
+    expect(yield* Effect.flip(streams.start("local", { ...request, from: 5 }))).toMatchObject({
       reason: "rate-limit",
     });
   }).pipe(
