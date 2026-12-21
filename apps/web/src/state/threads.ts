@@ -224,11 +224,24 @@ export function createRunningThreadKeepAliveAtom<E>(input: {
   }).pipe(Atom.withLabel("web-running-thread-keep-alive"));
 }
 
+const localKeepAliveEnvironmentIdsAtom = createLocalKeepAliveEnvironmentIdsAtom(
+  environmentCatalog.catalogValueAtom,
+);
+
 export const runningThreadKeepAliveAtom = createRunningThreadKeepAliveAtom({
-  environmentIdsAtom: createLocalKeepAliveEnvironmentIdsAtom(environmentCatalog.catalogValueAtom),
+  environmentIdsAtom: localKeepAliveEnvironmentIdsAtom,
   threadsAtom: environmentThreadShells.environmentThreadsAtom,
   stateAtom: environmentThreads.stateAtom,
 });
+
+/** True while a thread on a desktop-managed local backend is running. */
+export const anyLocalThreadRunningAtom = Atom.make((get) =>
+  get(localKeepAliveEnvironmentIdsAtom).some((environmentId) =>
+    get(environmentThreadShells.environmentThreadsAtom(environmentId)).some((thread) =>
+      isRunning(thread.status),
+    ),
+  ),
+).pipe(Atom.withLabel("web-any-local-thread-running"));
 
 /** Saves each listed thread's latest page as it stops working, whatever screen shows. */
 export const installIdleThreadPages = () =>

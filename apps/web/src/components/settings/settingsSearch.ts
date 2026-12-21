@@ -998,6 +998,13 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("caffeinate sleep prevent stay awake power laptop lid inhibit")],
   },
   {
+    id: "keep-screen-on-while-agents-work",
+    title: msg("Keep screen on while agents work"),
+    to: "/settings/maintenance",
+    searchTerms: [msg("display monitor screen sleep stay awake lock power saver blocker")],
+    desktopOnly: true,
+  },
+  {
     id: "background-activity",
     title: msg("Background activity"),
     to: "/settings/maintenance",
