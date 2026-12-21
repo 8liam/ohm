@@ -596,6 +596,13 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("beta popout pop out detach floating standalone thread window")],
     desktopOnly: true,
   },
+  {
+    id: "keep-screen-on-while-agents-work",
+    title: msg("Keep screen on while agents work"),
+    to: "/settings/labs",
+    searchTerms: [msg("display monitor screen sleep stay awake lock power saver blocker")],
+    desktopOnly: true,
+  },
 
   {
     id: "open-threads-at-last-user-message",
@@ -996,13 +1003,6 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/maintenance",
     scope: "environment-defaults",
     searchTerms: [msg("caffeinate sleep prevent stay awake power laptop lid inhibit")],
-  },
-  {
-    id: "keep-screen-on-while-agents-work",
-    title: msg("Keep screen on while agents work"),
-    to: "/settings/maintenance",
-    searchTerms: [msg("display monitor screen sleep stay awake lock power saver blocker")],
-    desktopOnly: true,
   },
   {
     id: "background-activity",

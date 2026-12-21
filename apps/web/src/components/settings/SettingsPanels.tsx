@@ -363,10 +363,6 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.keepAwakeWhileAgentsWork !== DEFAULT_UNIFIED_SETTINGS.keepAwakeWhileAgentsWork
       ? [gt`Keep awake while agents work`]
       : []),
-    ...(settings.keepScreenOnWhileAgentsWork !==
-    DEFAULT_UNIFIED_SETTINGS.keepScreenOnWhileAgentsWork
-      ? [gt`Keep screen on while agents work`]
-      : []),
     ...(settings.defaultThreadEnvMode !== DEFAULT_UNIFIED_SETTINGS.defaultThreadEnvMode
       ? [gt`New thread mode`]
       : []),
@@ -500,7 +496,6 @@ export function useSettingsRestore(onRestored?: () => void) {
       continueThreadsAfterServerUpdate: DEFAULT_UNIFIED_SETTINGS.continueThreadsAfterServerUpdate,
       backgroundActivity: DEFAULT_UNIFIED_SETTINGS.backgroundActivity,
       keepAwakeWhileAgentsWork: DEFAULT_UNIFIED_SETTINGS.keepAwakeWhileAgentsWork,
-      keepScreenOnWhileAgentsWork: DEFAULT_UNIFIED_SETTINGS.keepScreenOnWhileAgentsWork,
       backgroundActivityProfile: DEFAULT_UNIFIED_SETTINGS.backgroundActivityProfile,
       automaticGitFetchInterval: DEFAULT_UNIFIED_SETTINGS.automaticGitFetchInterval,
       providerHealthRefreshInterval: DEFAULT_UNIFIED_SETTINGS.providerHealthRefreshInterval,
@@ -2329,35 +2324,6 @@ export function MaintenanceSettingsPanel() {
             />
           }
         />
-        {isElectron ? (
-          <SettingsRow
-            {...setting("keep-screen-on-while-agents-work")}
-            description={gt`Keep the display on while agents on this computer are working, so the screen does not sleep or lock from inactivity. It turns off a minute after they finish.`}
-            resetAction={
-              settings.keepScreenOnWhileAgentsWork !==
-              DEFAULT_UNIFIED_SETTINGS.keepScreenOnWhileAgentsWork ? (
-                <SettingResetButton
-                  ariaLabel={gt`Reset keep screen on while agents work to default`}
-                  onClick={() =>
-                    updateSettings({
-                      keepScreenOnWhileAgentsWork:
-                        DEFAULT_UNIFIED_SETTINGS.keepScreenOnWhileAgentsWork,
-                    })
-                  }
-                />
-              ) : null
-            }
-            control={
-              <Switch
-                checked={settings.keepScreenOnWhileAgentsWork}
-                onCheckedChange={(checked) =>
-                  updateSettings({ keepScreenOnWhileAgentsWork: Boolean(checked) })
-                }
-                aria-label={gt`Keep screen on while agents work`}
-              />
-            }
-          />
-        ) : null}
       </SettingsSection>
 
       <StorageCleanupSections />

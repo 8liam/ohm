@@ -17824,7 +17824,6 @@
   "648e1a87627b7bf8": "Evita que el equipo entre en reposo mientras los agentes trabajan y deja que lo haga cuando terminen. Cerrar la tapa de un portátil lo pone en reposo igualmente.",
   "6c79046ad1a11f7d": "Restablecer mantener activo mientras los agentes trabajan al valor predeterminado",
   "e0e6d65c8ae323f6": "Mantiene la pantalla encendida mientras los agentes trabajan en este equipo, para que no se apague ni se bloquee por inactividad. Vuelve a la normalidad un minuto después de que terminen.",
-  "6a54ef428be1c4b2": "Restablecer mantener la pantalla encendida mientras trabajan los agentes al valor predeterminado",
   "a468efeb1dea3419": "Inspecciona los procesos, el uso de recursos y los registros de este entorno.",
   "87cd79254ab0a7e9": "Inspecciona los procesos, el uso de recursos y los registros de un entorno cada vez.",
   "191fbce0f977ee6b": "App",

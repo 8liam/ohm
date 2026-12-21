@@ -17918,7 +17918,6 @@
   "648e1a87627b7bf8": "Empêche l’ordinateur de se mettre en veille pendant que les agents travaillent, puis le laisse se mettre en veille quand ils ont terminé. Fermer le capot d’un portable le met quand même en veille.",
   "6c79046ad1a11f7d": "Réinitialiser le maintien en éveil pendant que les agents travaillent à la valeur par défaut",
   "e0e6d65c8ae323f6": "Garde l’écran allumé pendant que les agents travaillent sur cet ordinateur, pour qu’il ne se mette pas en veille ni ne se verrouille par inactivité. Le comportement normal reprend une minute après la fin de leur travail.",
-  "6a54ef428be1c4b2": "Réinitialiser le maintien de l’écran allumé pendant que les agents travaillent à la valeur par défaut",
   "a468efeb1dea3419": "Inspectez les processus, l’utilisation des ressources et les journaux de cet environnement.",
   "87cd79254ab0a7e9": "Inspectez les processus, l’utilisation des ressources et les journaux d’un environnement à la fois.",
   "191fbce0f977ee6b": "App",

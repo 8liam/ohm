@@ -17754,7 +17754,6 @@
   "648e1a87627b7bf8": "Hindra datorn från att gå i viloläge medan agenter arbetar, och låt den vila när de är klara. Att stänga locket på en bärbar dator försätter den ändå i viloläge.",
   "6c79046ad1a11f7d": "Återställ håll vaken medan agenter arbetar till standard",
   "e0e6d65c8ae323f6": "Håll skärmen på medan agenter arbetar på den här datorn, så att den inte släcks eller låses vid inaktivitet. Den återgår till det vanliga en minut efter att de är klara.",
-  "6a54ef428be1c4b2": "Återställ håll skärmen på medan agenter arbetar till standard",
   "a468efeb1dea3419": "Granska processer, resursanvändning och loggar i den här miljön.",
   "87cd79254ab0a7e9": "Granska processer, resursanvändning och loggar i en miljö i taget.",
   "191fbce0f977ee6b": "App",

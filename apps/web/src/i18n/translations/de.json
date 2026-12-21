@@ -17859,7 +17859,6 @@
   "648e1a87627b7bf8": "Verhindern, dass der Computer in den Ruhezustand wechselt, während Agenten arbeiten, und ihn danach wieder schlafen lassen. Das Zuklappen eines Laptops versetzt ihn trotzdem in den Ruhezustand.",
   "6c79046ad1a11f7d": "Wach halten, während Agenten arbeiten auf Standard zurücksetzen",
   "e0e6d65c8ae323f6": "Den Bildschirm anlassen, während Agenten auf diesem Computer arbeiten, damit er sich bei Inaktivität nicht ausschaltet oder sperrt. Er schaltet sich eine Minute nach ihrem Ende wieder normal ab.",
-  "6a54ef428be1c4b2": "Bildschirm anlassen, während Agenten arbeiten auf Standard zurücksetzen",
   "a468efeb1dea3419": "Prozesse, Ressourcennutzung und Logs in dieser Umgebung untersuchen.",
   "87cd79254ab0a7e9": "Prozesse, Ressourcennutzung und Logs jeweils einer Umgebung untersuchen.",
   "191fbce0f977ee6b": "App",
