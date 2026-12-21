@@ -39,6 +39,7 @@ import {
   extendConnectionAttemptTimeout,
   installOutboundAllowlist,
   keepOutboundFetchOnHttp1,
+  trustSystemCertificates,
 } from "./outboundHttp.ts";
 import { isServerRunning } from "./cli/serverStop.ts";
 
@@ -297,6 +298,7 @@ export const runCliWith = (args: ReadonlyArray<string>, options?: { readonly ver
 export function runCli() {
   extendConnectionAttemptTimeout();
   keepOutboundFetchOnHttp1();
+  trustSystemCertificates();
   // After the HTTP/1.1 dispatcher, so the allowlist wraps it rather than being replaced.
   installOutboundAllowlist();
   const args = process.argv.slice(2);

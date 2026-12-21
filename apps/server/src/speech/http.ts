@@ -1,5 +1,5 @@
 import { OpenRouterSignInError, SpeechSynthesisError } from "@t3tools/contracts";
-import { decodeSpeechPcmRequestRaw } from "@t3tools/shared/speech";
+import { decodeSpeechUpload } from "@t3tools/shared/speech";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
@@ -34,7 +34,7 @@ import * as SpeechService from "./SpeechService.ts";
 import * as MathSpeech from "./MathSpeech.ts";
 import * as SpeechSynthesisStreams from "./synthesisStreams.ts";
 
-const parseAudio = Option.liftThrowable(decodeSpeechPcmRequestRaw);
+const parseAudio = Option.liftThrowable(decodeSpeechUpload);
 const isTextGenerationError = Schema.is(TextGenerationError);
 
 // The body is buffered in memory, so it keeps a bound: about 4.6 hours of 16 kHz Float32 PCM,

@@ -1082,6 +1082,8 @@ export interface DesktopBridge {
     threadPopoutName?: string,
   ) => () => void;
   getWindowZoomFactor: () => number;
+  /** Whether the main window is minimized or hidden, which its page cannot see while a pop-out is open. */
+  onWindowHiddenStateChange: (listener: (hidden: boolean) => void) => () => void;
   getUpdateState: () => Promise<DesktopUpdateState>;
   checkForUpdate: () => Promise<DesktopUpdateState>;
   installUpdate: () => Promise<DesktopUpdateState>;
