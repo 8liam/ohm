@@ -33,6 +33,7 @@ import {
 } from "./useScopedSettings";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { threadPopoutsSupported } from "~/threadPopoutStore";
+import { isElectron } from "~/env";
 
 /** Features still settling in. */
 export function LabsSettingsPanel() {
@@ -114,6 +115,7 @@ function LabsSettings() {
         <ThreadGroupTintRow />
         <BroadcastModeRow />
         {threadPopoutsSupported ? <ThreadPopoutWindowsRow /> : null}
+        {isElectron ? <KeepScreenOnRow /> : null}
         <WorkflowsRow />
         <WorkflowSkippedRunsRow />
         <BackgroundCompactionRow />
@@ -260,6 +262,29 @@ function ThreadPopoutWindowsRow() {
             updateSettings({ threadPopoutWindowsEnabled: Boolean(checked) })
           }
           aria-label={gt`Thread pop-out windows`}
+        />
+      }
+    />
+  );
+}
+
+function KeepScreenOnRow() {
+  const searchableSetting = useSearchableSetting();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  const gt = useGT();
+  return (
+    <SettingsRow
+      {...searchableSetting("keep-screen-on-while-agents-work")}
+      devicePreference
+      description={gt`Keep the display on while agents on this computer are working, so the screen does not sleep or lock from inactivity. It turns off a minute after they finish.`}
+      control={
+        <Switch
+          checked={settings.keepScreenOnWhileAgentsWork}
+          onCheckedChange={(checked) =>
+            updateSettings({ keepScreenOnWhileAgentsWork: Boolean(checked) })
+          }
+          aria-label={gt`Keep screen on while agents work`}
         />
       }
     />

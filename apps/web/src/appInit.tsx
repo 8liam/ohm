@@ -64,6 +64,7 @@ import { startI18n, whenLocaleReady } from "./i18n/runtime";
 import { guardDomAgainstPageTranslation } from "./lib/pageTranslationGuard";
 import { registerOpenFavoriteEditorCommand } from "./components/chat/OpenInPickerShortcut";
 import {
+  anyLocalThreadRunningAtom,
   environmentThreadShells,
   installIdleThreadPages,
   threadEnvironment,
@@ -221,6 +222,24 @@ function startDocumentTitle(router: AppRouter): void {
   useComposerDraftStore.subscribe(updateOpenThread);
 }
 
+/** Asks the desktop shell to keep the display on while local agents work, if the user opted in. */
+function startKeepScreenOn(): void {
+  const setKeepScreenOn = window.desktopBridge?.setKeepScreenOn;
+  if (setKeepScreenOn === undefined) return;
+  let sent: boolean | null = null;
+  const write = () => {
+    const on =
+      getClientSettings().keepScreenOnWhileAgentsWork &&
+      appAtomRegistry.get(anyLocalThreadRunningAtom);
+    if (on === sent) return;
+    sent = on;
+    void setKeepScreenOn(on).catch(() => undefined);
+  };
+  appAtomRegistry.subscribe(anyLocalThreadRunningAtom, write, { immediate: true });
+  subscribeClientSettings(write);
+  subscribeClientSettingsHydration(write);
+}
+
 /**
  * Each route paints its own surface, which the browser chrome samples once it is on screen.
  * onRendered only fires for a new href; onResolved also covers `router.invalidate()`, which
@@ -286,6 +305,7 @@ export function startAppServices(): AppRouter {
   void whenLocaleReady().then(() => startDocumentTitle(router));
   startKeybindingsUpdateToasts();
   startThreadNotifications(appAtomRegistry, router);
+  startKeepScreenOn();
   startHostEnvironmentLookup();
   startEnvironmentThemeRepaint();
   startThemeBackground();

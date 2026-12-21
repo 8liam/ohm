@@ -596,6 +596,13 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("beta popout pop out detach floating standalone thread window")],
     desktopOnly: true,
   },
+  {
+    id: "keep-screen-on-while-agents-work",
+    title: msg("Keep screen on while agents work"),
+    to: "/settings/labs",
+    searchTerms: [msg("display monitor screen sleep stay awake lock power saver blocker")],
+    desktopOnly: true,
+  },
 
   {
     id: "open-threads-at-last-user-message",
