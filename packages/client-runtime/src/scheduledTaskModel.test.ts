@@ -9,13 +9,13 @@ import {
 
 import { scheduledTaskDefaultModel } from "./scheduledTaskModel.ts";
 
-const codex = ProviderInstanceId.make("codex");
-const claude = ProviderInstanceId.make("claudeAgent");
+const codex = ProviderInstanceId.make("amp");
+const claude = ProviderInstanceId.make("copilot");
 const projectId = ProjectId.make("project");
 
 const provider = (instanceId: ProviderInstanceId, models: ReadonlyArray<object>, extra = {}) => ({
   instanceId,
-  driver: instanceId === codex ? "codex" : "claudeAgent",
+  driver: instanceId === codex ? "amp" : "copilot",
   enabled: true,
   installed: true,
   status: "ready",
