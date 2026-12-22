@@ -1,6 +1,6 @@
 import { COMPOSER_CONTEXT_SHORT_STRING_MAX_CHARS } from "@t3tools/contracts";
 
-import { type DiffExcerptLine } from "./diffExcerpt.ts";
+import { DIFF_EXCERPT_TRUNCATION_MARKER, type DiffExcerptLine } from "./diffExcerpt.ts";
 
 /** One diff line a review comment can cover. */
 export type ReviewCommentLine = DiffExcerptLine;
@@ -11,7 +11,6 @@ const FILE_EXCERPT_SECTION_TITLE = "File excerpt";
 // Matches ReviewCommentContextRecord schema limits in @t3tools/contracts.
 const REVIEW_COMMENT_SECTION_ID_MAX_CHARS = 255;
 const REVIEW_COMMENT_FENCE_LANGUAGE_MAX_CHARS = 64;
-const REVIEW_COMMENT_TRUNCATION_MARKER = "\n… truncated …";
 
 function sliceSurrogateSafe(value: string, max: number): string {
   if (value.length <= max) return value;
@@ -23,8 +22,8 @@ function sliceSurrogateSafe(value: string, max: number): string {
 
 export function clampReviewCommentText(value: string, max: number): string {
   if (value.length <= max) return value;
-  const prefixMax = Math.max(0, max - REVIEW_COMMENT_TRUNCATION_MARKER.length);
-  return `${sliceSurrogateSafe(value, prefixMax)}${REVIEW_COMMENT_TRUNCATION_MARKER}`;
+  const prefixMax = Math.max(0, max - DIFF_EXCERPT_TRUNCATION_MARKER.length);
+  return `${sliceSurrogateSafe(value, prefixMax)}${DIFF_EXCERPT_TRUNCATION_MARKER}`;
 }
 
 export function clampReviewCommentSectionId(sectionId: string): string {

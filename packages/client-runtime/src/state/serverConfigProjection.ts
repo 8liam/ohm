@@ -190,16 +190,21 @@ export function expandServerConfigStreamEvent(
             payload: { providers: expandProviderModelCapabilities(providers, profiles) },
           };
     }
-    case "settingsPatched":
-      return currentConfig === undefined
-        ? event
-        : {
-            version: 1,
-            type: "settingsUpdated",
-            payload: {
-              settings: applyServerSettingsWirePatch(currentConfig.settings, event.payload),
-            },
-          };
+    case "settingsPatched": {
+      if (currentConfig === undefined) return event;
+      const { set, reset, ...telemetryStatus } = event.payload;
+      return {
+        version: 1,
+        type: "settingsUpdated",
+        payload: {
+          settings: applyServerSettingsWirePatch(currentConfig.settings, {
+            set,
+            ...(reset === undefined ? {} : { reset }),
+          }),
+          ...telemetryStatus,
+        },
+      };
+    }
     default:
       return event;
   }

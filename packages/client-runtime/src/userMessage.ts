@@ -7,6 +7,8 @@ import {
   type OrchestrationV2Actor,
   type OrchestrationV2CreationSource,
   type OrchestrationV2IdleCompaction,
+  type OrchestrationV2TurnItem,
+  type OrchestrationV2UserMessageInputIntent,
   type ReviewCommentContextRecord,
   ScheduledTaskId,
 } from "@t3tools/contracts";
@@ -191,4 +193,26 @@ export function resolveUserMessagePresentation(message: {
           : "agent",
     scheduledTaskId: undefined,
   };
+}
+
+function isSteerIntent(intent: OrchestrationV2UserMessageInputIntent | undefined) {
+  return intent === "steer" || intent === "promoted_queued_to_steer";
+}
+
+/** What the label on a user message says about its delivery, or null for no label. */
+export function resolveUserMessageDelivery(input: {
+  readonly intent: OrchestrationV2UserMessageInputIntent | undefined;
+  readonly status: OrchestrationV2TurnItem["status"] | undefined;
+  readonly continuesSteer: boolean;
+}): {
+  readonly isSteer: boolean;
+  readonly state: "unread" | "cancelled" | "failed" | "delivered";
+} | null {
+  const isSteer = isSteerIntent(input.intent);
+  // A queued message whose turn could not start is failed.
+  if (input.status === "failed") return { isSteer, state: "failed" };
+  if (!isSteer) return null;
+  if (input.status === "cancelled") return { isSteer, state: "cancelled" };
+  if (input.continuesSteer) return null;
+  return { isSteer, state: input.status === "pending" ? "unread" : "delivered" };
 }

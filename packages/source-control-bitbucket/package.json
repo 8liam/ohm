@@ -3,18 +3,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./shared/definition": {
-      "types": "./src/shared/definition.ts",
-      "import": "./src/shared/definition.ts"
-    },
-    "./shared/dataCenter": {
-      "types": "./src/shared/dataCenter.ts",
-      "import": "./src/shared/dataCenter.ts"
-    },
-    "./server/driver": {
-      "types": "./src/server/driver.ts",
-      "import": "./src/server/driver.ts"
-    }
+    "./shared/definition": "./src/shared/definition.ts",
+    "./shared/dataCenter": "./src/shared/dataCenter.ts",
+    "./server/driver": "./src/server/driver.ts"
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."

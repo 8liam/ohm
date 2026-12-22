@@ -1,6 +1,6 @@
 import { ProviderDriverKind } from "@t3tools/contracts";
 
-import { assertSteeredMessageOutput } from "./message_steering/shared_output.ts";
+import { assertRestartSteerOutput } from "./message_steering/shared_output.ts";
 import { messageSteeringInput } from "./message_steering/input.ts";
 import { multiTurnInput } from "./multi_turn/input.ts";
 import { assertMultiTurnOutput } from "./multi_turn/output.ts";
@@ -13,8 +13,10 @@ import { acpTitledMultiSelectInput } from "./acp_titled_multiselect/input.ts";
 import { assertAcpTitledMultiSelectOutput } from "./acp_titled_multiselect/output.ts";
 import { queuedTurnInput } from "./queued_turn/input.ts";
 import { simpleInput } from "./simple/input.ts";
-import { malformedSessionUpdateInput } from "./malformed_session_update/input.ts";
-import { assertMalformedSessionUpdateOutput } from "./malformed_session_update/output.ts";
+import {
+  MALFORMED_SESSION_UPDATE_PROMPT,
+  malformedSessionUpdateInput,
+} from "./malformed_session_update/input.ts";
 import { assertTodoListRegistryOutput } from "./todo_list/shared_output.ts";
 import { todoListInput } from "./todo_list/input.ts";
 import { assertToolCallReadOnlyCursorOutput } from "./tool_call_read_only/registry_output.ts";
@@ -29,6 +31,7 @@ import { assertStopBackgroundWorkAfterFailedTurnOutput } from "./stop_background
 import { turnInterruptInput } from "./turn_interrupt/input.ts";
 import {
   ACP_REGISTRY_MODEL_SELECTION,
+  assertPromptReply,
   READ_ONLY_NEVER_POLICY,
   READ_ONLY_ON_REQUEST_POLICY,
   type OrchestratorReplayFixture,
@@ -60,7 +63,10 @@ export const ORCHESTRATOR_REPLAY_FIXTURES: ReadonlyArray<OrchestratorReplayFixtu
           import.meta.url,
         ),
         modelSelection: ACP_REGISTRY_MODEL_SELECTION,
-        assertOutput: assertMalformedSessionUpdateOutput,
+        assertOutput: assertPromptReply(
+          MALFORMED_SESSION_UPDATE_PROMPT,
+          "malformed update fixture ok",
+        ),
       },
     ],
   },
@@ -168,7 +174,7 @@ export const ORCHESTRATOR_REPLAY_FIXTURES: ReadonlyArray<OrchestratorReplayFixtu
         driver: ProviderDriverKind.make("acpRegistry"),
         transcriptFile: new URL("./message_steering/registry_transcript.ndjson", import.meta.url),
         modelSelection: ACP_REGISTRY_MODEL_SELECTION,
-        assertOutput: assertSteeredMessageOutput,
+        assertOutput: assertRestartSteerOutput,
       },
     ],
   },
