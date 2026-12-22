@@ -119,6 +119,7 @@ import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime"
 import { useProjects } from "~/state/entities";
 import { useEnvironments, useIssuesSupported } from "~/state/environments";
 import { issueEnvironment, useIssueList } from "~/state/issues";
+import { environmentSummaries } from "~/state/presentation";
 import { useDebouncedValue } from "~/state/queries";
 import { primaryServerKeybindingsAtom } from "~/state/server";
 import { TYPE_TO_FOCUS_FLOATING_LAYER_SELECTOR } from "~/components/chat/composerFocusRedirect";
@@ -255,7 +256,23 @@ export function IssuesPage() {
         search.hideProjects,
         listInput,
       );
-  const list = useIssueList(targets);
+  const connections = useAtomValue(environmentSummaries.environmentsAtom);
+  const read = useIssueList(targets);
+  // A saved list settles while its machine connects. It counts as loading then, as without one, but
+  // not once connecting has failed before the first answer: a machine that is down holds up no other.
+  const list = {
+    ...read,
+    isPending:
+      read.isPending ||
+      read.answers.some(([environmentId, answer]) =>
+        connections.some(
+          (each) =>
+            each.environmentId === environmentId &&
+            (each.connectionState === "connecting" || each.connectionState === "reconnecting") &&
+            (each.connectionError === null || !("saved" in answer)),
+        ),
+      ),
+  };
   // Refreshing a list still loading would cancel it and start over, losing the scopes already read.
   useLiveRefresh(
     () => {
@@ -468,7 +485,9 @@ export function IssuesPage() {
       group.rows.some(
         (row) =>
           row.environmentId === target.environmentId &&
-          issueEntryKey(row) === issueEntryKey(target),
+          issueEntryKey(row) === issueEntryKey(target) &&
+          // The issue of a saved row can be closed since, so the row loads nothing ahead.
+          !("saved" in (held.get(row.environmentId)?.answer ?? {})),
       ),
     ),
   );
@@ -592,7 +611,7 @@ export function IssuesPage() {
       title={gt`Issues unavailable`}
       error={gt`Update this environment's Ohm server to browse issues.`}
     />
-  ) : noneAnswered && list.isPending ? (
+  ) : noneAnswered && list.awaitingFirstAnswer ? (
     <PullRequestListGhost ariaLabel={gt`Loading issues`} />
   ) : noneAnswered && list.error ? (
     <PullRequestsUnavailableState

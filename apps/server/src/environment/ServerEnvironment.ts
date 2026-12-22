@@ -234,6 +234,7 @@ export const make = Effect.gen(function* () {
       issues: ISSUES_ENABLED,
       linkedThreadRefreshes: true,
       issueLinkedThreads: ISSUES_ENABLED,
+      reviewFileGroups: true,
       issueTrackerAccounts: ISSUES_ENABLED,
       sideChats: true,
       vcsBranchStatus: true,

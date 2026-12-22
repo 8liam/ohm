@@ -250,7 +250,8 @@ export function makeApplyDesktopShellEnvironmentSnapshot(
         ),
       );
     }
-    if (message.discovered) delete environment.T3CODE_DESKTOP_SHELL_DISCOVERY_PENDING;
+    // Only the user's own login shell rules out a profile opt-out. A cache or a fallback cannot.
+    if (message.profileKnown) delete environment.T3CODE_DESKTOP_SHELL_DISCOVERY_PENDING;
   });
 }
 
@@ -597,6 +598,11 @@ export const make = Effect.fn("resourceTelemetry.desktopTelemetryReceiver.make")
 
         if (message.type === "shellEnvironment") {
           return recordContact.pipe(Effect.andThen(shellEnvironment.apply(message)));
+        }
+
+        // Renderer crash reasons only fed remote health telemetry, which Ohm does not send.
+        if (message.type === "desktopRendererGone") {
+          return recordContact;
         }
 
         const sampledAt = DateTime.makeUnsafe(message.sampledAtUnixMs);

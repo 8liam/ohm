@@ -45,11 +45,12 @@ export const appendClientConnectionParams = (
   clientMetadata: AuthClientPresentationMetadata | undefined,
   connectionMethod?: ClientConnectionMethod,
 ): void => {
+  const set = (name: string, value: string) => url.searchParams.set(name, value);
   if (clientMetadata?.surface) {
-    url.searchParams.set("clientSurface", clientMetadata.surface);
+    set("clientSurface", clientMetadata.surface);
   }
   if (clientMetadata?.appVersion) {
-    url.searchParams.set("clientAppVersion", clientMetadata.appVersion);
+    set("clientAppVersion", clientMetadata.appVersion);
   }
   if (clientMetadata?.deviceType) {
     const deviceType =
@@ -58,29 +59,29 @@ export const appendClientConnectionParams = (
         : clientMetadata.deviceType === "desktop" || clientMetadata.deviceType === "tablet"
           ? clientMetadata.deviceType
           : "unknown";
-    url.searchParams.set("clientDeviceType", deviceType);
+    set("clientDeviceType", deviceType);
   }
   if (clientMetadata?.os) {
-    url.searchParams.set("clientOs", clientMetadata.os);
+    set("clientOs", clientMetadata.os);
   }
   if (clientMetadata?.surface === "web") {
     if (clientMetadata.webDeployment) {
-      url.searchParams.set("clientWebDeployment", clientMetadata.webDeployment);
+      set("clientWebDeployment", clientMetadata.webDeployment);
     }
     if (clientMetadata.browser) {
-      url.searchParams.set("clientBrowser", clientMetadata.browser);
+      set("clientBrowser", clientMetadata.browser);
     }
   }
   if (clientMetadata?.surface === "mobile") {
     if (clientMetadata.osMajorVersion !== undefined) {
-      url.searchParams.set("clientOsMajorVersion", String(clientMetadata.osMajorVersion));
+      set("clientOsMajorVersion", String(clientMetadata.osMajorVersion));
     }
     if (clientMetadata.deviceModel) {
-      url.searchParams.set("clientDeviceModel", clientMetadata.deviceModel);
+      set("clientDeviceModel", clientMetadata.deviceModel);
     }
   }
   if (connectionMethod) {
-    url.searchParams.set("connectionMethod", connectionMethod);
+    set("connectionMethod", connectionMethod);
   }
 };
 
@@ -243,7 +244,7 @@ export const issueRemoteDpopWebSocketTicket = Effect.fn(
   );
 });
 
-function rpcSocketUrl(wsBaseUrl: string): URL {
+export function rpcSocketUrl(wsBaseUrl: string): URL {
   const url = new URL(wsBaseUrl);
   if (url.pathname === "" || url.pathname === "/") {
     url.pathname = "/ws";
