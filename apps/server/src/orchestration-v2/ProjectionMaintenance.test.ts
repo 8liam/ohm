@@ -494,7 +494,7 @@ it.effect("steps of idle threads go and everything a person reads stays", () =>
         step("unnamed", 2, { toolName: null }),
         step("failed", 3, { status: "failed" }),
         step("page", 4, { output: { htmlRender: { attachmentId: "page" } } }),
-        step("recording", 5, { toolName: "mcp__t3-code__preview_recording_stop" }),
+        step("recording", 5, { toolName: "mcp__ohm__preview_recording_stop" }),
         turnItemUpdatedEvent(`event:${id}:answer`, {
           ...makeDynamicToolItem(threadId, TurnItemId.make(`${id}/answer`), now, { ordinal: 6 }),
           type: "assistant_message",
@@ -595,7 +595,7 @@ it.effect("output from before a compaction shrinks two days later, once", () =>
       }),
       makeDynamicToolItem(threadId, TurnItemId.make("recording"), now, {
         ordinal: 3,
-        toolName: "mcp__t3-code__preview_recording_stop",
+        toolName: "mcp__ohm__preview_recording_stop",
         output: { id: "recording", note: log },
       }),
       makeDynamicToolItem(threadId, TurnItemId.make("other-conversation"), now, {

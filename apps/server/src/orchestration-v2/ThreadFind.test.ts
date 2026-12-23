@@ -413,7 +413,7 @@ describe("V2 thread find", () => {
         return {
           ...item(id, ordinal, ""),
           type: "dynamic_tool" as const,
-          toolName: "mcp__t3-code__html_render",
+          toolName: "mcp__ohm__html_render",
           input: { html: "hidden.example" },
           output: { htmlRender: { attachmentId, title: "Report", height: 140 } },
         };
