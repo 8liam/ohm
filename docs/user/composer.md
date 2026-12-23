@@ -156,7 +156,7 @@ If you stop the agent or the server restarts, queued messages pause in order. Cl
 
 Type `/` for commands or `$` for skills from the selected environment and provider.
 
-Type `:skill-name` to use the same skill picker as a text expander on web, desktop, or mobile. Choosing a local skill inserts its instructions into your draft, without the YAML metadata. Edit or remove the text before sending; the skill file stays available for reuse. Unreadable or truncated files leave your draft unchanged. Remote-only skills still use `$` invocation.
+Type `:skill-name` to use the same skill picker as a text expander on web or desktop. Choosing a local skill inserts its instructions into your draft, without the YAML metadata. Edit or remove the text before sending; the skill file stays available for reuse. Unreadable or truncated files leave your draft unchanged. Remote-only skills still use `$` invocation.
 
 - Skills also appear in the `/` menu unless you disable **Settings → Chat → Show skills in slash menu** (under Advanced).
 - Provider commands must start the message; Ohm commands (like `/model`) and `$` skills work on any line.
@@ -187,6 +187,7 @@ When a preview asks for a file password, enter it and select **Unlock**. Ohm use
 Select an image or video attachment or link to preview it.
 
 - **Web and desktop**: Right-click media to save it or copy its path/URL.
+- **Desktop**: Right-click media or any file link and choose **Copy file** to paste the file itself into Finder, Explorer, or another app. A file on a remote environment is downloaded first. On Linux with Wayland, return to Ohm if you switched away during the download; the copy finishes then.
 
 File links point to the file on the environment's machine, so moving or deleting the original breaks the preview—save a copy if you need to keep it.
 

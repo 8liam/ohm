@@ -1,12 +1,12 @@
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
-import type {
-  EnvironmentId,
-  ServerConfig,
-  ServerSettings,
-  SourceControlDiscoveryResult,
-  SourceControlRepositoryInfo,
-} from "@t3tools/contracts";
-import { SourceControlProviderKind } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ServerConfig } from "@t3tools/contracts/server";
+import type { ServerSettings } from "@t3tools/contracts/settings";
+import {
+  type SourceControlDiscoveryResult,
+  type SourceControlRepositoryInfo,
+  SourceControlProviderKind,
+} from "@t3tools/contracts/sourceControl";
 import {
   cloneUrlProtocol,
   cloneUrlRepositoryPath,

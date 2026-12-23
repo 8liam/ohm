@@ -21,7 +21,7 @@ import type {
   PullRequestReviewThread,
   PullRequestReviewVerdict,
   PullRequestReviewerCandidateList,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/pullRequest";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import type { BitbucketDataCenterError } from "./bitbucketDataCenterErrors.ts";

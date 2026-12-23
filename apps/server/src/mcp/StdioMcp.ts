@@ -1,7 +1,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- connectStdio drives a raw child process over its pipes.
 import type * as NodeChildProcess from "node:child_process";
 
-import type { McpStdioTransport } from "@t3tools/contracts";
+import type { McpStdioTransport } from "@t3tools/contracts/agentTools";
 import { signalProcessGroup } from "@t3tools/provider-core/server/processGroup";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -11,7 +11,7 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
-import { HttpServerResponse } from "effect/http";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import type * as SpawnWorker from "../process/SpawnWorker.ts";
 import { windowsKillJob, type WindowsKillJob } from "../process/windowsJob.ts";
@@ -171,7 +171,6 @@ type Connect = (push: (message: Message) => void) => ReturnType<typeof connectSt
 export interface StdioServer {
   name: string;
   transport: McpStdioTransport;
-  fromClaude: boolean;
 }
 
 export class StdioRoutes extends Map<string, StdioRoute> {

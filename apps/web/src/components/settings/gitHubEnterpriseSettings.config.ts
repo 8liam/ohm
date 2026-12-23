@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@t3tools/contracts";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import { msg } from "gt-react";
 
 export const GITHUB_SOURCE_CONTROL_KIND = "github";

@@ -4,7 +4,7 @@ import {
   PullRequestListState,
   type PullRequestListEntry,
   type PullRequestListResult,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/pullRequest";
 import * as Schema from "effect/Schema";
 
 import { SavedViewIdentity } from "./savedViews.ts";

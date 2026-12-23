@@ -1,13 +1,13 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
+import type { SourceControlConnectionTestResult } from "@t3tools/contracts/sourceControl";
+import type { SourceControlRepositoryCloneUrls } from "@t3tools/contracts/sourceControl";
+import {
+  SourceControlProviderKind,
+  SourceControlProviderError,
+  type ChangeRequest,
+} from "@t3tools/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import {
-  SourceControlProviderError,
-  type ChangeRequest,
-  type SourceControlConnectionTestResult,
-  type SourceControlRepositoryCloneUrls,
-} from "@t3tools/contracts";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import * as BitbucketDataCenterApi from "./BitbucketDataCenterApi.ts";
@@ -16,7 +16,8 @@ import type { NormalizedBitbucketPullRequestRecord } from "./bitbucketPullReques
 import * as SourceControlProvider from "@t3tools/source-control-core/server/SourceControlProvider";
 import type { SourceControlApiDiscoverySpec } from "@t3tools/source-control-core/server/discovery";
 import { parseGitRemoteHost } from "@t3tools/source-control-core/shared/definition";
-import { SourceControlProviderKind as Kind, type RepositoryIdentity } from "@t3tools/contracts";
+import { type RepositoryIdentity } from "@t3tools/contracts/environment";
+import { SourceControlProviderKind as Kind } from "@t3tools/contracts/sourceControl";
 
 const isRepositoryLocatorError = Schema.is(BitbucketApi.BitbucketRepositoryLocatorError);
 

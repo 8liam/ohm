@@ -30,11 +30,11 @@ See [Install Ohm](./install.md) for installation.
 
 ## Auth, themes, and policy
 
-| Command      | Description                                                                                                                               |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `ohm auth`   | Manage pairing codes and sessions (`pairing create/list/revoke`, `session list/revoke/issue`).                                            |
-| `ohm theme`  | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                       |
-| `ohm policy` | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`). |
+| Command      | Description                                                                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ohm auth`   | Manage pairing codes and sessions (`pairing create/list/revoke`, `session list/revoke/issue`).                                                          |
+| `ohm theme`  | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                     |
+| `ohm policy` | Validate, inspect, sign, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`, `sign`). |
 
 ## Diagnostics and maintenance
 

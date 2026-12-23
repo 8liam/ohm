@@ -1,5 +1,6 @@
-import { isProviderDriverKind, ProviderDriverKind } from "@t3tools/contracts";
-import { ampClient, copilotClient } from "@t3tools/provider-acp-registry/client";
+import { ampClient } from "@t3tools/provider-acp-registry/client";
+import { copilotClient } from "@t3tools/provider-acp-registry/client";
+import { isProviderDriverKind, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { makeProviderClientRegistry, type ProviderIcon } from "@t3tools/provider-core/client";
 import { modelShortName } from "@t3tools/provider-core/modelShortName";
 

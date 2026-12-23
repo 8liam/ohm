@@ -1,4 +1,4 @@
-import type { SpeechSynthesisWord } from "@t3tools/contracts";
+import type { SpeechSynthesisWord } from "@t3tools/contracts/readAloud";
 
 /**
  * MP3 audio, the words of the request text that the audio so far speaks, or the mono PCM that

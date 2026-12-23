@@ -16,15 +16,15 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import {
-  EnvironmentId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ServerProvider,
   type ServerProviderUpdateState,
   type ServerProviderVersionAdvisoryStatus,
-} from "@t3tools/contracts";
-import { HttpClient, HttpClientResponse } from "effect/http";
+} from "@t3tools/contracts/server";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { WindowsShellEnvironment } from "@t3tools/shared/shell";
 import { createModelCapabilities } from "@t3tools/shared/model";

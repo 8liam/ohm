@@ -68,7 +68,7 @@ function locate(input: ConnectionDiagnosisInput): Located | null {
   if (failure?._tag === "ConnectionBlockedError" && failure.serverUpdateRequired) {
     return { hop: "server", cause: "outdated" };
   }
-  if (failure?.reason === "session-pending") {
+  if (failure?.reason === "session-pending" && failure.failureCause === undefined) {
     return { hop: "device", cause: "session_pending" };
   }
   if (failure?.hop !== undefined) {
@@ -104,6 +104,8 @@ function headline(
       return resolve(msg("This device is offline"));
     case "session_pending":
       return resolve(msg("This device is still loading its T3 Connect sign-in"));
+    case "sign_in_missing":
+      return resolve(msg("This device's T3 Connect sign-in did not load"));
     case "approval_pending":
       return resolve(msg`${{ host }} is waiting for someone to approve this device`);
     case "outdated":
@@ -124,6 +126,8 @@ function headline(
       return resolve(msg`${{ host }} is not linked to your T3 Connect account`);
     case "relay_error":
       return resolve(msg("T3 Connect returned an error"));
+    case "server_error":
+      return resolve(msg`Ohm on ${{ host }} returned an error`);
     case "tunnel_pending":
       return resolve(msg`${{ host }}'s tunnel is still being set up`);
     case "tunnel_not_enabled":
@@ -188,6 +192,11 @@ function steps(
       return [
         resolve(msg("Wait a moment. Ohm retries on its own.")),
         resolve(msg("If it keeps waiting, reload or restart Ohm on this device.")),
+      ];
+    case "sign_in_missing":
+      return [
+        resolve(msg("Reload or restart Ohm on this device.")),
+        resolve(msg("If it still does not load, sign in to T3 Connect again in Settings.")),
       ];
     case "approval_pending": {
       const code =
@@ -262,6 +271,13 @@ function steps(
       return [
         resolve(msg("Wait a few minutes. Ohm retries on its own.")),
         resolve(msg("If it keeps failing, copy the diagnostics and report it.")),
+      ];
+    case "server_error":
+      return [
+        resolve(msg`Retry. If it keeps failing, restart Ohm on ${{ host }}.`),
+        resolve(
+          msg`If that doesn't help, copy the diagnostics and check Ohm's log on ${{ host }} for the trace ID.`,
+        ),
       ];
     case "tunnel_not_enabled":
       return [

@@ -66,9 +66,10 @@ agent like any other key:
 }
 ```
 
-With **Settings → Labs → MCP gateway** on, Ohm signs in to such servers itself, and every agent
-that gets your servers reaches them through Ohm, which keeps the sign-in out of the agent's
-config. With it off, agents connect without `oauth`.
+Ohm signs in to such servers itself through its MCP gateway, and every agent that gets your
+servers reaches them through Ohm, which keeps the sign-in out of the agent's config. If an agent
+was already signed in to a server you added here, sign in once more in Ohm. To leave sign-in to
+an agent, keep the server in that agent's own config instead.
 
 Set `"enabled": false` on a server to switch it off without removing it. The names `t3-code` and
 `t3-code-direct` are taken by Ohm's own servers.

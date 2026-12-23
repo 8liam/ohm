@@ -1,4 +1,5 @@
-import { AMP_DRIVER_KIND, COPILOT_DRIVER_KIND, type ProviderDriverKind } from "@t3tools/contracts";
+import { AMP_DRIVER_KIND, COPILOT_DRIVER_KIND } from "@t3tools/contracts/acpRegistry";
+import { type ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 
 import { AMP_ACP_AGENT_ID, COPILOT_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
 

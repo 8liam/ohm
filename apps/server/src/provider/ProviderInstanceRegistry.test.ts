@@ -1,15 +1,13 @@
 import { describe, expect, it } from "@effect/vitest";
+import { ProviderSessionId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
   ProviderDriverKind,
+  ProviderInstanceId,
   type ProviderInstanceConfigMap,
   type ResolvedProviderInstanceEnvironment,
-  ProviderInstanceId,
-  ProviderSessionId,
-  ThreadId,
-  SecretProviderId,
-  SettingsSecretValue,
-  type SecretReference,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerInstance";
+import { SecretProviderId, type SecretReference } from "@t3tools/contracts/secretReference";
+import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

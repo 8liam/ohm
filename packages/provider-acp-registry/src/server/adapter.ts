@@ -1,3 +1,8 @@
+import { AMP_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
+import { AMP_CODE_MODE_TOOL_NAMES } from "./pinnedAgents.config.ts";
+import { AMP_OPEN_TOOL_INACTIVITY_HOLD } from "./pinnedAgents.config.ts";
+import { AMP_PROMPT_INACTIVITY_TIMEOUT } from "./pinnedAgents.config.ts";
+import { AMP_T3_TOOL_INSTRUCTIONS } from "./pinnedAgents.config.ts";
 import { extractAcpSubagentSessionEvent } from "./subagentSessions.ts";
 import {
   copilotClientCapabilitiesMeta,
@@ -7,13 +12,9 @@ import {
 } from "./copilotAcp.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
 import {
-  AMP_ACP_AGENT_ID,
-  AMP_CODE_MODE_TOOL_NAMES,
-  AMP_OPEN_TOOL_INACTIVITY_HOLD,
-  AMP_PROMPT_INACTIVITY_TIMEOUT,
-  AMP_T3_TOOL_INSTRUCTIONS,
-} from "./pinnedAgents.config.ts";
-import { defaultInstanceIdForDriver, ProviderDriverKind } from "@t3tools/contracts";
+  defaultInstanceIdForDriver,
+  ProviderDriverKind,
+} from "@t3tools/contracts/providerInstance";
 import { readCustomModelEntries } from "@t3tools/shared/model";
 import type { AcpRegistrySettings } from "../settings.ts";
 import * as HostProcess from "@t3tools/shared/HostProcess";

@@ -4,7 +4,7 @@ import { assert, it } from "@effect/vitest";
 import { CLI_LAUNCHER } from "@t3tools/shared/appIdentity";
 import * as NetService from "@t3tools/shared/Net";
 import * as Effect from "effect/Effect";
-import type { Command } from "effect/cli";
+import type * as Command from "effect/cli/Command";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as TestConsole from "effect/testing/TestConsole";

@@ -1,4 +1,5 @@
-import { AMP_DRIVER_KIND, COPILOT_DRIVER_KIND } from "@t3tools/contracts";
+import { AMP_DRIVER_KIND } from "@t3tools/contracts/acpRegistry";
+import { COPILOT_DRIVER_KIND } from "@t3tools/contracts/acpRegistry";
 import { defineProviderClient } from "@t3tools/provider-core/client";
 
 import { AmpSettings, CopilotSettings } from "./settings.ts";

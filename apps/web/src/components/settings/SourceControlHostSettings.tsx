@@ -1,4 +1,5 @@
-import type { EnvironmentId, SourceControlConnectionTestResult } from "@t3tools/contracts";
+import type { SourceControlConnectionTestResult } from "@t3tools/contracts/sourceControl";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { SourceControlDefinition } from "@t3tools/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import * as Equal from "effect/Equal";
