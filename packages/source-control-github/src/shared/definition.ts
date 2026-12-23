@@ -1,10 +1,8 @@
-import {
-  makeProviderSettingsSchema,
-  SourceControlProviderKind,
-  TrimmedString,
-} from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+import { TrimmedString } from "@t3tools/contracts/baseSchemas";
+import { makeProviderSettingsSchema } from "@t3tools/contracts/settings";
+import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -174,6 +172,7 @@ export const definition = defineSourceControl({
       : new URL(`/${encodeURIComponent(login)}`, repositoryUrl).toString(),
   referenceAutolinks: gitHubReferenceAutolinks,
   githubEmoji: true,
+  pageRelativeLinks: true,
   changeRequestChecksUrl: (changeRequestUrl) => `${changeRequestUrl.replace(/\/+$/u, "")}/checks`,
   changeRequestArtifactsUrl: (url) =>
     url.startsWith("https://github.com/") ? changeRequestUrlBelow(url, "artifacts") : null,

@@ -1,21 +1,26 @@
+import { ampClient } from "@t3tools/provider-acp-registry/client";
+import { copilotClient } from "@t3tools/provider-acp-registry/client";
+import type {
+  ManagedProviderInstance,
+  ManagedProviderLimits,
+  ManagedPolicySummary,
+} from "@t3tools/contracts/managedPolicy";
 import {
-  AntigravitySettings,
-  ClaudeSettings,
-  CodexSettings,
   defaultInstanceIdForDriver,
-  disallowedProviderMessage,
-  type ManagedProviderInstance,
-  type ManagedProviderLimits,
-  type ManagedPolicySummary,
   ProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceId,
+} from "@t3tools/contracts/providerInstance";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import {
+  AntigravitySettings,
+  ClaudeSettings,
+  CodexSettings,
+  disallowedProviderMessage,
   resolveProviderInstanceEnabled,
-  type RuntimeMode,
   type ServerSettings,
-} from "@t3tools/contracts";
-import { ampClient, copilotClient } from "@t3tools/provider-acp-registry/client";
+} from "@t3tools/contracts/settings";
 import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
 
 interface KnownDriver {

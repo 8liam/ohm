@@ -9,8 +9,8 @@ import type {
   PullRequestReviewerCandidate,
   PullRequestState,
   PullRequestThreadComment,
-  SourceControlRepositoryCloneUrls,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/pullRequest";
+import type { SourceControlRepositoryCloneUrls } from "@t3tools/contracts/sourceControl";
 import { trimOptionalString as trimmed } from "@t3tools/source-control-core/server/pullRequestUtils";
 import { dedupeChecks } from "@t3tools/source-control-core/server/pullRequestChecks";
 import { decodeJsonResult } from "@t3tools/shared/schemaJson";

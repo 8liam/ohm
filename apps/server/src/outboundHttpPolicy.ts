@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@t3tools/contracts";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import { bitbucketDataCenterServerFromSettings } from "@t3tools/source-control-bitbucket/shared/dataCenter";
 import {
   gitHubApiUrls,

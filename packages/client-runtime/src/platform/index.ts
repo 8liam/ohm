@@ -3,6 +3,8 @@ export * as Persistence from "./persistence.ts";
 // Flat so consumers' inferred types can name it.
 export { ConnectionPersistenceError } from "./persistence.ts";
 export * from "./orchestrationCache.ts";
+export { yieldToHostTimer } from "./hostYield.ts";
+export * from "./shellCacheDecoding.ts";
 export * from "./serverConfigReuse.ts";
 export * from "./shellCacheEncoding.ts";
 export * from "./threadCacheEncoding.ts";

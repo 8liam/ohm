@@ -1,4 +1,4 @@
-import { COMPOSER_CONTEXT_SHORT_STRING_MAX_CHARS } from "@t3tools/contracts";
+import { COMPOSER_CONTEXT_SHORT_STRING_MAX_CHARS } from "@t3tools/contracts/composerContext";
 
 import { DIFF_EXCERPT_TRUNCATION_MARKER, type DiffExcerptLine } from "./diffExcerpt.ts";
 

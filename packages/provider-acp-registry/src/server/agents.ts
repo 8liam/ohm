@@ -1,8 +1,8 @@
 import {
   ProviderDriverKind,
-  settingsSecretLiteral,
   type ResolvedProviderInstanceEnvironment,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/providerInstance";
+import { settingsSecretLiteral } from "@t3tools/contracts/settingsSecretValue";
 import type { ProviderDriver } from "@t3tools/provider-core/server/driver";
 import * as Schema from "effect/Schema";
 

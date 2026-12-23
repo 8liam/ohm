@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@t3tools/contracts";
+import type { DesktopBridge } from "@t3tools/contracts/ipc";
 
 import { APP_BASE_NAME, DESKTOP_DOWNLOAD_URL, REPOSITORY_URL } from "~/branding";
 

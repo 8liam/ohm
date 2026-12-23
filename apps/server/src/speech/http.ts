@@ -1,17 +1,19 @@
-import { OpenRouterSignInError, SpeechSynthesisError } from "@t3tools/contracts";
-import { decodeSpeechUpload } from "@t3tools/shared/speech";
+import { OpenRouterSignInError } from "@t3tools/contracts/speech";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
+} from "@t3tools/contracts/auth";
+import {
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-  type EnvironmentSpeechModels,
-  type SpeechSynthesisCatalog,
   EnvironmentVoiceBodyLimit,
-  TextGenerationError,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environmentHttp";
+import { TextGenerationError } from "@t3tools/contracts/git";
+import { SpeechSynthesisError, type SpeechSynthesisCatalog } from "@t3tools/contracts/readAloud";
+import type { EnvironmentSpeechModels } from "@t3tools/contracts/speech";
+import { decodeSpeechUpload } from "@t3tools/shared/speech";
 import * as ByteSize from "effect/ByteSize";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -63,6 +65,7 @@ const mapSpeechError = <A, R>(effect: Effect.Effect<A, SpeechService.SpeechError
       SpeechBusyError: () => failEnvironmentInvalidRequest("speech_busy"),
       SpeechDownloadCancelledError: () => failEnvironmentInvalidRequest("speech_busy"),
       SpeechModelNotFoundError: () => failEnvironmentInvalidRequest("invalid_command"),
+      SpeechModelUnmatchedError: () => failEnvironmentInvalidRequest("speech_model_unmatched"),
       SpeechOperationError: (error) =>
         failEnvironmentInternal(
           "internal_error",

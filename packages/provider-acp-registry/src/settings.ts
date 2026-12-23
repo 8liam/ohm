@@ -1,10 +1,8 @@
-import {
-  CustomModelSetting,
-  SettingsSecretValue,
-  TrimmedString,
-  makeProviderSettingsSchema,
-  secretSetting,
-} from "@t3tools/contracts";
+import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
+import { secretSetting } from "@t3tools/contracts/settings";
+import { TrimmedString } from "@t3tools/contracts/baseSchemas";
+import { CustomModelSetting } from "@t3tools/contracts/model";
+import { makeProviderSettingsSchema } from "@t3tools/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

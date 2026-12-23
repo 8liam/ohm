@@ -1,4 +1,5 @@
-import type { ScopedProjectRef, SidebarProjectSortOrder } from "@t3tools/contracts";
+import type { ScopedProjectRef } from "@t3tools/contracts/environment";
+import type { SidebarProjectSortOrder } from "@t3tools/contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 

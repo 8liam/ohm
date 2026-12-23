@@ -5,20 +5,24 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
 import { expect, vi } from "vite-plus/test";
 import {
-  AuthSessionId,
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
+} from "@t3tools/contracts/auth";
+import { AuthSessionId } from "@t3tools/contracts/baseSchemas";
+import {
   EnvironmentInternalError,
-  SpeechSynthesisError,
-  EMPTY_SPEECH_SYNTHESIS_CATALOG,
-  DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
-  SPEECH_SYNTHESIS_MAX_TEXT,
-  DEFAULT_SERVER_SETTINGS,
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentVoiceHttpApi,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/environmentHttp";
+import {
+  SpeechSynthesisError,
+  EMPTY_SPEECH_SYNTHESIS_CATALOG,
+  SPEECH_SYNTHESIS_MAX_TEXT,
+} from "@t3tools/contracts/readAloud";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS } from "@t3tools/contracts/speech";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as PlatformError from "effect/PlatformError";
@@ -258,6 +262,10 @@ effectIt.effect.each([
   {
     error: new SpeechService.SpeechBusyError({ operation: "transcription" }),
     reason: "speech_busy",
+  },
+  {
+    error: new SpeechService.SpeechModelUnmatchedError({ source: "/models/other.gguf" }),
+    reason: "speech_model_unmatched",
   },
 ])(
   "returns a typed client error for $reason instead of HTTP 500",

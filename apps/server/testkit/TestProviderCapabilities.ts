@@ -1,4 +1,4 @@
-import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts";
+import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts/orchestrationV2";
 
 /** Every capability on, as a fully native agent would report; generic orchestration tests use it. */
 export const TestProviderCapabilitiesV2 = {

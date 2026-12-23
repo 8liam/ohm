@@ -4,7 +4,8 @@ import * as NodeModule from "node:module";
 import * as NodeNet from "node:net";
 import * as NodeTls from "node:tls";
 
-import type { EgressSettings, McpServers } from "@t3tools/contracts";
+import type { McpServers } from "@t3tools/contracts/agentTools";
+import type { EgressSettings } from "@t3tools/contracts/settings";
 import { DEFAULT_EGRESS_URLS } from "@t3tools/contracts/egress";
 import * as Schema from "effect/Schema";
 import type * as Undici from "undici";

@@ -1,13 +1,14 @@
+import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as ThreadViewers from "../orchestration-v2/ThreadViewers.ts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { McpProviderSessions } from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ThreadViewers from "../orchestration-v2/ThreadViewers.ts";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { McpSchema, McpServer } from "effect/ai";
+import * as McpSchema from "effect/ai/McpSchema";
+import * as McpServer from "effect/ai/McpServer";
 
 import { AssetSigner } from "../assets/AssetSigner.ts";
 import { ServerSecretStore } from "../auth/ServerSecretStore.ts";
@@ -68,7 +69,7 @@ const toolHandlerServices = Layer.mergeAll(
   Layer.mock(WorkspaceFolders)({}),
   Layer.mock(IssueService)({}),
   Layer.mock(ManagedProjectFolders)({ namedProjectsRoot: "" }),
-  Layer.mock(McpProviderSessions)({}),
+  Layer.mock(McpProviderSessions.McpProviderSessions)({}),
   ThreadViewers.layer,
   Layer.mock(OrchestratorV2)({}),
   Layer.mock(PreviewAutomationBroker)({}),

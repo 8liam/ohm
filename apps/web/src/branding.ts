@@ -1,5 +1,5 @@
 import { APP_IDENTITY } from "@t3tools/shared/appIdentity";
-import type { DesktopAppBranding } from "@t3tools/contracts";
+import type { DesktopAppBranding } from "@t3tools/contracts/ipc";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

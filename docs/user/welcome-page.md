@@ -29,7 +29,8 @@ Projects open once one agent is ready. Click **Start** then, or **Start without 
 
 Ohm scans directories used by your installed agents.
 
-- Git repositories active in the last 30 days with at least three conversations are pre-selected (excluding already-added projects, and `Downloads`). Use **Review all** to customize the selection.
+- Git repositories active in the last 30 days with at least three conversations are pre-selected (excluding already-added projects). Use **Review all** to customize the selection.
+- Your home directory, the system temporary directory, and `Downloads` are never offered on their own. Add one as a project first, for example `ohm project add ~`, and it appears in **Review all** with its conversations.
 - Conversations active in the last 30 days are imported so you can continue them in Ohm.
 
 ### Import limits
