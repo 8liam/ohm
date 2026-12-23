@@ -56,8 +56,8 @@ describe("buildProviderInstanceOverridePatch", () => {
 });
 
 describe("project scoped enablement", () => {
-  const driver = ProviderDriverKind.make("codex");
-  const instanceId = ProviderInstanceId.make("codex");
+  const driver = ProviderDriverKind.make("amp");
+  const instanceId = ProviderInstanceId.make("amp");
   const row = { instanceId, driver, explicitInstance: undefined, isDefault: true };
   const first = ProjectId.make("project-a");
   const second = ProjectId.make("project-a-worktree");
@@ -145,7 +145,7 @@ describe("remote operate access", () => {
   });
 });
 
-const codex = ProviderDriverKind.make("codex");
+const codex = ProviderDriverKind.make("amp");
 
 const policy: ManagedPolicySummary = {
   organization: "Example Corp",

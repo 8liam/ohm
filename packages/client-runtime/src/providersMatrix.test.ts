@@ -12,7 +12,7 @@ import {
 } from "./providersMatrix.ts";
 
 type Auth = Partial<ServerProvider["auth"]>;
-interface Claude {
+interface Copilot {
   readonly auth: Auth;
   /** A custom instance; the default one without it. */
   readonly name?: string;
@@ -22,11 +22,11 @@ interface Claude {
 
 const environment = (
   id: string,
-  claudes: ReadonlyArray<Claude>,
+  copilots: ReadonlyArray<Copilot>,
   loaded = true,
 ): ProvidersEnvironment => {
-  const instances = claudes.map(({ auth, name, isDefault = name === undefined }) => ({
-    instanceId: isDefault ? "claudeAgent" : `claude_${name}`,
+  const instances = copilots.map(({ auth, name, isDefault = name === undefined }) => ({
+    instanceId: isDefault ? "copilot" : `copilot_${name}`,
     name,
     auth,
   }));
@@ -42,10 +42,10 @@ const environment = (
           settings: {
             ...DEFAULT_SERVER_SETTINGS,
             providerInstances: Object.fromEntries([
-              ["codex", { driver: "codex", enabled: false }],
+              ["amp", { driver: "amp", enabled: false }],
               ...instances.map(({ instanceId, name }) => [
                 instanceId,
-                { driver: "claudeAgent", enabled: true, displayName: name },
+                { driver: "copilot", enabled: true, displayName: name },
               ]),
             ]) as unknown as Record<string, ProviderInstanceConfig>,
           },
@@ -55,7 +55,7 @@ const environment = (
       ({ instanceId, auth }) =>
         ({
           instanceId,
-          driver: "claudeAgent",
+          driver: "copilot",
           enabled: true,
           installed: true,
           status: "ready",
@@ -68,10 +68,10 @@ const maya = { email: "maya@example.com", workspaceId: "personal" };
 const work = { email: "maya@example.com", workspaceId: "work" };
 const signedOut: Auth = { status: "unauthenticated" };
 
-/** Each Claude row's name, its cells' states, and the place that tells it from a namesake. */
-const claudeRows = (environments: ReadonlyArray<ProvidersEnvironment>) =>
+/** Each Copilot row's name, its cells' states, and the place that tells it from a namesake. */
+const copilotRows = (environments: ReadonlyArray<ProvidersEnvironment>) =>
   buildProviderRows(environments, [], null)
-    .filter(({ driver }) => driver === "claudeAgent")
+    .filter(({ driver }) => driver === "copilot")
     .map((row) =>
       [
         row.detail === undefined ? row.name : `${row.name} (${row.detail})`,
@@ -84,33 +84,33 @@ const claudeRows = (environments: ReadonlyArray<ProvidersEnvironment>) =>
 describe("provider accounts across environments", () => {
   it("shares a row only when nothing says the accounts differ", () => {
     expect(
-      claudeRows([
+      copilotRows([
         environment("mac", [{ auth: maya }]),
         environment("mini", [{ auth: { email: "Maya@example.com" } }]),
         environment("box", [{ auth: signedOut }]),
       ]),
-    ).toEqual(["Claude | on | on | sign-in"]);
+    ).toEqual(["GitHub Copilot | on | on | sign-in"]);
     // One email in two workspaces is two accounts, and a signed-out one could be either.
     expect(
-      claudeRows([
+      copilotRows([
         environment("mac", [{ auth: maya }]),
         environment("mini", [{ auth: work }]),
         environment("box", [{ auth: signedOut }]),
       ]),
     ).toEqual([
-      "Claude (box) | none | none | sign-in",
-      "Claude (mac) | on | none | none",
-      "Claude (mini) | none | on | none",
+      "GitHub Copilot (box) | none | none | sign-in",
+      "GitHub Copilot (mac) | on | none | none",
+      "GitHub Copilot (mini) | none | on | none",
     ]);
     // An endpoint that couldn't be read fits one account, or either of two that differ by it.
     const proxied = { ...maya, endpoint: "https://proxy.example.com" };
     const unread = { ...maya, endpointUnknown: true };
     expect(
-      claudeRows([
+      copilotRows([
         environment("mac", [{ auth: unread }]),
         environment("mini", [{ auth: proxied }]),
       ]),
-    ).toEqual(["Claude | on | on"]);
+    ).toEqual(["GitHub Copilot | on | on"]);
     // Fuller in another part than the accounts it could be, in either order.
     const byEmail = (endpoint: string) => ({ auth: { email: maya.email, endpoint } });
     for (const [left, right] of [
@@ -118,31 +118,31 @@ describe("provider accounts across environments", () => {
       ["https://q.example.com", "https://p.example.com"],
     ] as const) {
       expect(
-        claudeRows([
+        copilotRows([
           environment("mac", [{ auth: unread }]),
           environment("mini", [byEmail(left)]),
           environment("box", [byEmail(right)]),
         ]).toSorted(),
       ).toEqual([
-        "Claude (box) | none | none | on",
-        "Claude (mac) | on | none | none",
-        "Claude (mini) | none | on | none",
+        "GitHub Copilot (box) | none | none | on",
+        "GitHub Copilot (mac) | on | none | none",
+        "GitHub Copilot (mini) | none | on | none",
       ]);
     }
   });
 
   it("matches added accounts by name and account", () => {
     expect(
-      claudeRows([
+      copilotRows([
         environment("mac", [{ auth: maya }, { auth: work, name: "Work" }]),
         environment("mini", [{ auth: maya }, { auth: work, name: "work" }]),
         environment("box", [{ auth: maya }, { auth: maya, name: "Work" }]),
         environment("slow", [], false),
       ]),
     ).toEqual([
-      "Claude | on | on | on | unknown",
-      "Claude · Work (mac, mini) | on | on | none | unknown",
-      "Claude · Work (box) | none | none | on | unknown",
+      "GitHub Copilot | on | on | on | unknown",
+      "GitHub Copilot · Work (mac, mini) | on | on | none | unknown",
+      "GitHub Copilot · Work (box) | none | none | on | unknown",
     ]);
     // Default ones share a row under any name; an added one only when all of them have its name.
     const instances = [
@@ -154,18 +154,18 @@ describe("provider accounts across environments", () => {
       const rows = buildProviderRows(environments, [], null);
       expect(
         rows
-          .filter(({ driver }) => driver === "claudeAgent")
+          .filter(({ driver }) => driver === "copilot")
           .map(({ added }) => [...added].toSorted())
           .toSorted(),
       ).toContainEqual(["mac", "mini"]);
     }
     // Signed out, the added one goes by name alone, and still doesn't fit both of them.
     expect(
-      claudeRows([
+      copilotRows([
         ...instances.slice(0, 2),
         environment("box", [{ auth: signedOut, name: "Alpha" }]),
       ]),
-    ).toContain("Claude · Alpha (mac, mini) | on | on | none");
+    ).toContain("GitHub Copilot · Alpha (mac, mini) | on | on | none");
   });
 
   it("keeps an open page on its account while environments drop out in turn", () => {
@@ -173,7 +173,7 @@ describe("provider accounts across environments", () => {
     const mac = environment("mac", [{ auth: maya }]);
     const mini = environment("mini", [{ auth: maya }]);
     const rowsOf = (...environments: ProvidersEnvironment[]) =>
-      buildProviderRows(environments, [], null).filter(({ driver }) => driver === "claudeAgent");
+      buildProviderRows(environments, [], null).filter(({ driver }) => driver === "copilot");
     let page = openProviderPage(rowsOf(mac, mini)[0]!.keys);
     const visit = (...environments: ProvidersEnvironment[]) => {
       const found = findProviderRow(rowsOf(...environments), page);

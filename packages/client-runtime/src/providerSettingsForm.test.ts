@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { TrimmedString } from "@t3tools/contracts/baseSchemas";
 import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import { makeProviderSettingsSchema } from "@t3tools/contracts/settings";
+import { ClaudeSettings, makeProviderSettingsSchema } from "@t3tools/contracts/settings";
 import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
 import * as Schema from "effect/Schema";
 import { sourceControlClients } from "./sourceControlClients.ts";
@@ -72,16 +72,16 @@ describe("ProviderSettingsForm helpers", () => {
   });
 
   it("preserves unknown config keys while omitting empty configurable fields", () => {
-    const opencode = providerClients.get(ProviderDriverKind.make("opencode"));
-    expect(opencode).toBeDefined();
+    const amp = providerClients.get(ProviderDriverKind.make("amp"));
+    expect(amp).toBeDefined();
 
-    const serverUrl = deriveProviderSettingsFields(opencode!).find(
-      (field) => field.key === "serverUrl",
+    const serverUrl = deriveProviderSettingsFields(amp!).find(
+      (field) => field.key === "ampServerUrl",
     );
     expect(serverUrl).toBeDefined();
 
     const next = nextProviderConfigWithFieldValue(
-      { forkOwned: 1, serverUrl: "http://127.0.0.1:4096" },
+      { forkOwned: 1, ampServerUrl: "https://amp.example.com" },
       serverUrl!,
       "",
     );
@@ -90,9 +90,8 @@ describe("ProviderSettingsForm helpers", () => {
   });
 
   it("does not store a text value its field's schema rejects", () => {
-    const claude = providerClients.get(ProviderDriverKind.make("claudeAgent"));
-    expect(claude).toBeDefined();
-    const autoCompactWindow = deriveProviderSettingsFields(claude!).find(
+    // No shipped driver has a pattern-checked text field, so borrow the schema that does.
+    const autoCompactWindow = deriveProviderSettingsFields({ settingsSchema: ClaudeSettings }).find(
       (field) => field.key === "autoCompactWindow",
     );
     expect(autoCompactWindow).toBeDefined();

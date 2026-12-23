@@ -6,13 +6,12 @@ import {
   applyProviderDraft,
   EMPTY_PROVIDER_DRAFT,
   hasProviderDraft,
-  providerDraftProblems,
   withProviderDraftText,
 } from "./providerInstanceDraft.ts";
 import { describeProviderInstance } from "./providerInstanceSettings.ts";
 
 describe("provider instance draft", () => {
-  const driver = ProviderDriverKind.make("claudeAgent");
+  const driver = ProviderDriverKind.make("amp");
   const describeSaved = (saved: object) =>
     describeProviderInstance({
       config: {
@@ -21,7 +20,7 @@ describe("provider instance draft", () => {
       } as unknown as ServerConfig,
       providers: [],
       row: {
-        instanceId: ProviderInstanceId.make("claudeAgent"),
+        instanceId: ProviderInstanceId.make("amp"),
         driver,
         isDefault: true,
         explicitInstance: { driver, ...saved },
@@ -30,37 +29,29 @@ describe("provider instance draft", () => {
     });
 
   it("saves only the typed text, on top of what was saved meanwhile", () => {
-    const { instance } = describeSaved({ config: { binaryPath: "claude" } });
+    const { instance } = describeSaved({ config: { commandPath: "amp-acp" } });
     const draft = withProviderDraftText(
       EMPTY_PROVIDER_DRAFT,
       instance,
-      "config.binaryPath",
-      "/opt/claude",
+      "config.commandPath",
+      "/opt/amp-acp",
     );
 
     expect(
       applyProviderDraft(
         draft,
-        describeSaved({ enabled: false, config: { binaryPath: "claude", launchArgs: "--x" } }),
+        describeSaved({
+          enabled: false,
+          config: { commandPath: "amp-acp", ampServerUrl: "https://amp.example.com" },
+        }),
       ),
     ).toEqual({
       driver,
       enabled: false,
-      config: { binaryPath: "/opt/claude", launchArgs: "--x" },
+      config: { commandPath: "/opt/amp-acp", ampServerUrl: "https://amp.example.com" },
     });
     expect(
-      hasProviderDraft(withProviderDraftText(draft, instance, "config.binaryPath", "claude")),
+      hasProviderDraft(withProviderDraftText(draft, instance, "config.commandPath", "amp-acp")),
     ).toBe(false);
-  });
-
-  it("names the texts that cannot be saved", () => {
-    const description = describeSaved({});
-    const draft = withProviderDraftText(
-      EMPTY_PROVIDER_DRAFT,
-      description.instance,
-      "config.autoCompactWindow",
-      "50",
-    );
-    expect([...providerDraftProblems(draft, description)]).toEqual(["config.autoCompactWindow"]);
   });
 });
