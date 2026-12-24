@@ -617,40 +617,47 @@ export const make = Effect.gen(function* () {
 
     listPullRequests: Effect.fn("BitbucketDataCenterApi.pullRequests.listPullRequests")(
       function (input) {
-        return withRepository(input.repository, (path) => {
-          const cursor = input.cursor;
-          const seen = new Set(cursor?.seenAt ?? []);
-          const query = input.query?.trim() ?? "";
-          return pages({
-            operation: "listPullRequests",
-            path: `${path}/pull-requests`,
-            query: {
-              state: stateParam(input.state === "closed" ? "closed" : input.state),
-              order: "NEWEST",
-              ...(query.length === 0 ? {} : { filterText: query }),
-              ...(input.author === undefined
+        return withRepository(input.repository, (path) =>
+          Effect.gen(function* () {
+            const cursor = input.cursor;
+            const seen = new Set(cursor?.seenAt ?? []);
+            const query = input.query?.trim() ?? "";
+            const viewerRole =
+              input.viewerAs === undefined
                 ? {}
-                : { "role.1": "AUTHOR", "username.1": input.author }),
-            },
-            decode: (body) =>
-              Result.map(decodeDataCenterPullRequestPageJson(body), (page) => ({
-                ...page,
-                items: page.items
-                  .map(toDataCenterPullRequest)
-                  .filter(
-                    (pullRequest) =>
-                      cursor === undefined ||
-                      (pullRequest.updatedAt <= cursor.updatedBefore &&
-                        !seen.has(pullRequest.number)),
-                  )
-                  .filter(
-                    (pullRequest) =>
-                      input.draft === undefined || pullRequest.isDraft === input.draft,
-                  ),
-              })),
-            limit: input.limit,
-          });
-        });
+                : {
+                    "role.1": input.viewerAs === "author" ? "AUTHOR" : "REVIEWER",
+                    "username.1": yield* viewer,
+                  };
+            return yield* pages({
+              operation: "listPullRequests",
+              path: `${path}/pull-requests`,
+              query: {
+                state: stateParam(input.state === "closed" ? "closed" : input.state),
+                order: "NEWEST",
+                ...(query.length === 0 ? {} : { filterText: query }),
+                ...viewerRole,
+              },
+              decode: (body) =>
+                Result.map(decodeDataCenterPullRequestPageJson(body), (page) => ({
+                  ...page,
+                  items: page.items
+                    .map(toDataCenterPullRequest)
+                    .filter(
+                      (pullRequest) =>
+                        cursor === undefined ||
+                        (pullRequest.updatedAt <= cursor.updatedBefore &&
+                          !seen.has(pullRequest.number)),
+                    )
+                    .filter(
+                      (pullRequest) =>
+                        input.draft === undefined || pullRequest.isDraft === input.draft,
+                    ),
+                })),
+              limit: input.limit,
+            });
+          }),
+        );
       },
     ),
 

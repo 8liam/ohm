@@ -39,6 +39,7 @@ ohm thread send "$id" "Now fix it" --wait
 ohm thread send "$id" "Start over: review the diff" --fresh
 ohm thread show "$id"
 ohm thread configure "$id" --provider <id> --model <slug>
+ohm thread settle "$id"
 ohm thread list
 ```
 
@@ -47,3 +48,5 @@ ohm thread list
 - `ohm thread configure` prints a thread's provider and model. With `--provider` and `--model` (and `--option`), it saves them right away, as the `t3_thread_configure` tool does. A running turn keeps its model, and the next turn uses the new one. A running turn blocks a provider change.
 - To start a fresh provider session in the same thread, pass `--fresh` to `ohm thread send`. The composer's `/clear` does not work here: `ohm thread send` passes it to the provider as ordinary message text.
 - `ohm thread list` shows a thread that asked a question as `needs input`. `ohm thread send` answers that question instead of queuing a new turn. With `--fresh` it exits with an error until the question is answered.
+- `ohm thread settle` moves a finished thread out of the active list, as Settle does in the app. A new message brings it back, or run `ohm thread unsettle`.
+- `ohm thread show --json` gives each message `createdBy` (`user`, `agent`, or `system`), `creationSource`, and `senderThreadId`. `creationSource` records how the message reached the thread (`web`, `mcp`, `provider`, or `server`). Messages sent from the composer in the web and desktop apps use `web`. `mcp` covers sends from another thread, an outside agent, or an `ohm thread` command. A person's answer to an agent's question can have `creationSource` set to `server`. A `null` `createdBy` or `creationSource` means that detail is unknown. A `null` `senderThreadId` means no thread on this machine is recorded as the sender.

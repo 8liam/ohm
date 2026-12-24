@@ -5,6 +5,7 @@
   "exports": {
     "./shared/definition": "./src/shared/definition.ts",
     "./shared/dataCenter": "./src/shared/dataCenter.ts",
+    "./shared/icon": "./src/shared/icon.ts",
     "./server/driver": "./src/server/driver.ts"
   },
   "scripts": {

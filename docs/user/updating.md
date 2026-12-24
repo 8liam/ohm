@@ -38,3 +38,60 @@ Turn on **Automatically update provider CLIs** in **Settings → Providers → A
 - **Failed update**: Retry once; confirm you updated the host machine (not just the client) and that only one server owns the Ohm home directory.
 - **macOS Alpha → Beta**: Open `/Applications/Ohm (Beta).app` manually and re-pin it to the Dock.
 - **Desktop won't start**: If the recovery window reports an incompatible migration history, install the version that last wrote to the database or a compatible update. Otherwise install the last version that worked, or use **Copy details** in the recovery window for a bug report.
+
+### Update refused: old service launcher
+
+An app update replaces the server process, but an older background service launcher keeps running until the service restarts. Older launchers (or launchers whose version cannot be verified) can damage the database if an update rolls back, so Ohm refuses the remote update and leaves everything running unchanged.
+
+#### If the error gives an `ohm service restart` command
+
+Your service definition already points to a safe launcher, and only the old launcher process is still running. Run the `ohm service restart` command from the error on the server machine (keeping its `--base-dir` flag if shown), wait for the server to reconnect, and update from the app again. You do not need the manual steps below.
+
+#### Manual update on the server
+
+Use these steps when a restart is not enough or the running launcher could not be verified.
+
+> **Warning:** This manual update path makes **no automatic database backup**. Do not skip the backup step below.
+
+First, identify the Ohm home directory (`<Ohm home>`) and database path for the service:
+
+- The default Ohm home is `~/.ohm` on Linux/macOS and `%USERPROFILE%\.ohm` on Windows (`$HOME\.ohm` in PowerShell).
+- If the service uses a custom home, run `ohm service status` or inspect the installed service definition:
+  - **Linux**: Check `OHM_HOME` in `systemctl --user cat ohm.service` (`~/.config/systemd/user/ohm.service`).
+  - **macOS**: Check `OHM_HOME` in `~/Library/LaunchAgents/dev.ohm.app.service.plist`.
+  - **Windows**: Check the `--base-dir` argument in the `ohm-<domain>-<user>` task's action in Task Scheduler.
+- The database is `<Ohm home>/userdata/statev2.sqlite`.
+
+Then follow these steps in order:
+
+1. **Stop the running service** while keeping its service definition installed:
+   - If you started `__service-launcher` in the foreground, press `Ctrl-C` in its terminal.
+   - **Linux**: Run `systemctl --user stop ohm.service`. Keep the unit installed.
+   - **macOS**: Run `launchctl bootout gui/$(id -u)/dev.ohm.app.service`. Keep the plist (`~/Library/LaunchAgents/dev.ohm.app.service.plist`).
+   - **Windows**: Open Task Scheduler, find the `ohm-<domain>-<user>` task (for `%USERDOMAIN%` and `%USERNAME%`), **disable** it, and then **End** it. Keep the task.
+2. **Wait for both the launcher and server processes to exit completely** before touching the database:
+   - **Linux**: Confirm `systemctl --user status ohm.service` shows the service is inactive with no running processes.
+   - **macOS**: Confirm `launchctl print gui/$(id -u)/dev.ohm.app.service` reports that the service could not be found (plain `bootout` can return before shutdown finishes).
+   - **Windows**: Confirm the task shows Ready/Disabled in Task Scheduler and no `ohm.exe` process for this home is still running.
+3. **Copy the database with its `-wal` and `-shm` files** (this path makes no automatic backup):
+   - **Linux / macOS** (replace `~/.ohm` with your `<Ohm home>`):
+     ```sh
+     mkdir -m 700 ~/ohm-backup && cp ~/.ohm/userdata/statev2.sqlite* ~/ohm-backup/
+     ```
+   - **Windows (PowerShell)** (replace `$HOME\.ohm` with your `<Ohm home>`):
+     ```powershell
+     New-Item -ItemType Directory "$HOME\ohm-backup" -ErrorAction Stop | Out-Null
+     Copy-Item "$HOME\.ohm\userdata\statev2.sqlite*" "$HOME\ohm-backup\" -ErrorAction Stop
+     ```
+   Use a new backup directory name if `ohm-backup` already exists so you never overwrite an earlier backup or mix `-wal` files from different runs. Verify that the main database file and any `-wal` and `-shm` files beside it were copied.
+4. **Run the update in a fresh terminal outside Ohm** (a fresh PowerShell window on Windows):
+   - **Linux / macOS**:
+     ```sh
+     ohm update --yes --base-dir ~/.ohm
+     ```
+   - **Windows (PowerShell)**:
+     ```powershell
+     ohm update --yes --base-dir "$HOME\.ohm"
+     ```
+   Replace `~/.ohm` / `$HOME\.ohm` with your `<Ohm home>` so an outside shell's `OHM_HOME` cannot redirect the update. To install an exact release, run `ohm update <version> --yes --base-dir <Ohm home>`.
+5. **Check and repair the service**: With the updated `ohm` CLI and the same `--base-dir`, check `ohm service status --base-dir <Ohm home>`. If the service is stopped, disabled, or missing (including on Windows after disabling the Task Scheduler task), run `ohm service install --base-dir <Ohm home>`.
