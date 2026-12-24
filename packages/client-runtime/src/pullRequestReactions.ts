@@ -2,6 +2,7 @@ import { mSource, msg, plural, part, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
 import type {
+  PullRequestComment,
   PullRequestDetail,
   PullRequestReaction,
   PullRequestReactionContent,
@@ -9,8 +10,11 @@ import type {
 
 export function canReactPullRequestComment(
   detail: Pick<PullRequestDetail, "provider" | "capabilities">,
+  comment: Pick<PullRequestComment, "kind">,
 ): boolean {
-  return detail.capabilities.reactions === true;
+  if (detail.capabilities.reactions !== true) return false;
+  // Bitbucket Data Center takes reactions on comments, not on review verdicts.
+  return comment.kind !== "review" || detail.provider !== "bitbucket-data-center";
 }
 
 export const PULL_REQUEST_REACTION_ORDER: ReadonlyArray<PullRequestReactionContent> = [

@@ -965,6 +965,52 @@ function migrateLegacySourceControlSettings(
   return { settings: { ...settings, sourceControlHosts }, secretMoves };
 }
 
+/** Ohm once kept Bitbucket Data Center on the Cloud host's settings, under these names. */
+const OHM_DATA_CENTER_FIELDS = {
+  bitbucketServerUrl: "serverUrl",
+  bitbucketServerToken: "accessToken",
+} as const;
+const DATA_CENTER_KIND = "bitbucket-data-center";
+
+/** Moves Ohm's Data Center fields off the Cloud host onto the Data Center host's own settings. */
+function migrateBitbucketDataCenterSettings(settings: ServerSettings): {
+  readonly settings: ServerSettings;
+  readonly secretMoves: ReadonlyArray<{ readonly from: string; readonly to: string }>;
+} {
+  const cloud = settings.sourceControlHosts.bitbucket;
+  if (cloud === undefined || !Object.keys(OHM_DATA_CENTER_FIELDS).some((key) => key in cloud)) {
+    return { settings, secretMoves: [] };
+  }
+  const kept: Record<string, unknown> = { ...cloud };
+  const moved: Record<string, unknown> = {};
+  const secretMoves: Array<{ readonly from: string; readonly to: string }> = [];
+  for (const [from, to] of Object.entries(OHM_DATA_CENTER_FIELDS)) {
+    if (!(from in kept)) continue;
+    const value = kept[from];
+    delete kept[from];
+    moved[to] = value;
+    if (value === SECRET_REDACTED) {
+      secretMoves.push({
+        from: sourceControlHostSecretName({ kind: "bitbucket", field: from, serverHost: null }),
+        to: sourceControlHostSecretName({ kind: DATA_CENTER_KIND, field: to, serverHost: null }),
+      });
+    }
+  }
+  // A Data Center saved under its own kind already is newer than the fields Ohm left behind.
+  const existing = settings.sourceControlHosts[DATA_CENTER_KIND];
+  return {
+    settings: {
+      ...settings,
+      sourceControlHosts: {
+        ...settings.sourceControlHosts,
+        bitbucket: kept,
+        [DATA_CENTER_KIND]: existing ?? moved,
+      },
+    },
+    secretMoves: existing === undefined ? secretMoves : [],
+  };
+}
+
 const HISTORY_RESTORED_DRIVERS: ReadonlySet<ProviderDriverKind> = new Set(
   ["cursor", "opencode"].map((driver) => ProviderDriverKind.make(driver)),
 );
@@ -1447,11 +1493,8 @@ const make = Effect.gen(function* () {
       ? foldLegacyProjectSettings(loaded, legacyProjectRows)
       : loaded;
     // Remove retired keys only after copying secrets and writing the new file; failures retry on next load.
-    const legacySecretsCopied = yield* Effect.forEach(
-      settingsFileTrusted
-        ? migrateLegacySourceControlSettings(folded, legacySourceControl).secretMoves
-        : [],
-      (move) =>
+    const copySecrets = (moves: ReadonlyArray<{ readonly from: string; readonly to: string }>) =>
+      Effect.forEach(moves, (move) =>
         secretStore.get(move.from).pipe(
           Effect.flatMap((secret) =>
             Option.isNone(secret) ? Effect.void : secretStore.set(move.to, secret.value),
@@ -1463,7 +1506,12 @@ const make = Effect.gen(function* () {
             }).pipe(Effect.as(false)),
           ),
         ),
-    ).pipe(Effect.map((copied) => copied.every(Boolean)));
+      ).pipe(Effect.map((copied) => copied.every(Boolean)));
+    const legacySecretsCopied = yield* copySecrets(
+      settingsFileTrusted
+        ? migrateLegacySourceControlSettings(folded, legacySourceControl).secretMoves
+        : [],
+    );
     const hasLegacySourceControl =
       settingsFileTrusted &&
       legacySecretsCopied &&
@@ -1471,8 +1519,15 @@ const make = Effect.gen(function* () {
     const sourceControlMigration = hasLegacySourceControl
       ? migrateLegacySourceControlSettings(folded, legacySourceControl)
       : { settings: folded, secretMoves: [] };
+    const dataCenterCandidate = migrateBitbucketDataCenterSettings(sourceControlMigration.settings);
+    const dataCenterMigration =
+      settingsFileTrusted &&
+      dataCenterCandidate.settings !== sourceControlMigration.settings &&
+      (yield* copySecrets(dataCenterCandidate.secretMoves))
+        ? dataCenterCandidate
+        : { settings: sourceControlMigration.settings, secretMoves: [] };
     const migrated = settingsFileTrusted
-      ? yield* moveInlineSettingsSecrets(sourceControlMigration.settings)
+      ? yield* moveInlineSettingsSecrets(dataCenterMigration.settings)
       : folded;
     if (
       migrated !== loaded ||
@@ -1480,7 +1535,10 @@ const make = Effect.gen(function* () {
       hasLegacySourceControl
     ) {
       yield* writeSettingsAtomically(migrated, skippedProviderInstances);
-      for (const move of sourceControlMigration.secretMoves) {
+      for (const move of [
+        ...sourceControlMigration.secretMoves,
+        ...dataCenterMigration.secretMoves,
+      ]) {
         yield* secretStore.remove(move.from).pipe(Effect.ignore);
       }
     }

@@ -24,14 +24,16 @@ The choice covers Ohm's own GitHub reads and writes, and agents: Amp gets the ch
 
 ### Bitbucket Data Center
 
-For an on-prem Bitbucket Data Center or Server, open **Settings → Source control → Bitbucket** and fill in:
+For an on-prem Bitbucket Data Center or Server, version 8 or later, open **Settings → Source control → Bitbucket Data Center** and fill in:
 
-- **Data Center server URL**: the https address you browse to, with its context path if it has one (`https://git.example.com/bitbucket`).
-- **Data Center HTTP access token**: create one under **Manage account → HTTP access tokens** with project and repository write permission.
+- **Server URL**: the https address you open Bitbucket at, with its context path if it has one (`https://git.example.com/bitbucket`). The host can have any name.
+- **HTTP access token**: create one under **Manage account → HTTP access tokens** with write access to repositories. Everything you do from Ohm is done as the token's account. Creating repositories in a project also needs admin access to that project.
 
-Click **Test connection** to see the server version and the account the token belongs to, or the exact error. On a headless server, set `ENCLAVE_BITBUCKET_SERVER_URL` and `ENCLAVE_BITBUCKET_SERVER_TOKEN` instead.
+Click **Test connection** to see the server version and the account the token belongs to, or the exact error. On a headless server, set `ENCLAVE_BITBUCKET_SERVER_URL` and `ENCLAVE_BITBUCKET_SERVER_TOKEN` instead; saved settings win over them.
 
-Any remote on the configured host uses Data Center, over https (`/scm/PROJECT/repo.git`) or ssh (`ssh://git@host:7999/project/repo.git`). Other `bitbucket.org` remotes keep using Bitbucket Cloud. Data Center cannot show diffs for a single commit or add reactions to comments.
+Remotes on the configured server use Data Center, over https (`/scm/PROJECT/repo.git`) or ssh (`ssh://git@host:7999/project/repo.git`). `bitbucket.org` remotes keep using Bitbucket Cloud, and you can use both. Name repositories as `PROJECT/repository`, or `~user/repository` for a personal one. Ohm connects to one Data Center server at a time.
+
+If you set up Data Center under **Bitbucket** in an earlier version, Ohm moves the URL and token to **Bitbucket Data Center** the first time it starts.
 
 ### GitHub Enterprise
 

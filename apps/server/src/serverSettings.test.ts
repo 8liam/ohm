@@ -1779,6 +1779,46 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       assert.isTrue(Option.isNone(yield* secrets.get("bitbucket-access-token")));
     }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
   );
+
+  it.effect("moves Ohm's Bitbucket Data Center fields and token to their own host on load", () =>
+    Effect.gen(function* () {
+      const serverConfig = yield* ServerConfig.ServerConfig;
+      const fileSystem = yield* FileSystem.FileSystem;
+      const secrets = yield* ServerSecretStore.ServerSecretStore;
+      const serverSettings = yield* ServerSettingsModule.ServerSettingsService;
+      const marker = "\u2022\u2022\u2022\u2022\u2022\u2022";
+      const oldName = sourceControlHostSecretName({
+        kind: "bitbucket",
+        field: "bitbucketServerToken",
+        serverHost: null,
+      });
+      yield* secrets.set(oldName, new TextEncoder().encode("dc-saved"));
+      yield* fileSystem.writeFileString(
+        serverConfig.settingsPath,
+        JSON.stringify({
+          sourceControlHosts: {
+            bitbucket: {
+              email: "me@example.com",
+              bitbucketServerUrl: "https://git.corp.example/bitbucket",
+              bitbucketServerToken: marker,
+            },
+          },
+        }),
+      );
+
+      const loaded = (yield* serverSettings.getSettings).sourceControlHosts;
+
+      assert.deepEqual(loaded.bitbucket, { email: "me@example.com" });
+      assert.deepEqual(loaded["bitbucket-data-center"], {
+        serverUrl: "https://git.corp.example/bitbucket",
+        accessToken: "dc-saved",
+      });
+      const raw = yield* fileSystem.readFileString(serverConfig.settingsPath);
+      assert.notInclude(raw, "bitbucketServer");
+      assert.notInclude(raw, "dc-saved");
+      assert.isTrue(Option.isNone(yield* secrets.get(oldName)));
+    }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
+  );
   it.effect("rolls back provider secret changes when the settings file commit fails", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;

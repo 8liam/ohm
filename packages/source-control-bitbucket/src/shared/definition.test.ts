@@ -4,10 +4,6 @@ import {
 } from "@t3tools/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
-import {
-  bitbucketDataCenterServerFromSettings,
-  parseBitbucketDataCenterServerUrl,
-} from "./dataCenter.ts";
 import { definition } from "./definition.ts";
 
 const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
@@ -64,7 +60,7 @@ describe("Bitbucket remotes", () => {
       baseUrl: "https://bitbucket.org",
     });
     expect(recognize("https://bitbucket.example.com/workspace/repo.git")?.name).toBe(
-      "Bitbucket Data Center",
+      "Bitbucket Self-Hosted",
     );
     expect(recognize("https://notbitbucket.example.com/workspace/repo.git")).toBeNull();
   });
@@ -102,104 +98,4 @@ describe("Bitbucket repository keys", () => {
       ).toBe(true);
     },
   );
-});
-
-describe("Bitbucket Data Center", () => {
-  const registry = makeSourceControlDefinitionRegistry([definition]);
-
-  it("accepts an https server URL with a context path and nothing else", () => {
-    expect(parseBitbucketDataCenterServerUrl(" https://Git.Example.com:8443/bitbucket/ ")).toEqual({
-      ok: true,
-      server: {
-        url: "https://git.example.com:8443/bitbucket",
-        origin: "https://git.example.com:8443",
-        basePath: "/bitbucket",
-        hostname: "git.example.com",
-        host: "git.example.com:8443",
-      },
-    });
-    expect(parseBitbucketDataCenterServerUrl("")).toBeNull();
-    expect(parseBitbucketDataCenterServerUrl("http://git.example.com")).toEqual({
-      ok: false,
-      reason: "not-https",
-    });
-    expect(parseBitbucketDataCenterServerUrl("https://me:pw@git.example.com")).toEqual({
-      ok: false,
-      reason: "credentials",
-    });
-    expect(parseBitbucketDataCenterServerUrl("git.example.com")).toEqual({
-      ok: false,
-      reason: "invalid",
-    });
-  });
-
-  it("reads the configured server from settings, ignoring an invalid URL", () => {
-    const read = (bitbucketServerUrl: string) =>
-      bitbucketDataCenterServerFromSettings({
-        sourceControlHosts: { bitbucket: { bitbucketServerUrl } },
-      })?.url ?? null;
-    expect(read("https://git.example.com/")).toBe("https://git.example.com");
-    expect(read("http://git.example.com")).toBeNull();
-    expect(bitbucketDataCenterServerFromSettings({ sourceControlHosts: {} })).toBeNull();
-  });
-
-  it.each([
-    "https://git.example.com/bitbucket/scm/PLAT/web.git",
-    "ssh://git@git.example.com:7999/plat/web.git",
-  ])("keys %s by project and repository", (remote) => {
-    expect(registry.repositoryKeyFromRemote(remote)).toBe("git.example.com/plat/web");
-  });
-
-  it("reads pull requests and commits under project and personal repositories", () => {
-    expect(
-      parse("https://git.example.com/bitbucket/projects/PLAT/repos/web/pull-requests/7/overview"),
-    ).toEqual({
-      host: "git.example.com",
-      repository: "plat/web",
-      number: 7,
-      repositoryUrl: "https://git.example.com/bitbucket/projects/PLAT/repos/web",
-    });
-    expect(parse("https://git.example.com/users/ada/repos/notes/pull-requests/2")).toMatchObject({
-      repository: "~ada/notes",
-      repositoryUrl: "https://git.example.com/users/ada/repos/notes",
-    });
-    const sha = "a".repeat(40);
-    expect(
-      definition.parseCommitUrl?.(
-        new URL(`https://git.example.com/projects/PLAT/repos/web/commits/${sha}`),
-      ),
-    ).toEqual({ host: "git.example.com", repository: "plat/web", sha });
-  });
-
-  it("builds pull request URLs below the context path an http remote names", () => {
-    expect(
-      definition.changeRequestUrl({
-        host: "git.example.com",
-        repository: "plat/web",
-        number: 7,
-        remoteUrl: "https://git.example.com/bitbucket/scm/plat/web.git",
-      }),
-    ).toBe("https://git.example.com/bitbucket/projects/PLAT/repos/web/pull-requests/7");
-    expect(
-      definition.changeRequestUrl({
-        host: "git.example.com",
-        repository: "plat/web",
-        number: 7,
-        remoteUrl: "ssh://git@git.example.com:7999/plat/web.git",
-      }),
-    ).toBe("https://git.example.com/projects/PLAT/repos/web/pull-requests/7");
-  });
-
-  it("clones a Data Center head from the server's /scm path", () => {
-    expect(
-      definition.checkoutCommand({
-        number: 7,
-        headBranch: "feature/checkout",
-        headRepositoryNameWithOwner: "PLAT/web",
-        repositoryUrl: "https://git.example.com/bitbucket/projects/PLAT/repos/web",
-      }),
-    ).toBe(
-      "git clone --single-branch --branch feature/checkout https://git.example.com/bitbucket/scm/PLAT/web.git t3code-pr-7",
-    );
-  });
 });
