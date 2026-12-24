@@ -82,7 +82,7 @@ export class VendorCliInstallation extends Context.Service<
 
 const DISPLAY_NAMES: Record<VendorCliInstallDriver, string> = {
   amp: "Amp",
-  copilot: "GitHub Copilot CLI",
+  githubCopilot: "GitHub Copilot CLI",
 };
 const SCRIPT_TIMEOUT = "15 minutes";
 const VERSION_TIMEOUT = "30 seconds";
@@ -157,7 +157,7 @@ export const make = Effect.fn("VendorCliInstallation.make")(function* (
   });
   const states = {
     amp: yield* SubscriptionRef.make(idle("amp")),
-    copilot: yield* SubscriptionRef.make(idle("copilot")),
+    githubCopilot: yield* SubscriptionRef.make(idle("githubCopilot")),
   } satisfies Record<VendorCliInstallDriver, SubscriptionRef.SubscriptionRef<ProviderInstallState>>;
   // The one install running per driver. While it runs, its operation is the driver's state.
   const running = new Map<

@@ -46,7 +46,7 @@ const environment = (
               ["amp", { driver: "amp", enabled: false }],
               ...instances.map(({ instanceId, name }) => [
                 instanceId,
-                { driver: "copilot", enabled: true, displayName: name },
+                { driver: "githubCopilot", enabled: true, displayName: name },
               ]),
             ]) as unknown as Record<string, ProviderInstanceConfig>,
           },
@@ -56,7 +56,7 @@ const environment = (
       ({ instanceId, auth }) =>
         ({
           instanceId,
-          driver: "copilot",
+          driver: "githubCopilot",
           enabled: true,
           installed: true,
           status: "ready",
@@ -72,7 +72,7 @@ const signedOut: Auth = { status: "unauthenticated" };
 /** Each Copilot row's name, its cells' states, and the place that tells it from a namesake. */
 const copilotRows = (environments: ReadonlyArray<ProvidersEnvironment>) =>
   buildProviderRows(environments, [], null)
-    .filter(({ driver }) => driver === "copilot")
+    .filter(({ driver }) => driver === "githubCopilot")
     .map((row) =>
       [
         row.detail === undefined ? row.name : `${row.name} (${row.detail})`,
@@ -155,7 +155,7 @@ describe("provider accounts across environments", () => {
       const rows = buildProviderRows(environments, [], null);
       expect(
         rows
-          .filter(({ driver }) => driver === "copilot")
+          .filter(({ driver }) => driver === "githubCopilot")
           .map(({ added }) => [...added].toSorted())
           .toSorted(),
       ).toContainEqual(["mac", "mini"]);
@@ -174,7 +174,7 @@ describe("provider accounts across environments", () => {
     const mac = environment("mac", [{ auth: maya }]);
     const mini = environment("mini", [{ auth: maya }]);
     const rowsOf = (...environments: ProvidersEnvironment[]) =>
-      buildProviderRows(environments, [], null).filter(({ driver }) => driver === "copilot");
+      buildProviderRows(environments, [], null).filter(({ driver }) => driver === "githubCopilot");
     let page = openProviderPage(rowsOf(mac, mini)[0]!.keys);
     const visit = (...environments: ProvidersEnvironment[]) => {
       const found = findProviderRow(rowsOf(...environments), page);

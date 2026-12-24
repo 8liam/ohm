@@ -10,14 +10,13 @@ const AcpRegistryAgentId = TrimmedNonEmptyString.check(
   Schema.isPattern(/^[a-z0-9][a-z0-9._-]*$/),
 );
 
-/** The only coding agents this build ships. Both run over ACP. */
+/** The only coding agents this build ships. Amp runs over ACP, Copilot through its SDK. */
 export const AMP_DRIVER_KIND = ProviderDriverKind.make("amp");
-export const COPILOT_DRIVER_KIND = ProviderDriverKind.make("copilot");
+export const COPILOT_DRIVER_KIND = ProviderDriverKind.make("githubCopilot");
 /** The generic ACP kind remains only for the dev replay agent. */
 export const ACP_REGISTRY_DRIVER_KIND = ProviderDriverKind.make("acpRegistry");
 const ACP_AGENT_DRIVER_KINDS: ReadonlyArray<ProviderDriverKind> = [
   AMP_DRIVER_KIND,
-  COPILOT_DRIVER_KIND,
   ACP_REGISTRY_DRIVER_KIND,
 ];
 

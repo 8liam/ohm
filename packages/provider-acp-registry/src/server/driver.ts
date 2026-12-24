@@ -309,7 +309,7 @@ function hostInstallPlatform(): "darwin" | "linux" | "windows" | "unknown" {
 }
 
 /** A pinned agent whose runner is missing names the command that installs its CLI. */
-function setupMessage(setup: { readonly name: string; readonly driver: "amp" | "copilot" }) {
+function setupMessage(setup: { readonly name: string; readonly driver: "amp" }) {
   const install = vendorCliInstallCommand(setup.driver, hostInstallPlatform());
   return `${setup.name} is not installed. Run \`${install}\` on this environment, then refresh.`;
 }
@@ -359,7 +359,7 @@ function baseSnapshot(
     readonly canInstall?: boolean;
   },
 ): ServerProvider {
-  // Amp and Copilot sign in through their own CLIs, never through ACP auth methods.
+  // Amp signs in through its own CLI, never through ACP auth methods.
   const pinned =
     input.settings.source === "registry" && PINNED_AGENT_SETUP.has(input.settings.agentId);
   return {
@@ -709,7 +709,7 @@ export interface AcpAgentDriverSpec {
   readonly hasDefaultInstance: boolean;
 }
 
-/** One ACP agent driver; Amp, Copilot and the dev replay agent differ only by kind and settings. */
+/** One ACP agent driver; Amp and the dev replay agent differ only by kind and settings. */
 export const makeAcpAgentDriver = (
   spec: AcpAgentDriverSpec,
 ): ProviderDriver<AcpRegistrySettings, AcpRegistryDriverEnv> => {
@@ -839,7 +839,7 @@ export const makeAcpAgentDriver = (
         return builtIn.length === 0 || (builtIn.length === 1 && builtIn[0]?.slug === "default");
       };
       const clearLearnedModels = learnedModelOptions.clear;
-      // What `amp login` last reported; null for Copilot and dev agents. Periodic checks reuse it,
+      // What `amp login` last reported; null for dev agents. Periodic checks reuse it,
       // since a signed-out login can open a browser; an explicit refresh asks again.
       const ampSignIn = yield* Ref.make<AmpSignIn | null>(null);
       const ampSignInPermit = yield* Semaphore.make(1);

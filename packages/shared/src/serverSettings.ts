@@ -48,7 +48,7 @@ export function isModelSelectionProviderEnabled(
   return resolveTextGenerationSelectionEnabled(settings, null, selection.instanceId);
 }
 
-const TEXT_GENERATION_FALLBACK_DRIVERS = ["amp", "copilot"].map((driver) =>
+const TEXT_GENERATION_FALLBACK_DRIVERS = ["amp", "githubCopilot"].map((driver) =>
   ProviderDriverKind.make(driver),
 );
 

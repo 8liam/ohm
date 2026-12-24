@@ -1,5 +1,5 @@
 import { AMP_DRIVER_KIND, COPILOT_DRIVER_KIND } from "@t3tools/contracts/acpRegistry";
-import { type ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { LEGACY_ACP_COPILOT_DRIVER } from "@t3tools/contracts/providerInstance";
 import { TurnTokenUsage } from "@t3tools/contracts/providerRuntime";
 import { UsageReadError, type UsageProviderKind } from "@t3tools/contracts/usage";
 import type {
@@ -89,7 +89,7 @@ const copilotRateModel = (model: string): string =>
 
 const makeTurnUsageReader = (
   provider: "amp" | "copilot",
-  driver: ProviderDriverKind,
+  drivers: ReadonlyArray<string>,
   rateModel: (model: string) => string,
 ): TurnUsageReader => ({
   kind: "scan",
@@ -119,7 +119,7 @@ const makeTurnUsageReader = (
         ON run.run_id = attempt.run_id
       LEFT JOIN orchestration_v2_projection_threads AS thread
         ON thread.thread_id = turn.thread_id
-      WHERE provider_thread.driver = ${driver}
+      WHERE provider_thread.driver IN ${sql.in(drivers)}
         AND turn.status IN ('completed', 'interrupted', 'failed')
         AND turn.completed_at >= ${since}
     `.pipe(
@@ -150,10 +150,11 @@ const makeTurnUsageReader = (
   }),
 });
 
-export const ampTurnUsageReader = makeTurnUsageReader("amp", AMP_DRIVER_KIND, ampRateModel);
+export const ampTurnUsageReader = makeTurnUsageReader("amp", [AMP_DRIVER_KIND], ampRateModel);
 
 export const copilotTurnUsageReader = makeTurnUsageReader(
   "copilot",
-  COPILOT_DRIVER_KIND,
+  // Turns from before Copilot moved to its SDK driver were recorded under the ACP driver.
+  [COPILOT_DRIVER_KIND, LEGACY_ACP_COPILOT_DRIVER],
   copilotRateModel,
 );

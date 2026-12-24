@@ -121,7 +121,7 @@ it.effect.each(PREFLIGHT_PRIMARY_STATES)("text generation preflight: %s", (prima
     };
     const calls: ModelSelection[] = [];
     const instances: ProviderInstance[] = [primary, fallback].map((instanceId) => {
-      const driver = ProviderDriverKind.make(instanceId === primary ? "amp" : "copilot");
+      const driver = ProviderDriverKind.make(instanceId === primary ? "amp" : "githubCopilot");
       const snapshot: ServerProvider = {
         instanceId,
         driver,
@@ -183,7 +183,7 @@ it.effect.each(PREFLIGHT_PRIMARY_STATES)("text generation preflight: %s", (prima
     const settingsLayer = ServerSettings.layerTest({
       providerInstances: {
         [fallback]: {
-          driver: ProviderDriverKind.make("copilot"),
+          driver: ProviderDriverKind.make("githubCopilot"),
           config: { customModels: [threadDefault.model] },
         },
       },
@@ -239,7 +239,8 @@ it.effect.each(PREFLIGHT_PRIMARY_STATES)("text generation preflight: %s", (prima
         : primaryState === "disabled, thread default model cannot generate text"
           ? {
               instanceId: fallback,
-              model: DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER[ProviderDriverKind.make("copilot")],
+              model:
+                DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER[ProviderDriverKind.make("githubCopilot")],
             }
           : threadDefault,
     ]);
@@ -251,7 +252,7 @@ it.effect.each(["openrouter", "amp"] as const)(
   (writer) =>
     Effect.gen(function* () {
       const copilot = ProviderInstanceId.make("copilot");
-      const driver = ProviderDriverKind.make("copilot");
+      const driver = ProviderDriverKind.make("githubCopilot");
       const calls: ModelSelection[] = [];
       const copilotSnapshot: ServerProvider = {
         instanceId: copilot,

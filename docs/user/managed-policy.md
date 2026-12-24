@@ -107,7 +107,7 @@ Key constraints:
     "worktreeLayoutCommands": false,
     "telemetry": false,
     "providers": {
-      "allowedDrivers": ["amp", "copilot"],
+      "allowedDrivers": ["amp", "githubCopilot"],
       "instances": {
         "amp": {
           "locked": true,
@@ -143,7 +143,7 @@ When `maxRuntimeMode` is set, users cannot modify provider launch settings (`bin
 
 ### Providers
 
-- `providers.allowedDrivers`: Whitelist of driver IDs (`amp`, `copilot`).
+- `providers.allowedDrivers`: Whitelist of driver IDs (`amp`, `githubCopilot`). The older Copilot ID `copilot` still means `githubCopilot`.
 - `providers.instances`: Sets or locks (`"locked": true`) fields across all instances of a driver (e.g., gateway env vars, `binaryPath`, `launchArgs`).
 
 ### Updates

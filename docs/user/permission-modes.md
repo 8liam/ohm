@@ -31,6 +31,7 @@ When an agent below **Full access** opens a PR using Ohm's built-in pull request
 
 Providers enforce permissions differently, and some read-only actions proceed even in **Supervised**:
 
-- **Amp and GitHub Copilot**: Ohm answers their approval requests according to the selected mode; see [Amp and Copilot permissions](./providers-acp.md#models-and-permissions).
+- **Amp**: Ohm answers its approval requests according to the selected mode; see [Amp permissions](./providers-acp.md#models-and-permissions).
+- **GitHub Copilot**: see [Copilot permission modes](./providers-copilot.md#permission-modes).
 
 See the [provider guides](./install.md#providers) for provider-specific setup and limits.

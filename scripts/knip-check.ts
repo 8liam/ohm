@@ -30,6 +30,7 @@ const EXPORT_WORKSPACES = [
   "packages/provider-core",
   "packages/provider-acp",
   "packages/provider-acp-registry",
+  "packages/provider-copilot",
   "packages/provider-testing",
   "packages/secret-provider-core",
   "packages/secret-provider-definitions",
@@ -37,6 +38,7 @@ const EXPORT_WORKSPACES = [
   "packages/source-control-core",
   "packages/source-control-definitions",
   "packages/source-control-bitbucket",
+  "packages/source-control-bitbucket-data-center",
   "packages/source-control-github",
   "packages/source-control-testing",
 ];

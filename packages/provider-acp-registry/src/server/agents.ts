@@ -9,21 +9,14 @@ import * as Schema from "effect/Schema";
 import {
   AcpRegistrySettings,
   AmpSettings,
-  CopilotSettings,
   type AcpRegistrySettings as AcpRegistrySettingsType,
 } from "../settings.ts";
 import { makeAcpAgentDriver, type AcpRegistryDriverEnv } from "./driver.ts";
-import { AMP_ACP_AGENT_ID, COPILOT_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
-import {
-  AMP_DRIVER_KIND,
-  AMP_ENVIRONMENT,
-  COPILOT_DRIVER_KIND,
-  COPILOT_ENVIRONMENT,
-} from "./agents.config.ts";
+import { AMP_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
+import { AMP_DRIVER_KIND, AMP_ENVIRONMENT } from "./agents.config.ts";
 
 const decodeAcpRegistrySettings = Schema.decodeSync(AcpRegistrySettings);
 const decodeAmpSettings = Schema.decodeSync(AmpSettings);
-const decodeCopilotSettings = Schema.decodeSync(CopilotSettings);
 
 const pinnedAgentSettings = (input: {
   readonly agentId: string;
@@ -61,14 +54,6 @@ export function ampEnvironmentVariables(
   ];
 }
 
-export function copilotEnvironmentVariables(
-  settings: CopilotSettings,
-): ReadonlyArray<readonly [string, string, boolean]> {
-  return settings.copilotGitHubHost
-    ? [[COPILOT_ENVIRONMENT.gitHubHost, settings.copilotGitHubHost, false]]
-    : [];
-}
-
 const ampAgent = makeAcpAgentDriver({
   driverKind: AMP_DRIVER_KIND,
   displayName: "Amp",
@@ -85,25 +70,6 @@ export const AmpDriver: ProviderDriver<AmpSettings, AcpRegistryDriverEnv> = {
       ...input,
       environment: withVariables(input.environment, ampEnvironmentVariables(input.config)),
       config: pinnedAgentSettings({ agentId: AMP_ACP_AGENT_ID, ...input.config }),
-    }),
-};
-
-const copilotAgent = makeAcpAgentDriver({
-  driverKind: COPILOT_DRIVER_KIND,
-  displayName: "GitHub Copilot",
-  hasDefaultInstance: true,
-});
-
-export const CopilotDriver: ProviderDriver<CopilotSettings, AcpRegistryDriverEnv> = {
-  driverKind: COPILOT_DRIVER_KIND,
-  metadata: copilotAgent.metadata,
-  configSchema: CopilotSettings,
-  defaultConfig: () => decodeCopilotSettings({}),
-  create: (input) =>
-    copilotAgent.create({
-      ...input,
-      environment: withVariables(input.environment, copilotEnvironmentVariables(input.config)),
-      config: pinnedAgentSettings({ agentId: COPILOT_ACP_AGENT_ID, ...input.config }),
     }),
 };
 

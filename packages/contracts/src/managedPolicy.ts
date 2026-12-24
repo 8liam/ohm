@@ -1,8 +1,13 @@
 import * as Schema from "effect/Schema";
+import * as SchemaTransformation from "effect/SchemaTransformation";
 import * as Struct from "effect/Struct";
 
 import { CliArgsString, isNonBlank, TrimmedNonEmptyString } from "./baseSchemas.ts";
-import { ProviderDriverKind, ProviderInstanceEnvironmentVariableName } from "./providerInstance.ts";
+import {
+  currentDriverKindName,
+  ProviderDriverKind,
+  ProviderInstanceEnvironmentVariableName,
+} from "./providerInstance.ts";
 import { isRuntimeModeAbove, RuntimeMode } from "./providerPolicy.ts";
 
 /**
@@ -33,10 +38,18 @@ export const ManagedProviderInstance = Schema.Struct({
 });
 export type ManagedProviderInstance = typeof ManagedProviderInstance.Type;
 
+/** A policy written while Copilot ran over ACP names it `copilot`; it still means Copilot. */
+const PolicyDriverKind = Schema.String.pipe(
+  Schema.decodeTo(
+    ProviderDriverKind,
+    SchemaTransformation.transform({ decode: currentDriverKindName, encode: (driver) => driver }),
+  ),
+);
+
 export const ManagedProviderLimits = Schema.Struct({
   /** Only these drivers run; instances of any other driver show as unavailable. */
-  allowedDrivers: Schema.optionalKey(Schema.NonEmptyArray(ProviderDriverKind)),
-  instances: Schema.optionalKey(Schema.Record(ProviderDriverKind, ManagedProviderInstance)),
+  allowedDrivers: Schema.optionalKey(Schema.NonEmptyArray(PolicyDriverKind)),
+  instances: Schema.optionalKey(Schema.Record(PolicyDriverKind, ManagedProviderInstance)),
 });
 export type ManagedProviderLimits = typeof ManagedProviderLimits.Type;
 

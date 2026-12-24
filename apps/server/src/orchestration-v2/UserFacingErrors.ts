@@ -1,6 +1,6 @@
 import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
 import { ORCHESTRATION_V2_BACKGROUND_WORK_RUNNING_CODE } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { defaultInstanceDriver } from "@t3tools/contracts/providerInstance";
 import * as Predicate from "effect/Predicate";
 import * as SqlError from "effect/sql/SqlError";
 
@@ -90,7 +90,7 @@ const CAPABILITY_REJECTION_MESSAGES: Record<string, (provider: string) => string
 };
 
 function providerDisplayName(instanceId: string): string {
-  const known = PROVIDER_DISPLAY_NAMES[instanceId as ProviderDriverKind];
+  const known = PROVIDER_DISPLAY_NAMES[defaultInstanceDriver(instanceId)];
   if (known !== undefined) return known;
   const trimmed = instanceId.replace(/Agent$/i, "").trim();
   if (trimmed.length === 0) return instanceId;

@@ -46,11 +46,7 @@ import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
 import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
 
-import {
-  PINNED_ACP_INDEX,
-  PREFERRED_PATH_COMMANDS,
-  REQUIRED_PATH_COMMANDS,
-} from "./pinnedAgents.config.ts";
+import { PINNED_ACP_INDEX, REQUIRED_PATH_COMMANDS } from "./pinnedAgents.config.ts";
 
 const MAX_ARCHIVE_BYTES = 1024 * 1024 * 1024;
 const MAX_COMMAND_OUTPUT_BYTES = 1024 * 1024;
@@ -1611,17 +1607,6 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
     },
   );
 
-  // An agent's own CLI on PATH wins over the pinned package, so a signed-in install just works.
-  const effectiveCommandOverride = Effect.fn("AcpRegistryCatalog.effectiveCommandOverride")(
-    function* (settings: AcpRegistrySettings, agentId: string, environment: NodeJS.ProcessEnv) {
-      const configured = settings.commandPath.trim();
-      if (configured !== "") return configured;
-      const preferred = PREFERRED_PATH_COMMANDS[agentId];
-      if (preferred === undefined) return "";
-      return (yield* resolveExecutable(preferred, environment)) === undefined ? "" : preferred;
-    },
-  );
-
   const validateLocalExecutable = (command: string) =>
     platform === "win32" && /\.(?:cmd|bat)$/iu.test(command)
       ? Effect.fail(
@@ -1654,11 +1639,7 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
       const agent = registry.agents.find((candidate) => candidate.id === agentId);
       if (agent === undefined) return { status: "not_found", agentId } as const;
       const documentationUrl = agent.website ?? agent.repository;
-      const commandOverride = yield* effectiveCommandOverride(
-        settings,
-        agent.id,
-        environment ?? hostEnvironment,
-      );
+      const commandOverride = settings.commandPath.trim();
       const distribution = resolveAcpRegistryDistribution({
         agent,
         preference: settings.distribution,
@@ -1791,11 +1772,7 @@ export const makeAcpRegistryCatalog = Effect.fn("AcpRegistryCatalog.make")(funct
     }
     const agent = yield* findAgent(registry, agentId);
     const effectiveEnvironment = environment ?? hostEnvironment;
-    const commandOverride = yield* effectiveCommandOverride(
-      settings,
-      agent.id,
-      effectiveEnvironment,
-    );
+    const commandOverride = settings.commandPath.trim();
     const distribution = yield* compatibleDistribution(
       agent,
       settings.distribution,

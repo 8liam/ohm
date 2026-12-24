@@ -5,7 +5,11 @@ import type { SimlockDeviceHostConfig } from "@t3tools/contracts/device";
 import type { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
 import { ModelSelection } from "@t3tools/contracts/modelSelection";
 import { ProjectScript } from "@t3tools/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import {
+  defaultInstanceIdForDriver,
+  ProviderDriverKind,
+  ProviderInstanceId,
+} from "@t3tools/contracts/providerInstance";
 import { SecretProviderId } from "@t3tools/contracts/secretReference";
 import { COPILOT_TEXT_GENERATION_MODEL } from "@t3tools/contracts/model";
 import {
@@ -269,6 +273,58 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
     }).pipe(Effect.provide(layerServerSettings())),
   );
 
+  it.effect("reads ACP Copilot instances as SDK Copilot instances under the same id", () =>
+    Effect.gen(function* () {
+      const config = yield* ServerConfig.ServerConfig;
+      const fs = yield* FileSystem.FileSystem;
+      const service = yield* ServerSettingsModule.ServerSettingsService;
+      yield* fs.writeFileString(
+        config.settingsPath,
+        JSON.stringify({
+          providerInstances: {
+            copilot: {
+              driver: "copilot",
+              config: {
+                commandPath: "/opt/copilot/bin/copilot",
+                copilotGitHubHost: "github.example.test",
+                customModels: ["gpt-5.6"],
+              },
+            },
+            copilot_work: {
+              driver: "copilot",
+              displayName: "Work",
+              environment: [{ name: "GH_HOST", value: "ghe.example.test", sensitive: false }],
+              config: { enabled: false, copilotGitHubHost: "ignored.example.test" },
+            },
+            amp: { driver: "amp", config: { ampServerUrl: "https://amp.example.test" } },
+          },
+        }),
+      );
+
+      const settings = yield* service.getSettings;
+      assert.deepEqual(settings.providerInstances[ProviderInstanceId.make("copilot")], {
+        driver: ProviderDriverKind.make("githubCopilot"),
+        environment: [{ name: "GH_HOST", value: "github.example.test", sensitive: false }],
+        config: { binaryPath: "/opt/copilot/bin/copilot", customModels: ["gpt-5.6"] },
+      });
+      assert.deepEqual(settings.providerInstances[ProviderInstanceId.make("copilot_work")], {
+        driver: ProviderDriverKind.make("githubCopilot"),
+        displayName: "Work",
+        environment: [{ name: "GH_HOST", value: "ghe.example.test", sensitive: false }],
+        enabled: false,
+        config: {},
+      });
+      assert.deepEqual(settings.providerInstances[ProviderInstanceId.make("amp")], {
+        driver: ProviderDriverKind.make("amp"),
+        config: { ampServerUrl: "https://amp.example.test" },
+      });
+      assert.equal(
+        defaultInstanceIdForDriver(ProviderDriverKind.make("githubCopilot")),
+        ProviderInstanceId.make("copilot"),
+      );
+    }).pipe(Effect.provide(layerServerSettings())),
+  );
+
   it.effect("stores no secret provider of an unloaded kind or with a config its kind rejects", () =>
     Effect.gen(function* () {
       const service = yield* ServerSettingsModule.ServerSettingsService;
@@ -424,7 +480,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
             enabled: false,
           },
           [fallbackInstanceId]: {
-            driver: ProviderDriverKind.make("copilot"),
+            driver: ProviderDriverKind.make("githubCopilot"),
             enabled: true,
             config: {},
           },
@@ -1721,6 +1777,46 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       assert.notInclude(raw, '"bitbucket":{"email"');
       assert.include(raw, "sourceControlHosts");
       assert.isTrue(Option.isNone(yield* secrets.get("bitbucket-access-token")));
+    }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
+  );
+
+  it.effect("moves Ohm's Bitbucket Data Center fields and token to their own host on load", () =>
+    Effect.gen(function* () {
+      const serverConfig = yield* ServerConfig.ServerConfig;
+      const fileSystem = yield* FileSystem.FileSystem;
+      const secrets = yield* ServerSecretStore.ServerSecretStore;
+      const serverSettings = yield* ServerSettingsModule.ServerSettingsService;
+      const marker = "\u2022\u2022\u2022\u2022\u2022\u2022";
+      const oldName = sourceControlHostSecretName({
+        kind: "bitbucket",
+        field: "bitbucketServerToken",
+        serverHost: null,
+      });
+      yield* secrets.set(oldName, new TextEncoder().encode("dc-saved"));
+      yield* fileSystem.writeFileString(
+        serverConfig.settingsPath,
+        JSON.stringify({
+          sourceControlHosts: {
+            bitbucket: {
+              email: "me@example.com",
+              bitbucketServerUrl: "https://git.corp.example/bitbucket",
+              bitbucketServerToken: marker,
+            },
+          },
+        }),
+      );
+
+      const loaded = (yield* serverSettings.getSettings).sourceControlHosts;
+
+      assert.deepEqual(loaded.bitbucket, { email: "me@example.com" });
+      assert.deepEqual(loaded["bitbucket-data-center"], {
+        serverUrl: "https://git.corp.example/bitbucket",
+        accessToken: "dc-saved",
+      });
+      const raw = yield* fileSystem.readFileString(serverConfig.settingsPath);
+      assert.notInclude(raw, "bitbucketServer");
+      assert.notInclude(raw, "dc-saved");
+      assert.isTrue(Option.isNone(yield* secrets.get(oldName)));
     }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
   );
   it.effect("rolls back provider secret changes when the settings file commit fails", () =>

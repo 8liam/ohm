@@ -120,29 +120,3 @@ export const AmpSettings = makeProviderSettingsSchema(
   { order: ["ampServerUrl", "ampAccessToken", "commandPath"] },
 );
 export type AmpSettings = typeof AmpSettings.Type;
-
-export const CopilotSettings = makeProviderSettingsSchema(
-  {
-    enabled: enabledSetting,
-    commandPath: TrimmedString.pipe(
-      Schema.withDecodingDefault(Effect.succeed("")),
-      Schema.annotateKey({
-        title: "Copilot executable",
-        description: "Defaults to copilot on PATH, then the pinned @github/copilot package.",
-        providerSettingsForm: { placeholder: "copilot", clearWhenEmpty: "omit" },
-      }),
-    ),
-    copilotGitHubHost: TrimmedString.pipe(
-      Schema.withDecodingDefault(Effect.succeed("")),
-      Schema.annotateKey({
-        title: "GitHub Enterprise host",
-        description:
-          "Your GitHub Enterprise Server or data-residency host. Passed to Copilot as GH_HOST.",
-        providerSettingsForm: { placeholder: "github.com", clearWhenEmpty: "omit" },
-      }),
-    ),
-    customModels: customModelsSetting,
-  },
-  { order: ["copilotGitHubHost", "commandPath"] },
-);
-export type CopilotSettings = typeof CopilotSettings.Type;

@@ -48,6 +48,8 @@ type DriverImport = () => Promise<{ readonly driver: Pick<SourceControlDriver, "
 const DRIVERS: Readonly<Record<string, DriverImport>> = {
   github: () => import("@t3tools/source-control-github/server/driver"),
   bitbucket: () => import("@t3tools/source-control-bitbucket/server/driver"),
+  "bitbucket-data-center": () =>
+    import("@t3tools/source-control-bitbucket-data-center/server/driver"),
 };
 
 /** @public */

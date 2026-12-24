@@ -258,7 +258,7 @@ it.layer(layerPolicy)("ManagedPolicy.load", (it) => {
         "environment",
       ]);
       assert.deepEqual(providers?.lockedInstanceFields?.[COPILOT_DRIVER_KIND], [
-        "config.commandPath",
+        "config.binaryPath",
         "environment",
       ]);
       const host = { PATH: "/usr/bin" };

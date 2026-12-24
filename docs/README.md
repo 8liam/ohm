@@ -26,7 +26,7 @@ New to Ohm? Start with the **[User Guide & Index](./user/README.md)** for how Oh
 
 ### Agents
 
-[Amp and GitHub Copilot](./user/providers-acp.md)
+[Amp](./user/providers-acp.md) and [GitHub Copilot](./user/providers-copilot.md)
 
 ---
 

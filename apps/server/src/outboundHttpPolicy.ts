@@ -1,5 +1,9 @@
 import type { ServerSettings } from "@t3tools/contracts/settings";
-import { bitbucketDataCenterServerFromSettings } from "@t3tools/source-control-bitbucket/shared/dataCenter";
+import {
+  definition as bitbucketDataCenter,
+  settings as bitbucketDataCenterSettings,
+} from "@t3tools/source-control-bitbucket-data-center/shared/definition";
+import { readSourceControlHostSettings } from "@t3tools/source-control-core/shared/definition";
 import {
   gitHubApiUrls,
   gitHubEnterpriseHostFromSettings,
@@ -15,9 +19,11 @@ import * as ServerSettingsModule from "./serverSettings.ts";
 
 /** Servers the user pointed an integration at. Saving the URL is the consent to contact it. */
 export function userServerUrls(settings: ServerSettings, envBitbucketServerUrl = ""): string[] {
-  const urls = [envBitbucketServerUrl];
-  const dataCenter = bitbucketDataCenterServerFromSettings(settings);
-  if (dataCenter !== null) urls.push(dataCenter.url);
+  const dataCenter = readSourceControlHostSettings(
+    bitbucketDataCenterSettings,
+    settings.sourceControlHosts[bitbucketDataCenter.kind],
+  );
+  const urls = [envBitbucketServerUrl, dataCenter.serverUrl];
   const enterprise = gitHubEnterpriseHostFromSettings(settings.sourceControlHosts["github"]);
   if (enterprise !== null) urls.push(enterprise, gitHubApiUrls(enterprise).rest);
   for (const generator of Object.values(settings.textGenerators)) {

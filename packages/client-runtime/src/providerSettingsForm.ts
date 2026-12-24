@@ -107,8 +107,6 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
   ["Authentication method", msg("Authentication method")],
   ["Server URL", msg("Server URL")],
   ["Server password", msg("Server password")],
-  ["Data Center server URL", msg("Data Center server URL")],
-  ["Data Center HTTP access token", msg("Data Center HTTP access token")],
   ["Access token", msg("Access token")],
   ["HTTP access token", msg("HTTP access token")],
   ["Atlassian account email", msg("Atlassian account email")],
@@ -216,18 +214,6 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
     ),
   ],
   [
-    "Your Bitbucket Data Center or Server address over https, with its context path if it has one. Remotes on this host use Data Center.",
-    msg(
-      "Your Bitbucket Data Center or Server address over https, with its context path if it has one. Remotes on this host use Data Center.",
-    ),
-  ],
-  [
-    "Create it under Manage account → HTTP access tokens, with project and repository write permission.",
-    msg(
-      "Create it under Manage account → HTTP access tokens, with project and repository write permission.",
-    ),
-  ],
-  [
     "With an API token instead of an access token.",
     msg("With an API token instead of an access token."),
   ],
@@ -236,6 +222,16 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
     msg("Reaches every repository your Atlassian account can."),
   ],
   ["Create an API token", msg("Create an API token")],
+  [
+    "The address you open Bitbucket at, including any path below the host.",
+    msg("The address you open Bitbucket at, including any path below the host."),
+  ],
+  [
+    "Create it in Bitbucket under Manage account → HTTP access tokens, with write access to repositories.",
+    msg(
+      "Create it in Bitbucket under Manage account → HTTP access tokens, with write access to repositories.",
+    ),
+  ],
   ["e.g. --chrome", msg("e.g. --chrome")],
   ["e.g. 300000", msg("e.g. 300000")],
   ["Optional", msg({ context: "placeholder of an optional settings field" })`Optional`],

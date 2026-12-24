@@ -13,7 +13,7 @@ Ohm runs Amp and GitHub Copilot on your machine and gives them one interface for
 
 ## What you get
 
-- **Two agents.** Amp and GitHub Copilot, both over [ACP](./docs/user/providers-acp.md). Amp runs a pinned `amp-acp` adapter checked against its sha256, which Ohm downloads for you. Copilot runs the `copilot` on your PATH.
+- **Two agents.** [Amp](./docs/user/providers-acp.md) runs over ACP through a pinned `amp-acp` adapter checked against its sha256, which Ohm downloads for you. [GitHub Copilot](./docs/user/providers-copilot.md) runs the `copilot` on your PATH through GitHub's Copilot SDK.
 - **No telemetry.** No analytics, crash reporting, tracing or feedback reports.
 - **An egress allowlist.** The server refuses outbound HTTP to any host that is not on the list, and the list holds only the hosts your source control and agents need. [Data egress](./docs/user/data-egress.md) names every host.
 - **Local only.** Ohm serves the desktop app and the local web client. There is no relay, no guest links and no mobile app.

@@ -2,14 +2,14 @@ import {
   AcpRegistryDriver,
   type AcpRegistryDriverEnv,
   AmpDriver,
-  CopilotDriver,
 } from "@t3tools/provider-acp-registry/server";
+import { CopilotDriver, type CopilotDriverEnv } from "@t3tools/provider-copilot/server";
 import type { AnyProviderDriver } from "@t3tools/provider-core/server/driver";
 import type * as SqlClient from "effect/sql/SqlClient";
 
 import { ampTurnUsageReader, copilotTurnUsageReader } from "../usage/turnUsageReader.ts";
 
-export type BuiltInDriversEnv = AcpRegistryDriverEnv;
+export type BuiltInDriversEnv = AcpRegistryDriverEnv | CopilotDriverEnv;
 
 export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv>> = [
   AmpDriver,
@@ -21,7 +21,7 @@ export const DEV_ONLY_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv
   AcpRegistryDriver,
 ];
 
-/** Neither Amp nor Copilot leaves local transcripts, so usage comes from recorded turns. */
+/** Usage comes from recorded turns, so it needs no access to the agents' own files. */
 export type BuiltInUsageReadersEnv = SqlClient.SqlClient;
 
 /** Order matters: aggregation keeps the first duplicate record. */

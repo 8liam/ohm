@@ -1,6 +1,6 @@
 # Ohm
 
-Ohm is a desktop workspace for coding agents. A Node WebSocket server wraps Amp and GitHub Copilot over ACP and serves web and desktop clients on one machine. Nothing leaves the machine unless an egress allowlist permits it. Ohm started as a fork of T3 Code, so much of the code and many identifiers (`@t3tools/*`, `T3CODE_*`) still carry that name. Leave identifiers alone unless a task is about renaming them.
+Ohm is a desktop workspace for coding agents. A Node WebSocket server wraps Amp (over ACP) and GitHub Copilot (through its SDK) and serves web and desktop clients on one machine. Nothing leaves the machine unless an egress allowlist permits it. Ohm started as a fork of T3 Code, so much of the code and many identifiers (`@t3tools/*`, `T3CODE_*`) still carry that name. Leave identifiers alone unless a task is about renaming them.
 
 ## What we never compromise on
 

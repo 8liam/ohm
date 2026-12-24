@@ -4,15 +4,7 @@ import * as Layer from "effect/Layer";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";
-import * as BitbucketDataCenterApi from "./BitbucketDataCenterApi.ts";
 import * as BitbucketPullRequestProvider from "./BitbucketPullRequestProvider.ts";
-
-const noDataCenter = Layer.merge(
-  Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterApi)({
-    servesHost: () => Effect.succeed(false),
-  }),
-  Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterPullRequestApi)({}),
-);
 
 it.effect("pages through rows that share an update instant by excluding those already sent", () =>
   Effect.gen(function* () {
@@ -35,31 +27,28 @@ it.effect("pages through rows that share an update instant by excluding those al
     const filters: string[] = [];
     const provider = yield* BitbucketPullRequestProvider.make.pipe(
       Effect.provide(
-        Layer.merge(
-          noDataCenter,
-          BitbucketPullRequestApi.layer.pipe(
-            Layer.provide(
-              Layer.mock(BitbucketApi.BitbucketApi)({
-                request: ({ url }) => {
-                  const filter =
-                    new URL(url, "https://api.bitbucket.org").searchParams.get("q") ?? "";
-                  filters.push(filter);
-                  const [, operator, bound] = /updated_on (<=?) (\S+)/.exec(filter) ?? [];
-                  const excluded = new Set(
-                    Array.from(filter.matchAll(/id != (\d+)/g), (match) => Number(match[1])),
-                  );
-                  const values = rows.filter(
-                    (row) =>
-                      (bound === undefined ||
-                        (operator === "<"
-                          ? micros(row.updated_on) < micros(bound)
-                          : micros(row.updated_on) <= micros(bound))) &&
-                      !excluded.has(row.id),
-                  );
-                  return Effect.succeed({ body: JSON.stringify({ values }), truncated: false });
-                },
-              }),
-            ),
+        BitbucketPullRequestApi.layer.pipe(
+          Layer.provide(
+            Layer.mock(BitbucketApi.BitbucketApi)({
+              request: ({ url }) => {
+                const filter =
+                  new URL(url, "https://api.bitbucket.org").searchParams.get("q") ?? "";
+                filters.push(filter);
+                const [, operator, bound] = /updated_on (<=?) (\S+)/.exec(filter) ?? [];
+                const excluded = new Set(
+                  Array.from(filter.matchAll(/id != (\d+)/g), (match) => Number(match[1])),
+                );
+                const values = rows.filter(
+                  (row) =>
+                    (bound === undefined ||
+                      (operator === "<"
+                        ? micros(row.updated_on) < micros(bound)
+                        : micros(row.updated_on) <= micros(bound))) &&
+                    !excluded.has(row.id),
+                );
+                return Effect.succeed({ body: JSON.stringify({ values }), truncated: false });
+              },
+            }),
           ),
         ),
       ),
@@ -111,77 +100,5 @@ it.effect("pages through rows that share an update instant by excluding those al
       [5],
     );
     assert.isFalse(last.truncated);
-  }),
-);
-
-it.effect("lists only the viewer's pull requests, or those awaiting their review", () =>
-  Effect.gen(function* () {
-    const user = (nickname: string) => ({
-      nickname,
-      display_name: nickname.toUpperCase(),
-      account_id: `acc-${nickname}`,
-      uuid: `{u-${nickname}}`,
-    });
-    const rows = [
-      { id: 1, author: user("bilal"), reviewers: [user("ada")] },
-      { id: 2, author: user("ada"), reviewers: [user("bilal")] },
-      { id: 3, author: user("ada"), reviewers: [] },
-    ].map((row) => ({
-      ...row,
-      title: `Pull request ${row.id}`,
-      state: "OPEN",
-      created_on: "2026-10-11T00:00:00.000000+00:00",
-      updated_on: "2026-10-11T00:00:00.000000+00:00",
-      source: { branch: { name: `feat/${row.id}` } },
-      destination: { branch: { name: "main" } },
-      links: { html: { href: `https://bitbucket.org/acme/web/pull-requests/${row.id}` } },
-    }));
-    const provider = yield* BitbucketPullRequestProvider.make.pipe(
-      Effect.provide(
-        Layer.merge(
-          noDataCenter,
-          BitbucketPullRequestApi.layer.pipe(
-            Layer.provide(
-              Layer.mock(BitbucketApi.BitbucketApi)({
-                request: ({ url }) => {
-                  if (url === "/user") {
-                    return Effect.succeed({
-                      body: JSON.stringify(user("bilal")),
-                      truncated: false,
-                    });
-                  }
-                  const filter =
-                    new URL(url, "https://api.bitbucket.org").searchParams.get("q") ?? "";
-                  const author = /author\.account_id = "([^"]+)"/.exec(filter)?.[1];
-                  const reviewer = /reviewers\.uuid = "([^"]+)"/.exec(filter)?.[1];
-                  const values = rows.filter(
-                    (row) =>
-                      (author === undefined || row.author.account_id === author) &&
-                      (reviewer === undefined ||
-                        row.reviewers.some(({ uuid }) => uuid === reviewer)),
-                  );
-                  return Effect.succeed({ body: JSON.stringify({ values }), truncated: false });
-                },
-              }),
-            ),
-          ),
-        ),
-      ),
-    );
-    const list = (involvement: "authored" | "reviewing") =>
-      provider
-        .listChangeRequests({
-          cwd: "/w",
-          repository: "acme/web",
-          host: "bitbucket.org",
-          state: "open",
-          involvement,
-          viewer: "bilal",
-          limit: 10,
-        })
-        .pipe(Effect.map((page) => page.items.map((item) => item.number)));
-
-    assert.deepStrictEqual(yield* list("authored"), [1]);
-    assert.deepStrictEqual(yield* list("reviewing"), [2]);
   }),
 );

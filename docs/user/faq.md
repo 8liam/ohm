@@ -2,7 +2,7 @@
 
 ## Is Ohm a harness?
 
-No. A harness turns an LLM into an agent (tools, execution loop, and results). Ohm drives Amp and GitHub Copilot through one interface and does not work without at least one of them installed. See [Amp and GitHub Copilot](./providers-acp.md).
+No. A harness turns an LLM into an agent (tools, execution loop, and results). Ohm drives Amp and GitHub Copilot through one interface and does not work without at least one of them installed. See [Amp](./providers-acp.md) and [GitHub Copilot](./providers-copilot.md).
 
 ## Is Ohm a fork?
 
@@ -14,7 +14,7 @@ Nothing. You pay your own agent providers.
 
 ## Will I get banned for using my subscription?
 
-Ohm drives the official Amp and GitHub Copilot CLIs over ACP, so it stays within how those tools are meant to be used. Check each provider's terms for your plan.
+Ohm drives the official Amp CLI over ACP and the official GitHub Copilot CLI through GitHub's Copilot SDK, so it stays within how those tools are meant to be used. Check each provider's terms for your plan.
 
 ## Can I add a bunch of accounts for one agent?
 

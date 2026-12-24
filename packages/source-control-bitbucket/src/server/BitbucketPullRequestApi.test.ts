@@ -3,28 +3,17 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
-import * as BitbucketDataCenterApi from "./BitbucketDataCenterApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";
 import { make as makeProvider } from "./BitbucketPullRequestProvider.ts";
 
 const mockedRequest = vi.fn<BitbucketApi.BitbucketApi["Service"]["request"]>();
 
-const noDataCenter = Layer.merge(
-  Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterApi)({
-    servesHost: () => Effect.succeed(false),
-  }),
-  Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterPullRequestApi)({}),
-);
-
 const layer = it.layer(
-  Layer.merge(
-    noDataCenter,
-    BitbucketPullRequestApi.layer.pipe(
-      Layer.provide(
-        Layer.mock(BitbucketApi.BitbucketApi)({
-          request: mockedRequest,
-        }),
-      ),
+  BitbucketPullRequestApi.layer.pipe(
+    Layer.provide(
+      Layer.mock(BitbucketApi.BitbucketApi)({
+        request: mockedRequest,
+      }),
     ),
   ),
 );

@@ -47,7 +47,7 @@ import {
 } from "@t3tools/contracts/git";
 import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
 import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { defaultInstanceDriver } from "@t3tools/contracts/providerInstance";
 import type {
   PullRequestDetail,
   PullRequestDiffResult,
@@ -1041,7 +1041,7 @@ export const make = Effect.gen(function* () {
             const harness =
               PROVIDER_DISPLAY_NAMES[
                 providers.find((provider) => provider.instanceId === instanceId)?.driver ??
-                  ProviderDriverKind.make(instanceId)
+                  defaultInstanceDriver(instanceId)
               ];
             return harness === undefined ? { model } : { model, harness };
           },

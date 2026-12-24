@@ -1,4 +1,8 @@
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import {
+  defaultInstanceIdForDriver,
+  ProviderDriverKind,
+  ProviderInstanceId,
+} from "@t3tools/contracts/providerInstance";
 import { isProviderAvailable, type ServerProvider } from "@t3tools/contracts/server";
 import {
   resolveProjectProviderInstanceEnabled,
@@ -39,7 +43,7 @@ export function welcomeAgentState(
 }
 
 /** Amp and GitHub Copilot head the Welcome page in this order, whatever their state. */
-const FIRST_CLASS_AGENT_DRIVERS = ["amp", "copilot"] as const;
+const FIRST_CLASS_AGENT_DRIVERS = ["amp", "githubCopilot"] as const;
 export type FirstClassAgentDriver = (typeof FIRST_CLASS_AGENT_DRIVERS)[number];
 export const isFirstClassAgentDriver = (driver: string): driver is FirstClassAgentDriver =>
   (FIRST_CLASS_AGENT_DRIVERS as ReadonlyArray<string>).includes(driver);
@@ -47,8 +51,11 @@ export const isFirstClassAgentDriver = (driver: string): driver is FirstClassAge
 const firstClassAgents = (allowed: ReadonlyArray<ServerProvider>) =>
   FIRST_CLASS_AGENT_DRIVERS.flatMap((driver) => {
     const pick =
-      allowed.find((provider) => provider.instanceId === driver && provider.driver === driver) ??
-      allowed.find((provider) => provider.driver === driver);
+      allowed.find(
+        (provider) =>
+          provider.instanceId === defaultInstanceIdForDriver(ProviderDriverKind.make(driver)) &&
+          provider.driver === driver,
+      ) ?? allowed.find((provider) => provider.driver === driver);
     return pick === undefined ? [] : [pick];
   });
 
