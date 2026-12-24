@@ -116,7 +116,12 @@ it.effect("pages through rows that share an update instant by excluding those al
 
 it.effect("lists only the viewer's pull requests, or those awaiting their review", () =>
   Effect.gen(function* () {
-    const user = (nickname: string) => ({ nickname, display_name: nickname.toUpperCase() });
+    const user = (nickname: string) => ({
+      nickname,
+      display_name: nickname.toUpperCase(),
+      account_id: `acc-${nickname}`,
+      uuid: `{u-${nickname}}`,
+    });
     const rows = [
       { id: 1, author: user("bilal"), reviewers: [user("ada")] },
       { id: 2, author: user("ada"), reviewers: [user("bilal")] },
@@ -139,11 +144,21 @@ it.effect("lists only the viewer's pull requests, or those awaiting their review
             Layer.provide(
               Layer.mock(BitbucketApi.BitbucketApi)({
                 request: ({ url }) => {
+                  if (url === "/user") {
+                    return Effect.succeed({
+                      body: JSON.stringify(user("bilal")),
+                      truncated: false,
+                    });
+                  }
                   const filter =
                     new URL(url, "https://api.bitbucket.org").searchParams.get("q") ?? "";
-                  const author = /author\.nickname = "([^"]+)"/.exec(filter)?.[1];
+                  const author = /author\.account_id = "([^"]+)"/.exec(filter)?.[1];
+                  const reviewer = /reviewers\.uuid = "([^"]+)"/.exec(filter)?.[1];
                   const values = rows.filter(
-                    (row) => author === undefined || row.author.nickname === author,
+                    (row) =>
+                      (author === undefined || row.author.account_id === author) &&
+                      (reviewer === undefined ||
+                        row.reviewers.some(({ uuid }) => uuid === reviewer)),
                   );
                   return Effect.succeed({ body: JSON.stringify({ values }), truncated: false });
                 },
