@@ -103,6 +103,7 @@ import * as TerminalManager from "./terminal/Manager.ts";
 import * as McpHttpServer from "./mcp/McpHttpServer.ts";
 import * as McpSessionRegistry from "./mcp/McpSessionRegistry.ts";
 import * as McpClientOAuth from "./mcp/McpClientOAuth.ts";
+import * as CommandRelay from "./mcp/CommandRelay.ts";
 import * as McpGateway from "./mcp/McpGateway.ts";
 import * as AgentMcpServers from "./mcp/AgentMcpServers.ts";
 import * as McpServerIcons from "./mcp/McpServerIcons.ts";
@@ -940,7 +941,8 @@ export const layerApplication = Layer.unwrap(
       Layer.provideMerge(layerRuntimeServices),
       // One gateway for the sessions that route through it and the /mcp/up route that serves them.
       Layer.provideMerge(
-        McpGateway.layer.pipe(
+        CommandRelay.layer.pipe(
+          Layer.provideMerge(McpGateway.layer),
           Layer.provideMerge(McpClientOAuth.layer.pipe(Layer.provide(ServerSecretStore.layer))),
         ),
       ),

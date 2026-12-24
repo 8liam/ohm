@@ -159,9 +159,9 @@ export async function generatePreparedServerCache(resourcesInput: string): Promi
   if (clis.length > 1) throw new Error("Ambiguous bundled CLI entry");
   const cli = clis[0];
   if (!cli) throw new Error("Missing bundled server CLI");
-  // The server entry shares its chunk name with the contracts `server` module; both are safe to load.
-  const servers = files.filter((file) => /^server-.*\.mjs$/.test(file));
-  if (servers.length === 0) throw new Error("Missing bundled server entry");
+  // server.mjs is the stable entry. Shared chunks named server-<hash>.mjs are warmed too.
+  const servers = files.filter((file) => file === "server.mjs" || /^server-.*\.mjs$/.test(file));
+  if (!servers.includes("server.mjs")) throw new Error("Missing bundled server entry");
   await import(NodeURL.pathToFileURL(NodePath.join(dist, cli)).href);
   // The CLI loads the server dynamically; importing its declarative layers does not launch them.
   for (const server of servers)

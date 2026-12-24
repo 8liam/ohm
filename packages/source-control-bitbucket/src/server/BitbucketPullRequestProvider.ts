@@ -1,6 +1,8 @@
 import {
   resolvePullRequestAuthorFilter,
   type PullRequestCapabilities,
+  type PullRequestInvolvement,
+  type PullRequestListFilters,
   type PullRequestViewerPermissions,
 } from "@t3tools/contracts/pullRequest";
 import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
@@ -122,6 +124,25 @@ function isReviewRequested(pullRequest: BitbucketPullRequest, viewer: string): b
     pullRequest.author?.login.toLowerCase() !== login &&
     pullRequest.reviewRequestLogins.some((candidate) => candidate.toLowerCase() === login)
   );
+}
+
+/**
+ * Bitbucket can only narrow by the signed-in account. The service filters other authors from
+ * the rows, and drops the viewer's rows that an author filter excludes.
+ */
+function viewerRole(input: {
+  readonly involvement: PullRequestInvolvement;
+  readonly viewer: string;
+  readonly filters?: PullRequestListFilters | undefined;
+}): "author" | "reviewer" | undefined {
+  if (input.involvement === "reviewing") return "reviewer";
+  if (input.involvement === "authored") return "author";
+  const author = input.filters?.author;
+  return author !== undefined &&
+    resolvePullRequestAuthorFilter(author, input.viewer).toLowerCase() ===
+      input.viewer.toLowerCase()
+    ? "author"
+    : undefined;
 }
 
 function toChangeRequest(pullRequest: BitbucketPullRequest): ProviderChangeRequest {
@@ -321,12 +342,7 @@ export const make = Effect.gen(function* () {
           limit: input.limit,
           query: input.query,
           cursor: input.cursor,
-          author:
-            input.filters?.author !== undefined
-              ? resolvePullRequestAuthorFilter(input.filters.author, input.viewer)
-              : input.involvement === "authored"
-                ? input.viewer
-                : undefined,
+          viewerAs: viewerRole(input),
           draft: input.filters?.draft === undefined ? undefined : input.filters.draft === "only",
         })
         .pipe(
