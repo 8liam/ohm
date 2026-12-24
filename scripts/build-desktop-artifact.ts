@@ -1080,9 +1080,9 @@ export function resolveWindowsServerAsarIgnoreGlobs(arch: typeof BuildArch.Type)
 }
 
 // Loose files slow NSIS installs. Web assets over LARGE_ASSET_BYTES count toward this too.
-// Ohm builds Windows on Windows, so the server compile cache is generated (about 150 files);
-// upstream cross-builds and skips it. 250 still keeps NSIS update installs quick.
-export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 250;
+// Ohm builds Windows on Windows, so the server compile cache is generated (about 200 files);
+// upstream cross-builds and skips it. 300 still keeps NSIS update installs quick.
+export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 300;
 export const WINDOWS_SERVER_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/windows-server";
 export const WINDOWS_SERVER_EXTRA_RESOURCES = [
   {
