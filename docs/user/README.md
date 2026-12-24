@@ -4,7 +4,7 @@ Ohm is a desktop workspace for coding agents, built to keep your code inside you
 
 ## How Ohm works
 
-Ohm gives the coding agents installed on your computer one interface for threads, worktrees, diffs, terminals and pull requests. It ships two agents, Amp and GitHub Copilot, both over [ACP](./providers-acp.md). You can switch agents or models mid-thread and let one agent delegate tasks to another.
+Ohm gives the coding agents installed on your computer one interface for threads, worktrees, diffs, terminals and pull requests. It ships two agents, [Amp](./providers-acp.md) and [GitHub Copilot](./providers-copilot.md). You can switch agents or models mid-thread and let one agent delegate tasks to another.
 
 ### Core concepts
 
@@ -76,7 +76,8 @@ Ohm gives the coding agents installed on your computer one interface for threads
 
 ### Agents
 
-- [Amp and GitHub Copilot](./providers-acp.md) — Sign-in, pinned ACP bridge, Amp server URL, Copilot GitHub Enterprise host, and permissions.
+- [Amp](./providers-acp.md) — Sign-in, pinned ACP bridge, Amp server URL, and permissions.
+- [GitHub Copilot](./providers-copilot.md) — Sign-in, GitHub Enterprise, models, permission modes, and threads.
 
 ### Integrations
 

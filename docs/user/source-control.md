@@ -15,7 +15,7 @@ Install Git and authenticate on the machine running the machine running Ohm, the
 
 With more than one `gh` login on a host, pick a login per repository owner (such as your company's organization) under **Settings → Source control & issues → GitHub**, and per repository in a project's **Source control** settings. A repository's choice wins over its owner's, then the host's account, then the active `gh` login; a login `gh` no longer holds falls through to the next. A saved token or `GH_TOKEN` still wins over every choice. Choices are set on web and desktop.
 
-The choice covers Ohm's own GitHub reads and writes, and agents: Amp and GitHub Copilot get the chosen login's token as `GH_TOKEN` on github.com and GHE.com, so `gh` in their session acts as that account. On GitHub Enterprise Server agents keep `gh`'s login for that host. A provider instance that sets its own `GH_TOKEN` or `GITHUB_TOKEN` keeps it. Agents keep the token they started with until their session restarts, so stop the thread or restart the server after changing an account. Git clone, fetch, and push keep using Git's own credentials.
+The choice covers Ohm's own GitHub reads and writes, and agents: Amp gets the chosen login's token as `GH_TOKEN` on github.com and GHE.com, so `gh` in its session acts as that account. GitHub Copilot keeps its own login unless its instance sets `COPILOT_GITHUB_TOKEN`, and on GitHub Enterprise Server agents keep `gh`'s login for that host. A provider instance that sets its own `GH_TOKEN` or `GITHUB_TOKEN` keeps it. Agents keep the token they started with until their session restarts, so stop the thread or restart the server after changing an account. Git clone, fetch, and push keep using Git's own credentials.
 
 ### Bitbucket tokens
 

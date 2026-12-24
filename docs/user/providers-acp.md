@@ -1,6 +1,6 @@
-# Amp and GitHub Copilot
+# Amp
 
-Ohm ships two agents, Amp and GitHub Copilot. Both run over the [Agent Client Protocol](https://agentclientprotocol.com) (ACP). Ohm has no agent registry fetch and no "add any agent" flow. Each agent is pinned in the repository, so the version you run is the version the build was tested with.
+Ohm ships two agents, Amp and [GitHub Copilot](./providers-copilot.md). Amp runs over the [Agent Client Protocol](https://agentclientprotocol.com) (ACP). Ohm has no agent registry fetch and no "add any agent" flow. The Amp adapter is pinned in the repository, so the version you run is the version the build was tested with.
 
 Turn each agent on or off in **Settings → Providers**. New threads and text generation default to Amp. Text generation falls back to Copilot when Amp is not available.
 
@@ -10,15 +10,9 @@ Turn each agent on or off in **Settings → Providers**. New threads and text ge
 - **ACP bridge.** Ohm runs a pinned `amp-acp` binary and checks its sha256 before it starts. Set **ACP bridge override** to run your own `amp-acp` executable instead.
 - **Self-hosted Amp.** Set **Amp server URL** to your organisation's server. Ohm passes it to Amp as `AMP_URL`. Add the same host to `egress.ampUrl` so the [egress allowlist](./data-egress.md) lets the request through.
 
-## GitHub Copilot
-
-- **Install and sign in.** Install the [Copilot CLI](https://github.com/github/copilot-cli), run `copilot`, then `/login`.
-- **Executable.** Ohm uses `copilot` on your PATH. If there is none, it runs the pinned `@github/copilot` npm package. Set **Copilot executable** to use a specific binary.
-- **GitHub Enterprise.** Set **GitHub Enterprise host** for GitHub Enterprise Server or a data-residency host. Ohm passes it to Copilot as `GH_HOST`.
-
 ## Models and permissions
 
-Each agent reports its own models, and the model picker shows them. Add unlisted model ids under **Custom models**. When an agent asks for approval, Ohm answers according to the thread's [permission mode](./permission-modes.md):
+Amp reports its own models, and the model picker shows them. Add unlisted model ids under **Custom models**. When Amp asks for approval, Ohm answers according to the thread's [permission mode](./permission-modes.md):
 
 - **Supervised**: shows approval requests in chat.
 - **Auto-accept edits**: approves edits inside the thread's folders and asks for everything else.
