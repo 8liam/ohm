@@ -569,7 +569,7 @@ export function defineSourceControl<const Definition extends SourceControlDefini
   return definition;
 }
 
-function isChangeRequestAuthorityOfProject(
+export function isChangeRequestAuthorityOfProject(
   identity: ChangeRequestProjectIdentity,
   link: ChangeRequestLink | CommitLink,
 ): boolean {

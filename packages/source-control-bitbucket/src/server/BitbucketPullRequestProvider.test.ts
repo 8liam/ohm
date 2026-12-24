@@ -7,22 +7,7 @@ import * as Result from "effect/Result";
 import * as BitbucketApi from "./BitbucketApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";
 import { decodePullRequestJson } from "./bitbucketPullRequestJson.ts";
-import * as BitbucketDataCenterApi from "./BitbucketDataCenterApi.ts";
-import {
-  bitbucketViewerPermissions,
-  make as makeProvider,
-} from "./BitbucketPullRequestProvider.ts";
-
-const make = makeProvider.pipe(
-  Effect.provide(
-    Layer.merge(
-      Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterApi)({
-        servesHost: () => Effect.succeed(false),
-      }),
-      Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterPullRequestApi)({}),
-    ),
-  ),
-);
+import { bitbucketViewerPermissions, make } from "./BitbucketPullRequestProvider.ts";
 
 it.effect.each([
   { state: "MERGED", mergedAt: "2025-06-16T23:40:46.222Z", closedAt: null },
@@ -318,30 +303,27 @@ it.effect.each([
   }),
 );
 
-it.effect("sends bitbucket.org to Cloud and every other host to Data Center", () =>
+it.effect("serves only Bitbucket Cloud hosts unless an API base url is configured", () =>
   Effect.gen(function* () {
-    const provider = yield* makeProvider.pipe(
-      Effect.provide(
-        Layer.mergeAll(
-          Layer.mock(BitbucketPullRequestApi.BitbucketPullRequestApi)({
-            getViewer: () => Effect.succeed("cloud-user"),
-          }),
-          Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterApi)({
-            servesHost: (host) => Effect.succeed(host === "git.example.com"),
-          }),
-          Layer.mock(BitbucketDataCenterApi.BitbucketDataCenterPullRequestApi)({
-            getViewer: () => Effect.succeed("data-center-user"),
-          }),
-          ConfigProvider.layer(ConfigProvider.fromEnv({ env: {} })),
+    const servedHosts = (env: Record<string, string>) =>
+      make.pipe(
+        Effect.map(({ servesHost }) =>
+          ["bitbucket.org", "altssh.bitbucket.org", "bitbucket.example.com"].filter(
+            (host) => servesHost?.(host) === true,
+          ),
         ),
-      ),
-    );
-    const viewerOn = (host: string) => provider.getViewer({ cwd: "/repo", host });
+        Effect.provide(
+          Layer.merge(
+            Layer.mock(BitbucketPullRequestApi.BitbucketPullRequestApi)({}),
+            ConfigProvider.layer(ConfigProvider.fromEnv({ env })),
+          ),
+        ),
+      );
 
-    expect(yield* viewerOn("bitbucket.org")).toBe("cloud-user");
-    expect(yield* viewerOn("git.example.com")).toBe("data-center-user");
-    // Unconfigured self-hosted servers get Data Center's "not configured", never a Cloud token.
-    expect(yield* viewerOn("bitbucket.example.com")).toBe("data-center-user");
+    expect(yield* servedHosts({})).toEqual(["bitbucket.org", "altssh.bitbucket.org"]);
+    expect(
+      yield* servedHosts({ T3CODE_BITBUCKET_API_BASE_URL: "https://bitbucket.example.com/api" }),
+    ).toEqual(["bitbucket.org", "altssh.bitbucket.org", "bitbucket.example.com"]);
   }),
 );
 

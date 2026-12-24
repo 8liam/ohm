@@ -264,7 +264,7 @@ describe("egress allowlist", () => {
     const settings = {
       ...DEFAULT_SERVER_SETTINGS,
       sourceControlHosts: {
-        bitbucket: { bitbucketServerUrl: "https://git.corp.example:7990/bitbucket" },
+        "bitbucket-data-center": { serverUrl: "https://git.corp.example:7990/bitbucket" },
         github: { enableGitHubEnterprise: true, githubEnterpriseHost: "acme.ghe.com" },
       },
       textGenerators: {

@@ -16,13 +16,6 @@ import {
   projectChangeRequestHost,
 } from "@t3tools/source-control-core/shared/definition";
 import { parseUrl } from "@t3tools/shared/url";
-import {
-  bitbucketDataCenterChangeRequestUrl,
-  bitbucketDataCenterCommitUrl,
-  bitbucketDataCenterRepositoryKey,
-  parseBitbucketDataCenterChangeRequestUrl,
-  parseBitbucketDataCenterCommitUrl,
-} from "./dataCenter.ts";
 import { icon } from "./icon.ts";
 
 const safeShellArgument = /^[A-Za-z0-9._/@+=,-]+$/;
@@ -40,18 +33,9 @@ const KIND = SourceControlProviderKind.make("bitbucket");
 // Bitbucket Cloud clones over SSH from these hosts but names every repository on `bitbucket.org`.
 const CLOUD_SSH_HOST_KEY = /^(?:alt)?ssh\.bitbucket\.org\/([^/]+\/[^/]+)$/u;
 
-function isCloudHost(hostname: string): boolean {
-  return hostname === "bitbucket.org" || hostname.endsWith(".bitbucket.org");
-}
-
-function isCloudKey(key: string): boolean {
-  return isCloudHost(key.slice(0, key.indexOf("/")).replace(/:\d+$/u, ""));
-}
-
 function canonicalRepositoryKey(key: string): string | null {
   const repository = CLOUD_SSH_HOST_KEY.exec(key)?.[1];
-  if (repository !== undefined) return `bitbucket.org/${repository}`;
-  return isCloudKey(key) ? null : bitbucketDataCenterRepositoryKey(key);
+  return repository === undefined ? null : `bitbucket.org/${repository}`;
 }
 
 function repositoryKeyFromRemote(key: string): string | null {
@@ -113,17 +97,6 @@ const secret = (annotations: Schema.Annotations.Key<SettingsSecretValue>) =>
 
 export const settings = makeProviderSettingsSchema(
   {
-    bitbucketServerUrl: text({
-      title: "Data Center server URL",
-      description:
-        "Your Bitbucket Data Center or Server address over https, with its context path if it has one. Remotes on this host use Data Center.",
-      providerSettingsForm: { placeholder: "https://bitbucket.example.com" },
-    }),
-    bitbucketServerToken: secret({
-      title: "Data Center HTTP access token",
-      description:
-        "Create it under Manage account → HTTP access tokens, with project and repository write permission.",
-    }),
     accessToken: secret({
       title: "Access token",
       description:
@@ -142,9 +115,7 @@ export const settings = makeProviderSettingsSchema(
       },
     }),
   },
-  {
-    order: ["bitbucketServerUrl", "bitbucketServerToken", "accessToken", "email", "apiToken"],
-  },
+  { order: ["accessToken", "email", "apiToken"] },
 );
 export type BitbucketSettings = typeof settings.Type;
 
@@ -166,22 +137,15 @@ export const definition = defineSourceControl({
   // The signed-in account does not identify a workspace.
   newRepositoryOwner: () => null,
   defaultCloneTransport: "ssh",
-  changeRequestUrl: (input) =>
-    isCloudHost(input.host)
-      ? input.webUrl
-        ? changeRequestUrlBelow(input.webUrl, `pull-requests/${input.number}`)
-        : `https://${input.host}/${input.repository}/pull-requests/${input.number}`
-      : bitbucketDataCenterChangeRequestUrl(input),
+  changeRequestUrl: ({ host, repository, number, webUrl }) =>
+    webUrl
+      ? changeRequestUrlBelow(webUrl, `pull-requests/${number}`)
+      : `https://${host}/${repository}/pull-requests/${number}`,
   parseChangeRequestUrl: (url) =>
-    parseBitbucketDataCenterChangeRequestUrl(url) ??
-    (isBitbucketHost(url.hostname) ? parseChangeRequestPath(url, CHANGE_REQUEST_PATH) : null),
-  commitUrl: (input) =>
-    isCloudHost(input.host)
-      ? buildCommitUrl(input, "commits")
-      : bitbucketDataCenterCommitUrl(input),
+    isBitbucketHost(url.hostname) ? parseChangeRequestPath(url, CHANGE_REQUEST_PATH) : null,
+  commitUrl: (input) => buildCommitUrl(input, "commits"),
   parseCommitUrl: (url) =>
-    parseBitbucketDataCenterCommitUrl(url) ??
-    (isBitbucketHost(url.hostname) ? parseCommitPath(url, COMMIT_PATH) : null),
+    isBitbucketHost(url.hostname) ? parseCommitPath(url, COMMIT_PATH) : null,
   repositoryUrlFromPage: (url) => {
     const route = url.hostname === "bitbucket.org" ? CLOUD_PAGE_PATH : REPOSITORY_PAGE_PATH;
     return isBitbucketHost(url.hostname) ? repositoryUrlFromPagePath(url, route) : null;
@@ -190,26 +154,13 @@ export const definition = defineSourceControl({
   // No endpoint reopens a declined pull request, and nothing documented moves one in or out of
   // draft, so neither is offered rather than failing when pressed.
   changeRequestActions: new Set(["merge", "close"] as const),
-  // Bitbucket has no checkout CLI. Data Center clones below `/scm/` on the server's origin.
-  checkoutCommand: ({ number, headBranch, headRepositoryNameWithOwner, repositoryUrl }) => {
-    if (
-      !headRepositoryNameWithOwner ||
-      !repositoryName.test(headRepositoryNameWithOwner) ||
-      !safeShellArgument.test(headBranch)
-    )
-      return null;
-    const page = repositoryUrl ? parseUrl(repositoryUrl) : null;
-    const dataCenterBase =
-      page && !isCloudHost(page.hostname)
-        ? /^(.*?)\/(?:projects|users)\/[^/]+\/repos\//u.exec(page.pathname)
-        : null;
-    const cloneUrl = dataCenterBase
-      ? `${page?.origin}${dataCenterBase[1]}/scm/${headRepositoryNameWithOwner}.git`
-      : `https://bitbucket.org/${headRepositoryNameWithOwner}.git`;
-    return safeShellArgument.test(cloneUrl.replace(/^https:\/\//u, ""))
-      ? `git clone --single-branch --branch ${headBranch} ${cloneUrl} t3code-pr-${number}`
-      : null;
-  },
+  // Bitbucket has no checkout CLI.
+  checkoutCommand: ({ number, headBranch, headRepositoryNameWithOwner }) =>
+    headRepositoryNameWithOwner &&
+    repositoryName.test(headRepositoryNameWithOwner) &&
+    safeShellArgument.test(headBranch)
+      ? `git clone --single-branch --branch ${headBranch} https://bitbucket.org/${headRepositoryNameWithOwner}.git t3code-pr-${number}`
+      : null,
   authorProfileUrl: () => null,
   reviewSummaryRequired: () => false,
   checkoutCommandArgument: () => null,
@@ -217,19 +168,17 @@ export const definition = defineSourceControl({
     const url = parseUrl(reference);
     return (
       url !== null &&
-      (parseBitbucketDataCenterChangeRequestUrl(url) !== null ||
-        (isBitbucketHost(url.hostname) &&
-          parseChangeRequestPath(url, CHANGE_REQUEST_PATH) !== null))
+      isBitbucketHost(url.hostname) &&
+      parseChangeRequestPath(url, CHANGE_REQUEST_PATH) !== null
     );
   },
   checkoutChangeRequestHost: () => null,
   // Cloud also clones from `ssh.bitbucket.org` and `altssh.bitbucket.org`.
-  // A Data Center whose hostname does not say "bitbucket" is claimed on the server, from settings.
   recognizeRemote: ({ host, hostname }) =>
-    isCloudHost(hostname)
+    hostname === "bitbucket.org" || hostname.endsWith(".bitbucket.org")
       ? { kind: KIND, name: "Bitbucket", baseUrl: "https://bitbucket.org" }
       : hostname.split(".").includes("bitbucket")
-        ? { kind: KIND, name: "Bitbucket Data Center", baseUrl: `https://${host}` }
+        ? { kind: KIND, name: "Bitbucket Self-Hosted", baseUrl: `https://${host}` }
         : null,
   repositoryKeyFromRemote,
   canonicalRepositoryKey,
@@ -246,5 +195,4 @@ export const definition = defineSourceControl({
     return isChangeRequestOnProjectHost(projectChangeRequestHost(identity, KIND), identity, link);
   },
   settings,
-  testsConnection: true,
 });

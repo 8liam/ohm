@@ -13,7 +13,6 @@ import * as Exit from "effect/Exit";
 import { rollupCheckStatuses } from "@t3tools/source-control-core/server/pullRequestChecks";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
-import * as BitbucketDataCenterApi from "./BitbucketDataCenterApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";
 import {
   PullRequestProviderError,
@@ -64,8 +63,6 @@ interface PullRequestTarget {
 
 /** A plain object, so the cache compares and hashes it by value. */
 interface CommitPair extends PullRequestTarget {
-  /** Cloud and each Data Center host number their pull requests on their own. */
-  readonly host: string | null;
   readonly headSha: string;
   readonly baseSha: string;
 }
@@ -115,15 +112,6 @@ function bitbucketProviderFailure(
     return { reason: "not-found" };
   }
   return { reason: "failed" };
-}
-
-/** Bitbucket has no review-requested filter, so the rows are narrowed here. */
-function isReviewRequested(pullRequest: BitbucketPullRequest, viewer: string): boolean {
-  const login = viewer.toLowerCase();
-  return (
-    pullRequest.author?.login.toLowerCase() !== login &&
-    pullRequest.reviewRequestLogins.some((candidate) => candidate.toLowerCase() === login)
-  );
 }
 
 /**
@@ -186,56 +174,8 @@ function toActionSummary(pullRequest: BitbucketPullRequest): ProviderChangeReque
 }
 
 export const make = Effect.gen(function* () {
-  const cloud = yield* BitbucketPullRequestApi.BitbucketPullRequestApi;
-  const dataCenter = yield* BitbucketDataCenterApi.BitbucketDataCenterApi;
-  const dataCenterPullRequests = yield* BitbucketDataCenterApi.BitbucketDataCenterPullRequestApi;
-  const cloudServesHost = yield* BitbucketApi.BitbucketServesHost.pipe(Effect.orDie);
-
-  /**
-   * The configured Data Center serves its own host; Cloud serves bitbucket.org. Any other host
-   * goes to Data Center, which says it is not configured rather than sending a Cloud token there.
-   */
-  const forHost = (
-    host: string | undefined,
-  ): BitbucketPullRequestApi.BitbucketPullRequestApi["Service"] => {
-    const pick =
-      host === undefined
-        ? Effect.succeed(cloud)
-        : dataCenter
-            .servesHost(host)
-            .pipe(
-              Effect.map((serves) =>
-                serves || !cloudServesHost(host) ? dataCenterPullRequests : cloud,
-              ),
-            );
-    return {
-      getViewer: () => Effect.flatMap(pick, (api) => api.getViewer()),
-      listPullRequests: (input) => Effect.flatMap(pick, (api) => api.listPullRequests(input)),
-      getPullRequest: (input) => Effect.flatMap(pick, (api) => api.getPullRequest(input)),
-      getRepositoryPermission: (input) =>
-        Effect.flatMap(pick, (api) => api.getRepositoryPermission(input)),
-      getPullRequestDiff: (input) => Effect.flatMap(pick, (api) => api.getPullRequestDiff(input)),
-      getDiffStat: (input) => Effect.flatMap(pick, (api) => api.getDiffStat(input)),
-      getFileRevisions: (input) => Effect.flatMap(pick, (api) => api.getFileRevisions(input)),
-      getMergeability: (input) => Effect.flatMap(pick, (api) => api.getMergeability(input)),
-      listComments: (input) => Effect.flatMap(pick, (api) => api.listComments(input)),
-      listCommits: (input) => Effect.flatMap(pick, (api) => api.listCommits(input)),
-      listChecks: (input) => Effect.flatMap(pick, (api) => api.listChecks(input)),
-      readCheckLogs: (input) => Effect.flatMap(pick, (api) => api.readCheckLogs(input)),
-      rerunChecks: (input) => Effect.flatMap(pick, (api) => api.rerunChecks(input)),
-      listReviewerCandidates: (input) =>
-        Effect.flatMap(pick, (api) => api.listReviewerCandidates(input)),
-      setReviewerRequest: (input) => Effect.flatMap(pick, (api) => api.setReviewerRequest(input)),
-      runAction: (input) => Effect.flatMap(pick, (api) => api.runAction(input)),
-      updateChangeRequest: (input) => Effect.flatMap(pick, (api) => api.updateChangeRequest(input)),
-      comment: (input) => Effect.flatMap(pick, (api) => api.comment(input)),
-      updateComment: (input) => Effect.flatMap(pick, (api) => api.updateComment(input)),
-      submitReview: (input) => Effect.flatMap(pick, (api) => api.submitReview(input)),
-      replyToComment: (input) => Effect.flatMap(pick, (api) => api.replyToComment(input)),
-      setCommentResolution: (input) =>
-        Effect.flatMap(pick, (api) => api.setCommentResolution(input)),
-    };
-  };
+  const api = yield* BitbucketPullRequestApi.BitbucketPullRequestApi;
+  const servesHost = yield* BitbucketApi.BitbucketServesHost.pipe(Effect.orDie);
 
   const fail =
     (operation: string) => (error: BitbucketPullRequestApi.BitbucketPullRequestApiError) =>
@@ -243,12 +183,7 @@ export const make = Effect.gen(function* () {
         provider: SourceControlProviderKind.make("bitbucket"),
         operation,
         ...bitbucketProviderFailure(error),
-        detail:
-          error._tag === "SettingsSecretUnresolvedError"
-            ? error.message
-            : error._tag === "BitbucketResponseError"
-              ? (error.userFacingDetail ?? error.detail)
-              : error.detail,
+        detail: error._tag === "SettingsSecretUnresolvedError" ? error.message : error.detail,
         cause: error,
       });
 
@@ -276,8 +211,6 @@ export const make = Effect.gen(function* () {
       BitbucketViewerUnavailableError: recover,
       BitbucketRepositoryUnsupportedError: recover,
       BitbucketDiffCommitError: recover,
-      BitbucketDataCenterNotConfiguredError: recover,
-      BitbucketDataCenterUnsupportedError: recover,
     });
   };
 
@@ -286,26 +219,21 @@ export const make = Effect.gen(function* () {
   // service forgets provider reads before each detail read, which would empty these every time.
   const commitPairCache = <A>(
     read: (
-      api: BitbucketPullRequestApi.BitbucketPullRequestApi["Service"],
       target: PullRequestTarget,
     ) => Effect.Effect<A, BitbucketPullRequestApi.BitbucketPullRequestApiError>,
   ) =>
-    Cache.makeWith((pair: CommitPair) => read(forHost(pair.host ?? undefined), pair), {
+    Cache.makeWith((pair: CommitPair) => read(pair), {
       capacity: COMMIT_READ_CAPACITY,
       timeToLive: (exit) => (Exit.isSuccess(exit) ? COMMIT_READ_TTL : Duration.zero),
     });
-  const diffStats = yield* commitPairCache((api, target) => api.getDiffStat(target));
-  const conflicts = yield* commitPairCache((api, target) => api.getMergeability(target));
+  const diffStats = yield* commitPairCache(api.getDiffStat);
+  const conflicts = yield* commitPairCache(api.getMergeability);
 
-  const pullRequestWithCommitReads = (host: string | undefined, target: PullRequestTarget) => {
-    const api = forHost(host);
-    return api.getPullRequest(target).pipe(
+  const pullRequestWithCommitReads = (target: PullRequestTarget) =>
+    api.getPullRequest(target).pipe(
       Effect.flatMap((pullRequest) => {
         const { headSha, baseSha } = pullRequest;
-        const pair =
-          headSha === null || baseSha === null
-            ? null
-            : { ...target, host: host ?? null, headSha, baseSha };
+        const pair = headSha === null || baseSha === null ? null : { ...target, headSha, baseSha };
         return Effect.all(
           [
             pair === null ? api.getDiffStat(target) : Cache.get(diffStats, pair),
@@ -320,22 +248,18 @@ export const make = Effect.gen(function* () {
         );
       }),
     );
-  };
 
   const provider: PullRequestProviderApi = {
     kind: SourceControlProviderKind.make("bitbucket"),
     capabilities: CAPABILITIES,
-    servesHost: () => true,
+    servesHost,
     unavailableRequirement: UNAVAILABLE_REQUIREMENT,
     readsPublicHostWithoutCheckout: true,
 
-    getViewer: (input) =>
-      forHost(input.host)
-        .getViewer()
-        .pipe(Effect.mapError(fail("getViewer"))),
+    getViewer: () => api.getViewer().pipe(Effect.mapError(fail("getViewer"))),
 
     listChangeRequests: (input) =>
-      forHost(input.host)
+      api
         .listPullRequests({
           repository: input.repository,
           state: input.state,
@@ -348,60 +272,44 @@ export const make = Effect.gen(function* () {
         .pipe(
           Effect.mapError(fail("listChangeRequests")),
           Effect.map((batch) => ({
-            items: batch.items
-              .filter(
-                (pullRequest) =>
-                  input.involvement !== "reviewing" || isReviewRequested(pullRequest, input.viewer),
-              )
-              .map(toChangeRequest),
+            items: batch.items.map(toChangeRequest),
             truncated: batch.truncated,
             continues: true,
           })),
         ),
 
     getChangeRequestChecks: (input) =>
-      Effect.all(
-        [forHost(input.host).getPullRequest(input), forHost(input.host).listChecks(input)],
-        { concurrency: 2 },
-      ).pipe(
+      Effect.all([api.getPullRequest(input), api.listChecks(input)], { concurrency: 2 }).pipe(
         Effect.map(([pullRequest, checks]) => ({ state: pullRequest.state, checks })),
         Effect.mapError(fail("getChangeRequestChecks")),
       ),
 
-    getCheckLogs: (input) =>
-      forHost(input.host)
-        .readCheckLogs(input)
-        .pipe(Effect.mapError(fail("getCheckLogs"))),
+    getCheckLogs: (input) => api.readCheckLogs(input).pipe(Effect.mapError(fail("getCheckLogs"))),
 
-    rerunChecks: (input) =>
-      forHost(input.host)
-        .rerunChecks(input)
-        .pipe(Effect.mapError(fail("rerunChecks"))),
+    rerunChecks: (input) => api.rerunChecks(input).pipe(Effect.mapError(fail("rerunChecks"))),
 
     getChangeRequestPreview: (input) =>
-      forHost(input.host)
-        .getPullRequest({ repository: input.repository, number: input.number })
-        .pipe(
-          Effect.mapError(fail("getChangeRequestPreview")),
-          Effect.map((pullRequest) => ({
-            number: pullRequest.number,
-            title: pullRequest.title,
-            url: pullRequest.url,
-            author: pullRequest.author,
-            state: pullRequest.state,
-            isDraft: pullRequest.isDraft,
-            createdAt: pullRequest.createdAt,
-          })),
-        ),
+      api.getPullRequest({ repository: input.repository, number: input.number }).pipe(
+        Effect.mapError(fail("getChangeRequestPreview")),
+        Effect.map((pullRequest) => ({
+          number: pullRequest.number,
+          title: pullRequest.title,
+          url: pullRequest.url,
+          author: pullRequest.author,
+          state: pullRequest.state,
+          isDraft: pullRequest.isDraft,
+          createdAt: pullRequest.createdAt,
+        })),
+      ),
 
     getChangeRequest: (input) => {
       const target = { repository: input.repository, number: input.number };
       return Effect.all(
         [
-          pullRequestWithCommitReads(input.host, target),
+          pullRequestWithCommitReads(target),
           // Null keeps the last known checks state; an empty list would claim no checks exist.
-          recoverRead(forHost(input.host).listChecks(target), null),
-          recoverRead(forHost(input.host).getRepositoryPermission(target), true),
+          recoverRead(api.listChecks(target), null),
+          recoverRead(api.getRepositoryPermission(target), true),
         ],
         { concurrency: 3 },
       ).pipe(
@@ -437,10 +345,7 @@ export const make = Effect.gen(function* () {
       const target = { repository: input.repository, number: input.number };
       // Statuses stay: sync's snapshot feeds the checks badge and a new watch's pending state.
       return Effect.all(
-        [
-          pullRequestWithCommitReads(input.host, target),
-          recoverRead(forHost(input.host).listChecks(target), null),
-        ],
+        [pullRequestWithCommitReads(target), recoverRead(api.listChecks(target), null)],
         { concurrency: 2 },
       ).pipe(
         Effect.mapError(fail("getChangeRequestSummary")),
@@ -465,13 +370,9 @@ export const make = Effect.gen(function* () {
       const target = { repository: input.repository, number: input.number };
       return Effect.all(
         [
-          forHost(input.host).getPullRequest(target),
-          recoverRead(forHost(input.host).listComments(target), {
-            comments: [],
-            threads: [],
-            truncated: true,
-          }),
-          recoverRead(forHost(input.host).listCommits(target), []),
+          api.getPullRequest(target),
+          recoverRead(api.listComments(target), { comments: [], threads: [], truncated: true }),
+          recoverRead(api.listCommits(target), []),
         ],
         { concurrency: 3 },
       ).pipe(
@@ -489,16 +390,14 @@ export const make = Effect.gen(function* () {
     },
 
     getViewerPermissions: (input) =>
-      forHost(input.host)
-        .getRepositoryPermission({ repository: input.repository })
-        .pipe(
-          Effect.mapError(fail("getViewerPermissions")),
-          Effect.map((canWrite) => bitbucketViewerPermissions({ canWrite })),
-        ),
+      api.getRepositoryPermission({ repository: input.repository }).pipe(
+        Effect.mapError(fail("getViewerPermissions")),
+        Effect.map((canWrite) => bitbucketViewerPermissions({ canWrite })),
+      ),
 
     // `/diff` returns the whole patch without pagination.
     getDiff: (input) =>
-      forHost(input.host)
+      api
         .getPullRequestDiff({
           repository: input.repository,
           number: input.number,
@@ -510,7 +409,7 @@ export const make = Effect.gen(function* () {
         ),
 
     getFileRevisions: (input) =>
-      forHost(input.host)
+      api
         .getFileRevisions({
           repository: input.repository,
           number: input.number,
@@ -520,7 +419,7 @@ export const make = Effect.gen(function* () {
 
     // Bitbucket supports user reviewers only.
     listReviewerCandidates: (input) =>
-      forHost(input.host)
+      api
         .listReviewerCandidates({
           repository: input.repository,
           number: input.number,
@@ -529,7 +428,7 @@ export const make = Effect.gen(function* () {
         .pipe(Effect.mapError(fail("listReviewerCandidates"))),
 
     setReviewerRequest: (input) =>
-      forHost(input.host)
+      api
         .setReviewerRequest({
           repository: input.repository,
           number: input.number,
@@ -539,7 +438,7 @@ export const make = Effect.gen(function* () {
         .pipe(Effect.mapError(fail("setReviewerRequest"))),
 
     runAction: (input) =>
-      forHost(input.host)
+      api
         .runAction({
           repository: input.repository,
           number: input.number,
@@ -552,7 +451,7 @@ export const make = Effect.gen(function* () {
         ),
 
     updateChangeRequest: (input) =>
-      forHost(input.host)
+      api
         .updateChangeRequest({
           repository: input.repository,
           number: input.number,
@@ -562,12 +461,12 @@ export const make = Effect.gen(function* () {
         .pipe(Effect.mapError(fail("updateChangeRequest"))),
 
     comment: (input) =>
-      forHost(input.host)
+      api
         .comment({ repository: input.repository, number: input.number, body: input.body })
         .pipe(Effect.mapError(fail("comment"))),
 
     updateComment: (input) =>
-      forHost(input.host)
+      api
         .updateComment({
           repository: input.repository,
           number: input.number,
@@ -577,7 +476,7 @@ export const make = Effect.gen(function* () {
         .pipe(Effect.mapError(fail("updateComment"))),
 
     submitReview: (input) =>
-      forHost(input.host)
+      api
         .submitReview({
           repository: input.repository,
           number: input.number,
@@ -588,7 +487,7 @@ export const make = Effect.gen(function* () {
         .pipe(Effect.mapError(fail("submitReview"))),
 
     replyToThread: (input) =>
-      forHost(input.host)
+      api
         .replyToComment({
           repository: input.repository,
           number: input.number,
@@ -608,7 +507,7 @@ export const make = Effect.gen(function* () {
       ),
 
     setThreadResolution: (input) =>
-      forHost(input.host)
+      api
         .setCommentResolution({
           repository: input.repository,
           number: input.number,

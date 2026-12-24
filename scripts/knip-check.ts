@@ -37,6 +37,7 @@ const EXPORT_WORKSPACES = [
   "packages/source-control-core",
   "packages/source-control-definitions",
   "packages/source-control-bitbucket",
+  "packages/source-control-bitbucket-data-center",
   "packages/source-control-github",
   "packages/source-control-testing",
 ];
