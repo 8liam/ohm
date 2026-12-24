@@ -107,8 +107,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
       const { service, env, finished } = yield* makeHarness(
         `echo "Downloading https://downloads.example/cli?token=hunter2"\necho "Proxy http://alice:hunter3@proxy.example:8080 refused"\necho "Unsupported platform" >&2\nexit 3\n`,
       );
-      const started = yield* service.start({ driver: "copilot", env });
-      const done = yield* finished("copilot", started.operationId);
+      const started = yield* service.start({ driver: "githubCopilot", env });
+      const done = yield* finished("githubCopilot", started.operationId);
       assert.strictEqual(done.phase, "failed");
       // Every subscriber sees this message, so it names the CLI and the exit code only.
       assert.strictEqual(done.message, "The GitHub Copilot CLI installer failed (exit code 3).");
@@ -123,11 +123,14 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
       );
       // A FIFO, so the test reads the pid once the script wrote it, without polling.
       yield* spawner.exitCode(ChildProcess.make("mkfifo", [`${home}/ready`]));
-      const started = yield* service.start({ driver: "copilot", env });
+      const started = yield* service.start({ driver: "githubCopilot", env });
       const pid = Number((yield* fs.readFileString(`${home}/ready`)).trim());
-      const cancelled = yield* service.cancel("copilot", started.operationId!);
+      const cancelled = yield* service.cancel("githubCopilot", started.operationId!);
       assert.strictEqual(cancelled.phase, "cancelled");
-      assert.strictEqual((yield* finished("copilot", started.operationId)).phase, "cancelled");
+      assert.strictEqual(
+        (yield* finished("githubCopilot", started.operationId)).phase,
+        "cancelled",
+      );
       assert.throws(() => process.kill(pid, 0));
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
@@ -136,7 +139,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
     Effect.gen(function* () {
       const { service, env, finished } = yield* makeHarness("exit 1\n");
       const fallbackState = yield* SubscriptionRef.make<ProviderInstallState>({
-        driver: ProviderDriverKind.make("copilot"),
+        driver: ProviderDriverKind.make("githubCopilot"),
         operationId: null,
         phase: "idle",
         downloadedBytes: 0,
@@ -168,18 +171,18 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
         cancel: () => Effect.void,
       };
       const started = yield* service.start({
-        driver: "copilot",
+        driver: "githubCopilot",
         env,
         verify: Effect.fail(
           new VendorCliInstallation.VendorCliInstallationError({
-            driver: "copilot",
+            driver: "githubCopilot",
             operation: "verify",
             detail: "No compatible CLI.",
           }),
         ),
         fallback,
       });
-      const done = yield* finished("copilot", started.operationId);
+      const done = yield* finished("githubCopilot", started.operationId);
       assert.deepInclude(done, {
         phase: "succeeded",
         source: "managed",
@@ -191,8 +194,8 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
         operationId: string | null,
         change: (state: ProviderInstallState) => ProviderInstallState,
       ) {
-        yield* finished("copilot", operationId);
-        const idle = yield* service.changes("copilot").pipe(
+        yield* finished("githubCopilot", operationId);
+        const idle = yield* service.changes("githubCopilot").pipe(
           Stream.filter((state) => state.phase === "idle"),
           Stream.runHead,
           Effect.forkScoped({ startImmediately: true }),
@@ -216,7 +219,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
       }));
       const verify = Effect.succeed({ executablePath: "/usr/local/bin/agy", version: "1.6.0" });
       const local = yield* service.start({
-        driver: "copilot",
+        driver: "githubCopilot",
         env: { ...env, RUN: "local" },
         verify,
         fallback,
@@ -227,7 +230,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
         installedVersion: null,
       }));
       const checked = yield* service.start({
-        driver: "copilot",
+        driver: "githubCopilot",
         env: { ...env, RUN: "checked" },
         verify,
         fallback,
@@ -254,7 +257,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("VendorCliInsta
         refused.message,
         "Another Amp install is running on this computer. Try again when it finishes.",
       );
-      yield* Effect.flip(service.cancel("copilot", first.operationId!));
+      yield* Effect.flip(service.cancel("githubCopilot", first.operationId!));
       const firstDone = yield* finished("amp", first.operationId).pipe(
         Effect.forkScoped({ startImmediately: true }),
       );

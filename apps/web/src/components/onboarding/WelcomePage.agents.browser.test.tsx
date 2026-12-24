@@ -115,7 +115,7 @@ function agent(
 ): ServerProvider {
   return {
     instanceId: ProviderInstanceId.make(id),
-    driver: ProviderDriverKind.make(id),
+    driver: ProviderDriverKind.make(id === "copilot" ? "githubCopilot" : id),
     displayName,
     enabled: true,
     installed: true,
@@ -135,7 +135,7 @@ const signedOut = { status: "warning", auth: { status: "unauthenticated" } } as 
 
 function install(overrides: Partial<ProviderInstallState>): ProviderInstallState {
   return {
-    driver: ProviderDriverKind.make("copilot"),
+    driver: ProviderDriverKind.make("githubCopilot"),
     operationId: "install",
     phase: "downloading",
     downloadedBytes: 0,

@@ -10,7 +10,7 @@ import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
 import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
 import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
-import { AcpRegistrySettings, AmpSettings, CopilotSettings } from "../settings.ts";
+import { AcpRegistrySettings, AmpSettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -24,11 +24,7 @@ import * as Stream from "effect/Stream";
 
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
-import {
-  AcpRegistryDriver,
-  ampEnvironmentVariables,
-  copilotEnvironmentVariables,
-} from "./agents.ts";
+import { AcpRegistryDriver, ampEnvironmentVariables } from "./agents.ts";
 import { PINNED_ACP_INDEX } from "./pinnedAgents.config.ts";
 import {
   applyAcpRegistryLiveConfiguration,
@@ -103,7 +99,6 @@ function providerWithModels(
 }
 
 const decodeAmpSettings = Schema.decodeSync(AmpSettings);
-const decodeCopilotSettings = Schema.decodeSync(CopilotSettings);
 
 describe("pinned agent environment", () => {
   it("always turns off Amp's remote-control terminal and maps its server and token", () => {
@@ -123,15 +118,6 @@ describe("pinned agent environment", () => {
       ["AMP_API_KEY", "sgamp_test", true],
     ]);
     expect(JSON.stringify(PINNED_ACP_INDEX)).not.toContain("--share");
-  });
-
-  it("maps Copilot's GitHub host to GH_HOST", () => {
-    expect(copilotEnvironmentVariables(decodeCopilotSettings({}))).toEqual([]);
-    expect(
-      copilotEnvironmentVariables(
-        decodeCopilotSettings({ copilotGitHubHost: "github.example.test" }),
-      ),
-    ).toEqual([["GH_HOST", "github.example.test", false]]);
   });
 });
 

@@ -115,6 +115,26 @@ export type ProviderInstanceMutation = typeof ProviderInstanceMutation.Type;
 export const ProviderInstanceConfigMap = Schema.Record(ProviderInstanceId, ProviderInstanceConfig);
 export type ProviderInstanceConfigMap = typeof ProviderInstanceConfigMap.Type;
 
+/** Ohm ran Copilot over ACP as driver `copilot` before it moved to the SDK driver. */
+export const LEGACY_ACP_COPILOT_DRIVER = "copilot";
+const COPILOT_SDK_DRIVER = "githubCopilot";
+
+/** The driver a saved name means now: the retired ACP Copilot driver reads as the SDK one. */
+export const currentDriverKindName = (driver: string): string =>
+  driver === LEGACY_ACP_COPILOT_DRIVER ? COPILOT_SDK_DRIVER : driver;
+
+/**
+ * The Copilot default instance keeps the id it had under ACP, so saved threads, selections and
+ * project overrides still route to it.
+ */
+const DEFAULT_INSTANCE_IDS: ReadonlyMap<string, string> = new Map([
+  [COPILOT_SDK_DRIVER, LEGACY_ACP_COPILOT_DRIVER],
+]);
+
 /** Driver-kind ids keep stored selections routable without migration. */
 export const defaultInstanceIdForDriver = (driver: ProviderDriverKind): ProviderInstanceId =>
-  ProviderInstanceId.make(driver);
+  ProviderInstanceId.make(DEFAULT_INSTANCE_IDS.get(driver) ?? driver);
+
+/** The driver of a default instance that has no settings entry. */
+export const defaultInstanceDriver = (instanceId: string): ProviderDriverKind =>
+  ProviderDriverKind.make(currentDriverKindName(instanceId));

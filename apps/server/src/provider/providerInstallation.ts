@@ -95,7 +95,7 @@ const make = Effect.fn("makeProviderInstallation")(function* () {
   );
 
   // A script can finish while every client is disconnected; re-probe so instances see the new CLI.
-  for (const driver of ["amp", "copilot"] as const) {
+  for (const driver of ["amp", "githubCopilot"] as const) {
     yield* vendorInstallation.changes(driver).pipe(
       Stream.filter((state) => state.operationId !== null && state.phase === "succeeded"),
       Stream.changesWith((previous, next) => previous.operationId === next.operationId),

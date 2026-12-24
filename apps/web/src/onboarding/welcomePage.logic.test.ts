@@ -56,7 +56,7 @@ describe("groupWelcomeAgents", () => {
       provider(name, { driver: ProviderDriverKind.make(driver), ...overrides });
     const groups = groupWelcomeAgents(
       [
-        named("Copilot", "copilot", { enabled: false, status: "disabled" }),
+        named("Copilot", "githubCopilot", { enabled: false, status: "disabled" }),
         // A second Amp account is listed like any other agent; the default instance leads.
         named("Amp_Work", "amp"),
         named("Amp", "amp", {

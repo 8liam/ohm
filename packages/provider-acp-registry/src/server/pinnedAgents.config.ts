@@ -30,22 +30,13 @@ export const AMP_PROMPT_INACTIVITY_TIMEOUT = "12 minutes";
  * build must fit inside this. amp-acp reconciles dead streams itself; this is the last resort.
  */
 export const AMP_OPEN_TOOL_INACTIVITY_HOLD = "2 hours";
-export const COPILOT_ACP_AGENT_ID = "github-copilot-cli";
-
-/** A command on PATH the agent may launch with instead of its pinned distribution. */
-export const PREFERRED_PATH_COMMANDS: Readonly<Record<string, string>> = {
-  [COPILOT_ACP_AGENT_ID]: vendorCliBinary("copilot"),
-};
-
 /** The vendor CLI each pinned agent drives. The agent counts as installed only when it is on PATH. */
 export const REQUIRED_PATH_COMMANDS: Readonly<Record<string, string>> = {
   [AMP_ACP_AGENT_ID]: vendorCliBinary("amp"),
-  [COPILOT_ACP_AGENT_ID]: vendorCliBinary("copilot"),
 };
 
 const AMP_ACP_VERSION = "0.15.0";
 const AMP_ACP_RELEASE = `https://github.com/8liam/amp-acp/releases/download/v${AMP_ACP_VERSION}`;
-const COPILOT_VERSION = "1.0.125";
 
 const ampAcp = {
   id: AMP_ACP_AGENT_ID,
@@ -85,20 +76,7 @@ const ampAcp = {
   },
 } as const satisfies AcpRegistryAgent;
 
-const githubCopilot = {
-  id: COPILOT_ACP_AGENT_ID,
-  name: "GitHub Copilot",
-  version: COPILOT_VERSION,
-  description: "GitHub's AI pair programmer",
-  license: "proprietary",
-  repository: "https://github.com/github/copilot-cli",
-  website: "https://github.com/features/copilot/cli/",
-  distribution: {
-    npx: { package: `@github/copilot@${COPILOT_VERSION}`, args: ["--acp"] },
-  },
-} as const satisfies AcpRegistryAgent;
-
 export const PINNED_ACP_INDEX = {
   version: "1.0.0",
-  agents: [ampAcp, githubCopilot],
+  agents: [ampAcp],
 } as const satisfies AcpRegistryIndex;

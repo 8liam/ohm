@@ -48,7 +48,11 @@ import type {
   OrchestrationV2RemoteTaskChild,
   OrchestrationV2Subagent,
 } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, type ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import {
+  defaultInstanceDriver,
+  type ProviderDriverKind,
+  type ProviderInstanceId,
+} from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import type { TimestampFormat } from "@t3tools/contracts/settings";
 import {
@@ -911,7 +915,7 @@ function HandoffEndpoint(props: {
         ? model
         : (entry?.displayName ?? props.instanceId);
   const labelColor = providerTextColor(
-    entry?.driverKind ?? ProviderDriverKind.make(props.instanceId),
+    entry?.driverKind ?? defaultInstanceDriver(props.instanceId),
   );
   return (
     <SharedTooltipTrigger
@@ -921,7 +925,7 @@ function HandoffEndpoint(props: {
           className="inline-flex min-w-0 items-center gap-1.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         >
           <ProviderInstanceIcon
-            driverKind={entry?.driverKind ?? ProviderDriverKind.make(props.instanceId)}
+            driverKind={entry?.driverKind ?? defaultInstanceDriver(props.instanceId)}
             displayName={entry?.displayName ?? props.instanceId}
             accentColor={entry?.accentColor}
             acpRegistryAgentId={entry?.acpRegistryAgentId}

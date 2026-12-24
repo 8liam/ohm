@@ -137,7 +137,7 @@ const PI_DRIVER_KIND = ProviderDriverKind.make("pi");
 const ACP_REGISTRY_DRIVER_KIND = ProviderDriverKind.make("acpRegistry");
 const OPENCODE_DRIVER_KIND = ProviderDriverKind.make("opencode");
 const AMP_DRIVER_KIND = ProviderDriverKind.make("amp");
-const COPILOT_DRIVER_KIND = ProviderDriverKind.make("copilot");
+const COPILOT_DRIVER_KIND = ProviderDriverKind.make("githubCopilot");
 
 /** New threads and projects start on the built-in Amp instance. */
 export const DEFAULT_PROVIDER_DRIVER_KIND = AMP_DRIVER_KIND;
@@ -155,7 +155,6 @@ const MUSE_DEFAULT_MODEL = "default";
 
 export const DEFAULT_MODEL_BY_PROVIDER: Partial<Record<ProviderDriverKind, string>> = {
   [AMP_DRIVER_KIND]: DEFAULT_MODEL,
-  [COPILOT_DRIVER_KIND]: DEFAULT_MODEL,
   [CODEX_DRIVER_KIND]: "gpt-6.3-astra",
   [CLAUDE_DRIVER_KIND]: "claude-opus-5-6",
   [CURSOR_DRIVER_KIND]: "auto",
@@ -211,7 +210,6 @@ export const MODEL_SLUG_ALIASES_BY_PROVIDER: Partial<
 
 export const PROVIDER_DISPLAY_NAMES: Partial<Record<ProviderDriverKind, string>> = {
   [AMP_DRIVER_KIND]: "Amp",
-  [COPILOT_DRIVER_KIND]: "GitHub Copilot",
   [ProviderDriverKind.make("antigravity")]: "Antigravity",
   [CODEX_DRIVER_KIND]: "Codex",
   [CLAUDE_DRIVER_KIND]: "Claude",

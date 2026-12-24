@@ -1,11 +1,12 @@
 import { ampClient } from "@t3tools/provider-acp-registry/client";
-import { copilotClient } from "@t3tools/provider-acp-registry/client";
+import { copilotClient } from "@t3tools/provider-copilot/client";
 import type {
   ManagedProviderInstance,
   ManagedProviderLimits,
   ManagedPolicySummary,
 } from "@t3tools/contracts/managedPolicy";
 import {
+  defaultInstanceDriver,
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   type ProviderInstanceConfig,
@@ -355,7 +356,7 @@ export function makeManagedProviders(
     selection == null ||
     isDriverAllowed(
       settings.providerInstances[selection.instanceId]?.driver ??
-        ProviderDriverKind.make(selection.instanceId),
+        defaultInstanceDriver(selection.instanceId),
     );
 
   const cache = new WeakMap<ServerSettings, ServerSettings>();
@@ -546,7 +547,7 @@ export function makeManagedProviders(
       for (const [instanceId, override] of Object.entries(overrides.providerInstances ?? {})) {
         const driver =
           next.providerInstances[instanceId as ProviderInstanceId]?.driver ??
-          ProviderDriverKind.make(instanceId);
+          defaultInstanceDriver(instanceId);
         if (
           override.enabled === true &&
           storedOverrides?.[instanceId as ProviderInstanceId]?.enabled !== true &&

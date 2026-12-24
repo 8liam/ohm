@@ -17,6 +17,7 @@ import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
 import {
+  defaultInstanceIdForDriver,
   ProviderInstanceId,
   ProviderDriverKind,
   type ProviderInstanceConfig,
@@ -179,7 +180,9 @@ export function AddProviderInstanceDialog({
   // Built-in default ids run before configuration, so they are always taken.
   const existingIds = new Set([
     ...providerClients.definitions.flatMap((definition) =>
-      definition.hasDefaultInstance === false ? [] : [definition.driverKind],
+      definition.hasDefaultInstance === false
+        ? []
+        : [defaultInstanceIdForDriver(definition.driverKind)],
     ),
     ...Object.keys(settings.providerInstances ?? {}),
   ]);

@@ -30,6 +30,7 @@ const EXPORT_WORKSPACES = [
   "packages/provider-core",
   "packages/provider-acp",
   "packages/provider-acp-registry",
+  "packages/provider-copilot",
   "packages/provider-testing",
   "packages/secret-provider-core",
   "packages/secret-provider-definitions",

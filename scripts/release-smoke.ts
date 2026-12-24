@@ -27,6 +27,7 @@ const workspaceFiles = [
   "packages/provider-testing/package.json",
   "packages/provider-acp/package.json",
   "packages/provider-acp-registry/package.json",
+  "packages/provider-copilot/package.json",
   "packages/issue-tracker-jira/package.json",
   "packages/secret-provider-core/package.json",
   "packages/secret-provider-definitions/package.json",

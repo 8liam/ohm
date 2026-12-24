@@ -1,9 +1,9 @@
-import { AMP_DRIVER_KIND, COPILOT_DRIVER_KIND } from "@t3tools/contracts/acpRegistry";
+import { AMP_DRIVER_KIND } from "@t3tools/contracts/acpRegistry";
 import { type ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 
-import { AMP_ACP_AGENT_ID, COPILOT_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
+import { AMP_ACP_AGENT_ID } from "./pinnedAgents.config.ts";
 
-export { AMP_DRIVER_KIND, COPILOT_DRIVER_KIND };
+export { AMP_DRIVER_KIND };
 
 export const AMP_ENVIRONMENT = {
   // Keeps Amp from offering its remote-control terminal to other machines.
@@ -12,13 +12,8 @@ export const AMP_ENVIRONMENT = {
   accessToken: "AMP_API_KEY",
 } as const;
 
-export const COPILOT_ENVIRONMENT = {
-  gitHubHost: "GH_HOST",
-} as const;
-
 const PINNED_AGENT_DRIVERS: ReadonlyMap<string, ProviderDriverKind> = new Map([
   [AMP_ACP_AGENT_ID, AMP_DRIVER_KIND],
-  [COPILOT_ACP_AGENT_ID, COPILOT_DRIVER_KIND],
 ]);
 
 /** The driver that owns a pinned agent, so policy checks name the provider a user sees. */
@@ -28,11 +23,8 @@ export const pinnedAgentDriver = (agentId: string): ProviderDriverKind | undefin
 /** The vendor CLI a pinned agent needs on the host, named when it is missing. */
 export const PINNED_AGENT_SETUP: ReadonlyMap<
   string,
-  { readonly name: string; readonly driver: "amp" | "copilot" }
-> = new Map([
-  [AMP_ACP_AGENT_ID, { name: "Amp", driver: "amp" }],
-  [COPILOT_ACP_AGENT_ID, { name: "GitHub Copilot", driver: "copilot" }],
-]);
+  { readonly name: string; readonly driver: "amp" }
+> = new Map([[AMP_ACP_AGENT_ID, { name: "Amp", driver: "amp" }]]);
 
 /**
  * The Amp sign-in check: `amp login` prints the account's email once signed in. Signed out, it can

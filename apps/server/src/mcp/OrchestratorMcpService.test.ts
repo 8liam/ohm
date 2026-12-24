@@ -2086,27 +2086,27 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
           }),
           providerSnapshot({
             instanceId: ProviderInstanceId.make("copilot"),
-            driver: ProviderDriverKind.make("copilot"),
+            driver: ProviderDriverKind.make("githubCopilot"),
             model: "claude-sonnet-4-6",
           }),
           providerSnapshot({
             instanceId: ProviderInstanceId.make("pi"),
-            driver: ProviderDriverKind.make("copilot"),
+            driver: ProviderDriverKind.make("githubCopilot"),
             model: "pi-model",
           }),
           providerSnapshot({
             instanceId: ProviderInstanceId.make("acpRegistry"),
-            driver: ProviderDriverKind.make("copilot"),
+            driver: ProviderDriverKind.make("githubCopilot"),
             model: "acp-model",
           }),
           providerSnapshot({
             instanceId: antigravityInstanceId,
-            driver: ProviderDriverKind.make("copilot"),
+            driver: ProviderDriverKind.make("githubCopilot"),
             model: "ant-model",
           }),
           providerSnapshot({
             instanceId: disabledAntigravityInstanceId,
-            driver: ProviderDriverKind.make("copilot"),
+            driver: ProviderDriverKind.make("githubCopilot"),
             model: "ant-model",
             enabled: false,
           }),
@@ -2206,15 +2206,15 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
               settings: {
                 providerInstances: {
                   [ProviderInstanceId.make("pi")]: {
-                    driver: ProviderDriverKind.make("copilot"),
+                    driver: ProviderDriverKind.make("githubCopilot"),
                     enabled: true,
                   },
                   [ProviderInstanceId.make("acpRegistry")]: {
-                    driver: ProviderDriverKind.make("copilot"),
+                    driver: ProviderDriverKind.make("githubCopilot"),
                     enabled: true,
                   },
                   [antigravityInstanceId]: {
-                    driver: ProviderDriverKind.make("copilot"),
+                    driver: ProviderDriverKind.make("githubCopilot"),
                     enabled: true,
                   },
                   [projectDisabledInstanceId]: { driver: ProviderDriverKind.make("amp") },
@@ -2307,7 +2307,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
       {
         ...providerSnapshot({
           instanceId: opencodeInstanceId,
-          driver: ProviderDriverKind.make("copilot"),
+          driver: ProviderDriverKind.make("githubCopilot"),
         }),
         models: [
           ...opencodeSlugs.map((slug) =>
@@ -2470,7 +2470,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
         const provider = (advertisedModel: string) =>
           providerSnapshot({
             instanceId: museInstanceId,
-            driver: ProviderDriverKind.make("copilot"),
+            driver: ProviderDriverKind.make("githubCopilot"),
             model: advertisedModel,
           });
         const commands: Array<OrchestrationV2ServerCommand> = [];
@@ -2480,7 +2480,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
           threadId: parentThreadId,
           childThreadId,
           providerInstanceId: museInstanceId,
-          driver: ProviderDriverKind.make("copilot"),
+          driver: ProviderDriverKind.make("githubCopilot"),
           model,
           status: "running",
         });
@@ -2564,7 +2564,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
       const piInstanceId = ProviderInstanceId.make("pi");
       const pi = providerSnapshot({
         instanceId: piInstanceId,
-        driver: ProviderDriverKind.make("copilot"),
+        driver: ProviderDriverKind.make("githubCopilot"),
         model: "pi-model",
       });
       const codex = providerSnapshot({
@@ -2590,7 +2590,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
           layerOrchestratorMcp({
             settings: {
               providerInstances: {
-                [piInstanceId]: { driver: ProviderDriverKind.make("copilot"), enabled: true },
+                [piInstanceId]: { driver: ProviderDriverKind.make("githubCopilot"), enabled: true },
               },
             },
             wrapProviderRegistry: (real) =>
@@ -3393,7 +3393,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
       Effect.gen(function* () {
         const codexAltInstanceId = ProviderInstanceId.make("codex-alt");
         const driver = ProviderDriverKind.make("amp");
-        const claudeDriver = ProviderDriverKind.make("copilot");
+        const claudeDriver = ProviderDriverKind.make("githubCopilot");
         const parentModelSelection = {
           instanceId: codexInstanceId,
           model: "gpt-5.4",
@@ -3527,7 +3527,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
                 assert.equal(threadError.message, expectedMessage);
               }
               if (testCase.name === "cross-driver-no-available-candidate") {
-                assert.isTrue(error.message.includes("driver copilot"), testCase.name);
+                assert.isTrue(error.message.includes("driver githubCopilot"), testCase.name);
                 const threadError = yield* service
                   .createThreads(scope, {
                     threads: [{ prompt: "Summarize the diff.", target }],
@@ -3540,7 +3540,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
                   `${testCase.name}-createThreads`,
                 );
                 assert.isTrue(
-                  threadError.message.includes("driver copilot"),
+                  threadError.message.includes("driver githubCopilot"),
                   `${testCase.name}-createThreads`,
                 );
               }
@@ -4266,7 +4266,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
           {
             ...providerSnapshot({
               instanceId: antigravityId,
-              driver: ProviderDriverKind.make("copilot"),
+              driver: ProviderDriverKind.make("githubCopilot"),
             }),
             models: [
               {
@@ -4373,7 +4373,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
           threadId: parentThreadId,
           childThreadId,
           providerInstanceId: agentId,
-          driver: ProviderDriverKind.make("copilot"),
+          driver: ProviderDriverKind.make("githubCopilot"),
           model: "default",
           status: "running",
         });
@@ -4401,7 +4401,7 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
                 {
                   ...providerSnapshot({
                     instanceId: agentId,
-                    driver: ProviderDriverKind.make("copilot"),
+                    driver: ProviderDriverKind.make("githubCopilot"),
                     model: "default",
                   }),
                   models: [

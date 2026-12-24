@@ -9,7 +9,7 @@ const VENDOR_CLI_INSTALL_COMMANDS = {
     posix: "curl -fsSL https://ampcode.com/install.sh | bash",
     windows: "irm https://ampcode.com/install.ps1 | iex",
   },
-  copilot: {
+  githubCopilot: {
     binary: "copilot",
     // Copilot has no sign-in subcommand: its CLI starts, then the user runs /login.
     signIn: "copilot",
@@ -66,7 +66,7 @@ function vendorCliInstallDirectory(
       const ampHome = read("AMP_HOME") ?? (windows ? `${home}\\.amp` : `${home}/.amp`);
       return windows ? `${ampHome}\\bin` : `${ampHome}/bin`;
     }
-    case "copilot": {
+    case "githubCopilot": {
       if (!windows) return `${read("PREFIX") ?? `${home}/.local`}/bin`;
       const localAppData = read("LOCALAPPDATA") ?? `${home}\\AppData\\Local`;
       return `${localAppData}\\Microsoft\\WinGet\\Links`;

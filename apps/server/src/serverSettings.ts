@@ -1,4 +1,4 @@
-import { isAcpAgentDriverKind } from "@t3tools/contracts/acpRegistry";
+import { isAcpAgentDriverKind, isShippedAgentDriverKind } from "@t3tools/contracts/acpRegistry";
 import type { McpServerName, McpServerProjectOverride } from "@t3tools/contracts/agentTools";
 import { ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
@@ -8,8 +8,11 @@ import { ProjectScript } from "@t3tools/contracts/project";
 import {
   type ProviderInstanceConfig,
   type ProviderInstanceMutation,
+  currentDriverKindName,
+  defaultInstanceDriver,
   defaultInstanceIdForDriver,
   isProviderDriverKind,
+  LEGACY_ACP_COPILOT_DRIVER,
   ProviderDriverKind,
   ProviderInstanceId,
 } from "@t3tools/contracts/providerInstance";
@@ -222,7 +225,9 @@ const withoutRemovedDriverConfigs = (
   Object.fromEntries(
     Object.entries(instances).map(([instanceId, instance]) => [
       instanceId,
-      isAcpAgentDriverKind(instance.driver) ? instance : { ...instance, config: {} },
+      isShippedAgentDriverKind(instance.driver) || isAcpAgentDriverKind(instance.driver)
+        ? instance
+        : { ...instance, config: {} },
     ]),
   );
 
@@ -790,6 +795,59 @@ function restoreSkippedProviderInstances(
   return next;
 }
 
+const COPILOT_GITHUB_HOST_VARIABLE = "GH_HOST";
+
+/**
+ * Instances of the retired ACP Copilot driver become SDK Copilot instances under the same id, so
+ * their threads still route. `commandPath` was the Copilot executable, now `binaryPath`, and the
+ * Enterprise host moves into the instance's `GH_HOST` variable, which Copilot reads itself.
+ */
+function migrateAcpCopilotInstances(file: unknown): unknown {
+  if (!Predicate.isObject(file) || !Predicate.isObject(file.providerInstances)) return file;
+  let changed = false;
+  const providerInstances = Object.fromEntries(
+    Object.entries(file.providerInstances).map(([id, instance]) => {
+      if (!Predicate.isObject(instance) || instance.driver !== LEGACY_ACP_COPILOT_DRIVER) {
+        return [id, instance];
+      }
+      changed = true;
+      const { config, environment, ...rest } = instance;
+      const acp = Predicate.isObject(config) && !Array.isArray(config) ? config : {};
+      const commandPath = typeof acp.commandPath === "string" ? acp.commandPath.trim() : "";
+      const gitHubHost =
+        typeof acp.copilotGitHubHost === "string" ? acp.copilotGitHubHost.trim() : "";
+      const variables = Array.isArray(environment) ? environment : [];
+      const hasGitHubHost = variables.some(
+        (variable) =>
+          Predicate.isObject(variable) && variable.name === COPILOT_GITHUB_HOST_VARIABLE,
+      );
+      const nextEnvironment =
+        gitHubHost === "" || hasGitHubHost
+          ? variables
+          : [
+              ...variables,
+              { name: COPILOT_GITHUB_HOST_VARIABLE, value: gitHubHost, sensitive: false },
+            ];
+      return [
+        id,
+        {
+          ...rest,
+          driver: currentDriverKindName(LEGACY_ACP_COPILOT_DRIVER),
+          ...(nextEnvironment.length === 0 && environment === undefined
+            ? {}
+            : { environment: nextEnvironment }),
+          config: {
+            ...(typeof acp.enabled === "boolean" ? { enabled: acp.enabled } : {}),
+            ...(commandPath === "" ? {} : { binaryPath: commandPath }),
+            ...(acp.customModels === undefined ? {} : { customModels: acp.customModels }),
+          },
+        },
+      ];
+    }),
+  );
+  return changed ? { ...file, providerInstances } : file;
+}
+
 /** Drivers read `config.binaryPath` only, so one written beside `driver` moves into `config`. */
 function readInstanceBinaryPaths(file: unknown): unknown {
   if (!Predicate.isObject(file) || !Predicate.isObject(file.providerInstances)) return file;
@@ -840,7 +898,11 @@ function decodeSettingsFile(
   const decoded = Exit.isFailure(sanitized)
     ? sanitized
     : decodePersistedServerSettingsExit(
-        managed.withDefaults(readInstanceBinaryPaths(readMcpServerSnippets(sanitized.value.file))),
+        managed.withDefaults(
+          readInstanceBinaryPaths(
+            migrateAcpCopilotInstances(readMcpServerSnippets(sanitized.value.file)),
+          ),
+        ),
       );
   const legacy = decodeLegacyProviderSettingsJsonExit(raw);
   const failure = Exit.isFailure(decoded)
@@ -989,7 +1051,7 @@ function resolveTextGenerationProvider(
   return isModelSelectionProviderEnabled(settings, selection) &&
     isDriverAllowed(
       settings.providerInstances[selection.instanceId]?.driver ??
-        ProviderDriverKind.make(selection.instanceId),
+        defaultInstanceDriver(selection.instanceId),
     )
     ? settings
     : fallbackTextGenerationProvider(settings, isDriverAllowed);
