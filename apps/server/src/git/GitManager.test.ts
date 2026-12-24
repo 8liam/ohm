@@ -2512,7 +2512,7 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
         projectId,
       });
 
-      expect(generatedModelSelection?.instanceId).toBe(ProviderInstanceId.make("claudeAgent"));
+      expect(generatedModelSelection?.instanceId).toBe(ProviderInstanceId.make("copilot"));
     }),
   );
 
