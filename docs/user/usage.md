@@ -10,7 +10,7 @@ Track token usage, cache hit rates, estimated API-equivalent costs, and pooled s
 Usage aggregates history across your agents from your selected environments. Estimates reflect API-equivalent rates (not your subscription bill); **Premium** shows Fast/Ultrafast surcharge, and **Other** shows unsplit provider-reported costs.
 
 - **Cache savings** compare the price of cached input with the full input price. A provider can report the total charge even when those rates are missing. Usage then shows **Unavailable** for savings. A partial amount covers only the cached input with known rates.
-- **Usage access**: Ohm reads an agent's local history only for agents you have turned on and allowed. The first time you open Usage, it asks which agents to include; change your answer per agent in **Settings → Providers → Usage access** (web/desktop). Subscription limits read the agent's sign-in, so they also wait for this permission.
+- **Show in Usage**: Ohm reads an agent's local history only for agents you have turned on and allowed. The first time you open Usage, it asks which agents to include; change your answer per agent with **Show in Usage** in **Settings → Providers** (web/desktop). Subscription limits read the agent's sign-in, so they also wait for this permission.
 - **Retention**: Servers keep scanned usage history for **92 days** by default. Change `usageHistoryRetentionDays` in `<ohm-home>/userdata/settings.json` (e.g. `365` or `"unlimited"`; views show up to 90 days).
 
 ## Read usage from the CLI
@@ -47,16 +47,15 @@ ohm usage cost --since 2026-09-01 --until 2026-09-26
 
 - **In chat**: Run `/usage-limits` in the composer to view the current model's snapshot without running the agent, or enable **Settings → Appearance → Thread details → Usage limits** (web/desktop). Drag the grip at an item's left edge to move it on the thread details card.
 - **Plan details**: Click an account segment or row to inspect plan details.
-- **Provider notes**:
-- Pure API-key accounts generally do not report subscription limits.
+- **Provider notes**: Pure API-key accounts generally do not report subscription limits.
 
 ## Connect a CLIProxyAPI hub
 
-Open **Settings → Providers → Usage providers → Add hub**, choose the environment, and enter the hub URL and management key. Pools accounts under **Usage → Limits**. Configure the provider's endpoint to the same URL if you want threads to display that hub's limits.
+Open **Settings → Providers → Usage sources → Add source → CLIProxyAPI hub**, choose the environment, and enter the hub URL and management key. Pools accounts under **Usage → Limits**. Configure the provider's endpoint to the same URL if you want threads to display that hub's limits.
 
 ## Connect an HTTP quota source
 
-Open **Settings → Providers → Usage providers → Add HTTP source** with a GET endpoint (and optional bearer token) returning:
+Open **Settings → Providers → Usage sources → Add source → HTTP quota source** with a GET endpoint (and optional bearer token) returning:
 
 ```json
 {

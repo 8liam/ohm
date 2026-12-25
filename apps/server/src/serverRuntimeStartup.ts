@@ -40,6 +40,7 @@ import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";
 import * as ProviderRuntimeRecovery from "./orchestration-v2/ProviderRuntimeRecoveryService.ts";
 import * as ProviderSessionManager from "./orchestration-v2/ProviderSessionManager.ts";
 import * as ThreadLaunch from "./orchestration-v2/ThreadLaunchService.ts";
+import * as ManagedProjectFolders from "./project/ManagedProjectFolders.ts";
 import * as ProjectService from "./project/ProjectService.ts";
 import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
 import * as GitWorkflowService from "./git/GitWorkflowService.ts";
@@ -453,6 +454,7 @@ const make = Effect.fn("serverRuntimeStartup.make")(function* (options?: Startup
   const legacyV1ThreadImporter = yield* LegacyV1ThreadImporter.LegacyV1ThreadImporter;
   const providerRuntimeRecovery = yield* ProviderRuntimeRecovery.ProviderRuntimeRecoveryService;
   const orchestrator = yield* Orchestrator.OrchestratorV2;
+  const managedFolders = yield* ManagedProjectFolders.ManagedProjectFolders;
   const providerSessions = yield* ProviderSessionManager.ProviderSessionManagerV2;
   const devices = yield* DeviceService.DeviceService;
   const lifecycleEvents = yield* ServerLifecycleEvents.ServerLifecycleEvents;
@@ -564,12 +566,20 @@ const make = Effect.fn("serverRuntimeStartup.make")(function* (options?: Startup
         "orchestration-v2.delegated-tasks.recover",
         orchestrator.recoverDelegatedTasks,
       ),
+      // Recovery can rebind a thread to the folder it was launched with, and the worker starts turns.
       startEffectWorker: runStartupPhase(
-        "orchestration-v2.effect-worker.start",
-        startEffectWorker({
-          runWorker: EffectWorker.runDaemon,
-          workerFiberRef: effectWorkerFiber,
-        }),
+        "projects.relocate-scratch",
+        managedFolders.relocateScratchProject,
+      ).pipe(
+        Effect.andThen(
+          runStartupPhase(
+            "orchestration-v2.effect-worker.start",
+            startEffectWorker({
+              runWorker: EffectWorker.runDaemon,
+              workerFiberRef: effectWorkerFiber,
+            }),
+          ),
+        ),
       ),
       autoBootstrap: (serverConfig.autoBootstrapProjectFromCwd
         ? runStartupPhase(

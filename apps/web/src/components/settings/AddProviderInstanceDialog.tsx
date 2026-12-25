@@ -46,14 +46,7 @@ import { SettingsGroup } from "./SettingsGroup";
 import { SettingsRow } from "./settingsLayout";
 import { deriveProviderSettingsFields } from "@t3tools/client-runtime/provider-settings-form";
 import { ProviderSettingsForm } from "./ProviderSettingsForm";
-import { WizardPanel, WizardPopup, WizardHeader, WizardFooter } from "../ui/wizard";
-import {
-  ADD_PROVIDER_WIZARD_STEPS,
-  resolveWizardNavigation,
-  type ProviderIdentityDraft,
-  type WizardNavigation,
-} from "./AddProviderInstanceDialog.logic";
-import { AddProviderInstanceWizardSteps } from "./AddProviderInstanceWizardSteps";
+import { WizardPanel, WizardPopup, WizardHeader, WizardFooter, WizardSteps } from "../ui/wizard";
 import { MultipleAccountsNote } from "./MultipleAccountsNote";
 
 const INSTANCE_ID_PATTERN = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
@@ -62,6 +55,37 @@ const DRIVER_OPTIONS = providerClients.definitions;
 const FEATURED_DRIVER_OPTIONS = DRIVER_OPTIONS.filter((option) => option.featured !== false);
 const MORE_DRIVER_OPTIONS = DRIVER_OPTIONS.filter((option) => option.featured === false);
 const EMPTY_CONFIG_DRAFT: Record<string, unknown> = {};
+const IDENTITY_STEP = 1;
+const ADD_PROVIDER_WIZARD_STEPS = [
+  msg({ context: "wizard step" })`Provider`,
+  msg({ context: "wizard step" })`Identity`,
+  msg({ context: "wizard step" })`Config`,
+] as const;
+
+type WizardNavigation =
+  | { readonly kind: "navigate"; readonly step: number }
+  | { readonly kind: "blocked"; readonly step: number; readonly error: string };
+
+interface ProviderIdentityDraft {
+  readonly label: string;
+  readonly accentColor: string;
+  readonly instanceIdOverride: string | null;
+}
+
+/** Moving past the identity step needs a valid instance ID; moving back never does. */
+function resolveWizardNavigation(
+  currentStep: number,
+  requestedStep: number,
+  instanceIdError: string | null,
+): WizardNavigation {
+  const lastStep = ADD_PROVIDER_WIZARD_STEPS.length - 1;
+  const targetStep = Math.max(0, Math.min(lastStep, requestedStep));
+  if (currentStep <= IDENTITY_STEP && targetStep > IDENTITY_STEP && instanceIdError !== null) {
+    return { kind: "blocked", step: IDENTITY_STEP, error: instanceIdError };
+  }
+  return { kind: "navigate", step: targetStep };
+}
+
 function validateInstanceId(
   id: string,
   existing: ReadonlySet<string>,
@@ -208,7 +232,6 @@ export function AddProviderInstanceDialog({
   const driverSettingsFields = deriveProviderSettingsFields(driverOption, undefined, m);
   const instanceIdError = validateInstanceId(instanceId, existingIds, m);
   const showInstanceIdError = hasAttemptedSubmit && instanceIdError !== null;
-  const identityStep = 1;
   const previewLabel = label.trim() || gt`${{ provider: driverOption.label }} Workspace`;
 
   const configDraft = configByDriver[driver] ?? EMPTY_CONFIG_DRAFT;
@@ -244,11 +267,7 @@ export function AddProviderInstanceDialog({
   };
 
   const navigateToStep = (requestedStep: number) => {
-    applyWizardNavigation(
-      resolveWizardNavigation(wizardStep, requestedStep, ADD_PROVIDER_WIZARD_STEPS.length, {
-        instanceIdError,
-      }),
-    );
+    applyWizardNavigation(resolveWizardNavigation(wizardStep, requestedStep, instanceIdError));
   };
 
   // A policy that owns this driver's launch settings also rules out ChatGPT's own runtime.
@@ -317,12 +336,12 @@ export function AddProviderInstanceDialog({
             </T>
           }
         >
-          <AddProviderInstanceWizardSteps
+          <WizardSteps
+            steps={ADD_PROVIDER_WIZARD_STEPS.map((step) => m(step))}
             currentStep={wizardStep}
             summaries={wizardStepSummaries}
-            instanceIdError={instanceIdError}
-            disabled={isSaving}
-            onNavigation={applyWizardNavigation}
+            isStepDisabled={() => isSaving}
+            onStepChange={navigateToStep}
           />
         </WizardHeader>
 
@@ -368,7 +387,7 @@ export function AddProviderInstanceDialog({
               </Collapsible>
             ) : null}
 
-            <SettingsGroup variant="plain" className={cn(wizardStep !== identityStep && "hidden")}>
+            <SettingsGroup variant="plain" className={cn(wizardStep !== IDENTITY_STEP && "hidden")}>
               <SettingsRow
                 title={
                   <label htmlFor="add-provider-label">

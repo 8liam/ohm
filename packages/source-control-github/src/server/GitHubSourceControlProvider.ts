@@ -1392,6 +1392,13 @@ export const make = Effect.gen(function* () {
           environment.GH_HOST,
         );
         const locator = parseGitHubRepositorySelector(input.repository, defaultHost);
+        if (locator === null && input.repository.includes("/")) {
+          const detail = "Repositories are named owner/name.";
+          return yield* failure(
+            detail,
+            new GitHubRepositoryLookupError({ userFacingDetail: detail }),
+          );
+        }
         // An organization's repository is created by the account Settings choose for its owner.
         const asOwner = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
           locator === null

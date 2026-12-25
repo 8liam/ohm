@@ -46,4 +46,4 @@ The macOS desktop build is the supported release. The server code is cross-platf
 
 ## Why is my agent not showing up?
 
-Usually the agent CLI is not installed, not signed in, or not on the `PATH` of the **server machine** (especially with version managers). Sign in on the server machine first (`amp login`, or `copilot` then `/login`) and set **Binary path** in **Settings → Providers** if needed.
+Usually the agent CLI is not installed, not signed in, or not on the `PATH` of the **server machine** (especially with version managers). Sign in on the server machine first (`amp login`, or **Sign in** for GitHub Copilot in **Settings → Providers**) and set **Command** in **Settings → Providers** if needed.

@@ -45,7 +45,6 @@ describe("mobile review draft recovery", () => {
     });
   });
 });
-
 describe("decodeReviewDrafts", () => {
   it("starts empty only when the file is missing", () => {
     expect(decodeReviewDrafts(undefined)).toEqual({});
