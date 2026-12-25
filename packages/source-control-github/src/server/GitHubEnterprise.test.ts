@@ -84,7 +84,7 @@ describe("GitHubEnterprise.testConnection", () => {
       );
       assert.strictEqual(
         refused.message,
-        "GitHub refused the credential for github.corp.example. Run `gh auth login --hostname github.corp.example` and retry.",
+        "GitHub refused the credential for github.corp.example. Run `gh auth login --hostname github.corp.example`, or check the account in Settings → Source control & issues.",
       );
       const invalid = yield* testConnection("github.corp.example/x").pipe(
         Effect.provideService(
