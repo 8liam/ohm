@@ -29,12 +29,12 @@ If `ohm` reports a server is already running, pass a separate `--base-dir`. Run 
 
 Open **Settings → Providers**, select the environment, and enable the agents you use. Installation and sign-in always happen on the **environment's machine**.
 
-| Agent              | Install and authenticate                                                                        | Guide                             |
-| ------------------ | ----------------------------------------------------------------------------------------------- | --------------------------------- |
-| **Amp**            | Install the CLI from [ampcode.com](https://ampcode.com) and run `amp login`.                    | [Amp](./providers-acp.md#amp)     |
-| **GitHub Copilot** | Install the [Copilot CLI](https://github.com/github/copilot-cli), run `copilot`, then `/login`. | [Copilot](./providers-copilot.md) |
+| Agent              | Install and authenticate                                                                                          | Guide                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| **Amp**            | Install the CLI from [ampcode.com](https://ampcode.com) and run `amp login`.                                      | [Amp](./providers-acp.md#amp)     |
+| **GitHub Copilot** | Install the [Copilot CLI](https://github.com/github/copilot-cli), then sign in from the Welcome page or Settings. | [Copilot](./providers-copilot.md) |
 
-- **Binary path**: If a CLI isn't on the server's `PATH` (common with version managers), set **Binary path** in the agent's settings.
+- **Command**: If a CLI isn't on the server's `PATH` (common with version managers), set **Command** in the agent's settings.
 - **Multiple instances**: Add extra instances for separate accounts, API keys, or custom endpoints (mark secret env vars as sensitive).
 
 ## Next steps

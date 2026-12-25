@@ -2,10 +2,11 @@ import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { T, Var } from "gt-react";
-import { InfoIcon } from "lucide-react";
+import { ExternalLinkIcon, InfoIcon } from "lucide-react";
 
 import { providersIgnoringCheckedAtAtom } from "../../state/server";
 import { Alert, AlertDescription } from "../ui/alert";
+import { InlineButton } from "../ui/button";
 
 const MULTIPLE_ACCOUNTS_FAQ_URL =
   "https://github.com/8liam/ohm/blob/main/docs/user/faq.md#can-i-add-a-bunch-of-accounts-for-one-agent";
@@ -40,14 +41,12 @@ export function MultipleAccountsNote({
         <p>
           <T>
             We do not recommend managing multiple <Var>{providerName}</Var> accounts in Ohm.{" "}
-            <a
-              href={MULTIPLE_ACCOUNTS_FAQ_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2 hover:text-foreground"
+            <InlineButton
+              render={<a href={MULTIPLE_ACCOUNTS_FAQ_URL} target="_blank" rel="noreferrer" />}
             >
               More info
-            </a>
+              <ExternalLinkIcon aria-hidden className="size-3" />
+            </InlineButton>
           </T>
         </p>
       </AlertDescription>

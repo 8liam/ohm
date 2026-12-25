@@ -18,6 +18,12 @@ Install the `ohm` CLI first ([Install Ohm](./install.md)), then run these comman
 - Pairing codes are never written to logs. Create one on the host with `ohm auth pairing create`.
 - `ohm update` asks before restarting (pass `--yes` in scripts). Pin a version with `ohm update 0.0.42`, switch tracks with `--channel nightly`, or downgrade with `--allow-downgrade`.
 
+## Use the desktop app on the same computer
+
+Only one server can use a T3 home at a time. If the service is already running when you open the desktop app, choose **Turn off and open**. This turns off **Settings → Environments → Local environment** and leaves the service running.
+
+If your projects don't appear, sign in to T3 Connect, or run `t3 pair` and add the link in **Settings → Environments**. To go back to the app's own server, run `t3 service uninstall`, then turn **Local environment** back on.
+
 ## Local network access
 
 New services bind to localhost only. Set `T3CODE_LAN=true` in `service.env` to listen on LAN and Tailscale addresses, then run `ohm service restart`. Anyone on that network can reach the port (gated by pairing). `T3CODE_HOST` overrides `T3CODE_LAN`.

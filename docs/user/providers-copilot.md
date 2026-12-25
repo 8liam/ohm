@@ -5,21 +5,32 @@ Ohm runs the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/cop
 ## Set up GitHub Copilot
 
 1. Install the CLI on the server machine from the [Welcome page](./welcome-page.md), or yourself with `npm install -g @github/copilot`.
-2. Run `copilot`, then `/login`, as the user running Ohm. If you already use the GitHub CLI (`gh`), Copilot can use that login instead.
-3. Open **Settings → Providers** and refresh provider status. Set **Binary path** if `copilot` is not on `PATH`.
-
-For GitHub Enterprise Server or a data-residency host, add `GH_HOST` with that host in the instance's **Environment** settings. Copilot reads it itself.
-
-To use another account for one instance, add `COPILOT_GITHUB_TOKEN` in that instance's **Environment** settings. It overrides the saved login. Ohm ignores GitHub tokens inherited from the server process. The [GitHub account you choose for a repository](./source-control.md) never changes the account Copilot runs on. An instance with its own `COPILOT_GITHUB_TOKEN` also gives the repository's account to `gh`; other instances leave `gh` on its own login.
+2. Open **Settings → Providers**, select the environment, and enable **GitHub Copilot** (set **Command** if `copilot` is not on `PATH`).
+3. Click **Sign in**. If you already use the GitHub CLI (`gh`), Copilot can use that login and you can skip this step.
 
 Ohm turns off the Copilot runtime's session telemetry for every session it starts.
 
+## Sign in and out
+
+- **Same computer**: GitHub's sign-in page opens in your browser. Approve Copilot and Ohm updates.
+- **Another device**: Ohm shows a code. Open the link, enter the code, and approve Copilot.
+- **GitHub Enterprise Cloud**: If your company signs in on its own `ghe.com` address, pick **GitHub Enterprise Cloud** as the sign-in method and enter the address.
+- **GitHub Enterprise Server**: For GitHub Enterprise Server or a data-residency host, add `GH_HOST` with that host in the instance's **Environment variables**. Copilot reads it itself.
+- **No system keychain**: Copilot keeps your login in the server's keychain. On a server without one, such as many headless Linux machines, Ohm asks before Copilot saves it unencrypted in `config.json` in Copilot's folder: `~/.copilot`, or your `COPILOT_HOME`. Copilot cannot remove a login saved this way, so delete it from that file to sign out.
+- **Switch account** switches Copilot to the account you sign in with next.
+- **Sign out** also signs out Copilot in the terminal and other GitHub Copilot providers that use the same login, and stops their running threads. If Copilot has another saved account, or `gh` is signed in, Copilot uses that login next.
+- **GitHub CLI login**: **Sign out** is unavailable while Copilot uses the `gh` login. Use **Switch account** to give Copilot its own login. Running `gh auth logout` also stops Copilot using it, but signs you out of `gh` everywhere on that computer.
+- **Token**: To use another account for one instance, choose **Use GitHub token** on that instance and paste the token. It overrides the saved login, so that instance has no sign-in or sign-out. Ohm ignores GitHub tokens inherited from the server process.
+- **Repository accounts**: The [GitHub account you choose for a repository](./source-control.md) never changes the account Copilot runs on. An instance with its own `COPILOT_GITHUB_TOKEN` also gives the repository's account to `gh`; other instances leave `gh` on its own login.
+
 ## Models and context window
 
-- **Models**: Listed from your Copilot account. **Auto** lets Copilot choose, and offers a **Tier** when your plan has more than one. Models your organization has turned off are hidden.
-- **Context window**: Models with a larger window start on the standard one. The larger window costs more, so Ohm uses it only when you pick it.
+- **Models**: Listed from your Copilot account. **Copilot Fusion** lets Copilot choose models for each task, at the **Effort Level** you pick from those in your plan. Accounts without Fusion see **Auto** instead. Models your organization has turned off are hidden. What GitHub says about a model, such as how long its maker keeps your data or when it retires, shows under its name.
+- **Your own models**: Models you add to the Copilot CLI's `providers.json` on the server machine appear too, as `provider/model`. Refresh the provider's status after you edit the file. A model you set with the CLI's `COPILOT_PROVIDER_*` variables appears as `custom/model`, and replaces the ones in `providers.json` as it does in the CLI. Add them in the instance's **Environment variables**, or set them for the server. Your own models work without signing in to GitHub.
+- **Context window**: Models use their larger window when it costs the same per token as the standard one. Where it costs more, Ohm uses it only when you pick it.
 - **Custom agents**: Your own Copilot agents and those in the project's `.github/agents` appear under **Agent** in the model picker. The thread keeps the model you picked, even if the agent names another one.
-- **Usage** shows your allowances under **Limits**, and **Tokens** from the turns Copilot ran in Ohm. Cost estimates use API prices and can differ from the credits or premium requests charged to your plan.
+- **Usage** shows your allowances under **Limits**. Turn on **Show in Usage** for GitHub Copilot to see **Tokens** and **Cost** from local Copilot sessions, including CLI sessions and subagents. Forked conversations count shared calls once. Cost estimates use API prices and can differ from the credits or premium requests charged to your plan.
+- Ohm reads individual model calls from `~/.copilot/session-state` on the server, or from `session-state` under `COPILOT_HOME`. Sessions without those records and deleted sessions that were never scanned cannot be counted.
 
 ## Permission modes
 
@@ -27,6 +38,8 @@ Ohm turns off the Copilot runtime's session telemetry for every session it start
 - **Auto-accept edits**: Accepts edits inside the thread's folders and asks for the rest.
 - **Auto**: Copilot reviews its own actions and asks about the ones it is unsure of.
 - **Full access**: Runs without approval prompts, except for the few actions Copilot still asks about.
+
+Declining an action does not end the turn. Copilot is told you declined and carries on without it. Use **Stop** to end the turn.
 
 ### Your Copilot settings
 
@@ -43,15 +56,17 @@ If your company manages Copilot, its [managed settings](https://docs.github.com/
 
 - **Steering**: A follow-up joins the running turn. If a command is running, Copilot moves it to the background and keeps it going.
 - **Background agents**: When an agent Copilot left running finishes, its result arrives as a new turn. **Stop** also ends those agents.
-- **Fork, rewind, and `/compact`** are supported.
+- **Fork, rewind, and `/compact`** are supported. Add instructions after `/compact` to say what the summary should keep.
+- **Background commands**: A command Copilot leaves running keeps updating its output in the thread after the turn ends.
 - **Stop and resume**: **Resume** continues a stopped turn where it left off. Interrupting with a new message leaves background commands and agents running.
 - **Skills and commands**: Copilot's own skills appear in the composer's `$` menu. `/review`, `/security-review`, `/research`, `/rubber-duck`, and `/init` work as they do in the Copilot CLI.
 - **MCP servers**: Copilot loads the servers from its own config. If one needs you to sign in, Ohm shows a sign-in link.
+- **Copilot in the terminal**: If you continue the same conversation in the Copilot CLI, close it there before you send another message in Ohm.
 - **Images**: Images Copilot generates appear in its reply.
 - **Text generation**: Copilot writes thread titles, commit messages, and PR descriptions when Amp is not available. Each one counts against your Copilot plan.
 
 ## Coming from an earlier Ohm version
 
-Earlier versions ran Copilot over ACP. Your Copilot instances keep their IDs and threads. **Copilot executable** becomes **Binary path**, and a **GitHub Enterprise host** becomes the instance's `GH_HOST` variable. The first message in an older Copilot thread starts a new Copilot session and hands it the conversation so far.
+Earlier versions ran Copilot over ACP. Your Copilot instances keep their IDs and threads. **Copilot executable** becomes **Command**, and a **GitHub Enterprise host** becomes the instance's `GH_HOST` variable. The first message in an older Copilot thread starts a new Copilot session and hands it the conversation so far.
 
 A [managed policy](./managed-policy.md) that names the `copilot` driver still applies to Copilot.
