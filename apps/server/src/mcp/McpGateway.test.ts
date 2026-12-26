@@ -215,12 +215,18 @@ const mockUpstream = Effect.acquireRelease(
 
 const threadA = ThreadId.make("thread-a");
 const threadB = ThreadId.make("thread-b");
+const threadAntigravity = ThreadId.make("thread-antigravity");
 const claude = ProviderInstanceId.make("claudeAgent");
+const antigravity = ProviderInstanceId.make("antigravity");
 
-const scopeOf = (threadId: ThreadId, providerSessionId: string): McpThreadInvocationScope => ({
+const scopeOf = (
+  threadId: ThreadId,
+  providerSessionId: string,
+  providerInstanceId = claude,
+): McpThreadInvocationScope => ({
   environmentId: EnvironmentId.make("environment:gateway-test"),
   requestNamespace: providerSessionId,
-  thread: { threadId, providerSessionId, providerInstanceId: claude },
+  thread: { threadId, providerSessionId, providerInstanceId },
   client: undefined,
   capabilities: new Set(),
   issuedAt: 0,
@@ -230,6 +236,7 @@ const scopeOf = (threadId: ThreadId, providerSessionId: string): McpThreadInvoca
 const sessions = new Map<string, McpThreadInvocationScope>([
   ["session-a", scopeOf(threadA, "credential-a")],
   ["session-b", scopeOf(threadB, "credential-b")],
+  ["session-antigravity", scopeOf(threadAntigravity, "credential-antigravity", antigravity)],
   // Still resolves, but thread A has since been given credential-a.
   ["session-a-old", scopeOf(threadA, "credential-a-old")],
 ]);
@@ -271,7 +278,7 @@ const seedThreads = Effect.gen(function* () {
   const now = yield* DateTime.now;
   const projectId = ProjectId.make("project:gateway-test");
   const modelSelection = { instanceId: claude, model: "claude-test" };
-  const threadCreated = (threadId: ThreadId) => ({
+  const threadCreated = (threadId: ThreadId, providerInstanceId = claude) => ({
     id: EventId.make(`event:create:${threadId}`),
     type: "thread.created" as const,
     threadId,
@@ -280,8 +287,8 @@ const seedThreads = Effect.gen(function* () {
       id: threadId,
       projectId,
       title: threadId,
-      providerInstanceId: claude,
-      modelSelection,
+      providerInstanceId,
+      modelSelection: { ...modelSelection, instanceId: providerInstanceId },
       runtimeMode: "full-access" as const,
       interactionMode: "default" as const,
       branch: null,
@@ -305,6 +312,7 @@ const seedThreads = Effect.gen(function* () {
     events: [
       threadCreated(threadA),
       threadCreated(threadB),
+      threadCreated(threadAntigravity, antigravity),
       {
         id: EventId.make("event:run:thread-a"),
         type: "run.updated",

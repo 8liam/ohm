@@ -362,6 +362,9 @@ export function applyServerConfigProjection(
               : { shellRevealInFileManagerKind: payload.shellRevealInFileManagerKind }),
           };
         }
+        if (payload.refusedUpdates !== undefined) {
+          next = { ...next, refusedUpdates: payload.refusedUpdates };
+        }
         return {
           config: reuseUnchanged(projection.config, next),
           latestEvent: event,

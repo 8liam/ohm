@@ -253,7 +253,10 @@ const layerDesktopInstance = DesktopInstance.layer.pipe(
 // Pre-ready setup must not yield before the instance lock is taken.
 const layerDesktopRuntime = layerDesktopInstance.pipe(
   Layer.flatMap((instanceContext) =>
-    layerDesktopApplicationRuntime.pipe(Layer.provideMerge(Layer.succeedContext(instanceContext))),
+    layerDesktopApplicationRuntime.pipe(
+      Layer.provideMerge(Layer.succeedContext(instanceContext)),
+      Layer.provide(DesktopPreReadyPlatform.layerWaylandOutputWatch),
+    ),
   ),
   Layer.provideMerge(DesktopPreReadyPlatform.layer),
 );
