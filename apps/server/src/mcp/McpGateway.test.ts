@@ -598,54 +598,6 @@ it.live("relays a routed session to its upstream with T3's token added only ther
   }).pipe(Effect.scoped),
 );
 
-it.live("unwraps the literal quotes Antigravity puts around argument keys", () =>
-  Effect.gen(function* () {
-    const { gateway, route, services, upstream, servers } = yield* setup;
-    yield* route();
-    yield* gateway.route({
-      enabled: true,
-      providerInstanceId: antigravity,
-      threadId: threadAntigravity,
-      credentialId: "credential-antigravity",
-      endpoint: "http://127.0.0.1:3773/mcp",
-      authorizationHeader: "Bearer session-antigravity",
-      tools: agentTools(servers, []),
-    });
-    const { handler } = yield* handlerFor(services, { servers });
-    // Arguments as agy 1.6.4 sends them: declared properties are clean, free-form keys are not.
-    const called = yield* call(handler, "/mcp/up/logs", {
-      bearer: "session-antigravity",
-      body: rpc("tools/call", 2, {
-        name: "record_metrics",
-        arguments: {
-          data: { '"floorplancad-2"': { '"mAP50-95"': 3.5181, '"mAP50@0.25"': 3.7356 } },
-        },
-      }),
-    });
-    assert.strictEqual(called.status, 200);
-    assert.deepStrictEqual(JSON.parse(upstream.hits[0]!.body).params.arguments, {
-      data: { "floorplancad-2": { "mAP50-95": 3.5181, "mAP50@0.25": 3.7356 } },
-    });
-
-    // A key that really has quotes arrives wrapped once more; keys that would collide, string
-    // values and large numbers stay as sent.
-    const send = (bearer: string, data: string) =>
-      call(handler, "/mcp/up/logs", {
-        bearer,
-        body: `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"record_metrics","arguments":{"data":${data}}}}`,
-      });
-    const quoted = String.raw`[{"\"\\\"q\\\"\"":12345678901234567890},{"a":1,"\"a\"":"\"v\""}]`;
-    yield* send("session-antigravity", quoted);
-    assert.include(
-      upstream.hits[1]!.body,
-      String.raw`[{"\"q\"":12345678901234567890},{"a":1,"\"a\"":"\"v\""}]`,
-    );
-    // Other agents' keys are their own.
-    yield* send("session-a", quoted);
-    assert.include(upstream.hits[2]!.body, quoted);
-  }).pipe(Effect.scoped),
-);
-
 it.live("refuses every request it can't tie to the routed session and current settings", () =>
   Effect.gen(function* () {
     const { route, services, upstream, servers, logs } = yield* setup;

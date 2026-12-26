@@ -622,7 +622,9 @@ describe("composerDraftStore context persistence", () => {
     vi.stubGlobal("localStorage", storage);
     vi.stubGlobal(
       "window",
-      Object.assign(new EventTarget(), { desktopBridge: { flushLocalStorage } }),
+      Object.assign(new EventTarget(), {
+        desktopBridge: { flushLocalStorage, getAppBranding: () => null },
+      }),
     );
     vi.useFakeTimers();
     vi.resetModules();

@@ -984,7 +984,7 @@ it.effect("a client's launch passes over a hidden environment default", () =>
   Effect.scoped(
     Effect.gen(function* () {
       const launched: ThreadLaunch.ThreadLaunchInput[] = [];
-      const instanceId = ProviderInstanceId.make("claudeAgent");
+      const instanceId = ProviderInstanceId.make("copilot");
       const { projectId, call } = yield* clientLaunchHarness({
         runtimeModeCeiling: "full-access",
         launched,
@@ -992,7 +992,7 @@ it.effect("a client's launch passes over a hidden environment default", () =>
         providers: [
           {
             instanceId,
-            driver: ProviderDriverKind.make("claudeAgent"),
+            driver: ProviderDriverKind.make("githubCopilot"),
             enabled: true,
             installed: true,
             status: "ready",
