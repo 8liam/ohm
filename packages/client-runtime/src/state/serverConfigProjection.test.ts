@@ -358,6 +358,14 @@ describe("applyServerConfigProjection discoveryUpdated", () => {
     expect(afterClear.availableEditors).toEqual(["zed"]);
     expect(afterClear.shellRevealInFileManager).toBeUndefined();
     expect(afterClear.shellRevealInFileManagerKind).toBeUndefined();
+
+    const refusedUpdates = [{ targetVersion: "1.1.0", reason: "old launcher" }];
+    const withRefusal = applyServerConfigProjection(withEditors, {
+      version: 1,
+      type: "discoveryUpdated",
+      payload: { refusedUpdates },
+    });
+    expect(Option.getOrThrow(withRefusal).config).toEqual({ ...afterEditors, refusedUpdates });
   });
 });
 
