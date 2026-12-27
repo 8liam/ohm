@@ -360,12 +360,13 @@ packageExtensionsChecksum: sha256-+v8ntounVLrYFu5whiqOiF5wsCM8sIM8cT3HaXVONag=
 pnpmfileChecksum: sha256-Ye/5yMBuyBwYJ3vlvFnxwjtM/4GJsR5lMFXKCbt5IbE=
 
 patchedDependencies:
+  '@base-ui/react@1.9.0': e830e9a15424f8f82054d6e1a60a297f7a2b855b7d9f9d2637e71327f33a552e
   '@effect/platform-node-shared@4.2.2': 95fd646fc352cb31aaf9005e7d3bbd8599d9848ba6ba9cf016908ad1fc797ab8
   '@effect/vitest@4.2.0': ad2db0b4df808cf52800fb8320afbf7b7a008b16c9c5e3d19c97c489581b20c0
   '@ff-labs/fff-node@0.11.0': 93f62a76399b435a76588b2bef237db0a1e85880c1ac0d0759c416e9cc579252
-  '@legendapp/list@3.9.0': 607d84b2d21a3f23520f15227fc7a4e9da1b1b8f5df9b1ffd471c2313bbfc2e6
+  '@legendapp/list@3.9.0': 73a45a2bd21936d077f4a615605a375dda681bc8f641bb20264859381ef9b14e
   '@microsoft/copilot-sdk@2.0.16': 574004af7bf5ac3f41b5f6fec93d45c670e6415c02dcbbb0e31fb6a80e8288bc
-  '@pierre/diffs@1.7.0-beta.4': dce6312bb5f59c8fab7ab754b65e206873158a9ff7c61066e853d0654c3ee080
+  '@pierre/diffs@1.7.0-beta.4': 21a4f72f70993a93812c8a2b4f53f6a0bf983fe04a35d599a445931e58833929
   '@pierre/trees@1.0.0': 0c01b47b4b1c43f5e2b22b87bc709cf1c84794ff5739a159c87d7857f1644ce8
   '@vitest/browser@5.1.2': 92f36cbf5b1f90691fa696db358eaaf7be96c34fb051b218348437998005cf36
   '@zip.js/zip.js@2.25.0': 62b608aaa02ac3c9e1307c4980f1544b74574da22b26fbca9c29ef8724a6911d
@@ -665,8 +666,8 @@ importers:
   apps/web:
     dependencies:
       '@base-ui/react':
-        specifier: ^1.9.0
-        version: 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 1.9.0
+        version: 1.9.0(patch_hash=e830e9a15424f8f82054d6e1a60a297f7a2b855b7d9f9d2637e71327f33a552e)(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@betteroffice/docx':
         specifier: 0.7.1
         version: 0.7.1(@betteroffice/fonts-cjk@0.6.0)
@@ -705,7 +706,7 @@ importers:
         version: 5.3.0
       '@legendapp/list':
         specifier: 3.9.0
-        version: 3.9.0(patch_hash=607d84b2d21a3f23520f15227fc7a4e9da1b1b8f5df9b1ffd471c2313bbfc2e6)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 3.9.0(patch_hash=73a45a2bd21936d077f4a615605a375dda681bc8f641bb20264859381ef9b14e)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@noble/ciphers':
         specifier: 2.4.0
         version: 2.4.0
@@ -714,7 +715,7 @@ importers:
         version: 1.8.0
       '@pierre/diffs':
         specifier: 1.7.0-beta.4
-        version: 1.7.0-beta.4(patch_hash=dce6312bb5f59c8fab7ab754b65e206873158a9ff7c61066e853d0654c3ee080)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 1.7.0-beta.4(patch_hash=21a4f72f70993a93812c8a2b4f53f6a0bf983fe04a35d599a445931e58833929)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@pierre/trees':
         specifier: 1.0.0
         version: 1.0.0(patch_hash=0c01b47b4b1c43f5e2b22b87bc709cf1c84794ff5739a159c87d7857f1644ce8)(@pierre/theme@2.0.0)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(shiki@4.6.0)
@@ -1024,7 +1025,7 @@ importers:
     dependencies:
       '@pierre/diffs':
         specifier: 1.7.0-beta.4
-        version: 1.7.0-beta.4(patch_hash=dce6312bb5f59c8fab7ab754b65e206873158a9ff7c61066e853d0654c3ee080)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 1.7.0-beta.4(patch_hash=21a4f72f70993a93812c8a2b4f53f6a0bf983fe04a35d599a445931e58833929)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@t3tools/contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -11740,7 +11741,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@base-ui/react@1.9.0(patch_hash=e830e9a15424f8f82054d6e1a60a297f7a2b855b7d9f9d2637e71327f33a552e)(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@babel/runtime': 7.29.7
       '@base-ui/utils': 0.5.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -12896,7 +12897,7 @@ snapshots:
   '@koromix/koffi-win32-x64@3.3.8':
     optional: true
 
-  '@legendapp/list@3.9.0(patch_hash=607d84b2d21a3f23520f15227fc7a4e9da1b1b8f5df9b1ffd471c2313bbfc2e6)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@legendapp/list@3.9.0(patch_hash=73a45a2bd21936d077f4a615605a375dda681bc8f641bb20264859381ef9b14e)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       react: 19.3.0
       use-sync-external-store: 1.7.0(react@19.3.0)
@@ -13789,7 +13790,7 @@ snapshots:
       tslib: 2.8.1
       webcrypto-core: 1.9.2
 
-  '@pierre/diffs@1.7.0-beta.4(patch_hash=dce6312bb5f59c8fab7ab754b65e206873158a9ff7c61066e853d0654c3ee080)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@pierre/diffs@1.7.0-beta.4(patch_hash=21a4f72f70993a93812c8a2b4f53f6a0bf983fe04a35d599a445931e58833929)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@pierre/highlights': 0.5.1
       '@pierre/patches': 0.0.1
@@ -15597,7 +15598,7 @@ snapshots:
       '@iconify/utils': 3.1.7
       '@modelcontextprotocol/sdk': 1.32.2(supports-color@7.2.0)(zod@4.6.7)
       '@orama/orama': 3.1.18
-      '@pierre/diffs': 1.7.0-beta.4(patch_hash=dce6312bb5f59c8fab7ab754b65e206873158a9ff7c61066e853d0654c3ee080)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@pierre/diffs': 1.7.0-beta.4(patch_hash=21a4f72f70993a93812c8a2b4f53f6a0bf983fe04a35d599a445931e58833929)(@shikijs/themes@4.6.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@scalar/astro': 0.4.45(astro@7.3.5(@types/node@24.12.4)(@vercel/functions@3.12.0(ws@8.22.0(patch_hash=c1ddad6de7506c770c85729ff92c6953ec01d0cfb5a25b4b64dc6272f154663f)))(@volar/typescript@2.4.28(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.0))
       '@scalar/openapi-parser': 0.29.31
       '@scalar/openapi-types': 0.9.10

@@ -1,11 +1,4 @@
-import {
-  CommandId,
-  GitRefName,
-  MessageId,
-  ThreadId,
-  ProjectId,
-  type RunId,
-} from "@t3tools/contracts/baseSchemas";
+import { GitRefName, MessageId, ThreadId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import { type OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@t3tools/contracts/orchestrationV2";
 import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
@@ -20,7 +13,6 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { OrchestratorRuntimeModeAboveCeilingError } from "../../../orchestration-v2/Orchestrator.ts";
 import { outputRequestProblem } from "../../../orchestration-v2/runOutput.ts";
-import { runOutcome } from "../../../orchestration-v2/RestartBackgroundNote.ts";
 import * as ThreadLaunch from "../../../orchestration-v2/ThreadLaunchService.ts";
 import { resolveTarget } from "../../../pullRequest/pullRequestTarget.ts";
 import * as ThreadMessageIntake from "../../../orchestration-v2/ThreadMessageIntake.ts";
@@ -47,6 +39,7 @@ import {
   refuseAgentModePick,
   resolveRuntimeMode,
 } from "../../delegatedTaskModes.ts";
+import * as LaunchNotices from "../../LaunchNotices.ts";
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";
 import * as OrchestrationMcp from "../../OrchestratorMcpService.ts";
@@ -54,7 +47,6 @@ import { firstLineTitle } from "../../firstLineTitle.ts";
 import * as SpawnGroup from "../../spawnGroup.ts";
 import {
   launchCommandId,
-  loadCaller,
   newCommandId,
   readCaller,
   resolveProjectId,
@@ -241,66 +233,6 @@ const agentProjectRow = ({
   ...(pinnedAt == null ? {} : { pinnedAt }),
   ...(archivedAt == null ? {} : { archivedAt }),
 });
-
-const NOTICE_WAIT_MS = 24 * 60 * 60 * 1000;
-
-/**
- * For `notifyOnCompletion`: sends one message to the caller once the launch's first run and the
- * work it delegated end. Best effort and detached from the tool call: a restart, a lost link or
- * any error drops it. Stable ids make a launch retry's second notice a replay.
- */
-const notifyWhenLaunchEnds = Effect.fn("mcp.notifyWhenLaunchEnds")(
-  function* (launched: {
-    readonly callerId: ThreadId;
-    readonly threadId: ThreadId;
-    readonly projectId: ProjectId;
-    readonly runId: RunId;
-    readonly link: string | undefined;
-  }) {
-    const { threads } = yield* loadCaller();
-    const status = yield* threads
-      .waitForThread({
-        threadId: launched.threadId,
-        runId: launched.runId,
-        projectId: launched.projectId,
-        timeoutMs: NOTICE_WAIT_MS,
-        untilDelegatedWorkSettled: true,
-      })
-      .pipe(
-        Effect.map((result) => {
-          const run = result.timedOut ? undefined : (result.resultRun ?? result.run);
-          return run == null ? undefined : runOutcome(run);
-        }),
-      );
-    // An archived or deleted caller is not woken; loadCaller refuses a deleted one.
-    const { caller } = yield* loadCaller();
-    if (status === undefined || caller === undefined || caller.archivedAt !== null) return;
-    const key = `here:${launched.threadId}:${launched.runId}`;
-    yield* threads.dispatch({
-      type: "message.dispatch",
-      commandId: CommandId.make(`server:launch-notice:${key}`),
-      threadId: launched.callerId,
-      messageId: MessageId.make(`message:launch-notice:${key}`),
-      text: `The thread you launched, ${launched.link ?? launched.threadId}, ended: ${status}. Read it with t3_thread_read threadId ${launched.threadId}.`,
-      notification: {
-        source: { kind: "system", launchedThreadId: launched.threadId },
-        threads: [{ threadId: launched.threadId }],
-        outcome:
-          status === "completed" || status === "failed"
-            ? status
-            : status === "cancelled" || status === "interrupted"
-              ? "cancelled"
-              : "unknown",
-        summary: `Launched thread ${status}`,
-      },
-      attachments: [],
-      dispatchMode: { type: "queue_after_active" },
-      createdBy: "agent",
-      creationSource: "server",
-    });
-  },
-  (effect) => effect.pipe(Effect.ignoreCause({ log: true }), Effect.forkDetach, Effect.asVoid),
-);
 
 const launchesThread = McpToolAccess.startsThreads(
   (input: Tool.Parameters<typeof ProjectToolkit.tools.t3_thread_launch>) => input,
@@ -712,12 +644,12 @@ const launchesThread = McpToolAccess.startsThreads(
         );
       const link = McpInvocationContext.threadLinkFor(scope, thread.id, thread.title);
       if (input.notifyOnCompletion === true && caller !== undefined && run !== undefined)
-        yield* notifyWhenLaunchEnds({
+        yield* (yield* LaunchNotices.LaunchNotices).watch({
           callerId: caller.id,
           threadId: thread.id,
           projectId: thread.projectId,
           runId: run.id,
-          link,
+          link: link ?? null,
         });
       return {
         threadId: thread.id,

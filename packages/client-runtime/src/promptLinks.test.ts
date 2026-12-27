@@ -116,7 +116,7 @@ describe("parseNewThreadLink", () => {
     for (const repo of [
       "https://github.com/a/b/issues/9",
       "https://github.com/a/b/c",
-      "https://bitbucket.org/ws/web/downloads",
+      "https://bitbucket.org/ws/web/downloads/app.zip",
       "https://bitbucket.example.test/projects/PROJ/repos/web/browse",
       "https://bitbucket.example.test/scm/proj/web.git",
     ]) {
