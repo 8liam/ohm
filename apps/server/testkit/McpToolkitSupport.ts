@@ -31,6 +31,7 @@ import * as ProviderAdapterRegistry from "../src/orchestration-v2/ProviderAdapte
 import * as ThreadLaunch from "../src/orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadManagementService from "../src/orchestration-v2/ThreadManagementService.ts";
 import * as ThreadSearch from "../src/orchestration-v2/ThreadSearch.ts";
+import * as LaunchNotices from "../src/mcp/LaunchNotices.ts";
 import * as SqlitePersistence from "../src/persistence/Sqlite.ts";
 import * as ManagedPolicy from "../src/policy/ManagedPolicy.ts";
 import * as ProcessRunner from "../src/processRunner.ts";
@@ -133,6 +134,7 @@ const layerWorkspaceServices = Layer.mergeAll(
 const layerProjectOrchestration = Layer.mergeAll(
   ProjectCloneTracker.layer,
   ProjectSetupScriptRunner.layer,
+  Layer.fresh(LaunchNotices.layer),
 ).pipe(
   Layer.provideMerge(ManagedProjectFolders.layer.pipe(Layer.provideMerge(layerWorkspaceServices))),
 );

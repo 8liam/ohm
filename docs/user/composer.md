@@ -52,8 +52,9 @@ Slash commands (such as `/compact` or `/context`) wait for the current turn to f
 
 ## Custom models and defaults
 
-- **Remembered defaults**: Ohm remembers your last provider, model, and options for new threads. A project's configured model overrides this. Leaving reasoning level or service tier unset uses the provider's default.
-- **Custom models**: Add unlisted models in **Settings → Providers → Models** (web and desktop).
+- **New thread model**: New threads use the project's default model, or the environment's if the project has none or its provider is turned off. Set either in **Settings → Threads**. With no default set, Ohm reuses the current thread's model or your last pick. If there is nothing to reuse, Ohm chooses a model automatically.
+- **Remembered options**: Ohm remembers the options you last used with a model. Leaving reasoning level or service tier unset uses the provider's default.
+- **Custom models**: Add unlisted models under **Models** on a provider's page in **Settings → Providers**.
 - **Rename a built-in model across all clients**: Add an entry in the server's `userdata/settings.json`:
 
 ```json
@@ -151,7 +152,7 @@ Queued messages appear at the end of the thread. From a queued message you can:
 - **Edit**: Opens the message and its attachments in the composer without losing your existing draft.
 - **Remove**: Cancels the queued message.
 
-If you stop the agent or the server restarts, queued messages pause in order. Click **Resume** in an empty composer (or send a new message) to continue. When the provider supports native continuation, **Resume** continues without sending a new prompt.
+If you stop the agent, the server restarts, or you use **Edit from here** on a turn that hit a usage limit, queued messages pause in order. Click **Resume** in an empty composer (or send a new message) to continue. When the provider supports native continuation, **Resume** continues without sending a new prompt.
 
 ## Commands and skills
 

@@ -1986,7 +1986,8 @@ export function createServerEnvironmentAtoms<R, E>(
           ...(subscription.providerCatalogsOnDemand === true
             ? { providerCatalogsOnDemand: true }
             : {}),
-          ...(options.omitRefreshedProviders === true ? { omitProviders: true } : {}),
+          // A caller that reads the reply can ask for the providers.
+          omitProviders: input.omitProviders ?? options.omitRefreshedProviders === true,
           // The held lists are stale or missing, so the cwd snapshot brings the current ones.
           ...(provider?.catalogDigest !== undefined &&
           provider.loadedCatalogDigest !== provider.catalogDigest
@@ -2016,6 +2017,7 @@ export function createServerEnvironmentAtoms<R, E>(
             input.refreshModels ?? false,
             input.modelCatalogOnly ?? false,
             input.limitsOnly ?? false,
+            input.omitProviders ?? options.omitRefreshedProviders === true,
           ]),
       },
     }),

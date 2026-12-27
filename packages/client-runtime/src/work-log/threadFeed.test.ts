@@ -468,6 +468,36 @@ it("folds settled subagent wakes into the response that launched them", () => {
   const rows = deriveThreadFeedPresentation(separated, latestRun("completed"), new Set());
   expect(rows.some((row) => row.id.includes("unrelated"))).toBe(true);
   expect(rows.some((row) => row.id.includes("final"))).toBe(true);
+
+  // With the Labs toggle on, pull request updates join too, and only replaced ones fold.
+  const watched = feedFor([
+    inRun("watch", {
+      ...base("watch-notice", at(12), 8),
+      type: "notification",
+      source: { kind: "monitor" },
+      outcome: "updated",
+      summary: "#1: new comments",
+    }),
+    reply("watch-update", "watch", 13, 9),
+  ]);
+  const shown = (foldBackgroundUpdates: boolean) =>
+    deriveThreadFeedPresentation(
+      watched,
+      latestRun("completed"),
+      new Set(),
+      new Set(),
+      null,
+      false,
+      undefined,
+      { toolCallVisibility: "showAll", revealedMessageId: null, foldBackgroundUpdates },
+    ).map((entry) => entry.id);
+  const has = (ids: string[], id: string) => ids.some((entry) => entry.includes(id));
+  expect(has(shown(false), "watch-update")).toBe(true);
+  expect(has(shown(true), "launched")).toBe(true);
+  expect(has(shown(true), "final")).toBe(true);
+  for (const hidden of ["ack-a", "watch-notice", "watch-update"]) {
+    expect(has(shown(true), hidden)).toBe(false);
+  }
 });
 
 it("keeps a long answer visible when a delegated task wakes the run after it", () => {
