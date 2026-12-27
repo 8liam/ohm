@@ -270,6 +270,7 @@ describe("layer", () => {
       let setHidden: (hidden: boolean) => void = () => {};
       Object.assign(window, {
         desktopBridge: {
+          getAppBranding: () => null,
           onWindowHiddenStateChange: (listener: typeof setHidden) => {
             setHidden = listener;
           },

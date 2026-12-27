@@ -529,6 +529,7 @@ describe("ACP Registry probe", () => {
         const catalog = yield* AcpRegistrySupport.makeAcpRegistryCatalog({
           cacheDir: directory,
           toolsDir,
+          index: npmAgentRegistry,
         }).pipe(
           Effect.provideService(
             HttpClient.HttpClient,

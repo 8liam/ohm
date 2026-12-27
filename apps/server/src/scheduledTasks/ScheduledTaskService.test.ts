@@ -779,7 +779,7 @@ it.effect("deleting the thread a run opened ends that run and keeps the task", (
     const projectId = ProjectId.make("project:test");
     const threadId = ThreadId.make("thread:opened-by-run");
     const modelSelection = {
-      instanceId: ProviderInstanceId.make("codex"),
+      instanceId: ProviderInstanceId.make("amp"),
       model: "gpt-5.4",
     } as const;
     const watchingRun = yield* Deferred.make<void>();
