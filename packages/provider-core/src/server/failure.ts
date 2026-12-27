@@ -152,6 +152,7 @@ function curatedCauseMessages(cause: unknown): {
             code: ORCHESTRATION_V2_BACKGROUND_WORK_RUNNING_CODE,
           };
         case "AcpModelSelectionError":
+        case "CopilotSdkError":
         case "ProviderSetupError":
         case "ProviderAdapterThreadInUseError":
         case "ProviderCompactionUnsupportedError":
