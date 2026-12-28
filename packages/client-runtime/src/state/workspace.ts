@@ -6,6 +6,7 @@ import { type EnvironmentConnectionPhase } from "../connection/presentation.ts";
 import type { MarkedText } from "../errors/translatable.ts";
 import { type EnvironmentConnectionSummary as WorkspaceEnvironment } from "./presentation.ts";
 
+export { isEnvironmentShellPending } from "./environmentShells.ts";
 export type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "./presentation.ts";
 
 export interface WorkspaceConnectionState {

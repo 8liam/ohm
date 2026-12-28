@@ -698,6 +698,7 @@ describe("withMessageSenderNote", () => {
           environmentId: EnvironmentId.make("e"),
           threadId: ThreadId.make("r"),
           title: "x",
+          receiverLabel: "Box",
         },
       },
       "Hi",
