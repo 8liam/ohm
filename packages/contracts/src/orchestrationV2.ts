@@ -164,6 +164,8 @@ export const OrchestrationV2LinkedSender = Schema.Struct({
   environmentId: EnvironmentId,
   threadId: ThreadId,
   title: Schema.String,
+  /** This environment's name when the message arrived, so its agent knows which machine it is on. */
+  receiverLabel: Schema.optional(Schema.String),
 });
 export type OrchestrationV2LinkedSender = typeof OrchestrationV2LinkedSender.Type;
 
@@ -177,6 +179,13 @@ export const OrchestrationV2ThreadReference = Schema.Struct({
   title: Schema.optional(Schema.String),
 });
 export type OrchestrationV2ThreadReference = typeof OrchestrationV2ThreadReference.Type;
+
+/** The thread in a linked environment that moved here and continues as this one. */
+export const OrchestrationV2MovedFrom = Schema.Struct({
+  environmentId: EnvironmentId,
+  threadId: ThreadId,
+});
+export type OrchestrationV2MovedFrom = typeof OrchestrationV2MovedFrom.Type;
 
 /**
  * The workflow run a thread is an agent step of, with the step's name. `environmentId` is where
@@ -633,6 +642,7 @@ export const OrchestrationV2AppThread = Schema.Struct({
   launchedFrom: Schema.optional(OrchestrationV2ThreadReference),
   workflowRun: Schema.optional(OrchestrationV2WorkflowOrigin),
   handoff: Schema.optional(OrchestrationV2ThreadHandoff),
+  movedFrom: Schema.optional(OrchestrationV2MovedFrom),
   /** Local branches from a previous move. The original child threads stay on the source. */
   movedSubagentBranches: Schema.optional(Schema.Array(GitRefName)),
   lineage: OrchestrationV2AppThreadLineage,
@@ -1765,6 +1775,8 @@ export const OrchestrationV2NotificationSource = kindUnionWithFallback(
     Schema.Struct({
       kind: Schema.Literal("monitor"),
       pullRequest: Schema.optional(MonitorPullRequestStamp),
+      /** A snapshot of failing checks can replace an earlier queued one for this head. */
+      failureBatch: Schema.optional(Schema.Literal(true)),
       /** Only for an approval-only notice. Keep the bounded list so later scans can extend it while queued. */
       approvalBatch: Schema.optional(
         Schema.Struct({
@@ -2279,6 +2291,11 @@ const OrchestrationV2FeedbackRequestFields = {
   feedbackStatus: AgentFeedbackRequestStatus,
 } as const;
 
+/** Stored tool starts can lack `input`: a provider may leave the arguments out of its first frame. */
+export const OrchestrationV2DynamicToolInput = Schema.Unknown.pipe(
+  Schema.withDecodingDefault(Effect.succeed({})),
+);
+
 // Cached previews need the same omission markers as live items to fetch the full body.
 function turnItemSchema<T extends Schema.DateTimeUtc | Schema.DateTimeUtcFromString>(timestamp: T) {
   const base = {
@@ -2538,7 +2555,7 @@ function turnItemSchema<T extends Schema.DateTimeUtc | Schema.DateTimeUtcFromStr
       viewedImagePath: Schema.optional(TrimmedNonEmptyString),
       /** Read when the tool finished, so clients reserve the image's space before it loads. */
       viewedImageDimensions: Schema.optional(AssetImageDimensions),
-      input: Schema.Unknown,
+      input: OrchestrationV2DynamicToolInput,
       output: Schema.optional(Schema.Unknown),
       /** Set on the wire when output was withheld; fetch it with getTurnItem. */
       outputOmitted: Schema.optional(Schema.Boolean),
@@ -2853,6 +2870,7 @@ export const OrchestrationV2ThreadShell = Schema.Struct({
   delegatedFrom: Schema.optional(OrchestrationV2DelegatedFrom),
   workflowRun: Schema.optional(OrchestrationV2WorkflowOrigin),
   handoff: Schema.optional(OrchestrationV2ThreadHandoff),
+  movedFrom: Schema.optional(OrchestrationV2MovedFrom),
   latestRunId: Schema.NullOr(RunId),
   latestRunRequestedAt: Schema.optional(Schema.NullOr(Schema.DateTimeUtc)),
   latestRunStartedAt: Schema.optional(Schema.NullOr(Schema.DateTimeUtc)),
@@ -2966,6 +2984,7 @@ export const OrchestrationV2ThreadShellPatch = Schema.Struct({
   delegatedFrom: OrchestrationV2ThreadShell.fields.delegatedFrom,
   workflowRun: OrchestrationV2ThreadShell.fields.workflowRun,
   handoff: OrchestrationV2ThreadShell.fields.handoff,
+  movedFrom: OrchestrationV2ThreadShell.fields.movedFrom,
   latestRunId: Schema.optionalKey(OrchestrationV2ThreadShell.fields.latestRunId),
   latestRunRequestedAt: OrchestrationV2ThreadShell.fields.latestRunRequestedAt,
   latestRunStartedAt: OrchestrationV2ThreadShell.fields.latestRunStartedAt,

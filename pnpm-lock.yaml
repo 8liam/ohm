@@ -364,7 +364,7 @@ patchedDependencies:
   '@effect/platform-node-shared@4.2.2': 95fd646fc352cb31aaf9005e7d3bbd8599d9848ba6ba9cf016908ad1fc797ab8
   '@effect/vitest@4.2.0': ad2db0b4df808cf52800fb8320afbf7b7a008b16c9c5e3d19c97c489581b20c0
   '@ff-labs/fff-node@0.11.0': 93f62a76399b435a76588b2bef237db0a1e85880c1ac0d0759c416e9cc579252
-  '@legendapp/list@3.9.0': 73a45a2bd21936d077f4a615605a375dda681bc8f641bb20264859381ef9b14e
+  '@legendapp/list@3.9.0': 52b08eb5201cf5e71a7c0875cdf16b8602e75c630d1ae5baf4da8751b04cba34
   '@microsoft/copilot-sdk@2.0.16': 574004af7bf5ac3f41b5f6fec93d45c670e6415c02dcbbb0e31fb6a80e8288bc
   '@pierre/diffs@1.7.0-beta.4': 21a4f72f70993a93812c8a2b4f53f6a0bf983fe04a35d599a445931e58833929
   '@pierre/trees@1.0.0': 0c01b47b4b1c43f5e2b22b87bc709cf1c84794ff5739a159c87d7857f1644ce8
@@ -553,6 +553,9 @@ importers:
       character-entities-legacy:
         specifier: 3.0.0
         version: 3.0.0
+      diff:
+        specifier: 8.0.3
+        version: 8.0.3
       effect:
         specifier: 4.2.2
         version: 4.2.2(patch_hash=e1da98d4a21fddb18e560660e7d9cfb450961e1d793f208221c610750111f453)
@@ -706,7 +709,7 @@ importers:
         version: 5.3.0
       '@legendapp/list':
         specifier: 3.9.0
-        version: 3.9.0(patch_hash=73a45a2bd21936d077f4a615605a375dda681bc8f641bb20264859381ef9b14e)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 3.9.0(patch_hash=52b08eb5201cf5e71a7c0875cdf16b8602e75c630d1ae5baf4da8751b04cba34)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@noble/ciphers':
         specifier: 2.4.0
         version: 2.4.0
@@ -12897,7 +12900,7 @@ snapshots:
   '@koromix/koffi-win32-x64@3.3.8':
     optional: true
 
-  '@legendapp/list@3.9.0(patch_hash=73a45a2bd21936d077f4a615605a375dda681bc8f641bb20264859381ef9b14e)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@legendapp/list@3.9.0(patch_hash=52b08eb5201cf5e71a7c0875cdf16b8602e75c630d1ae5baf4da8751b04cba34)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       react: 19.3.0
       use-sync-external-store: 1.7.0(react@19.3.0)
