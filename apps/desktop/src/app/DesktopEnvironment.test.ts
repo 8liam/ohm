@@ -75,10 +75,10 @@ describe("DesktopEnvironment", () => {
   );
 
   // regression: #67749
-  it.effect("expands a home-relative T3CODE_HOME the way the server does", () =>
+  it.effect("expands a home-relative OHM_HOME the way the server does", () =>
     Effect.gen(function* () {
-      const nested = yield* makeEnvironment({}, { T3CODE_HOME: "~/t3-data" });
-      const bare = yield* makeEnvironment({}, { T3CODE_HOME: "~" });
+      const nested = yield* makeEnvironment({}, { OHM_HOME: "~/t3-data" });
+      const bare = yield* makeEnvironment({}, { OHM_HOME: "~" });
 
       assert.equal(nested.stateDir, "/Users/alice/t3-data/userdata");
       assert.equal(bare.stateDir, "/Users/alice/userdata");
