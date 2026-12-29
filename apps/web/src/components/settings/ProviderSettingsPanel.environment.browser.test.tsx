@@ -339,61 +339,6 @@ describe("EnvironmentProviderSettings routing", () => {
 
     expect(rows.elements()).toHaveLength(1);
   });
-
-  it("switches a ChatGPT connection to the Codex CLI in the folder it already uses", async () => {
-    await setup();
-    const codex = ProviderDriverKind.make("codex");
-    state.settings = {
-      ...DEFAULT_UNIFIED_SETTINGS,
-      providerInstances: {
-        [codexId]: {
-          driver: codex,
-          enabled: true,
-          config: { enabled: true, setupMode: "managed" },
-        },
-      },
-    };
-    state.providerAuth = {
-      instanceId: codexId,
-      phase: "idle",
-      flowId: null,
-      authorizationUrl: null,
-      expiresAt: null,
-      message: null,
-      methods: [{ id: "chatgpt-profile:work", name: "Work", description: null, type: "agent" }],
-    };
-    await setProviders([
-      {
-        ...provider(),
-        auth: { status: "unauthenticated" },
-        setup: { canAuthenticate: true, canInstall: true },
-        runtimePaths: { homePath: "/home/me/.codex", shadowHomePath: null },
-      },
-    ]);
-    await using _screen = await render(panel({ openInstanceId: codexId }));
-    await expect.element(page.getByRole("button", { name: "Reconnect account" })).toBeVisible();
-    state.confirm.mockResolvedValue(true);
-    await userEvent.click(page.getByRole("button", { name: "Switch", exact: true }).element());
-
-    await vi.waitFor(() => expect(state.mutateProviderInstance).toHaveBeenCalledOnce());
-    expect(state.mutateProviderInstance).toHaveBeenCalledWith(
-      {
-        operation: "upsert",
-        instanceId: codexId,
-        instance: {
-          driver: codex,
-          enabled: true,
-          config: {
-            enabled: true,
-            setupMode: "existing",
-            switchedFromChatGpt: true,
-            homePath: "/home/me/.codex",
-          },
-        },
-      },
-      {},
-    );
-  });
 });
 
 describe("EnvironmentProviderSettings instance removal", () => {

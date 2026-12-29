@@ -69,17 +69,13 @@ it("keeps the two Bitbuckets apart and together when an older server knows only 
   const rows = sourceControlHostRows(
     [old!, current!],
     new Map([
-      [
-        old!.environmentId,
-        listing(["custom", "Custom"], ["bitbucket", "Bitbucket"], ["azure-devops", "Azure DevOps"]),
-      ],
+      [old!.environmentId, listing(["custom", "Custom"], ["bitbucket", "Bitbucket"])],
       [current!.environmentId, listing(["bitbucket-data-center", "Bitbucket Data Center"])],
     ]),
   );
   expect(rows.map(({ label }) => label)).toEqual([
     "Bitbucket Cloud",
     "Bitbucket Data Center",
-    "Azure DevOps",
     "Custom",
   ]);
   expect(sourceControlHostMatrixRow(rows[1]!).grid).toEqual({

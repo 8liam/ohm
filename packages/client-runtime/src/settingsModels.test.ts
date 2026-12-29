@@ -12,11 +12,11 @@ import {
   skipTargetsWithoutModel,
 } from "./settingsModels.ts";
 
-const claude = ProviderInstanceId.make("claudeAgent");
-const selection: ModelSelection = { instanceId: claude, model: "opus" };
+const copilot = ProviderInstanceId.make("copilot");
+const selection: ModelSelection = { instanceId: copilot, model: "opus" };
 const provider = {
-  instanceId: claude,
-  driver: ProviderDriverKind.make("claudeAgent"),
+  instanceId: copilot,
+  driver: ProviderDriverKind.make("githubCopilot"),
   displayName: "Claude",
   enabled: true,
   installed: true,
@@ -38,20 +38,20 @@ const target = (
 const skipped = (targets: ReadonlyArray<ModelSettingTarget>, model = "opus") =>
   skipTargetsWithoutModel(
     targets,
-    offersPickedModel({ shown: targets[0]!, selection: { instanceId: claude, model } }),
+    offersPickedModel({ shown: targets[0]!, selection: { instanceId: copilot, model } }),
   ).note;
 
 describe("a model setting over several environments", () => {
   it("skips and names the ones that cannot run a picked model", () => {
     const off = target("Studio", {
-      providerInstances: { [claude]: { driver: provider.driver, enabled: false } },
+      providerInstances: { [copilot]: { driver: provider.driver, enabled: false } },
     });
     const hidden = target("Studio", {
-      providerModelPreferences: { [claude]: { hiddenModels: ["opus"], modelOrder: [] } },
+      providerModelPreferences: { [copilot]: { hiddenModels: ["opus"], modelOrder: [] } },
     });
     const custom = target("Studio", {
       providerInstances: {
-        [claude]: { driver: provider.driver, config: { customModels: ["my-model"] } },
+        [copilot]: { driver: provider.driver, config: { customModels: ["my-model"] } },
       },
     });
 

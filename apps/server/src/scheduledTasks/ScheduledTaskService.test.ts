@@ -1231,7 +1231,7 @@ it.effect("a one-time run whose worktree fetch cannot reach the remote is tried 
         schedule: { type: "once", runAt: "2026-11-01T07:01:00.000Z" },
         projectId: project.id,
         workspaceStrategy: { type: "worktree", baseRef: "origin/main", startFromOrigin: true },
-        modelSelection: { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" },
+        modelSelection: { instanceId: ProviderInstanceId.make("amp"), model: "gpt-5.4" },
         runtimeMode: "full-access",
         interactionMode: "default",
       });
@@ -1271,7 +1271,7 @@ it.effect.each([
     const sql = yield* SqlClient.SqlClient;
     const projectId = ProjectId.make("project:test");
     const threadId = ThreadId.make("thread:unreachable");
-    const modelSelection = { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" };
+    const modelSelection = { instanceId: ProviderInstanceId.make("amp"), model: "gpt-5.4" };
     const launches = yield* Ref.make(0);
     const retries = yield* Ref.make<ReadonlyArray<RunId>>([]);
     const sendFirstMessage = yield* Ref.make<(messageId: MessageId) => Effect.Effect<void>>(
