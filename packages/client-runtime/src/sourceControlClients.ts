@@ -10,10 +10,15 @@ import { PullRequestUnavailableError } from "@t3tools/contracts/pullRequest";
 import type { ServerSettings } from "@t3tools/contracts/settings";
 import type {
   SourceControlAppAccessInput,
+  SourceControlProviderDiscoveryItem,
   SourceControlProviderKind,
 } from "@t3tools/contracts/sourceControl";
 import { parseGitRemoteRepository } from "@t3tools/shared/git";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import { mSource, msg, type M } from "gt-i18n";
+
+import { sourceControlInstallHintText } from "./contractLabels.ts";
 
 export {
   UNKNOWN_SOURCE_CONTROL_CLIENT,
@@ -31,6 +36,17 @@ export {
 } from "@t3tools/source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
+
+/**
+ * What a forge is called where someone chooses or sets it up. Older servers report "Bitbucket" for
+ * one of its two products; a sentence about a repository keeps the definition's `label`.
+ */
+export function sourceControlProviderName(kind: string, reported?: string): string {
+  const definition = sourceControlClients.find(kind);
+  return definition?.edition === undefined
+    ? (reported ?? sourceControlClients.get(kind).label)
+    : definition.pickerLabel;
+}
 
 /** A project's `owner/name` on its forge host, for a project on that forge. */
 export function projectRepositoryOn(
@@ -131,4 +147,37 @@ export function appSignInTargetForRemote(remoteUrl: string): {
   };
 }
 
-export type SourceControlHostSettings = NonNullable<SourceControlDefinition["settings"]>;
+/** The line under a provider's name: whether it works on this server, and what to do if not. */
+export function sourceControlProviderSummary(
+  item: SourceControlProviderDiscoveryItem,
+  resolve: M = mSource,
+): string {
+  const installHint = sourceControlInstallHintText(item.installHint, resolve);
+  if (item.status !== "available")
+    return resolve(msg`Not available on this server: ${{ hint: installHint }}`);
+  const { auth } = item;
+  const detail = Option.getOrNull(auth.detail);
+  if (auth.status === "authenticated") {
+    const account = Option.getOrNull(auth.account);
+    if (account && detail) return resolve(msg`Authenticated as ${{ account }} · ${{ detail }}`);
+    if (account) return resolve(msg`Authenticated as ${{ account }}`);
+    if (detail) return resolve(msg`Authenticated · ${{ detail }}`);
+    return resolve(msg("Authenticated"));
+  }
+  if (auth.status === "unauthenticated") {
+    if (!item.executable) return resolve(msg`Available. ${{ hint: installHint }}`);
+    if (auth.accounts?.some((entry) => entry.authenticated))
+      return (
+        detail ??
+        resolve(
+          msg`Every ${{ provider: sourceControlProviderName(item.kind, item.label) }} host is turned off.`,
+        )
+      );
+    return resolve(
+      msg`Not authenticated on this server. Sign in with the ${{ tool: item.executable }} tool on the server host, or save a token here.`,
+    );
+  }
+  return resolve(
+    msg`Could not verify ${{ provider: sourceControlProviderName(item.kind, item.label) }}. ${{ detail: detail ?? installHint }}`,
+  );
+}

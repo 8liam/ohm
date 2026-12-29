@@ -8,6 +8,7 @@ import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connect
 import {
   sourceControlClients,
   type SourceControlDefinition,
+  sourceControlProviderName,
 } from "@t3tools/client-runtime/source-control-clients";
 import { DEFAULT_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import * as Schema from "effect/Schema";
@@ -223,14 +224,17 @@ function sourceControlHostSearchItems(
 > {
   return definitions.flatMap((definition) => {
     if (!definition.settings) return [];
-    const names = [definition.label, ...(definition.searchKeywords ?? [])].join(" ");
+    const names = [
+      sourceControlProviderName(definition.kind),
+      ...(definition.searchKeywords ?? []),
+    ].join(" ");
     const { credentials } = definition;
     return [
       {
         id: sourceControlHostSettingsSearchId(definition.kind),
         title: credentials
-          ? msg`${{ label: definition.label }} accounts and token`
-          : msg`${{ label: definition.label }} credentials`,
+          ? msg`${{ label: sourceControlProviderName(definition.kind) }} accounts and token`
+          : msg`${{ label: sourceControlProviderName(definition.kind) }} credentials`,
         to: "/settings/source-control" as const,
         searchTerms: [
           credentials
@@ -328,6 +332,7 @@ const SETTINGS_ROWS = [
       msg("Checkouts"),
       msg("Archive"),
       msg({ context: "verb, archives a project" })`Archive`,
+      msg("Unarchive"),
       msg("Pin"),
       msg("Pinned projects come first in project pickers."),
       msg("Remove project"),
@@ -723,7 +728,7 @@ const SETTINGS_ROWS = [
     id: "dictation-shortcut-mode",
     title: msg("Dictation shortcut"),
     to: "/settings/voice",
-    searchTerms: [msg("speech voice keyboard hotkey hold toggle auto")],
+    searchTerms: [msg("Microphone"), msg("speech voice keyboard hotkey hold toggle auto")],
   },
   {
     id: "speech-language",
@@ -735,6 +740,7 @@ const SETTINGS_ROWS = [
     id: "speech-translate-to-english",
     title: msg("Translate to English"),
     to: "/settings/voice",
+    searchTerms: [msg("Recognition")],
   },
   {
     id: "speech-dictionary",
@@ -756,6 +762,12 @@ const SETTINGS_ROWS = [
     ],
   },
   {
+    id: "speech-cleanup-instructions",
+    title: msg("Cleanup instructions"),
+    to: "/settings/voice",
+    searchTerms: [msg("Custom cleanup instructions")],
+  },
+  {
     id: "speech-post-processing-model",
     title: msg("Cleanup model"),
     to: "/settings/voice",
@@ -772,13 +784,13 @@ const SETTINGS_ROWS = [
     id: "speech-silence-filtering",
     title: msg("Silence filtering"),
     to: "/settings/voice",
-    searchTerms: [msg("voice speech vad silero pauses noise")],
+    searchTerms: [msg("Recognition"), msg("voice speech vad silero pauses noise")],
   },
   {
     id: "remove-filler-words",
     title: msg("Remove filler words"),
     to: "/settings/voice",
-    searchTerms: [msg("voice speech transcription hesitation um uh cleanup")],
+    searchTerms: [msg("Recognition"), msg("voice speech transcription hesitation um uh cleanup")],
   },
   {
     id: "speech-post-processing",
@@ -812,6 +824,7 @@ const SETTINGS_ROWS = [
     title: msg("Transcription hardware and model unloading"),
     to: "/settings/voice",
     searchTerms: [
+      msg("Recognition"),
       msg("Unload model"),
       msg("Model memory"),
       msg("Unload now"),
@@ -823,6 +836,7 @@ const SETTINGS_ROWS = [
     title: msg("Streaming transcription"),
     to: "/settings/voice",
     searchTerms: [
+      msg("Recognition"),
       msg("speech voice stt advanced native live preview batch after stopping slow lag"),
     ],
   },
@@ -1897,6 +1911,7 @@ const SETTINGS_SUBSECTIONS = {
       "speech-models",
       "transcription-test",
       "speech-project-dictionary",
+      "speech-cleanup-instructions",
       "speech-post-processing-model",
       "speech-correction-word",
     ],

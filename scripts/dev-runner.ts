@@ -323,7 +323,7 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
   // ~/.t3) is a live install. Left implicit, dev state goes to ~/.ohm/dev.
   const userHome = yield* HostProcess.HomeDirectory;
   const isLiveHome = [APP_IDENTITY.baseDirName, T3_CODE_BASE_DIR_NAME].some(
-    (name) => resolvedBaseDir === path.join(userHome, name),
+    (name) => path.resolve(resolvedBaseDir) === path.resolve(userHome, name),
   );
   if (configuredBaseDir !== undefined && !isLiveHome) {
     output.OHM_HOME = resolvedBaseDir;

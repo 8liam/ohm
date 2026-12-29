@@ -57,7 +57,6 @@ import {
   resolveProviderInstanceEnablement,
   resolveRemoteOperateAccess,
   settleProviderInstanceSave,
-  withCodexSetupMode,
 } from "@t3tools/client-runtime/provider-instance-settings";
 import {
   isAtomCommandInterrupted,
@@ -1064,10 +1063,8 @@ function ProviderInstanceEntry({
         environmentId={environmentId}
         instanceId={instanceId}
         provider={liveProvider}
-        mode={codexSetupMode}
         enabled={enabled}
         readOnly={readOnly}
-        onModeChange={(setupMode) => onUpdate(withCodexSetupMode(instance, setupMode))}
       />
     ) : readOnly ? (
       keyRow

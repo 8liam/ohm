@@ -218,6 +218,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         assert.equal(yield* homeFor("~/.ohm"), undefined);
         assert.equal(yield* homeFor("/home/dev/.ohm/"), undefined);
         assert.equal(yield* homeFor("~/.t3"), undefined);
+        assert.equal(yield* homeFor("~/.t3/"), undefined);
+        assert.equal(yield* homeFor("/home/dev/.t3/"), undefined);
       }),
     );
 

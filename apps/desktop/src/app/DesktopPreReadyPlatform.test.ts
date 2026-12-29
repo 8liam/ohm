@@ -35,6 +35,7 @@ const {
 vi.mock("electron", () => ({
   app: {
     on: vi.fn(),
+    once: vi.fn(),
     setDesktopName: setDesktopNameMock,
     getVersion: () => "0.0.37",
     isPackaged: true,
@@ -136,6 +137,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
         assert.include(identity.handler ?? "", "OHM_HOME='/home/alice/.t3-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=Ohm (Beta)");
+        assert.include(identity.desktopEntry ?? "", "StartupNotify=true");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/ohm;");
         assert.include(identity.desktopEntry ?? "", "Icon=/xdg/icons/dev.ohm.app.desktop.png");
         assert.equal(

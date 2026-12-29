@@ -632,6 +632,7 @@ function ConnectionsSettingsContent({
               endpointUrl: desktopServerExposureState?.endpointUrl,
               endpoints: visibleDesktopAdvertisedEndpoints,
               defaultEndpointKey: defaultDesktopAdvertisedEndpointKey,
+              canEnableNetworkAccess: desktopServerExposureState?.mode === "local-only",
             },
           })}
           <SettingsSection
