@@ -108,6 +108,9 @@ await Effect.runPromise(
           previousTitle: values.initial ? undefined : fixture.previousTitle,
           attachments,
           linkedContext,
+          ...(values.initial && "referencedThreadTitles" in fixture
+            ? { referencedThreadTitles: fixture.referencedThreadTitles }
+            : {}),
           modelSelection: { instanceId: AMP_EVAL_INSTANCE_ID, model },
         });
         return { generated, linkedContextDigest };
