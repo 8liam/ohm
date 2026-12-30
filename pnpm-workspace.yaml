@@ -112,6 +112,7 @@ overrides:
   "@pierre/diffs": 1.7.0-beta.4
   "@pierre/trees": 1.0.0
   dbus-next: 0.10.2
+  playwright-core: 1.64.1
   node-pty: 1.2.0-beta.15
   prosemirror-view: 1.42.3
   "@e2e-dev/core": 0.24.0
@@ -203,6 +204,8 @@ patchedDependencies:
   # Names whose middle-truncation split falls inside right-to-left text stay in one piece: split, their halves swapped places.
   "@pierre/trees@1.0.0": patches/@pierre__trees@1.0.0.patch
   dbus-next@0.10.2: patches/dbus-next@0.10.2.patch
+  # Bounds page snapshots inside the page, so a large one is not serialized and sent to be cut.
+  playwright-core@1.64.1: patches/playwright-core@1.64.1.patch
   node-pty@1.2.0-beta.15: patches/node-pty@1.2.0-beta.15.patch
   app-builder-lib@26.16.1: patches/app-builder-lib@26.16.1.patch
   # The spawner takes an injected spawn function (and uses it for taskkill) so Windows launches

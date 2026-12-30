@@ -29,7 +29,7 @@ Many changes come from Ohm itself, often driven remotely. Be careful about acces
 ## Terminology
 
 - **you** = the agent reading this file. **we / us / maintainers** = the people building Ohm. **user** = person driving coding agents in Ohm. **agent** = coding agent running inside Ohm.
-- Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
+- Domain terms (environment, project, thread, turn, provider, checkpoint, etc.) match their names in `packages/contracts`. [01_architecture.md](docs/internals/01_architecture.md) covers how they fit together.
 
 ## The four ways to hurt yourself
 
@@ -43,8 +43,8 @@ Many changes come from Ohm itself, often driven remotely. Be careful about acces
 The most common defect in this repo is a change that works on the path you tested and is missing everywhere else. Before calling any feature or fix done, walk this list and fill in the PR's **Surfaces** section (the `Surface Parity` review check reads it):
 
 - **Entry points.** Chat view, Settings, command palette, and keybindings. Fixing one is not fixing the feature.
-- **Clients.** Web and desktop (Electron shell/IPC). Shared logic lives in `packages/client-runtime`.
-- **Providers.** Every provider adapter needs a decision, even if the decision is "not supported here".
+- **Clients.** Web and desktop (Electron shell/IPC). Put non-rendering client logic in `packages/client-runtime`, even for one client. Search the runtime and both apps for copies and fix them together.
+- **Providers.** Every provider adapter needs a decision, even if the decision is "not supported here". Gate behavior on capabilities and keep accounts separate by provider instance.
 - **Agents.** Capabilities a user triggers are service methods reachable by MCP tools and scheduled tasks, not inline handler code. A new field on a user command reaches the matching MCP tool's input too.
 - **Contracts.** Wire changes go in `packages/contracts` so server, web, and desktop follow.
 - **Reverse states.** Every way in needs a way out and a way to see it (snooze/unsnooze, close/reopen). A one-way door is a bug.
@@ -57,14 +57,15 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 
 - **Worktree setup:** Wait while `.t3/setup-running` names a live PID; do not run `vp i` concurrently. If no `.t3/setup-*` marker exists, run `vp i` yourself.
 - **Process lifecycle:** Start dev servers and builds from your own shell so they exit with your session—never detach with `systemd-run`, `nohup`, `setsid`, or `tmux` unless asked. Stop background tasks with your harness's own stop (`vp` does not forward SIGTERM to child Vite/server processes).
-- **Test data:** Always copy in (never symlink) and refresh `statev2.sqlite`, not `state.sqlite`. Bring `secrets` / `settings.json` only if the flow under test needs them.
+- **Test data:** Always copy in (never symlink) and refresh `statev2.sqlite`, not `state.sqlite`. Bring `secrets` / `settings.json` only if the flow under test needs them. Linked worktrees seed automatically from small databases.
+- **Fresh history:** Stop the target dev server and check disk space first. Migration replaces the destination database with a filtered snapshot of `statev2.sqlite`. In a linked worktree, run `vp run migrate-dev-db`. In a plain clone or main checkout, run `vp run migrate-dev-db --base-dir .t3` then `vp run dev --home-dir .t3` from the repo root.
 - **Extra checkouts:** Put `git worktree add` next to this worktree, not in `/tmp`, and remove it when done.
 
 ## Verifying
 
 - Before you push, run `vp run check:changed`. **Do not run repo-wide checks** (`vp run -r test`) unless asked—CI owns the full suite.
 - Iterate with `vp test run <files>` (add `-t "<name>"` for large files) and `vp run check <paths>` (format, lint, type errors and the Effect rules in one pass; without paths it checks the whole workspace, which takes about a minute and 12 GB of RAM). Plain `vp lint` and `vp check` fail with an unknown `effecttsgo` plugin: only this script loads the Effect build of Oxlint. Run `node -e` snippets from the owning package (`effect` does not resolve from repo root).
-- Proof of a fix is not automatically a permanent test: commit a new test only when it clears the keep bar in [15_testing.md](docs/internals/15_testing.md) (zero new tests is valid, and almost never add a new standalone test file for a single bug fix). Follow [15_testing.md](docs/internals/15_testing.md) for draining async work (no sleeps/polling), web browser tests (`await using screen = await render(...)`), and real-app [Scenarios](docs/internals/15_testing.md#scenarios) (`vp run scenarios:prove`).
+- Proof of a fix is not automatically a permanent test: commit a new test only when it clears the [keep bar](docs/internals/15_testing.md#what-to-test) (zero new tests is valid, and almost never add a new standalone test file for a single bug fix). Cosmetic polish needs captures only. Keep focused coverage for orchestration, persistence, auth, git safety and provider protocols. Follow [15_testing.md](docs/internals/15_testing.md) for draining async work (no sleeps/polling), web browser tests (`await using screen = await render(...)`), and real-app [Scenarios](docs/internals/15_testing.md#scenarios) (`vp run scenarios:prove`).
 - Give user-visible frontend changes one integrated pass in a real client: `test-t3-app` for web (primary agent only; subagents do not launch dev servers). Inspect the rendered result and walk the flow as a user using the feature—checking layout, visual hierarchy, and ergonomics—and fix anything rough until you are satisfied before handing back. Use the free `Replay (dev)` provider unless the change depends on a real provider (then pick its cheapest model, e.g. Haiku or Luna).
 
 ## Evals
@@ -86,7 +87,7 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 Most code changes do not need an internal documentation change. Agents can read the code.
 
 - `docs/internals/` is for architectural decisions and their reasons, constraints that span components, and implementation traps that are hard to discover from the source. Before adding a paragraph, ask what a maintainer would get wrong without it. If reading the relevant code answers the question, leave it out.
-- Do not document every feature, enumerate fields, methods, constants, timeouts, or migration numbers, narrate control flow, maintain file catalogs, or append PR summaries. Anything that can drift will drift; types, tests, and code already record the implementation. The glossary defines shared vocabulary; it is not a feature index.
+- Do not document every feature, enumerate fields, methods, constants, timeouts, or migration numbers, narrate control flow, maintain file catalogs, or append PR summaries. Anything that can drift will drift; types, tests, and code already record the implementation.
 - A local reason the code can't show goes in a short nearby code comment. Use an internal doc when the reasoning crosses boundaries or needs context the code cannot carry well. Link to the relevant source instead of copying it.
 - When a documented decision or constraint changes, rewrite or remove the affected text. Do not append another account of the new behavior. A new internal page needs a distinct, durable reason to exist.
 - `docs/user/` helps users accomplish tasks in the shipped product's voice, without implementation details or contributor tooling. Focus on what a feature does, how to start, and anything unintuitive—not descriptions of buttons, layouts, or UI tweaks.
@@ -110,19 +111,19 @@ Most code changes do not need an internal documentation change. Agents can read 
 
 Read the matching doc before changing code in that area; code review enforces them.
 
-| Area                                       | Read first                                                                                               |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Architecture & orchestration               | [00_glossary.md](docs/internals/00_glossary.md), [01_architecture.md](docs/internals/01_architecture.md) |
-| Server Effect services & errors            | [02_effect-services.md](docs/internals/02_effect-services.md)                                            |
-| Providers & ACP                            | [03_providers.md](docs/internals/03_providers.md)                                                        |
-| Auth, MCP, assets, security                | [04_environment-auth.md](docs/internals/04_environment-auth.md), [SECURITY.md](SECURITY.md)              |
-| Server updates & crash recovery            | [07_server-updates.md](docs/internals/07_server-updates.md)                                              |
-| Client connection & sync runtime           | [09_connection-runtime.md](docs/internals/09_connection-runtime.md)                                      |
-| Web UI primitives, styles & React Compiler | [10_web-ui.md](docs/internals/10_web-ui.md)                                                              |
-| Translations & UI copy                     | [14_i18n.md](docs/internals/14_i18n.md)                                                                  |
-| Writing & reviewing tests                  | [15_testing.md](docs/internals/15_testing.md)                                                            |
-| Wire budgets, server metrics & perf        | [16_performance-regressions.md](docs/internals/16_performance-regressions.md)                            |
-| Repo & package scripts                     | [17_scripts.md](docs/internals/17_scripts.md)                                                            |
+| Area                                       | Read first                                                                                  |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Architecture & orchestration               | [01_architecture.md](docs/internals/01_architecture.md)                                     |
+| Server Effect services & errors            | [02_effect-services.md](docs/internals/02_effect-services.md)                               |
+| Providers & ACP                            | [03_providers.md](docs/internals/03_providers.md)                                           |
+| Auth, MCP, assets, security                | [04_environment-auth.md](docs/internals/04_environment-auth.md), [SECURITY.md](SECURITY.md) |
+| Server updates & crash recovery            | [07_server-updates.md](docs/internals/07_server-updates.md)                                 |
+| Client connection & sync runtime           | [09_connection-runtime.md](docs/internals/09_connection-runtime.md)                         |
+| Web UI primitives, styles & React Compiler | [10_web-ui.md](docs/internals/10_web-ui.md)                                                 |
+| Translations & UI copy                     | [14_i18n.md](docs/internals/14_i18n.md)                                                     |
+| Writing & reviewing tests                  | [15_testing.md](docs/internals/15_testing.md)                                               |
+| Wire budgets, server metrics & perf        | [16_performance-regressions.md](docs/internals/16_performance-regressions.md)               |
+| Repo & package scripts                     | [17_scripts.md](docs/internals/17_scripts.md)                                               |
 
 ## Taste
 

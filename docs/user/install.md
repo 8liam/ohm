@@ -4,7 +4,7 @@ Ohm runs coding agents on your computer and lets you control them from the deskt
 
 ## Requirements
 
-You need at least one installed, signed-in agent before starting a thread: Amp or GitHub Copilot. You can launch Ohm first and set up agents from the [Welcome page](./welcome-page.md) or **Settings → Providers**.
+You need at least one installed, signed-in agent before starting a thread: Amp or GitHub Copilot. You can launch Ohm first and set up agents from the Welcome page or **Settings → Providers**.
 
 ## Desktop app
 
@@ -36,6 +36,16 @@ Open **Settings → Providers**, select the environment, and enable the agents y
 
 - **Command**: If a CLI isn't on the server's `PATH` (common with version managers), set **Command** in the agent's settings.
 - **Multiple instances**: Add extra instances for separate accounts, API keys, or custom endpoints (mark secret env vars as sensitive).
+
+## Welcome page
+
+On a fresh install, the Welcome page checks Amp and GitHub Copilot. Choose **Set up** to install an agent's CLI and sign in, then **Start**, or **Start without an agent**. Reopen it from **Settings → About → Welcome page → Open**. When an agent is not installed or not signed in, its banner in a chat offers **Set up** too. Click **Add to PATH** if the `ohm` command isn't on your shell `PATH` yet.
+
+## Import projects and conversations
+
+Open **Settings → Projects → Import projects and their threads** on the right environment, or use the Welcome page. Choose **Review all** to pick from sessions active in the last 30 days. For your home, Downloads or temp directory, add the folder as a project first (for example `ohm project add ~`).
+
+Repeat for more than 100 conversations or 4 GiB per project. Import skips duplicates and inactive sessions older than 30 days. It also skips sessions over 4 GiB, 100,000 records or 32 MiB of retained history. Imported threads keep the first prompt and recent messages (200 total), omitting attachments and tool activity. For an old Ohm database, see [V1 recovery](./updating.md#recover-v1-threads).
 
 ## Next steps
 

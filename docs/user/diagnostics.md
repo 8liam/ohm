@@ -1,7 +1,5 @@
 # Maintenance, power, and diagnostics
 
-Control how aggressively Ohm runs background checks, keep your computer awake while agents work, inspect server health, and analyze local trace files.
-
 ## Background activity and power
 
 Configure under **Settings → Maintenance** (per environment):

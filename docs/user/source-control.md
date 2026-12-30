@@ -61,6 +61,10 @@ A turn's diff shows only that turn's own edits, commits, and conflict fixes, exc
 - **Commits view** (web/desktop): Switch the Diff pane source picker to **Commits** to inspect the latest 100 local commits one by one.
 - **Commit links**: Links to local commits open in the Diff pane (follows **Settings → Diffs → Open pull requests in Ohm**; `Cmd/Ctrl+Click` opens in browser).
 - **Multi-repo projects**: Use the repository picker in the Diff pane and expand per-repo rows in thread details. See [Projects with several repositories](./multi-repo-projects.md).
+- **Sources**: In the Diff pane's source picker, **Uncommitted** shows working changes and **Changes** compares against the base branch.
+- **Review comments**: Select lines in any diff or workspace file to leave a comment. Comments collect in the composer so you can send feedback on several files in one message.
+- **Search and settings**: Search loaded files with `Cmd/Ctrl+F`. Change layout, colors, whitespace handling and default file state in **Settings → Diffs & pull requests**.
+- **Workspace files**: Open files from the diff or chat. Edits save automatically. Files outside the workspace open read-only. Use **Open in panel** to keep a file beside the chat.
 
 ## Create, review, and merge pull requests
 
@@ -99,6 +103,10 @@ The Pull requests page displays stack layer positions and navigation:
 
 - **Merge stack**: Merges the selected PR and every open layer below it together, respecting branch rules and merge queues.
 - **Rebase stack**: Updates remote branches bottom-to-top without modifying your local checkout (may rewrite history and restart checks).
+
+## Issues
+
+Choose **Open issues** in the command palette and **Link to this thread** to track one. Connect **Jira Cloud** in **Settings → Source control** with your site, email and [API token](https://id.atlassian.com/manage-profile/security/api-tokens), then bind projects. Ohm talks only to the site you connect (see [Data egress](./data-egress.md)).
 
 ## Troubleshooting
 

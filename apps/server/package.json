@@ -27,9 +27,9 @@
     "generate:expo-schema": "node scripts/fetch-expo-schema.ts"
   },
   "dependencies": {
-    "@betteroffice/docx": "0.7.1",
-    "@betteroffice/pptx": "0.7.1",
-    "@betteroffice/xlsx": "0.7.1",
+    "@betteroffice/docx": "0.8.0",
+    "@betteroffice/pptx": "0.8.0",
+    "@betteroffice/xlsx": "0.8.0",
     "@breezystack/lamejs": "1.2.7",
     "@effect/platform-node": "catalog:",
     "@effect/platform-node-shared": "catalog:",
