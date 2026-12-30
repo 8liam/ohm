@@ -1,3 +1,7 @@
+---
+slug: index
+---
+
 # Ohm user guide
 
 Ohm is a desktop workspace for coding agents, built to keep your code inside your organisation. This guide explains how Ohm works, what you need before starting, and where to find each feature.
@@ -23,76 +27,63 @@ Ohm gives the coding agents installed on your computer one interface for threads
 ## Quickstart
 
 1. **Install Ohm** ([Install Ohm](./install.md)).
-2. **Set up an agent** on the [Welcome page](./welcome-page.md) or in **Settings → Providers**: `amp login` for Amp, or `copilot` then `/login` for GitHub Copilot.
+2. **Set up an agent** on the Welcome page or in [Settings → Providers](./install.md#agents): `amp login` for Amp, or `copilot` then `/login` for GitHub Copilot.
 3. **Open or clone a project** and start a thread ([Working with threads](./thread-sidebar.md)).
-
----
+4. Check the [permission mode](./permission-modes.md) before sending your request.
 
 ## Documentation index
 
 ### Getting started
 
-- [Install Ohm](./install.md) — Desktop app, `ohm` CLI, and agent setup.
-- [Welcome page](./welcome-page.md) — First-run agent setup.
-- [FAQ](./faq.md) — Common questions on pricing, subscriptions, privacy, limits, and troubleshooting.
-- [Threads from older Ohm versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
+- [Install, sign in and import conversations](./install.md)
+- [FAQ and licenses](./faq.md)
 
 ### Everyday workflow
 
-- [Working with threads](./thread-sidebar.md) — Starting threads, scratch threads, pinning, settling, snoozing, archiving, and side chats.
-- [Messages and context](./composer.md) — Composer formatting, attachments, queueing/steering, `@` threads/models, `#` PRs, stash, and rewind.
-- [Permission modes](./permission-modes.md) — Supervised, Auto-accept edits, Auto, Full access, push-hook prompts, and provider differences.
-- [Diffs and workspace files](./diffs.md) — Turn diffs, branch comparisons, commits view, file editor, and inline review comments.
-- [Source control](./source-control.md) — GitHub, GitHub Enterprise, Bitbucket Cloud and Data Center, PR review guides, stacks, and PR watching.
-- [Activity log](./activity-log.md) — Inspecting tool calls, hiding work logs / Zen mode, and screen reader announcements.
-- [Subagents and delegation](./subagents.md) — Parallel Ohm-delegated and agent-native subagents.
-- [Context in portable handoffs](./portable-handoffs.md) — How conversation context transfers across provider switches and forks.
-- [Files in question answers](./question-attachments.md) — Attaching files and images when answering agent questions.
-- [Terminal](./terminal.md) — Integrated host terminals, scrollback limits, custom shells, and fish config.
+- [Start, move, group or snooze threads](./thread-sidebar.md)
+- [Messages, attachments, activity log and rewind](./composer.md)
+- [Permission modes](./permission-modes.md)
+- [Git, diffs, pull requests and issues](./source-control.md)
+- [Subagents and delegation](./subagents.md)
+- [Terminal](./terminal.md)
 
 ### Workspace tools & media
 
-- [Built-in browser](./browser.md) — Preview tabs, profiles, viewports, element picker, annotations, recordings, and agent browser access.
-- [Import browser sessions](./browser-import.md) — Copying cookies from Chrome, Safari, Firefox, Zen, or Helium into the desktop preview browser.
-- [Use Ohm as your default browser](./default-browser.md) — Opening links and HTML files in Ohm on macOS.
-- [Devices](./devices.md) — Live iOS Simulators, Android Emulators, physical Android devices, SSH device hosts, and Simlock pools.
-- [Visual replies and MCP apps](./html-renders.md) — Inline HTML charts/diagrams/mockups and interactive MCP Apps.
-- [SnapShots](./snap-shot.md) — Desktop window capture with accessibility text attached to drafts.
-- [Voice input](./voice-input.md) — On-device, environment, and cloud speech-to-text dictation and transcript cleanup.
-- [Prompt links](./prompt-links.md) — Shareable prefilled draft links and thread links.
+- [Browser, profiles and recordings](./browser.md)
+- [Devices](./devices.md)
+- [Visual replies and MCP apps](./html-renders.md)
+- [SnapShots](./snap-shot.md)
+- [Voice input](./voice-input.md)
+- [Prompt links](./prompt-links.md)
 
 ### Projects, automation & customization
 
-- [Settings and project overrides](./project-settings.md) — Scope inheritance, pinning/archiving projects, worktree cleanup, scheduled tasks, and webhooks.
-- [Project configuration (`t3.json`) and actions](./t3-json.md) — Checked-in repo config, setup/dev/settle scripts, and schema reference.
-- [Projects with several repositories](./multi-repo-projects.md) — Multi-repo folders, external folders, submodules, and custom worktree layouts.
-- [Workflows](./workflows.md) — Durable multi-stage TypeScript workflows (Labs) with schedules, webhooks, and approvals.
-- [Text generation models](./text-generation.md) — Fast/cheap API models for titles, commits, PR descriptions, and voice cleanup.
-- [MCP servers and skills](./tools.md) — Adding MCP servers to agent sessions and hiding skills, in `settings.json`.
-- [Appearance and themes](./appearance.md) — Built-in themes, custom palettes/CSS, background images, LaTeX math, and environment themes.
-- [Custom frontends on desktop](./custom-frontends.md) — Hot reload a worktree or use your own build with your existing environments.
-- [Keybindings](./keybindings.md) — Shortcuts, `keybindings.json` syntax, `when` conditions, and hardware keyboards.
-- [Keyboard focus](./keyboard-focus.md) — Full keyboard workspace navigation (`F6`, sidebar, and settings).
+- [Project settings, cleanup and scheduled tasks](./project-settings.md)
+- [Project configuration (`t3.json`) and actions](./t3-json.md)
+- [Projects with several repositories](./multi-repo-projects.md)
+- [Workflows](./workflows.md)
+- [Text generation models](./text-generation.md)
+- [MCP servers and skills](./tools.md)
+- [Appearance and themes](./appearance.md)
+- [Custom frontends on desktop](./custom-frontends.md)
+- [Shortcuts and keyboard focus](./keybindings.md)
 
 ### Agents
 
-- [Amp](./providers-acp.md) — Sign-in, pinned ACP bridge, Amp server URL, and permissions.
-- [GitHub Copilot](./providers-copilot.md) — Sign-in, GitHub Enterprise, models, permission modes, and threads.
+- [Amp](./providers-acp.md)
+- [GitHub Copilot](./providers-copilot.md)
 
 ### Integrations
 
-- [Outside agents](./outside-agents.md) — Connecting other agents or bots to Ohm over MCP, plus `ohm thread` host scripting.
-- [Secrets](./secrets.md) — 1Password CLI references and private in-thread agent secret cards.
-- [1Password service account](./secrets-1password-service-account.md) — Headless 1Password setup with a service account token.
-- [1Password Connect](./secrets-1password-connect.md) — Headless 1Password setup with a Connect server.
+- [Connect outside agents over MCP](./outside-agents.md)
+- [Secrets and headless 1Password](./secrets.md)
 
 ### Operations, monitoring & admin
 
-- [Running Ohm in the background](./background-service.md) — Background user service, `service.env`, Linux OOM protection, and `ohm doctor`.
-- [Updating Ohm](./updating.md) — Updating desktop, servers, providers, Stable/Nightly tracks, and restart continuation.
-- [Usage and limits](./usage.md) — Token/cost tracking, custom model pricing, pooled subscription quotas, CLIProxyAPI hubs, and HTTP quota sources.
-- [Maintenance, power, and diagnostics](./diagnostics.md) — Background activity profiles, keep awake, Diagnostics UI, and `ohm trace`.
-- [CLI reference (`ohm`)](./cli.md) — Complete overview of `ohm` subcommands.
-- [Data egress](./data-egress.md) — Every host Ohm can contact, and the allowlist settings.
-- [Managed policy](./managed-policy.md) — Machine-wide enterprise configuration via JSON, macOS profiles, and Windows GPO/registry.
-- [Open source licenses](./open-source-licenses.md) — Viewing third-party license notices in the app.
+- [Running Ohm in the background](./background-service.md)
+- [Updates and V1 recovery](./updating.md)
+- [Usage, pricing and limits](./usage.md)
+- [Diagnostics, power and issue triage](./diagnostics.md)
+- [CLI reference (`ohm`)](./cli.md)
+- [Data egress](./data-egress.md)
+- [Managed policy](./managed-policy.md)

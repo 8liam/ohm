@@ -1,12 +1,14 @@
 # Outside agents
 
-Connect external agents (a coding agent in your terminal, a chat app, or any OAuth-capable MCP client) to your Ohm environment over MCP to read projects/threads, launch and message threads, and monitor events.
+Connect external agents (a coding agent in your terminal, a chat app, or any OAuth-capable MCP client) to your Ohm environment over MCP to read projects/threads, launch and message threads, and monitor events. For the reverse direction see [MCP servers and skills](./tools.md).
+
+**Access covers the environment.** A project ID selects a target without restricting access to it. Don't authorize a client that should only see one project.
 
 ## Quick setup
 
 Open the command palette (`Cmd/Ctrl+K`) and run **Use Ohm in another app (MCP)** (or open **Settings → Sharing & access**), pick your app, and follow the prompts.
 
-- To copy the raw MCP endpoint (`https://<environment-address>/mcp`) of the machine you are on, use **MCP URL** in **Settings → Sharing & access**: it is a `localhost` or `https://` address. For a saved remote environment, open its menu in **Settings → Environments → Copy MCP URL**. OAuth requires `https://` or `localhost` (plain `http://` LAN/Tailscale addresses cannot complete OAuth).
+- To copy the raw MCP endpoint (`https://<environment-address>/mcp`) of the machine you are on, use **MCP URL** in **Settings → Sharing & access**: it is a `localhost` or `https://` address. OAuth requires `https://` or `localhost` (plain `http://` LAN addresses cannot complete OAuth).
 
 ### Other clients
 

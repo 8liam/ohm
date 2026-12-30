@@ -9,6 +9,18 @@ export type ThreadSelectionState =
       readonly selectedKeys: ReadonlySet<string>;
     };
 
+/** The selected keys that are available, in selection order. The same set when all of them are. */
+export function availableSelectedKeys(
+  selectedKeys: ReadonlySet<string>,
+  availableKeys: ReadonlySet<string>,
+): ReadonlySet<string> {
+  const next = new Set<string>();
+  for (const key of selectedKeys) {
+    if (availableKeys.has(key)) next.add(key);
+  }
+  return next.size === selectedKeys.size ? selectedKeys : next;
+}
+
 export type BulkPrimaryThreadAction = "settle" | "unsettle" | "archive" | null;
 export type BulkSecondaryThreadAction = "snooze" | "unsnooze";
 

@@ -4,7 +4,7 @@ Ohm runs the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/cop
 
 ## Set up GitHub Copilot
 
-1. Install the CLI on the server machine from the [Welcome page](./welcome-page.md), or yourself with `npm install -g @github/copilot`.
+1. Install the CLI on the server machine from the [Welcome page](./install.md#welcome-page), or yourself with `npm install -g @github/copilot`.
 2. Open **Settings → Providers**, select the environment, and enable **GitHub Copilot** (set **Command** if `copilot` is not on `PATH`).
 3. Click **Sign in**. If you already use the GitHub CLI (`gh`), Copilot can use that login and you can skip this step.
 

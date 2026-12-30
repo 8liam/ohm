@@ -1,34 +1,14 @@
 # Appearance and themes
 
-Customize Ohm's theme, light/dark appearance, math rendering, motion, and custom CSS. Appearance settings are saved per device or browser.
+In **Settings → Appearance** choose light, dark or system mode and a theme for each.
 
-## Switch themes and appearance
-
-- **Web and desktop**: Open **Settings → Appearance** to choose a theme and light, dark, or system mode. Select the light or dark preview on a theme card to pair different themes with each mode.
-  - Open theme picker from anywhere: `Cmd+Option+A` (macOS) or `Ctrl+Alt+A` (Windows/Linux), or **Change theme** in the command palette.
-  - Cycle System / Light / Dark: `Cmd+Option+Shift+A` (macOS) or `Ctrl+Alt+Shift+A` (Windows/Linux), or **Change appearance** in the command palette.
-
-To replace the desktop interface with your own build or try live edits, see [Custom frontends on desktop](./custom-frontends.md).
-
-## Composer context
-
-Git-backed projects show branch and worktree controls below the composer before the first message. Turn on **Settings → Appearance → Composer context** (web and desktop) to keep those controls visible after the thread starts.
-
-## Math
-
-Turn on **Settings → Appearance → Render math** (per device) to render LaTeX in agent replies and Markdown previews on web and desktop.
-
-- Supports `$…$`, `$$…$$`, `\(…\)`, `\[…\]`, and fenced `math` blocks outside of code.
-- Currency like `$5 and $10` stays plain text; use `\$` to escape other literal dollar signs.
-- Copying a formula or exporting a table preserves the raw TeX. The composer and sent prompts do not typeset math.
-
-## Motion
-
-Sidebars, the right panel, and the terminal drawer open immediately by default. Adjust **Settings → Appearance → Panel animations** (0–400 ms) to enable transitions, unless OS reduced motion is enabled.
+- Enable **Composer context** to keep branch controls after the first message.
+- Enable **Render math** for LaTeX in replies and Markdown previews. Escape literal dollar signs with `\$`.
+- Set **Panel animations** to zero for instant transitions.
 
 ## Custom themes
 
-On web and desktop, choose **Create theme** in **Settings → Appearance** to edit a palette, import a Ohm or VS Code theme, or export your theme as JSON. An imported VS Code theme also colors code with its syntax colors.
+Choose **Create theme** in **Settings → Appearance** to edit a palette, import an Ohm or VS Code theme, or export your theme as JSON. An imported VS Code theme also colors code with its syntax colors.
 
 ### Custom CSS
 
@@ -39,9 +19,7 @@ Open **Custom CSS** in the theme editor for styling beyond palette colors. Custo
 - External resource loading (`@import`, `image-set()`, and non-`data:`/`#id` `url()`) is blocked for security. Use a [background image](#background-image) for full-size images.
 - **Recovery**: If custom CSS hides something you need, run `ohm theme clear` on the server or press `Cmd+Option+A` / `Ctrl+Alt+A` to switch themes.
 
-### Ask an agent
-
-An agent running on the same machine as the server in **Full access** mode can restyle Ohm for you (for example, "give Ohm a solarized theme"). It publishes an [environment theme](#environment-themes) and switches connected web and desktop clients to it. Ask the agent to switch back to a built-in theme to undo. It can also arrange thread rows in the sidebar (for example, "put the branch on the top line and hide the project name"). Each device applies the layout once; your own later edits in **Settings → Appearance** win.
+Ask a Full access agent to publish an environment theme or arrange sidebar rows. Change rows afterward under **Appearance**.
 
 ## Environment themes
 

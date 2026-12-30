@@ -12,7 +12,7 @@ Ohm does not update itself. Your organisation ships new desktop builds.
 
 - Threads waiting for your approval/answer/secret—or archived, snoozed, or settled—are not auto-resumed.
 - After 3 consecutive crash recoveries of an unfinished turn, the thread waits for your next message.
-- Updating from V1? Read [Threads from older Ohm versions](./thread-migration.md).
+- Updating from V1? See [Recover V1 threads](#recover-v1-threads).
 
 ## Update a connected server manually
 
@@ -95,3 +95,31 @@ Then follow these steps in order:
      ```
    Replace `~/.ohm` / `$HOME\.ohm` with your `<Ohm home>` so an outside shell's `OHM_HOME` cannot redirect the update. To install an exact release, run `ohm update <version> --yes --base-dir <Ohm home>`.
 5. **Check and repair the service**: With the updated `ohm` CLI and the same `--base-dir`, check `ohm service status --base-dir <Ohm home>`. If the service is stopped, disabled, or missing (including on Windows after disabling the Task Scheduler task), run `ohm service install --base-dir <Ohm home>`.
+
+## Recover V1 threads
+
+First launch copies `state.sqlite` to `statev2.sqlite`. Later changes don't sync. Messages carry over, live sessions and checkpoints don't. Repeat key constraints on the next turn.
+
+Ohm does not have a whole-thread export command. Before a major server update, stop the server and back up your `userdata` directory (`~/.ohm/userdata` by default, or `<base-dir>/userdata`).
+
+If a migrated transcript is missing, inspect your backup read-only without pointing a server at it:
+
+```sh
+sqlite3 -readonly /path/to/recovery-copy/state.sqlite
+```
+
+```sql
+-- List legacy threads
+.headers on
+.mode tabs
+SELECT thread_id, title, updated_at
+FROM projection_threads
+ORDER BY updated_at DESC;
+
+-- Print one transcript
+SELECT role, text, created_at
+FROM projection_thread_messages
+WHERE thread_id = '<thread-id>'
+  AND role IN ('user', 'assistant')
+ORDER BY created_at, message_id;
+```
