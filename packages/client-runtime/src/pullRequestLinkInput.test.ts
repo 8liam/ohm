@@ -41,6 +41,19 @@ describe("resolveLinkPullRequestInput", () => {
     });
   });
 
+  it("keeps a self-hosted forge's port when resolving a bare number", () => {
+    const url = "http://git.acme.test:3000/acme/web/pulls/42";
+    expect(
+      resolveLinkPullRequestInput({
+        reference: "#42",
+        project: { ...project, webUrl: () => url },
+        hasProject: () => true,
+      }),
+    ).toEqual({
+      link: { host: "git.acme.test:3000", repository: "acme/web", number: 42, url },
+    });
+  });
+
   it("links a URL from another repository on a host with a project", () => {
     expect(
       resolveLinkPullRequestInput({

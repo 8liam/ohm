@@ -7,7 +7,6 @@ for (const stream of [process.stdout, process.stderr]) {
 useSystemCertificates();
 
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
-import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Version output must flush before Electron exits, without acquiring the runtime.
@@ -194,9 +193,12 @@ const layerDesktopWslEnvironment = DesktopWslEnvironment.layer.pipe(
   ),
 );
 
+const desktopMain = DesktopLifecycle.makeRunMain();
+const layerDesktopLifecycle = DesktopLifecycle.layer(desktopMain.takeOverSignals);
+
 const layerDesktopBackend = DesktopBackendPool.layer.pipe(
   // The same layer as the application's, so both share one quit state.
-  Layer.provide(DesktopLifecycle.layer),
+  Layer.provide(layerDesktopLifecycle),
   Layer.provideMerge(DesktopAppIdentity.layer),
   Layer.provideMerge(DesktopBackendConfiguration.layer),
   Layer.provideMerge(layerDesktopWslEnvironment),
@@ -217,7 +219,7 @@ const layerDesktopLocalEnvironmentAuth = DesktopLocalEnvironmentAuth.layer.pipe(
 );
 
 const layerDesktopApplication = Layer.mergeAll(
-  DesktopLifecycle.layer,
+  layerDesktopLifecycle,
   layerDesktopAppActivation,
   DesktopWebLinks.layer,
   DesktopThreadNotifications.layer,
@@ -259,12 +261,9 @@ const layerDesktopInstance = DesktopInstance.layer.pipe(
 // Pre-ready setup must not yield before the instance lock is taken.
 const layerDesktopRuntime = layerDesktopInstance.pipe(
   Layer.flatMap((instanceContext) =>
-    layerDesktopApplicationRuntime.pipe(
-      Layer.provideMerge(Layer.succeedContext(instanceContext)),
-      Layer.provide(DesktopPreReadyPlatform.layerWaylandOutputWatch),
-    ),
+    layerDesktopApplicationRuntime.pipe(Layer.provideMerge(Layer.succeedContext(instanceContext))),
   ),
   Layer.provideMerge(DesktopPreReadyPlatform.layer),
 );
 
-DesktopApp.program.pipe(Effect.provide(layerDesktopRuntime), NodeRuntime.runMain);
+DesktopApp.program.pipe(Effect.provide(layerDesktopRuntime), desktopMain.runMain);
