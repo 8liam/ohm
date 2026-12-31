@@ -223,7 +223,7 @@ describe("AcpMcpOverAcpBridge", () => {
           return Response.json({ error: "invalid_mcp_credential" }, { status: 401 });
         },
       });
-      const { connectionId } = yield* bridge.connect({ serverId: "t3-code" });
+      const { connectionId } = yield* bridge.connect({ serverId: "ohm" });
 
       const rpcFailure = yield* bridge
         .message({ connectionId, method: "unknown/method" })
