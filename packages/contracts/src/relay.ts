@@ -47,6 +47,7 @@ export type RelayAgentAwarenessPhase = typeof RelayAgentAwarenessPhase.Type;
 
 export const RelayAgentAwarenessPreferences = Schema.Struct({
   liveActivitiesEnabled: Schema.Boolean,
+  liveActivityEnvironmentId: Schema.optionalKey(EnvironmentId),
   notificationsEnabled: Schema.Boolean,
   notifyOnApproval: Schema.Boolean,
   notifyOnInput: Schema.Boolean,

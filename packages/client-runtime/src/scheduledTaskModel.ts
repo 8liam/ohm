@@ -41,7 +41,7 @@ export function scheduledTaskDefaultModel(
       hiddenDefaultInstanceId ??= provider.instanceId;
       continue;
     }
-    return normalizeSelectionOptions(selection, model?.capabilities);
+    return normalizeSelectionOptions(selection, provider.driver, model?.capabilities);
   }
   return firstListedModel(source, projectId, hiddenDefaultInstanceId);
 }

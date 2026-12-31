@@ -46,9 +46,10 @@ describe("mobile review draft recovery", () => {
   });
 });
 describe("decodeReviewDrafts", () => {
-  it("starts empty only when the file is missing", () => {
+  it("starts empty only when the file is missing and preserves path whitespace", () => {
     expect(decodeReviewDrafts(undefined)).toEqual({});
-    const drafts = { key: draft };
+    const spacedComment = { ...comment, path: " renamed.ts ", oldPath: " old.ts " };
+    const drafts = { key: { ...draft, comments: [comment, spacedComment] } };
     expect(decodeReviewDrafts(JSON.stringify({ version: 1, drafts }))).toEqual(drafts);
   });
 
