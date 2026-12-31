@@ -581,9 +581,7 @@ describe("AcpMcpStdioBridge", () => {
         }).pipe(Effect.scoped, Effect.asVoid, Effect.flip);
 
         expect(rpcFailure.rpcError).toEqual({ code: -32602, message: "Invalid params" });
-        expect(rpcFailure.message).toBe(
-          "T3 Code MCP endpoint responded with HTTP 400: Invalid params",
-        );
+        expect(rpcFailure.message).toBe("Ohm MCP endpoint responded with HTTP 400: Invalid params");
         expect(rpcFailure.cause).toEqual({
           jsonrpc: "2.0",
           id: "t3-cli-0",
@@ -658,7 +656,7 @@ describe("AcpMcpStdioBridge", () => {
               id: 2,
               error: {
                 code: -32603,
-                message: "T3 Code MCP endpoint responded with HTTP 401.",
+                message: "Ohm MCP endpoint responded with HTTP 401.",
               },
             },
           ]),
@@ -716,7 +714,7 @@ describe("AcpMcpStdioBridge", () => {
           {
             jsonrpc: "2.0",
             id: 3,
-            error: { code: -32603, message: "T3 Code MCP endpoint responded with HTTP 500." },
+            error: { code: -32603, message: "Ohm MCP endpoint responded with HTTP 500." },
           },
           { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } },
           { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } },

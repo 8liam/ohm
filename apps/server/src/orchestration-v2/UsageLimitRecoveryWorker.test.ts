@@ -232,7 +232,14 @@ describe("limitRecoveryCommand arming", () => {
           driver,
           model: modelSelection.model,
           cwd,
-          capabilities: TestProviderCapabilitiesV2,
+          // Amp and Copilot run one provider thread per session.
+          capabilities: {
+            ...TestProviderCapabilitiesV2,
+            sessions: {
+              ...TestProviderCapabilitiesV2.sessions,
+              supportsMultipleProviderThreadsPerSession: false,
+            },
+          },
           turns,
           onInterrupt: () => Effect.suspend(() => limitInFlight),
         });
