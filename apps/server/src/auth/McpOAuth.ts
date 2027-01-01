@@ -627,7 +627,9 @@ export const layerMcpClientAuthenticator = Layer.effect(
     return McpHttpServer.McpClientAuthenticator.of({
       authenticate: Effect.fn("McpHttpServer.McpClientAuthenticator.authenticate")(
         function (request) {
-          return environmentAuth.authenticateMcpClient(request).pipe(
+          const keepLinkExpiry =
+            request.headers[McpInvocationContext.KEEP_LINK_EXPIRY_HEADER] !== undefined;
+          return environmentAuth.authenticateMcpClient(request, { keepLinkExpiry }).pipe(
             Effect.zipWith(
               Clock.currentTimeMillis,
               (client, issuedAt): McpInvocationContext.McpInvocationScope => ({
@@ -645,6 +647,7 @@ export const layerMcpClientAuthenticator = Layer.effect(
                   "orchestration",
                   "worktree",
                   "pull-requests",
+                  "issues",
                 ]),
                 issuedAt,
               }),

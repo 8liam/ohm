@@ -14,7 +14,11 @@ RPC. Check each method in [RpcAuthorization](../../apps/server/src/auth/RpcAutho
   Revoke only on confirmed hosts, covering all sessions bound to that key there.
 - Invalid DPoP proofs never fall back to bearer. Keep RPC tickets proof-bound. Never put
   long-lived credentials in URLs. Only send upgrade headers on verified direct routes when
-  pending connections can be cancelled on network change. Start ticket fallback concurrently.
+  pending connections can be cancelled on network change. Start ticket fallback concurrently
+  until [headers have worked at that address](../../packages/client-runtime/src/connection/headerAddressStore.ts).
+  A later ticket request must check a plain HTTP address again first. Only the connect that made
+  a check may rely on it, [before the check expires](../../packages/client-runtime/src/connection/driver.ts)
+  (`ATTEMPT_CHECK_TTL_MS`) and on the same network.
   Plain pairings renew in place. CLI sessions cannot self-renew.
 - Saving or using a secret reference requires `providers:manage` in addition to the method grant.
   Hide the picker without it. Plain typed answers need only the method grant.

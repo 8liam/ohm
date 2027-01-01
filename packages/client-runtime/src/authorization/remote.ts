@@ -9,6 +9,7 @@ import {
 } from "@t3tools/contracts/auth";
 import type { ClientConnectionMethod } from "@t3tools/contracts/baseSchemas";
 import { encodeOAuthScope } from "@t3tools/shared/oauthScope";
+import { withSearchParams } from "@t3tools/shared/url";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
@@ -40,17 +41,18 @@ const clientMetadataTokenExchangeFields = (
   };
 };
 
-export const appendClientConnectionParams = (
-  url: URL,
+type ClientConnectionParams = Record<string, string>;
+
+export const clientConnectionParams = (
   clientMetadata: AuthClientPresentationMetadata | undefined,
   connectionMethod?: ClientConnectionMethod,
-): void => {
-  const set = (name: string, value: string) => url.searchParams.set(name, value);
+): ClientConnectionParams => {
+  const params: ClientConnectionParams = {};
   if (clientMetadata?.surface) {
-    set("clientSurface", clientMetadata.surface);
+    params.clientSurface = clientMetadata.surface;
   }
   if (clientMetadata?.appVersion) {
-    set("clientAppVersion", clientMetadata.appVersion);
+    params.clientAppVersion = clientMetadata.appVersion;
   }
   if (clientMetadata?.deviceType) {
     const deviceType =
@@ -59,30 +61,31 @@ export const appendClientConnectionParams = (
         : clientMetadata.deviceType === "desktop" || clientMetadata.deviceType === "tablet"
           ? clientMetadata.deviceType
           : "unknown";
-    set("clientDeviceType", deviceType);
+    params.clientDeviceType = deviceType;
   }
   if (clientMetadata?.os) {
-    set("clientOs", clientMetadata.os);
+    params.clientOs = clientMetadata.os;
   }
   if (clientMetadata?.surface === "web") {
     if (clientMetadata.webDeployment) {
-      set("clientWebDeployment", clientMetadata.webDeployment);
+      params.clientWebDeployment = clientMetadata.webDeployment;
     }
     if (clientMetadata.browser) {
-      set("clientBrowser", clientMetadata.browser);
+      params.clientBrowser = clientMetadata.browser;
     }
   }
   if (clientMetadata?.surface === "mobile") {
     if (clientMetadata.osMajorVersion !== undefined) {
-      set("clientOsMajorVersion", String(clientMetadata.osMajorVersion));
+      params.clientOsMajorVersion = String(clientMetadata.osMajorVersion);
     }
     if (clientMetadata.deviceModel) {
-      set("clientDeviceModel", clientMetadata.deviceModel);
+      params.clientDeviceModel = clientMetadata.deviceModel;
     }
   }
   if (connectionMethod) {
-    set("connectionMethod", connectionMethod);
+    params.connectionMethod = connectionMethod;
   }
+  return params;
 };
 
 export const exchangeRemoteDpopAccessToken = Effect.fn(
@@ -250,13 +253,12 @@ export const issueRemoteDpopWebSocketTicket = Effect.fn(
   );
 });
 
-export function rpcSocketUrl(wsBaseUrl: string): URL {
-  const url = new URL(wsBaseUrl);
-  if (url.pathname === "" || url.pathname === "/") {
-    url.pathname = "/ws";
-  }
-  return url;
-}
+/** The socket address on a host, at `/ws` unless the base address has a path, with `params`. */
+export const rpcSocketUrl = (
+  wsBaseUrl: string,
+  params: Readonly<Record<string, string | undefined>>,
+): string =>
+  withSearchParams(wsBaseUrl, params).replace(/^(\w+:\/\/[^/?#]+)\/?(?=[?#]|$)/, "$1/ws");
 
 export const resolveDirectBearerWebSocketConnection = (input: {
   readonly wsBaseUrl: string;
@@ -264,29 +266,30 @@ export const resolveDirectBearerWebSocketConnection = (input: {
   readonly clientMetadata?: AuthClientPresentationMetadata;
   readonly connectionMethod?: ClientConnectionMethod;
 }) =>
-  Effect.sync(() => {
-    const url = rpcSocketUrl(input.wsBaseUrl);
-    appendClientConnectionParams(url, input.clientMetadata, input.connectionMethod);
-    return {
-      socketUrl: url.toString(),
-      socketHeaders: { authorization: `Bearer ${input.bearerToken}` },
-    };
-  }).pipe(Effect.withSpan("clientRuntime.authorization.resolveDirectBearerWebSocketConnection"));
+  Effect.sync(() => ({
+    socketUrl: rpcSocketUrl(
+      input.wsBaseUrl,
+      clientConnectionParams(input.clientMetadata, input.connectionMethod),
+    ),
+    socketHeaders: { authorization: `Bearer ${input.bearerToken}` },
+  })).pipe(Effect.withSpan("clientRuntime.authorization.resolveDirectBearerWebSocketConnection"));
 
 /** The HTTP request a server sees for an upgrade, which is what a DPoP proof signs. */
-const upgradeRequestUrl = (url: URL) =>
-  `${url.protocol === "wss:" ? "https:" : "http:"}//${url.host}${url.pathname}`;
+const upgradeRequestUrl = (socketUrl: string) =>
+  socketUrl.replace(
+    /^(\w+):\/\/(?:[^/?#]*@)?([^?#]*).*$/,
+    (_url, scheme: string, hostAndPath: string) =>
+      `${scheme === "wss" ? "https" : "http"}://${hostAndPath}`,
+  );
 
 /** Where a direct socket opens, without any credential. */
 export const directWebSocketUrl = (input: {
   readonly wsBaseUrl: string;
   readonly clientMetadata?: AuthClientPresentationMetadata;
 }) =>
-  Effect.sync(() => {
-    const url = rpcSocketUrl(input.wsBaseUrl);
-    appendClientConnectionParams(url, input.clientMetadata, "direct");
-    return url;
-  });
+  Effect.sync(() =>
+    rpcSocketUrl(input.wsBaseUrl, clientConnectionParams(input.clientMetadata, "direct")),
+  );
 
 /**
  * Where the socket can set headers, a DPoP client authenticates the upgrade as
@@ -295,7 +298,7 @@ export const directWebSocketUrl = (input: {
 export const resolveDirectDpopWebSocketConnection = Effect.fn(
   "clientRuntime.authorization.resolveDirectDpopWebSocketConnection",
 )(function* <E>(input: {
-  readonly url: URL;
+  readonly url: string;
   readonly accessToken: string;
   readonly createProof: (input: {
     readonly method: "GET";
@@ -309,7 +312,7 @@ export const resolveDirectDpopWebSocketConnection = Effect.fn(
     accessToken: input.accessToken,
   });
   return {
-    socketUrl: input.url.toString(),
+    socketUrl: input.url,
     socketHeaders: { authorization: `DPoP ${input.accessToken}`, dpop: upgradeProof },
   };
 });
@@ -331,10 +334,10 @@ export const resolveRemoteWebSocketConnectionUrl = Effect.fn(
     ...(input.timeoutMs ? { timeoutMs: input.timeoutMs } : {}),
   });
 
-  const url = rpcSocketUrl(input.wsBaseUrl);
-  url.searchParams.set("wsTicket", Redacted.value(issued.ticket));
-  appendClientConnectionParams(url, input.clientMetadata, input.connectionMethod);
-  return url.toString();
+  return rpcSocketUrl(input.wsBaseUrl, {
+    wsTicket: Redacted.value(issued.ticket),
+    ...clientConnectionParams(input.clientMetadata, input.connectionMethod),
+  });
 });
 
 /**
@@ -376,14 +379,14 @@ export const resolveRemoteDpopWebSocketConnectionUrl = Effect.fn(
     ),
     ...(input.timeoutMs ? { timeoutMs: input.timeoutMs } : {}),
   });
-  const url = rpcSocketUrl(input.wsBaseUrl);
   const upgradeProof = yield* input.createProof({
     method: "GET",
-    url: upgradeRequestUrl(url),
+    url: upgradeRequestUrl(rpcSocketUrl(input.wsBaseUrl, {})),
     accessToken: Redacted.value(issued.ticket),
   });
-  url.searchParams.set("wsTicket", Redacted.value(issued.ticket));
-  url.searchParams.set("dpop", upgradeProof);
-  appendClientConnectionParams(url, input.clientMetadata, input.connectionMethod);
-  return url.toString();
+  return rpcSocketUrl(input.wsBaseUrl, {
+    wsTicket: Redacted.value(issued.ticket),
+    dpop: upgradeProof,
+    ...clientConnectionParams(input.clientMetadata, input.connectionMethod),
+  });
 });

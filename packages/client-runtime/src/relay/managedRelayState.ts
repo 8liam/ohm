@@ -142,6 +142,7 @@ export function createManagedRelaySession(input: ManagedRelaySessionInput): Mana
   };
   managedRelaySessionControls.set(session, {
     updateReadClerkToken: (nextReadClerkToken) => {
+      if (nextReadClerkToken === readClerkToken) return;
       readClerkToken = nextReadClerkToken;
       tokenProviderGeneration += 1;
       pendingToken = null;
@@ -173,13 +174,22 @@ export function setManagedRelaySession(
   registry.set(managedRelaySessionAtom, createManagedRelaySession(input));
 }
 
-export function managedRelayAccountChanges(
+/**
+ * Tells connections when the T3 Connect account loads at launch, changes or signs out.
+ */
+export function managedRelayCredentialWakeups(
   registry: AtomRegistry.AtomRegistry,
-): Stream.Stream<string | null> {
+): Stream.Stream<"credentials-loaded" | "credentials-changed"> {
   return AtomRegistry.toStream(registry, managedRelaySessionAtom).pipe(
     Stream.map((session) => session?.accountId ?? null),
     Stream.changes,
+    Stream.zipWithPrevious,
     Stream.drop(1),
+    Stream.map(([previous]) =>
+      Option.getOrNull(previous) === null
+        ? ("credentials-loaded" as const)
+        : ("credentials-changed" as const),
+    ),
   );
 }
 

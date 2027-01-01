@@ -8,6 +8,7 @@ import type {
 import type { ProjectId, SecretRef } from "@t3tools/contracts/baseSchemas";
 import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
 import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import type { HostPressureKind } from "@t3tools/contracts/resourceTelemetry";
 import type { ServerSettings } from "@t3tools/contracts/settings";
 import { mcpServerStartsEagerly } from "@t3tools/shared/agentTools";
 import * as Effect from "effect/Effect";
@@ -271,18 +272,22 @@ const requireProject = Effect.fn("EnvironmentToolkit.requireProject")(function* 
 const GB = 1e9;
 const gigabytes = (bytes: number) => Math.round((bytes / GB) * 10) / 10;
 
+const withUnknown = <Level extends string>(
+  pressure: Readonly<Record<HostPressureKind, Level>>,
+  unmeasured: ReadonlyArray<HostPressureKind>,
+) => {
+  const level = (kind: HostPressureKind) =>
+    unmeasured.includes(kind) ? ("unknown" as const) : pressure[kind];
+  return { memory: level("memory"), cpu: level("cpu"), io: level("io"), disk: level("disk") };
+};
+
 const machine = Effect.gen(function* () {
   const hostResources = yield* HostResources.HostResources;
   const [snapshot, pressure] = yield* Effect.all([hostResources.read, hostResources.readPressure], {
     concurrency: "unbounded",
   });
   return {
-    pressure: {
-      memory: pressure.memory,
-      cpu: pressure.cpu,
-      io: pressure.io,
-      disk: pressure.disk,
-    },
+    pressure: withUnknown(pressure, pressure.unmeasured),
     cpuCount: snapshot.cpuCount,
     cpuUsedPercent:
       snapshot.cpuUtilization === null ? null : Math.round(snapshot.cpuUtilization * 100),

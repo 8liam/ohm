@@ -75,6 +75,17 @@ describe("parsePullRequestReference", () => {
     expect(parsePullRequestReference("gh co 42")).toBe("42");
   });
 
+  it("skips gh pr checkout options that only affect the local checkout", () => {
+    expect(parsePullRequestReference("gh pr checkout 42 --force")).toBe("42");
+    expect(
+      parsePullRequestReference('gh pr checkout -b feature --worktree "/work trees/7" 42'),
+    ).toBe("42");
+  });
+
+  it("rejects gh pr checkout commands that select another repository", () => {
+    expect(parsePullRequestReference("gh pr checkout 42 --repo acme/other")).toBeNull();
+  });
+
   it("rejects non-pull-request input", () => {
     expect(parsePullRequestReference("feature/my-branch")).toBeNull();
   });

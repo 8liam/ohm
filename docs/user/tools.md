@@ -106,7 +106,7 @@ Ohm signed in to through the MCP gateway.
 ## Skills
 
 `"disabledSkills": ["grill-me"]` hides those skills from agents on the environment. Use each skill's
-exact name. Agents that have no way to hide one skill can still use it.
+exact name. Only GitHub Copilot applies it; Amp has no way to hide one skill, so it can still use it.
 
 ## Per project
 
