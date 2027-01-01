@@ -3639,9 +3639,9 @@ describe("AcpAdapter", () => {
         yield* emit(
           acp.controller(),
           u.tcu("t3-tool", {
-            title: "Run mcp_t3-code_watch_pull_request",
+            title: "Run mcp_ohm_watch_pull_request",
             status: "completed",
-            rawInput: { ServerName: "t3-code", ToolName: "watch_pull_request" },
+            rawInput: { ServerName: "ohm", ToolName: "watch_pull_request" },
           }),
         );
       }

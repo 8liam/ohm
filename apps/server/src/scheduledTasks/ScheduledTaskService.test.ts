@@ -551,7 +551,7 @@ const createRecurringTask = (threadMode: "continue" | "fresh_session", enabled =
       projectId: project.id,
       threadMode,
       workspaceStrategy: { type: "root" },
-      modelSelection: { instanceId: ProviderInstanceId.make("codex"), model: "gpt-5.4" },
+      modelSelection: { instanceId: ProviderInstanceId.make("amp"), model: "gpt-5.4" },
       runtimeMode: "full-access",
       interactionMode: "default",
     });

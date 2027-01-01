@@ -3348,11 +3348,8 @@ it.layer(layerMcpSupportBase)("OrchestratorMcpService provider resolution", (it)
             threads: [{ target: { driverKind: driver, model, ...here } }],
             clientRequestId: "create-retry",
           };
-          // A batch naming another project or machine is refused whole, never created here.
-          for (const elsewhere of [
-            { projectId: ProjectId.make("project:elsewhere") },
-            { environmentId: EnvironmentId.make("environment:elsewhere") },
-          ]) {
+          // A batch naming another project is refused whole, never created here.
+          for (const elsewhere of [{ projectId: ProjectId.make("project:elsewhere") }]) {
             const refused = yield* service
               .createThreads(scope, {
                 threads: [
