@@ -105,9 +105,6 @@ const storedConfig = (providers: ReadonlyArray<unknown>, extra: object = {}) =>
       observability: {
         logsDirectoryPath: "/tmp/logs",
         localTracingEnabled: false,
-        otlpTracesEnabled: false,
-        otlpMetricsEnabled: false,
-        otlpLogsEnabled: false,
       },
       settings: {},
       ...extra,
