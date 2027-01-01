@@ -48,15 +48,16 @@ const shared = {
     McpSignIn.McpSignIn,
   ],
 };
+const MachinePressureLevel = Schema.Literals([...HostPressureLevel.literals, "unknown"]);
 const Machine = Schema.Struct({
   pressure: Schema.Struct({
-    memory: HostPressureLevel,
-    cpu: HostPressureLevel,
-    io: HostPressureLevel,
-    disk: HostPressureLevel,
+    memory: MachinePressureLevel,
+    cpu: MachinePressureLevel,
+    io: MachinePressureLevel,
+    disk: MachinePressureLevel,
   }).annotate({
     description:
-      "Whether work here is stalling, by cause. `none` is fine even when busy; `elevated` slows agents; `severe` stalls or fails them.",
+      "Whether work here is stalling, by cause. `none` is fine even when busy; `elevated` slows agents; `severe` stalls or fails them; `unknown` is not measured there, so go by the numbers.",
   }),
   cpuCount: Schema.Number,
   cpuUsedPercent: Schema.NullOr(Schema.Number),

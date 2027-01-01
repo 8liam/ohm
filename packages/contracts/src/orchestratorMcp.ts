@@ -142,7 +142,7 @@ export const OrchestratorMcpTarget = Schema.Struct({
   ),
   projectId: Schema.optional(
     ProjectId.annotate({
-      description: "Must be this thread's project. Omit it.",
+      description: "Project to run in. Default: this one.",
     }),
   ),
 });

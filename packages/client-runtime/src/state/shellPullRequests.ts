@@ -9,15 +9,13 @@ import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
+import { yieldToHostTimer } from "../platform/hostYield.ts";
+
 export interface DeferredShellSnapshot extends OrchestrationV2ShellSnapshot {
   readonly loadPullRequests?: Effect.Effect<
     ReadonlyMap<ThreadId, ReadonlyArray<ThreadPullRequestLink>>
   >;
 }
-
-// A zero sleep is a microtask yield, which on React Native runs before the next frame.
-// A 1ms sleep takes a host timer, so the rows can render before the deferred decode.
-const yieldToHost = Effect.sleep("1 millis");
 
 const decodeThreadLinks = Schema.decodeUnknownEffect(
   Schema.UndefinedOr(Schema.toCodecJson(Schema.Array(ThreadPullRequestLink))),
@@ -56,7 +54,8 @@ function deferPullRequests<S extends OrchestrationV2ShellSnapshot>(
       if (raw === undefined) continue;
       const size = Array.isArray(raw) ? raw.length : 1;
       if (batchSize + size > LINKS_PER_BATCH || (yield* Clock.monotonicTimeNanos) >= deadline) {
-        yield* yieldToHost;
+        // Not a sleep: Android stops timers in an app that was left, which still has to save its shell.
+        yield* yieldToHostTimer;
         batchSize = 0;
         deadline = (yield* Clock.monotonicTimeNanos) + DECODE_SLICE_NS;
       }

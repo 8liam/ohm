@@ -363,6 +363,11 @@ const layerStartupDependencies = (options: {
     }),
   );
 
+  const layerBackgroundPolicy = BackgroundPolicy.layer.pipe(
+    Layer.provide(Layer.effect(HostPowerMonitor.HostPowerMonitor, HostPowerMonitor.make())),
+    Layer.provide(layerCoreBase),
+  );
+
   return Layer.mergeAll(
     layerCoreBase,
     layerProjectService,
@@ -383,10 +388,7 @@ const layerStartupDependencies = (options: {
     layerGit,
     layerWorkflow,
     Keybindings.layer.pipe(Layer.provide(layerCoreBase)),
-    BackgroundPolicy.layer.pipe(
-      Layer.provide(Layer.effect(HostPowerMonitor.HostPowerMonitor, HostPowerMonitor.make())),
-      Layer.provide(layerCoreBase),
-    ),
+    layerBackgroundPolicy,
     Layer.effect(DeviceService.DeviceService, DeviceService.makeWithHosts(new Map())).pipe(
       Layer.provide(layerCoreBase),
     ),
@@ -405,6 +407,7 @@ const layerStartupDependencies = (options: {
         checkWorktreeBase: () => Effect.void,
         isNonGitProject: () => Effect.succeed(false),
         childWorktreeRepositories: () => Effect.undefined,
+        admitChild: () => Effect.undefined,
         resolveClientWorkspaceStrategy: () => Effect.succeed({ type: "root" }),
         retryPreparation: () =>
           Effect.fail(
