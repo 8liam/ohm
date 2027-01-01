@@ -390,7 +390,7 @@ export const make = Effect.gen(function* () {
         Effect.provideService(WindowsPathRegistry, windowsPathRegistry),
       );
       if (registryPath === undefined) return Option.none<string>();
-      const [first] = yield* resolveCommandPaths("t3", {
+      const [first] = yield* resolveCommandPaths(CLI_LAUNCHER.posix, {
         env: { ...env, PATH: registryPath },
         until: () => true,
       }).pipe(
